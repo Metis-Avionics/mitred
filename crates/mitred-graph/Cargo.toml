@@ -1,0 +1,32 @@
+[package]
+name = "mitred-graph"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Threat-graph stores over theSix L5 Oxigraph / HelixDB tiers"
+repository.workspace = true
+
+[dependencies]
+mitred-core.workspace = true
+mitred-config.workspace = true
+mitred-enumerate.workspace = true
+thesix.workspace = true
+daf-core.workspace = true
+daf-application.workspace = true
+serde.workspace = true
+
+# PENDING — daf-six is not published yet (see docs/dependencies.md).
+# Path dependency for development against the local theDAF clone;
+# crates.io once daf-six publishes. Off by default so a plain
+# `cargo check` never touches the coordinator's in-progress branch.
+[dependencies.daf-six]
+path = "../../../theDAF/crates/daf-six"
+version = "0.3.2"
+optional = true
+
+[features]
+daf-six = ["dep:daf-six"]
+
+[dev-dependencies]
+toml.workspace = true

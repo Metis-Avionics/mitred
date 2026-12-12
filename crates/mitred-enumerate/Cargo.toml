@@ -1,0 +1,17 @@
+[package]
+name = "mitred-enumerate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Engagement entry point: enumerate client codebases and databases"
+repository.workspace = true
+
+[dependencies]
+mitred-core.workspace = true
+mitred-config.workspace = true
+mitred-osint.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+toml.workspace = true

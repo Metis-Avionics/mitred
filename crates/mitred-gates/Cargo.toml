@@ -1,0 +1,15 @@
+[package]
+name = "mitred-gates"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "CI-consumable regression gates (threat-graph G1-G6): baselines that only shrink"
+# Repository: https://github.com/RAliane-REBORN/mitred (created by Leo
+# 2026-12-11; local history is not yet pushed there — see docs/prototype.md).
+
+[dependencies]
+mitred-core.workspace = true
+mitred-config.workspace = true
+serde.workspace = true
+serde_json.workspace = true

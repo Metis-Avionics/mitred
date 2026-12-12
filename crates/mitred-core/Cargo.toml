@@ -1,0 +1,13 @@
+[package]
+name = "mitred-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Shared foundation types and errors for mitred"
+repository.workspace = true
+
+[dependencies]
+daf-core.workspace = true
+serde.workspace = true
+thiserror.workspace = true

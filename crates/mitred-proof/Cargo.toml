@@ -1,0 +1,16 @@
+[package]
+name = "mitred-proof"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Proof-of-concept exploitation (proof, not harm) + per-PoC checklist"
+repository.workspace = true
+
+[dependencies]
+mitred-core.workspace = true
+mitred-config.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+toml.workspace = true

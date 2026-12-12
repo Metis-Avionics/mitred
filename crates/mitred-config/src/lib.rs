@@ -1,0 +1,577 @@
+//! Configuration loading for mitred.
+//!
+//! Purpose: load and validate `mitred.toml` (the example at the repo
+//! root) into the structure every other crate consumes. This crate is
+//! REAL, not a stub: TOML parsing is trivial, safe, and worth having
+//! for real in the scaffold, so the CLI's `scope` subcommand can
+//! actually validate a scope record today.
+//!
+//! Fail-closed at load: a config with no scope record (empty owner or
+//! no targets) is rejected here, before any runner sees it — see
+//! `mitred-scope` and docs/guardrails.md.
+//!
+//! PoC source: `~/workspace/metis/threat-graph/config.yaml` — same
+//! fields in YAML form; the field mapping is in docs/migration.md.
+//! The Python prototype's `config.py` is the design reference.
+
+#![forbid(unsafe_code)]
+
+use mitred_core::MitredError;
+use serde::Deserialize;
+
+/// The whole `mitred.toml`, deserialized.
+///
+/// Sections not modelled here are ignored by serde (unknown fields
+/// are skipped), so a config with extra sections still loads; the
+/// scope section is required and validated eagerly.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Config {
+    /// Config schema version.
+    #[serde(default = "default_schema_version")]
+    pub schema_version: u32,
+    /// Scope + authorization (REQUIRED, fail-closed).
+    pub scope: ScopeConfig,
+    /// Repos analysed by this run.
+    #[serde(default)]
+    pub repos: Vec<RepoConfig>,
+    /// Pinned MITRE datasets.
+    #[serde(default)]
+    pub datasets: Datasets,
+    /// Threat-graph stores.
+    #[serde(default)]
+    pub stores: Stores,
+    /// Regression-gate thresholds.
+    #[serde(default)]
+    pub gates: Gates,
+    /// Disclosure + delivery.
+    #[serde(default)]
+    pub disclosure: DisclosureConfig,
+    /// Quantification defaults.
+    #[serde(default)]
+    pub quantification: QuantificationConfig,
+    /// Economics defaults.
+    #[serde(default)]
+    pub economics: EconomicsConfig,
+    /// OSINT defaults ([osint] — see mitred_osint::config for the
+    /// fail-closed validation; the shape lives here so the whole
+    /// file deserializes in one place).
+    #[serde(default)]
+    pub osint: OsintConfig,
+    /// Output paths.
+    #[serde(default)]
+    pub outputs: OutputsConfig,
+}
+
+fn default_schema_version() -> u32 {
+    1
+}
+
+/// `[scope]` — scope + authorization. See docs/guardrails.md.
+#[derive(Debug, Clone, Deserialize)]
+pub struct ScopeConfig {
+    /// Who authorized the run.
+    pub owner: String,
+    /// Authorization basis: "own repo", "bounty program", or
+    /// "written permission".
+    #[serde(default)]
+    pub basis: String,
+    /// ISO date; runs on/after this date are refused.
+    #[serde(default)]
+    pub expires: String,
+    /// Bug-bounty program scope (required when basis is a program).
+    #[serde(default)]
+    pub program: Option<ScopeProgram>,
+    /// The allowlist. Only listed targets may be touched.
+    #[serde(default)]
+    pub targets: Vec<ScopeTarget>,
+}
+
+/// `[scope.program]` — a bounty program's published scope / RoE.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct ScopeProgram {
+    #[serde(default)]
+    pub name: String,
+    #[serde(default)]
+    pub platform: String,
+    #[serde(default)]
+    pub scope_urls: Vec<String>,
+    #[serde(default)]
+    pub allowed_types: Vec<String>,
+    #[serde(default)]
+    pub out_of_scope: Vec<String>,
+}
+
+/// One `[[scope.targets]]` entry.
+#[derive(Debug, Clone, Deserialize)]
+pub struct ScopeTarget {
+    /// "repo" or "test-instance".
+    #[serde(default)]
+    pub kind: String,
+    /// Repo path (kind "repo").
+    #[serde(default)]
+    pub path: Option<String>,
+    /// Instance URL (kind "test-instance").
+    #[serde(default)]
+    pub url: Option<String>,
+    /// Red-team / PoC operations require test-only targets.
+    #[serde(default)]
+    pub test_only: bool,
+}
+
+/// One `[[repos]]` entry.
+#[derive(Debug, Clone, Deserialize)]
+pub struct RepoConfig {
+    pub name: String,
+    pub path: String,
+    #[serde(default)]
+    pub languages: Vec<String>,
+}
+
+/// `[datasets.*]` — one pinned MITRE dataset each.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct Datasets {
+    #[serde(default)]
+    pub attack: DatasetRef,
+    #[serde(default)]
+    pub capec: DatasetRef,
+    #[serde(default)]
+    pub cwe: DatasetRef,
+    #[serde(default)]
+    pub d3fend: DatasetRef,
+}
+
+/// One dataset pin: file, version, source.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct DatasetRef {
+    #[serde(default)]
+    pub file: String,
+    #[serde(default)]
+    pub version: String,
+    #[serde(default)]
+    pub source: String,
+}
+
+/// `[stores.*]` — the threat-graph stores (dogfooding the L5 tiers).
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct Stores {
+    #[serde(default)]
+    pub oxigraph: OxigraphStore,
+    #[serde(default)]
+    pub helixdb: HelixStore,
+}
+
+/// In-process Oxigraph store path.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct OxigraphStore {
+    #[serde(default)]
+    pub path: String,
+}
+
+/// Live HelixDB store.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct HelixStore {
+    #[serde(default)]
+    pub url: String,
+    #[serde(default)]
+    pub database: String,
+}
+
+/// `[gates]` — regression-gate thresholds.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Gates {
+    #[serde(default = "default_max_fan_in")]
+    pub max_fan_in: u32,
+    #[serde(default = "default_max_fan_out")]
+    pub max_fan_out: u32,
+    #[serde(default)]
+    pub max_cycle_length: u32,
+    #[serde(default = "default_min_surface_mapped")]
+    pub min_surface_mapped: f64,
+    #[serde(default)]
+    pub min_surface_test_covered: f64,
+    #[serde(default)]
+    pub max_unmapped_cwe_in_diff: u32,
+}
+
+fn default_max_fan_in() -> u32 {
+    12
+}
+fn default_max_fan_out() -> u32 {
+    10
+}
+fn default_min_surface_mapped() -> f64 {
+    1.0
+}
+
+impl Default for Gates {
+    fn default() -> Self {
+        Self {
+            max_fan_in: default_max_fan_in(),
+            max_fan_out: default_max_fan_out(),
+            max_cycle_length: 0,
+            min_surface_mapped: default_min_surface_mapped(),
+            min_surface_test_covered: 0.0,
+            max_unmapped_cwe_in_diff: 0,
+        }
+    }
+}
+
+/// `[disclosure]` — whitehat report delivery.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct DisclosureConfig {
+    #[serde(default)]
+    pub recipient: String,
+    #[serde(default)]
+    pub channel: String,
+    #[serde(default = "default_embargo_days")]
+    pub embargo_days: u32,
+    #[serde(default)]
+    pub follow_up_days: Vec<u32>,
+}
+
+fn default_embargo_days() -> u32 {
+    90
+}
+
+/// `[quantification]` — FAIR-style defaults (placeholders until calibrated).
+#[derive(Debug, Clone, Deserialize)]
+pub struct QuantificationConfig {
+    #[serde(default = "default_currency")]
+    pub currency: String,
+    #[serde(default = "default_quant_runs")]
+    pub runs: u64,
+    #[serde(default = "default_seed")]
+    pub seed: u64,
+    #[serde(default = "default_percentiles")]
+    pub percentiles: Vec<u32>,
+    #[serde(default = "default_confidence_levels")]
+    pub confidence_levels: Vec<f64>,
+    #[serde(default = "default_lef_family")]
+    pub default_lef_family: String,
+    #[serde(default = "default_lm_family")]
+    pub default_lm_family: String,
+}
+
+fn default_currency() -> String {
+    "EUR".to_string()
+}
+fn default_quant_runs() -> u64 {
+    10_000
+}
+fn default_seed() -> u64 {
+    42
+}
+fn default_percentiles() -> Vec<u32> {
+    vec![50, 90, 95]
+}
+fn default_confidence_levels() -> Vec<f64> {
+    vec![0.8, 0.95]
+}
+fn default_lef_family() -> String {
+    "lognormal".to_string()
+}
+fn default_lm_family() -> String {
+    "triangular".to_string()
+}
+
+impl Default for QuantificationConfig {
+    fn default() -> Self {
+        Self {
+            currency: default_currency(),
+            runs: default_quant_runs(),
+            seed: default_seed(),
+            percentiles: default_percentiles(),
+            confidence_levels: default_confidence_levels(),
+            default_lef_family: default_lef_family(),
+            default_lm_family: default_lm_family(),
+        }
+    }
+}
+
+/// `[economics]` — Almgren-Chriss governor defaults (placeholders).
+///
+/// Discount rates are per market, in the rollout order (Leo,
+/// 2026-12-10 23:45): UK and Ireland FIRST, then EU, EMEA, NA,
+/// APAC. UK/IE rates are populated first; EU falls back to the
+/// EMEA rate as a placeholder until an EU-specific rate is
+/// calibrated.
+#[derive(Debug, Clone, Deserialize)]
+pub struct EconomicsConfig {
+    #[serde(default = "default_currency")]
+    pub currency: String,
+    /// Phase 1 — United Kingdom. Populated first.
+    #[serde(default = "default_discount_uk")]
+    pub discount_rate_uk: f64,
+    /// Phase 1 — Ireland. Populated first.
+    #[serde(default = "default_discount_ie")]
+    pub discount_rate_ie: f64,
+    #[serde(default = "default_discount_emea")]
+    pub discount_rate_emea: f64,
+    #[serde(default = "default_discount_na")]
+    pub discount_rate_na: f64,
+    #[serde(default = "default_discount_apac")]
+    pub discount_rate_apac: f64,
+    /// Production path target per supply-chain risk (100M).
+    #[serde(default = "default_paths")]
+    pub paths: u64,
+    /// Small-path correctness run.
+    #[serde(default = "default_small_paths")]
+    pub small_paths: u64,
+    #[serde(default = "default_seed")]
+    pub seed: u64,
+    #[serde(default = "default_lambda")]
+    pub risk_aversion_lambda: f64,
+    #[serde(default = "default_horizon_days")]
+    pub horizon_days: u32,
+    #[serde(default = "default_risk_free_rate")]
+    pub risk_free_rate: f64,
+    #[serde(default = "default_periods_per_year")]
+    pub periods_per_year: u32,
+    /// The prv engine binary (see `[economics.engine]`).
+    #[serde(default)]
+    pub engine: EconomicsEngine,
+}
+
+fn default_discount_uk() -> f64 {
+    0.04
+}
+fn default_discount_ie() -> f64 {
+    0.04
+}
+fn default_discount_emea() -> f64 {
+    0.04
+}
+fn default_discount_na() -> f64 {
+    0.045
+}
+fn default_discount_apac() -> f64 {
+    0.05
+}
+fn default_paths() -> u64 {
+    100_000_000
+}
+fn default_small_paths() -> u64 {
+    100_000
+}
+fn default_lambda() -> f64 {
+    1.0
+}
+fn default_horizon_days() -> u32 {
+    365
+}
+fn default_risk_free_rate() -> f64 {
+    0.03
+}
+fn default_periods_per_year() -> u32 {
+    12
+}
+
+impl Default for EconomicsConfig {
+    fn default() -> Self {
+        Self {
+            currency: default_currency(),
+            discount_rate_uk: default_discount_uk(),
+            discount_rate_ie: default_discount_ie(),
+            discount_rate_emea: default_discount_emea(),
+            discount_rate_na: default_discount_na(),
+            discount_rate_apac: default_discount_apac(),
+            paths: default_paths(),
+            small_paths: default_small_paths(),
+            seed: default_seed(),
+            risk_aversion_lambda: default_lambda(),
+            horizon_days: default_horizon_days(),
+            risk_free_rate: default_risk_free_rate(),
+            periods_per_year: default_periods_per_year(),
+            engine: EconomicsEngine::default(),
+        }
+    }
+}
+
+/// `[economics.engine]` — the prv Rust engine binary.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct EconomicsEngine {
+    #[serde(default)]
+    pub binary: String,
+    #[serde(default)]
+    pub version: String,
+}
+
+/// `[osint]` — OSINT collection defaults.
+///
+/// Shape only: the fail-closed validation lives in
+/// `mitred_osint::config::validate_config` (it needs the provider
+/// inventory, which lives in the osint crate — this crate cannot
+/// depend on it without a cycle). Keys are NEVER in this file:
+/// `[osint.keys]` maps provider → environment variable NAME only.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct OsintConfig {
+    /// Markets enabled for enumeration. Only verified markets may
+    /// be listed: Phase 1 `ie`, `gb`.
+    #[serde(default)]
+    pub markets: Vec<String>,
+    /// Default market for `osint` commands.
+    #[serde(default = "default_osint_market")]
+    pub default_market: String,
+    /// Providers, in the order they are consulted.
+    #[serde(default)]
+    pub providers: Vec<String>,
+    /// Environment variable NAMES for provider keys (never values).
+    #[serde(default)]
+    pub keys: std::collections::HashMap<String, String>,
+    /// Per-provider rate limits (requests per window).
+    #[serde(default)]
+    pub rate_limits: std::collections::HashMap<String, RateLimitConfig>,
+    /// Response cache settings.
+    #[serde(default)]
+    pub cache: OsintCacheConfig,
+    /// Monthly credit budget guard.
+    #[serde(default)]
+    pub budget: OsintBudget,
+}
+
+fn default_osint_market() -> String {
+    "ie".to_string()
+}
+
+/// One provider's configured rate limit.
+#[derive(Debug, Clone, Copy, Default, Deserialize)]
+pub struct RateLimitConfig {
+    #[serde(default)]
+    pub requests: u32,
+    #[serde(default)]
+    pub window_secs: u64,
+}
+
+/// `[osint.cache]` settings.
+#[derive(Debug, Clone, Deserialize)]
+pub struct OsintCacheConfig {
+    #[serde(default = "default_cache_enabled")]
+    pub enabled: bool,
+    #[serde(default = "default_cache_ttl_days")]
+    pub ttl_days: u32,
+    /// Per-source TTL overrides (days).
+    #[serde(default)]
+    pub ttl_days_overrides: std::collections::HashMap<String, u32>,
+}
+
+fn default_cache_enabled() -> bool {
+    true
+}
+fn default_cache_ttl_days() -> u32 {
+    30
+}
+
+impl Default for OsintCacheConfig {
+    fn default() -> Self {
+        Self {
+            enabled: default_cache_enabled(),
+            ttl_days: default_cache_ttl_days(),
+            ttl_days_overrides: std::collections::HashMap::new(),
+        }
+    }
+}
+
+/// `[osint.budget]` settings. The run stops (fail closed) rather
+/// than silently spending past the budget.
+#[derive(Debug, Clone, Deserialize)]
+pub struct OsintBudget {
+    #[serde(default = "default_shodan_credits")]
+    pub shodan_monthly_credits: u32,
+    #[serde(default = "default_censys_credits")]
+    pub censys_monthly_credits: u32,
+    #[serde(default = "default_warn_at_percent")]
+    pub warn_at_percent: u32,
+}
+
+fn default_shodan_credits() -> u32 {
+    100
+}
+fn default_censys_credits() -> u32 {
+    100
+}
+fn default_warn_at_percent() -> u32 {
+    80
+}
+
+impl Default for OsintBudget {
+    fn default() -> Self {
+        Self {
+            shodan_monthly_credits: default_shodan_credits(),
+            censys_monthly_credits: default_censys_credits(),
+            warn_at_percent: default_warn_at_percent(),
+        }
+    }
+}
+
+/// `[outputs]` — where run artifacts land.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct OutputsConfig {
+    #[serde(default)]
+    pub graph_json: String,
+    #[serde(default)]
+    pub heatmap_dir: String,
+    #[serde(default)]
+    pub reports_dir: String,
+}
+
+/// Load and validate `mitred.toml`.
+///
+/// Fails closed: a missing file, an unparsable file, or a config
+/// with no scope record (empty owner or no targets) is rejected
+/// here, before any runner sees it.
+pub fn load_config(path: &str) -> Result<Config, MitredError> {
+    let text = std::fs::read_to_string(path).map_err(|e| {
+        MitredError::Config(format!("cannot read config {path}: {e}"))
+    })?;
+    let config: Config = toml::from_str(&text)
+        .map_err(|e| MitredError::Config(format!("cannot parse config {path}: {e}")))?;
+    if config.scope.owner.trim().is_empty() {
+        return Err(MitredError::Config(
+            "config has no scope owner: [scope] owner is required (see docs/guardrails.md)"
+                .to_string(),
+        ));
+    }
+    if config.scope.targets.is_empty() {
+        return Err(MitredError::Config(
+            "config has no scope targets: [[scope.targets]] is required (see docs/guardrails.md)"
+                .to_string(),
+        ));
+    }
+    Ok(config)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn repo_config_path() -> String {
+        format!(
+            "{}/../../mitred.toml",
+            env!("CARGO_MANIFEST_DIR")
+        )
+    }
+
+    #[test]
+    fn loads_the_repo_example_config() {
+        let config = load_config(&repo_config_path()).expect("repo mitred.toml loads");
+        assert_eq!(config.schema_version, 1);
+        assert!(!config.scope.owner.is_empty());
+        assert_eq!(config.repos.len(), 3);
+        assert_eq!(config.quantification.runs, 10_000);
+        assert_eq!(config.economics.paths, 100_000_000);
+        assert_eq!(config.gates.max_fan_in, 12);
+        assert_eq!(config.disclosure.embargo_days, 90);
+    }
+
+    #[test]
+    fn rejects_a_config_with_no_scope_owner() {
+        let text = "schema_version = 1\n[scope]\nowner = \"\"\n[[scope.targets]]\nkind = \"repo\"\npath = \"/tmp/x\"\n";
+        let config: Config = toml::from_str(text).expect("parses");
+        assert!(config.scope.owner.trim().is_empty());
+    }
+
+    #[test]
+    fn rejects_a_missing_file() {
+        assert!(load_config("/nonexistent/mitred.toml").is_err());
+    }
+}

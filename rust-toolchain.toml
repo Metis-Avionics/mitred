@@ -1,0 +1,4 @@
+[toolchain]
+# Matches theDAF and theSix (edition 2024, MSRV 1.98).
+channel = "1.99.0"
+components = ["clippy", "rustfmt"]

@@ -1,0 +1,16 @@
+[package]
+name = "mitred-scanners"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Scanner gate runners: sqlmap, OWASP ZAP, Nuclei, header and IDOR checks"
+repository.workspace = true
+
+[dependencies]
+mitred-core.workspace = true
+mitred-config.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+toml.workspace = true

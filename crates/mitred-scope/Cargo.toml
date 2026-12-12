@@ -1,0 +1,17 @@
+[package]
+name = "mitred-scope"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Fail-closed scope + authorization validation (the enforcement point)"
+repository.workspace = true
+
+[dependencies]
+mitred-core.workspace = true
+mitred-config.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+toml.workspace = true

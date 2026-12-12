@@ -1,0 +1,17 @@
+[package]
+name = "mitred-analysis"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "AST hypergraph, fan-in/fan-out, cluster and DB-schema analysis"
+repository.workspace = true
+
+[dependencies]
+mitred-core.workspace = true
+mitred-config.workspace = true
+mitred-enumerate.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+toml.workspace = true

@@ -1,0 +1,16 @@
+[package]
+name = "mitred-teams"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "White-box / black-box / red / blue / purple team synthesis"
+repository.workspace = true
+
+[dependencies]
+mitred-core.workspace = true
+mitred-config.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+toml.workspace = true

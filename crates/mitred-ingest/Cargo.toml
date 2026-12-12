@@ -1,0 +1,17 @@
+[package]
+name = "mitred-ingest"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "MITRE ATT&CK / D3FEND / CAPEC / CWE dataset ingest (pinned versions)"
+repository.workspace = true
+
+[dependencies]
+mitred-core.workspace = true
+mitred-config.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+toml.workspace = true

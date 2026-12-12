@@ -1,0 +1,55 @@
+[package]
+name = "mitred-economics"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Almgren-Chriss mitigation governor, BSM, DCF/NPV, three-statement effects"
+repository.workspace = true
+
+[dependencies]
+mitred-core.workspace = true
+mitred-config.workspace = true
+mitred-quantify.workspace = true
+serde.workspace = true
+
+# PENDING — the prv engine crates are published (see docs/dependencies.md),
+# but the convergence harness mitred's economics depends on lives on
+# economic-prv PR #9 (branch feat/prv-convergence-shock-falsification),
+# which is OPEN, not merged. The `prv-engine` feature wires the published
+# crates; the PR-branch work is documented, not depended on, until merged.
+# Off by default: prv-* currently pulls thesix 0.2 alongside thesix 0.5.0
+# (see docs/dependencies.md).
+[dependencies.prv-monte-carlo]
+version = "=0.2.1"
+optional = true
+
+[dependencies.prv-policy]
+version = "=0.2.1"
+optional = true
+
+[dependencies.prv-core]
+version = "=0.2.1"
+optional = true
+
+[dependencies.prv-filter]
+version = "=0.2.1"
+optional = true
+
+[dependencies.prv-evaluation]
+version = "=0.2.2"
+optional = true
+
+[dependencies.prv-optimizer]
+version = "=0.2.1"
+optional = true
+
+[features]
+prv-engine = [
+    "dep:prv-monte-carlo",
+    "dep:prv-policy",
+    "dep:prv-core",
+    "dep:prv-filter",
+    "dep:prv-evaluation",
+    "dep:prv-optimizer",
+]

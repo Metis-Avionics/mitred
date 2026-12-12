@@ -1,0 +1,12 @@
+[package]
+name = "mitred-quantify"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "FAIR-style quantified risk per finding (Monte Carlo, residual risk)"
+repository.workspace = true
+
+[dependencies]
+mitred-core.workspace = true
+serde.workspace = true

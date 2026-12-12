@@ -1,0 +1,235 @@
+# mitred.toml — example configuration. EDIT ME: point at your repos.
+#
+# Canonical config for mitred. The PoC used config.yaml with the same
+# fields; see docs/migration.md for the field mapping.
+# Status: example only. Loaded by `mitred-config` (`mitred config` /
+# `mitred scope` read it); the scope gate is IMPLEMENTED.
+
+schema_version = 1
+
+# --- Scope + authorization (REQUIRED, fail-closed) -------------------------
+# See docs/guardrails.md. Enforcement is IMPLEMENTED in
+# `crates/mitred-scope` (`mitred scope` validates the record):
+# a run with no scope record, an unlisted target, an
+# out-of-scope target, an expired scope, or a production-looking
+# target is REFUSED with a non-zero exit.
+[scope]
+owner = "Leo — Metis-Avionics (own repos)"
+basis = "own repo"  # or: "bounty program — see [scope.program]"
+expires = "2027-06-10"  # ISO date; runs on/after this date are refused
+
+# Bug-bounty scope. Required when basis is a bounty program: the
+# program's published scope and rules of engagement. Out-of-scope
+# targets are always refused, even if otherwise reachable.
+[scope.program]
+name = ""  # e.g. "Example Corp Bug Bounty"
+platform = ""  # e.g. "HackerOne", "Bugcrowd", "direct"
+scope_urls = []  # in-scope domains/URLs from the program
+allowed_types = []  # e.g. ["RCE", "IDOR", "SSRF"] — program's allowed testing
+out_of_scope = []  # program's out-of-scope list — always refused
+
+[[scope.targets]]
+kind = "repo"
+path = "/home/hatch/workspace/metis/theSix"
+
+[[scope.targets]]
+kind = "repo"
+path = "/home/hatch/workspace/metis/theDAF"
+
+[[scope.targets]]
+kind = "test-instance"
+url = "http://127.0.0.1:8080"
+test_only = true  # red-team scenarios require test_only targets
+
+# --- Repos analysed by this run --------------------------------------------
+# [INSTANCE] — change per run. Generic core; instance-specific section.
+[[repos]]
+name = "theSix"
+path = "/home/hatch/workspace/metis/theSix"
+languages = ["rust"]
+
+[[repos]]
+name = "theDAF"
+path = "/home/hatch/workspace/metis/theDAF"
+languages = ["rust", "python"]
+
+[[repos]]
+name = "daf-ts"
+path = "/home/hatch/workspace/metis/daf-ts"
+languages = ["typescript"]
+
+# --- MITRE datasets (pinned; see docs/sources.md for URLs + licences) ------
+# Files are fetched into data/ by `mitred ingest`. Never committed, never
+# vendored — pin the version, fetch on demand.
+[datasets.attack]
+file = "data/enterprise-attack.json"
+version = "20.1"  # x-mitre-collection, modified 2026-11-05
+source = "mitre-attack/attack-stix-data"
+
+[datasets.capec]
+file = "data/stix-capec.json"
+version = "3.9 (STIX 2.1, mitre/cti)"  # content version 3.9, 615 patterns
+source = "mitre/cti"
+
+[datasets.cwe]
+file = "data/cwec_v5.0.xml"
+version = "5.0"
+source = "cwe.mitre.org"
+
+[datasets.d3fend]
+file = "data/d3fend.owl"
+version = "1.6.0"  # owl:versionIRI
+source = "d3fend.mitre.org/ontologies/d3fend.owl"
+
+# --- Threat-graph stores (dogfood our own L5 tiers) -------------------------
+[stores.oxigraph]
+path = "graph/threat-graph.oxigraph"  # in-process Store, RDF quads
+
+[stores.helixdb]
+url = "http://localhost:8080"  # live HelixDB, POST /v2/cypher
+database = "threat-graph"
+
+# --- Regression gates --------------------------------------------------------
+# Thresholds; baselines recorded in gates/baseline.json after the first run.
+[gates]
+max_fan_in = 12           # modules above this are hubs (blast radius)
+max_fan_out = 10          # modules above this are over-coupled
+max_cycle_length = 0      # 0 = any dependency cycle fails
+min_surface_mapped = 1.0  # fraction of enumerated entry points with ATT&CK/CWE mapping
+min_surface_test_covered = 0.0  # baseline; raise as tests land (recorded, not asserted)
+max_unmapped_cwe_in_diff = 0
+
+# --- Disclosure + delivery -------------------------------------------------
+# Whitehat report delivery. Credentials (bounty platform API tokens,
+# SMTP passwords) are NEVER stored here — pass them via environment
+# variables. See `crates/mitred-disclosure` and docs/guardrails.md.
+[disclosure]
+recipient = ""  # vendor/program contact, e.g. "security@example.com"
+channel = ""  # "email" | "hackerone" | "bugcrowd" | "form"
+embargo_days = 90  # default coordinated-disclosure embargo
+follow_up_days = [30, 60]  # reminder schedule (days after sending)
+
+# --- Quantification (FAIR-style) -------------------------------------------
+# See `crates/mitred-quantify` and docs/quantification.md. Status:
+# SAMPLER IMPLEMENTED — the Monte Carlo sampler is real; the
+# calibration and report wiring are scaffold. Every default
+# below is a PLACEHOLDER for the first real calibration run unless
+# marked otherwise; do not present a placeholder as a measured fact.
+# A point estimate with no distribution is a defect — the module
+# always reports the distribution and the input quality alongside
+# the expected loss.
+[quantification]
+currency = "EUR"  # reporting currency for loss figures
+runs = 10000  # Monte Carlo trials per finding (placeholder; calibrate against runtime)
+seed = 42  # fixed seed so a run is reproducible; record it with every result
+percentiles = [50, 90, 95]  # loss-exceedance percentiles reported per finding
+confidence_levels = [0.8, 0.95]  # confidence levels for the input-quality statement
+# Default distribution families for inputs with no family specified.
+# Placeholders — the real implementation picks per input and records why.
+default_lef_family = "lognormal"
+default_lm_family = "triangular"
+
+# --- Economics (Almgren-Chriss governor, BSM, DCF/NPV, three-statement) -----
+# See `crates/mitred-economics` and docs/economics.md. Status:
+# SCAFFOLD — types and market tables real, functions scaffold.
+# Every default below is a PLACEHOLDER for the first real
+# calibration run unless marked otherwise; do not present a
+# placeholder as a measured fact. The heavy computation lives in
+# the prv Rust engine (see [economics.engine]); mitred wires it
+# as a native crate dependency behind the `prv-engine` feature —
+[economics]
+currency = "EUR"  # reporting currency for NPV / three-statement figures
+# Discount rates per market (annual). PLACEHOLDERS — calibrate against
+# the organisation's cost of capital / treasury guidance per market.
+# Rollout order (Leo, 2026-12-10 23:45): UK and Ireland FIRST, then
+# EU, EMEA, NA, APAC (Singapore and Hong Kong first inside APAC).
+# UK/IE rates are populated first; EU falls back to the EMEA rate
+# until an EU-specific rate is calibrated; later markets are slots.
+discount_rate_uk = 0.04  # Phase 1 — United Kingdom
+discount_rate_ie = 0.04  # Phase 1 — Ireland
+discount_rate_emea = 0.04  # Phases 2-3 — EU / wider EMEA (EU placeholder)
+discount_rate_na = 0.045  # Phase 4 — North America (slot)
+discount_rate_apac = 0.05  # Phase 5 — APAC (slot; Singapore/Hong Kong first)
+# Monte Carlo scale. 100_000_000 paths per supply-chain risk is the
+# PRODUCTION target, run on target hardware via the prv engine — never
+# on this VM (see docs/economics.md "100M paths"). The small-path
+# correctness run uses small_paths.
+paths = 100_000_000
+small_paths = 100_000  # correctness / convergence run (10k-100k)
+seed = 42  # fixed seed so a run is reproducible; record it with every result
+# Governor parameters. PLACEHOLDERS — lambda (risk aversion) is the
+# organisation's risk appetite and must be set deliberately, not
+# defaulted silently; horizon is the scheduling window in days.
+risk_aversion_lambda = 1.0  # placeholder; set per organisation
+horizon_days = 365
+# BSM inputs. PLACEHOLDERS — volatility is estimated from the FAIR-U
+# ALE distribution, not observed; the risk-free rate is per-market.
+risk_free_rate = 0.03
+# DCF periods: 12 = monthly, 4 = quarterly.
+periods_per_year = 12
+
+[economics.engine]
+# The prv Rust engine (Metis-Avionics/economic-prv). Mitred invokes
+# it as an external binary (subprocess / JSON bridge) — see
+# docs/economics.md "Integration shape". Path is an example; the
+# binary must exist before any run, and its version is recorded
+# with every result.
+binary = "/home/hatch/workspace/metis/economic-prv/target/release/prv"
+version = "0.2.1"  # expected prv workspace version; verified at run time
+# NOTE: prv depends on thesix 0.2 while theSix is now at 0.5.0 — the
+# integration must verify/pin that dependency before relying on it.
+
+# --- OSINT (candidate critical-entities list) ------------------------------
+# See ~/workspace/metis/osint/ (design docs, verified 2026-12-10) and
+# crates/mitred-osint. Status: DESIGN INTEGRATED — the crate slot,
+# types, sector tables and config validation are real; no live
+# collection runs yet (no keys exist). Markets: Phase 1 ie + gb
+# only; eu/emea/na/apac are defined-but-pending slots.
+# KEYS ARE NEVER IN THIS FILE: [osint.keys] maps provider →
+# environment variable NAME only. Keyless sources (crt.sh,
+# RIPEstat, data.gov.ie, CRO web search) work first.
+[osint]
+markets = ["ie", "gb"]  # Phase 1. Later: "eu", "emea", "na", "apac"
+default_market = "ie"
+providers = ["shodan", "censys", "greynoise", "fofa", "zoomeye", "crtsh", "ripestat"]
+
+[osint.keys]
+shodan = "MITRED_SHODAN_API_KEY"
+censys_id = "MITRED_CENSYS_API_ID"
+censys_secret = "MITRED_CENSYS_API_SECRET"
+greynoise = "MITRED_GREYNOISE_API_KEY"
+fofa = "MITRED_FOFA_API_KEY"
+zoomeye = "MITRED_ZOOMEYE_API_KEY"
+companies_house = "MITRED_COMPANIES_HOUSE_API_KEY"  # free key, Developer Hub
+
+[osint.rate_limits]
+# Requests per window, per provider. Defaults are the verified
+# limits from osint/sources.md; lower them, never raise them above
+# the provider's documented limit.
+shodan = { requests = 1, window_secs = 1 }
+censys = { requests = 25, window_secs = 1 }
+greynoise = { requests = 10, window_secs = 86400 }  # community: 10/day
+fofa = { requests = 2, window_secs = 1 }
+zoomeye = { requests = 5, window_secs = 86400 }  # free tier: 5 results/day
+companies_house = { requests = 600, window_secs = 300 }
+
+[osint.cache]
+enabled = true
+ttl_days = 30  # per-source TTLs override where data goes stale faster
+
+[osint.cache.ttl_days_overrides]
+shodan = 7
+censys = 7
+
+[osint.budget]
+# Monthly credit budget guard. The run stops (fail closed) rather
+# than silently spending past the budget.
+shodan_monthly_credits = 100  # free tier; raise when a paid plan exists
+censys_monthly_credits = 100
+warn_at_percent = 80
+
+# --- Outputs -----------------------------------------------------------------
+[outputs]
+graph_json = "graph/graph.json"
+heatmap_dir = "heatmaps"
+reports_dir = "reports"

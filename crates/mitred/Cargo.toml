@@ -1,0 +1,32 @@
+[package]
+name = "mitred"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "mitred — high-performance pentesting and automated security reporting (MITRE + Maître d')"
+repository.workspace = true
+
+[[bin]]
+name = "mitred"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+chrono.workspace = true
+mitred-core.workspace = true
+mitred-config.workspace = true
+mitred-scope.workspace = true
+mitred-enumerate.workspace = true
+mitred-osint.workspace = true
+mitred-ingest.workspace = true
+mitred-graph.workspace = true
+mitred-analysis.workspace = true
+mitred-scanners.workspace = true
+mitred-proof.workspace = true
+mitred-gates.workspace = true
+mitred-quantify.workspace = true
+mitred-economics.workspace = true
+mitred-teams.workspace = true
+mitred-report.workspace = true
+mitred-disclosure.workspace = true
