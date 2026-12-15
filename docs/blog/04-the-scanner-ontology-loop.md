@@ -83,3 +83,11 @@ gets a strict test designed for it; a scan that runs is an edge that
 lands in the graph; an edge is a heatmap vector that changes from 0.5
 to 1.0 in a byte-stable report. Evidence in, evidence out — and the
 untested remainder stays honestly visible at 0.5 or 0.0.
+## The graph, drawn
+
+![the ontology graph map — 30 nodes, 21 edges, node kinds colored, dependency truth as edges](charts/graph-self-ontology.svg)
+
+This is mitred's own interchange rendered as a map: collections, relations,
+fields, the agent and the policy, with fan-in/fan-out/policy-coverage edges —
+deterministic ring layout, never a force simulation. Interactive panels on the
+[data visuals](charts.html) page.

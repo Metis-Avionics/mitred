@@ -125,3 +125,13 @@ such; deadline data is NOT legal advice.
   in a README.
 - Coverage does not imply security: an unmapped attack path
   contributes no number, and the coverage gates are what catch that.
+## Visual contracts, drawn
+
+![the heatmap contract grid](charts/heat-surface-technique.svg)
+
+![the ontology graph map](charts/graph-self-ontology.svg)
+
+![surface vector map — premium × CVSS](charts/vectors-surface.svg)
+
+Every figure is built from committed fixtures; the deterministic render is
+byte-compared across two runs in CI. Contracts, not decoration.

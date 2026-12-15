@@ -112,3 +112,12 @@ calibration placeholders; the Monte Carlo proves the computation, not
 the economics; the deadline data is engineering data for scheduling
 gates — NOT legal advice; and a surface where no correlated CVE lands
 is reported exactly as that — "recorded, never invented".
+## The schedule and the exceedance curve, drawn
+
+![Almgren-Chriss remaining exposure by day, one line per surface, κ per line](charts/ac-schedule.svg)
+
+![Monte-Carlo quarterly loss percentiles per surface — P50/90/95/99, log scale](charts/loss-percentiles.svg)
+
+Both render from the committed healthcare-DC golden (seed 42). The dual-engine
+cross-check chart lands on [data visuals](charts.html) when the coupling wave's
+fixture is committed.

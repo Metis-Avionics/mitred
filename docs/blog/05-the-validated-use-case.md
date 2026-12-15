@@ -86,3 +86,11 @@ tests — for the risk-financial report golden.
 Five criteria, byte-stable twice over, computed figures everywhere.
 That is the whole deliverable: not "trust the tool", but "here is the
 byte the tool must produce, and the test that refuses anything else".
+## The report, as a map
+
+![surface vector map — premium reach on a log axis × mean CVSS height, dots sized by asset value](charts/vectors-surface.svg)
+
+The five criteria are already on this page as text; here they are as geometry:
+each arrow's reach is a surface's BSM hedge premium, its height the mean CVSS
+base score, its color the criticality class. The [data visuals](charts.html)
+page carries the full interactive set.

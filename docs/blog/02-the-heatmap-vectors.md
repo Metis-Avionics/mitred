@@ -101,3 +101,10 @@ converges proves the computation, never the economics. The heatmap
 vectors carry the same discipline from the other side: they are
 contracted values computed from evidence rows, and where the evidence
 is absent the number says so.
+## The heatmap, drawn
+
+![the heatmap contract — surface rows × technique columns, 1.00/0.50/0.00, dot = TESTED_BY](charts/heat-surface-technique.svg)
+
+The committed validated-use-case golden renders this grid at build time. Full
+matrix, per-figure fixture numbers, and the interactive panels live on the [data
+visuals](charts.html) page.

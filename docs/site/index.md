@@ -67,3 +67,4 @@ permission surface as defense-critical — see
 ## Visuals
 
 The [data charts](charts.html) render deterministically from the committed golden fixture — the AC schedule, the loss percentiles, the dual-engine cross-check, and the tier map. No hand-drawn figures anywhere on this site.
+![the heatmap contract grid from the validated use case](charts/heat-surface-technique.svg)

@@ -149,6 +149,14 @@ def render_inline(text: str) -> str:
     out = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", out)
     out = re.sub(r"(?<!\w)\*([^*\s][^*]*)\*(?!\w)", r"<em>\1</em>", out)
     out = re.sub(
+        r"!\[([^\]]+)\]\(([^)\s]+)\)",
+        lambda m: "<figure class=\"chart\"><img src=\"{}\" alt=\"{}\" loading=\"lazy\"></figure>".format(
+            safe_href(html.unescape(m.group(2))),
+            m.group(1).replace('"', "&quot;"),
+        ),
+        out,
+    )
+    out = re.sub(
         r"\[([^\]]+)\]\(([^)\s]+)\)",
         lambda m: "<a href=\"{}\">{}</a>".format(
             safe_href(html.unescape(m.group(2))), m.group(1)
