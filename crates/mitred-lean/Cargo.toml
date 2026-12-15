@@ -1,0 +1,14 @@
+[package]
+name = "mitred-lean"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Lean Six Sigma Black Belt suite: phase-gated DMAIC/DMADV engines, deterministic SPC (X-bar/R, I-MR, attribute, EWMA, CUSUM), DOE (2^k + fractional + ANOVA), MSA (Gage R&R, attribute agreement, calibration) — no Improve claim without a Measure SPC baseline + MSA pass"
+repository.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

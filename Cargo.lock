@@ -1451,6 +1451,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "mitred-lean"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "thiserror",
+]
+
+[[package]]
 name = "mitred-matchgorithm"
 version = "0.1.0"
 dependencies = [

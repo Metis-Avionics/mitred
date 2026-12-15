@@ -19,6 +19,7 @@ members = [
     "crates/mitred-report",
     "crates/mitred-disclosure",
     "crates/mitred-matchgorithm",
+    "crates/mitred-lean",
 ]
 
 [workspace.package]
@@ -70,6 +71,7 @@ mitred-economics = { path = "crates/mitred-economics", version = "0.1.0" }
 mitred-teams = { path = "crates/mitred-teams", version = "0.1.0" }
 mitred-report = { path = "crates/mitred-report", version = "0.1.0" }
 mitred-disclosure = { path = "crates/mitred-disclosure", version = "0.1.0" }
+mitred-lean = { path = "crates/mitred-lean", version = "0.1.0" }
 
 # Build profiles follow Leo's toolchain direction: thin LTO for builds.
 # A fat-LTO profile for publishing arrives with the first release — and
