@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# ─────────────────────────────────────────────────────────────────────────────
+# pre-push — the FULL battery. Pushing runs the program gate, period.
+#
+# Ported from .githooks/pre-push in /home/mint/directus-rs: there the push
+# gate is `cargo xtask ci` (fmt-check → clippy → test → doc → deny →
+# loom-compile → contract → policy); here it is `scripts/ci-battery.sh full`
+# (metadata → fmt → clippy -D --locked → test --workspace --locked → rustdoc
+# -D --locked → deny --locked → machete → validated_use_case), the same
+# eight steps .github/workflows/ci.yml's `gate` job runs line-identically —
+# see scripts/ci-battery.sh and PIPELINE_PARITY.md. A red battery blocks the
+# push loudly. "Green locally" and "green remotely" cannot drift by more
+# than the environment.
+#
+# --force pushes (there should be none) run the same battery and are blocked
+# by the same failure — nothing here special-cases force.
+#
+# Emergency bypass: `git push --no-verify`. Bypassed pushes are escalated
+# to the user.
+# ─────────────────────────────────────────────────────────────────────────────
+set -u
+
+REPO_ROOT="$(git rev-parse --show-toplevel)" \
+    || { echo "pre-push: not inside a git repository" >&2; exit 1; }
+cd "$REPO_ROOT" || { echo "pre-push: cannot cd to repo root" >&2; exit 1; }
+
+exec bash scripts/ci-battery.sh full
