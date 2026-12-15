@@ -210,10 +210,11 @@ fn feature_row(f: &SurfaceFeatures) -> Vec<f64> {
 }
 
 /// Public constructor for the exposure feature row — the exact vector
-/// [`feature_row`] feeds to the GBDT and the K-means tiering, exposed
-/// so downstream integrations (the economics scheduler coupling)
-/// consume the identical layout instead of re-deriving it. Bounded by
-/// the finiteness assert every consumer relies on.
+/// the private `feature_row` feeds to the GBDT and the K-means
+/// tiering, exposed so downstream integrations (the economics
+/// scheduler coupling) consume the identical layout instead of
+/// re-deriving it. Bounded by the finiteness assert every consumer
+/// relies on.
 #[must_use]
 pub fn exposure_feature_row(
     fan_in: u32,
