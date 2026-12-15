@@ -141,6 +141,7 @@ mitred/
 │   ├── mitred-economics/  # Almgren-Chriss governor, BSM, DCF/NPV
 │   ├── mitred-teams/      # white/black/red/blue/purple synthesis
 │   ├── mitred-report/     # Navigator heatmaps, REPORT.md, findings.json
+│   ├── mitred-matchgorithm/ # Matchgorithm algorithm suite (MoreTrash/Matcher lineage) + ontology mapping
 │   └── mitred-disclosure/ # coordinated disclosure + payout tracking
 ├── data/                  # MITRE datasets (fetched by ingest, never committed)
 ├── graph/ heatmaps/ reports/ gates/  # runtime outputs (generated, never committed)
@@ -175,15 +176,21 @@ mitred quantify --config mitred.toml          # FAIR-style risk case per finding
 mitred economics --config mitred.toml         # Almgren-Chriss governor, BSM, DCF/NPV, C-suite summary
 mitred teams  --config mitred.toml            # white/black/red/blue/purple synthesis
 mitred report --config mitred.toml            # Navigator heatmaps + REPORT.md + findings.json
+mitred report attack-surface \
+  --interchange fixtures/interchange/v1.json \
+  --findings fixtures/findings/v1.json \
+  --out reports/attack-surface.md   # VALIDATED USE CASE: interchange + findings v1 -> deterministic report
 mitred disclose --config mitred.toml          # send the whitehat report, track status + payout
 ```
 
 Exit codes: 0 = done (including all gates passing), 1 = config/scope
 error or a failed regression gate, 2 = scaffold (the subcommand is
-designed, not implemented). Today `scope`, `gate` (given artifacts)
-and `osint sources` do real work; every other subcommand prints the
-scaffold notice and exits 2 — the shape is real, the implementation
-is not.
+designed, not implemented). Today `scope`, `gate` (given artifacts),
+`osint sources`, the ingest loaders' sample pipeline, the
+matchgorithm suite, and `report attack-surface` (the validated use
+case, docs/MATCHGOITHM.md § Validated use case) do real work; every
+other subcommand prints the scaffold notice and exits 2 — the shape
+is real, the implementation is not.
 
 ## PoC relationship
 
