@@ -10,8 +10,8 @@
 
 #![forbid(unsafe_code)]
 
-use crate::entity::Entity;
 use crate::OsintError;
+use crate::entity::Entity;
 
 /// A company register adapter: look a company up by its number,
 /// search by name / sector code.

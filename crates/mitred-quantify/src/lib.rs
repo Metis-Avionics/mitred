@@ -38,21 +38,11 @@ pub enum InputQuality {
 pub enum Distribution {
     /// Lognormal: `median` and log-sigma. Default for loss event
     /// frequency.
-    Lognormal {
-        median: f64,
-        sigma: f64,
-    },
+    Lognormal { median: f64, sigma: f64 },
     /// Triangular: min / most-likely / max. Default for loss magnitude.
-    Triangular {
-        min: f64,
-        mode: f64,
-        max: f64,
-    },
+    Triangular { min: f64, mode: f64, max: f64 },
     /// Normal: mean and standard deviation.
-    Normal {
-        mean: f64,
-        std_dev: f64,
-    },
+    Normal { mean: f64, std_dev: f64 },
     /// A point estimate. Allowed ONLY when the input genuinely is a
     /// single known value — and the risk case must still say so.
     Point(f64),
@@ -206,16 +196,8 @@ pub fn run_monte_carlo(
 ) -> RiskCase {
     let mut rng = SmallRng::new(seed);
     let mut losses: Vec<f64> = Vec::with_capacity(runs as usize);
-    let lef_mult: f64 = finding
-        .controls
-        .iter()
-        .map(|c| c.lef_multiplier)
-        .product();
-    let lm_mult: f64 = finding
-        .controls
-        .iter()
-        .map(|c| c.lm_multiplier)
-        .product();
+    let lef_mult: f64 = finding.controls.iter().map(|c| c.lef_multiplier).product();
+    let lm_mult: f64 = finding.controls.iter().map(|c| c.lm_multiplier).product();
     for _ in 0..runs {
         let lef = finding.lef.sample(&mut rng).max(0.0);
         let primary = finding.lm.primary.sample(&mut rng).max(0.0);
@@ -253,8 +235,7 @@ pub fn run_monte_carlo(
         if lo == hi {
             residual_sorted[lo]
         } else {
-            residual_sorted[lo]
-                + (residual_sorted[hi] - residual_sorted[lo]) * (rank - lo as f64)
+            residual_sorted[lo] + (residual_sorted[hi] - residual_sorted[lo]) * (rank - lo as f64)
         }
     };
     let residual_percentiles_out: Vec<(u32, f64)> =

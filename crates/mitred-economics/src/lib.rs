@@ -344,10 +344,7 @@ pub fn hong_kong_frameworks() -> &'static [FrameworkRef] {
 /// EU-specific rate is calibrated; EMEA / NA / APAC use their own
 /// rates. Every rate is a placeholder pending calibration against
 /// the organisation's cost of capital / treasury guidance.
-pub fn discount_rate_for(
-    economics: &mitred_config::EconomicsConfig,
-    market: &str,
-) -> Option<f64> {
+pub fn discount_rate_for(economics: &mitred_config::EconomicsConfig, market: &str) -> Option<f64> {
     match market {
         "UK" => Some(economics.discount_rate_uk),
         "IE" => Some(economics.discount_rate_ie),
@@ -439,17 +436,44 @@ pub static PCI_DSS_REQUIREMENTS: &[PciDssRequirement] = &[
 /// engagement, with what each one demands. Verified against the
 /// PCI DSS v4.0.1 text (2026-12-10).
 pub static PCI_DSS_RELEVANT_SUBREQUIREMENTS: &[(&str, &str)] = &[
-    ("3.3.1", "Sensitive authentication data must not be retained after authorization."),
-    ("3.4.1", "Primary account numbers (PAN) must be masked when displayed."),
+    (
+        "3.3.1",
+        "Sensitive authentication data must not be retained after authorization.",
+    ),
+    (
+        "3.4.1",
+        "Primary account numbers (PAN) must be masked when displayed.",
+    ),
     ("3.5.1", "Stored PAN must be rendered unreadable."),
-    ("4.2.1", "Strong cryptography and trusted certificates for PAN transmitted over open, public networks."),
-    ("6.3.3", "Critical security patches installed within one month."),
-    ("6.4.2", "Public-facing web applications protected against attacks."),
-    ("6.4.3", "Payment page scripts managed and integrity-checked."),
-    ("8.4.2", "Multi-factor authentication for all access into the cardholder data environment (CDE)."),
-    ("8.3.6", "Passwords at least 12 characters (or equivalent strength)."),
+    (
+        "4.2.1",
+        "Strong cryptography and trusted certificates for PAN transmitted over open, public networks.",
+    ),
+    (
+        "6.3.3",
+        "Critical security patches installed within one month.",
+    ),
+    (
+        "6.4.2",
+        "Public-facing web applications protected against attacks.",
+    ),
+    (
+        "6.4.3",
+        "Payment page scripts managed and integrity-checked.",
+    ),
+    (
+        "8.4.2",
+        "Multi-factor authentication for all access into the cardholder data environment (CDE).",
+    ),
+    (
+        "8.3.6",
+        "Passwords at least 12 characters (or equivalent strength).",
+    ),
     ("11.6.1", "Payment page tamper detection."),
-    ("12.3.1", "Targeted risk analyses performed for each PCI DSS requirement that allows flexibility."),
+    (
+        "12.3.1",
+        "Targeted risk analyses performed for each PCI DSS requirement that allows flexibility.",
+    ),
 ];
 
 // ---------------------------------------------------------------------
@@ -661,7 +685,10 @@ mod tests {
 
     #[test]
     fn rollout_order_is_uk_ie_first() {
-        assert_eq!(MARKET_ROLLOUT_ORDER, ["UK", "IE", "EU", "EMEA", "NA", "APAC"]);
+        assert_eq!(
+            MARKET_ROLLOUT_ORDER,
+            ["UK", "IE", "EU", "EMEA", "NA", "APAC"]
+        );
         assert_eq!(ROLLOUT_MARKETS.len(), 6);
         assert_eq!(ROLLOUT_MARKETS[0].code, "UK");
         assert_eq!(ROLLOUT_MARKETS[0].phase, MarketPhase::Phase1);
@@ -708,22 +735,32 @@ mod tests {
     #[test]
     fn apac_priority_markets_have_named_frameworks() {
         assert!(!singapore_frameworks().is_empty());
-        assert!(singapore_frameworks()
-            .iter()
-            .any(|f| f.name.contains("PDPA")));
-        assert!(singapore_frameworks()
-            .iter()
-            .any(|f| f.name.contains("Cybersecurity Act")));
-        assert!(singapore_frameworks()
-            .iter()
-            .any(|f| f.name.contains("MAS Technology Risk Management")));
+        assert!(
+            singapore_frameworks()
+                .iter()
+                .any(|f| f.name.contains("PDPA"))
+        );
+        assert!(
+            singapore_frameworks()
+                .iter()
+                .any(|f| f.name.contains("Cybersecurity Act"))
+        );
+        assert!(
+            singapore_frameworks()
+                .iter()
+                .any(|f| f.name.contains("MAS Technology Risk Management"))
+        );
         assert!(!hong_kong_frameworks().is_empty());
-        assert!(hong_kong_frameworks()
-            .iter()
-            .any(|f| f.name.contains("Personal Data (Privacy) Ordinance")));
-        assert!(hong_kong_frameworks()
-            .iter()
-            .any(|f| f.name.contains("Cap. 653")));
+        assert!(
+            hong_kong_frameworks()
+                .iter()
+                .any(|f| f.name.contains("Personal Data (Privacy) Ordinance"))
+        );
+        assert!(
+            hong_kong_frameworks()
+                .iter()
+                .any(|f| f.name.contains("Cap. 653"))
+        );
     }
 
     #[test]
@@ -732,15 +769,21 @@ mod tests {
         assert_eq!(PCI_DSS_REQUIREMENTS.len(), 12);
         assert_eq!(PCI_DSS_REQUIREMENTS[0].number, 1);
         assert_eq!(PCI_DSS_REQUIREMENTS[11].number, 12);
-        assert!(PCI_DSS_REQUIREMENTS[2]
-            .title
-            .contains("stored account data"));
-        assert!(PCI_DSS_RELEVANT_SUBREQUIREMENTS
-            .iter()
-            .any(|(n, _)| *n == "8.4.2"));
-        assert!(PCI_DSS_RELEVANT_SUBREQUIREMENTS
-            .iter()
-            .any(|(n, _)| *n == "6.4.3"));
+        assert!(
+            PCI_DSS_REQUIREMENTS[2]
+                .title
+                .contains("stored account data")
+        );
+        assert!(
+            PCI_DSS_RELEVANT_SUBREQUIREMENTS
+                .iter()
+                .any(|(n, _)| *n == "8.4.2")
+        );
+        assert!(
+            PCI_DSS_RELEVANT_SUBREQUIREMENTS
+                .iter()
+                .any(|(n, _)| *n == "6.4.3")
+        );
     }
 
     #[test]

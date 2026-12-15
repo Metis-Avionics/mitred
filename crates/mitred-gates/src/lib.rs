@@ -264,8 +264,7 @@ pub fn run_gates(
     );
     check(
         "G4-fan-thresholds",
-        current.max_fan_in <= gates.max_fan_in * 3
-            && current.max_fan_out <= gates.max_fan_out * 2,
+        current.max_fan_in <= gates.max_fan_in * 3 && current.max_fan_out <= gates.max_fan_out * 2,
         format!(
             "max fan-in {} (hub threshold {}), max fan-out {} (threshold {}) — hubs are recorded, not auto-failed; growth vs baseline is the regression check",
             current.max_fan_in, gates.max_fan_in, current.max_fan_out, gates.max_fan_out
@@ -372,8 +371,7 @@ pub fn run_gates(
             );
             check(
                 "G4-fan-growth",
-                current.max_fan_in <= base.max_fan_in
-                    && current.max_fan_out <= base.max_fan_out,
+                current.max_fan_in <= base.max_fan_in && current.max_fan_out <= base.max_fan_out,
                 format!(
                     "max fan-in {} vs {}; max fan-out {} vs {}",
                     current.max_fan_in, base.max_fan_in, current.max_fan_out, base.max_fan_out
@@ -432,7 +430,10 @@ fn read_json<T: for<'de> Deserialize<'de>>(path: &Path) -> Result<T, MitredError
         MitredError::NotFound(format!("gate artifact missing: {} ({e})", path.display()))
     })?;
     serde_json::from_str(&text).map_err(|e| {
-        MitredError::InvalidInput(format!("gate artifact unparsable: {} ({e})", path.display()))
+        MitredError::InvalidInput(format!(
+            "gate artifact unparsable: {} ({e})",
+            path.display()
+        ))
     })
 }
 

@@ -30,3 +30,11 @@ daf-six = ["dep:daf-six"]
 
 [dev-dependencies]
 toml.workspace = true
+
+# cargo-machete metadata: thesix + the daf-* stack are the DOCUMENTED
+# L5 store pins for the threat-graph tiers (docs/dependencies.md,
+# verified 2026-12-10) — the crate's store wiring is scaffold but the
+# pins are load-bearing integration surface, so machete's unused-dep
+# heuristic does not get to prune them.
+[package.metadata.cargo-machete]
+ignored = ["thesix", "daf-core", "daf-application", "daf-six"]

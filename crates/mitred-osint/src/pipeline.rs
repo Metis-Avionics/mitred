@@ -32,11 +32,7 @@ pub enum PipelineStage {
 ///
 /// The market must be verified first (`crate::verify_market`):
 /// later markets are defined-but-pending slots, never silently run.
-pub fn run_stage(
-    _stage: PipelineStage,
-    _market: &str,
-    _config: &Config,
-) -> Result<(), OsintError> {
+pub fn run_stage(_stage: PipelineStage, _market: &str, _config: &Config) -> Result<(), OsintError> {
     Err(OsintError::Scaffold(
         "mitred_osint::pipeline::run_stage is scaffold-only: OSINT pipeline not implemented yet",
     ))

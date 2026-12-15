@@ -1,0 +1,58 @@
+# cargo-deny configuration for mitred.
+# https://embarkstudios.github.io/cargo-deny/
+#
+# Committed by the ONTOLOGY-INGEST wave (2026-12-15): the full gate
+# battery used to run through a scratch mirror because the ambient
+# resolve was broken; that is fixed (the theSix/DUF sibling pins
+# resolve now), so the real workspace carries its own policy. The
+# licence carrier set mirrors the scratch config: MIT / Apache /
+# BSD / Unicode / Zlib / CDLA.
+
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Unicode-DFS-2016",
+    "Unicode-3.0",
+    "Zlib",
+    "CDLA-Permissive-2.0",
+]
+
+[graph]
+# Audit the graph CI actually builds — mitred-graph's `daf-six`
+# feature is off by default but the workspace tree is what ships.
+# Kept default (no all-features): the daf-six path dep points at the
+# theDAF coordinator clone, which is not part of CI's feature matrix.
+all-features = false
+
+[advisories]
+# Fail on any known security advisory in the dependency tree.
+yanked = "deny"
+# Unmaintained crates are flagged only for workspace crates, not
+# transitively (mirror of theSix/theDAF policy: a transitive
+# unmaintained note is not a vulnerability).
+unmaintained = "workspace"
+ignore = [
+    # chrono 0.4 is unmaintained (RUSTSEC-2026-0543) — the same
+    # documented waiver theDAF/deny.toml carries for the shared
+    # wrapper stack. Mitred usage is bounded: mitred-scope's
+    # fail-closed date gate (NaiveDate parsing of the config's
+    # `expires` and `Local::now()` for the run date), the CLI's run
+    # date, and mitred-osint provenance stamps. Unmaintained is not a
+    # vulnerability; there is no safe in-semver upgrade (0.4 is the
+    # final line). Reassess: move to jiff/time with the first
+    # breaking release, as theDAF's reassess line records.
+    { id = "RUSTSEC-2026-0543", reason = "unmaintained: no safe upgrade available | not-exploitable: chrono is used only for the scope gate's date comparisons and provenance wall-clock stamps, never for parsing attacker-supplied dates at a trust boundary | path: chrono 0.4.45 -> mitred, mitred-scope, mitred-osint | reassess: replace chrono with jiff/time in a 0.2 breaking release (mirrors theDAF's reassess line)" },
+]
+
+[bans]
+# Reject duplicate versions of the same crate where avoidable.
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

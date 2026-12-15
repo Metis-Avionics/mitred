@@ -35,10 +35,13 @@ version, and do not bump without recording why.
   workspace pins the old version). Only when the `prv-engine`
   feature is enabled. The integration must verify/pin that
   dependency before relying on it. The same shape applies to the
-  `daf-six` feature: it pulls theSix 0.6.0 (path, from the
-  coordinator's mirror workspace) alongside the registry 0.5.0 —
-  cargo resolves it, but anything calling into `daf_six` must not
-  mix thesix types across both.
+  `daf-six` feature: it pulls theSix 0.6.1 (path, from the
+  coordinator's mirror workspace; pinned `=0.6.1` in the sibling
+  clone's workspace 2026-12-15 by the ONTOLOGY-INGEST wave — 0.6.0
+  vanished from the live sibling and the `=0.6.0` pin broke the
+  shared resolve) alongside the registry 0.5.0 — cargo resolves it,
+  but anything calling into `daf_six` must not mix thesix types
+  across both.
 - **No `[patch.crates-io]`:** deliberately rejected — it would make
   mitred's plain `cargo check` depend on the coordinator's dirty
   in-progress code.

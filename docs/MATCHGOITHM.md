@@ -168,11 +168,20 @@ surfaces; the contract it must satisfy is docs/interchange.md.
   documented PoC schema instead, matching its IRI scheme (quads.ts
   tests assert the documented IRIs).
 - **Workspace resolve drift (ambient)**: the workspace's cargo
-  resolve is broken by theSix's uncommitted 0.6.0→0.6.1 bump vs
+  resolve was broken by theSix's uncommitted 0.6.0→0.6.1 bump vs
   theDAF's `=0.6.0` pin (the daf-six optional path graph from commit
   a660ef9). All wave gates ran through a scratch gate workspace
   (mirror of workspace.package + the crates in scope, symlinked) —
-  clippy -D, fmt, tests, proptests green there; the full-workspace
-  `cargo fmt/clippy/test/deny/machete` battery and the CLI crate's
-  compile check are pending on the drift clearing, and the
-  Cargo.lock fully regenerates on the next successful resolve.
+  clippy -D, fmt, tests, proptests green there — because the drift
+  was outside mitred's tree. **Resolved** (ONTOLOGY-INGEST wave,
+  2026-12-15): the coordinator sibling clone's daf workspace pin was
+  bumped to `=0.6.1` (0.6.1 is additive over 0.6.0 — the `seal`
+  feature — and docs-only after; committed locally in the theDAF
+  clone, commit 165edcf). The scratch gate workspace is OBSOLETE:
+  the full battery now holds in the real workspace —
+  `cargo test --workspace` (36 test binaries, 0 failures),
+  clippy `-D warnings` across `--all-targets`, `cargo fmt --check`,
+  `cargo deny check` (committed `deny.toml`), and `cargo-machete`
+  — and the CLI crate compiles in release (`mitred report
+  attack-surface` + the new `mitred ingest-findings` run for real;
+  see docs/interchange.md "The scanner-findings ingest").

@@ -11,4 +11,3 @@ repository.workspace = true
 mitred-core.workspace = true
 serde.workspace = true
 toml.workspace = true
-thiserror.workspace = true

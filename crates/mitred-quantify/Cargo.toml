@@ -8,5 +8,4 @@ description = "FAIR-style quantified risk per finding (Monte Carlo, residual ris
 repository.workspace = true
 
 [dependencies]
-mitred-core.workspace = true
 serde.workspace = true

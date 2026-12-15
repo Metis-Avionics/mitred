@@ -299,7 +299,10 @@ mod tests {
             NodeKind::Surface.iri("redis-plaintext"),
             "urn:mitred:surface:redis-plaintext"
         );
-        assert_eq!(NodeKind::Db.iri("thesix-authority"), "urn:mitred:db:thesix-authority");
+        assert_eq!(
+            NodeKind::Db.iri("thesix-authority"),
+            "urn:mitred:db:thesix-authority"
+        );
     }
 
     #[test]

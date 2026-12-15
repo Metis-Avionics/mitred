@@ -53,3 +53,11 @@ prv-engine = [
     "dep:prv-evaluation",
     "dep:prv-optimizer",
 ]
+
+# cargo-machete metadata: the prv-* crates are OPTIONAL and wired by
+# the `prv-engine` feature (above) — machete cannot see feature
+# wiring, so the deliberate integration surface is recorded here
+# instead of being treated as dead weight (see docs/dependencies.md,
+# docs/economics.md "Integration shape").
+[package.metadata.cargo-machete]
+ignored = ["prv-monte-carlo", "prv-policy", "prv-core", "prv-filter", "prv-evaluation", "prv-optimizer"]

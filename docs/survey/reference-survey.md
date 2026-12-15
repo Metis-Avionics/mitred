@@ -7,6 +7,15 @@ evidence record behind `docs/MATCHGOITHM.md` and the algorithm
 provenance table: what the old code actually contained, and what each
 new Rust module was derived from.
 
+Wave status note (ONTOLOGY-INGEST wave, 2026-12-15): the MITRED-
+ONTOLOGY wave ran its gate battery through a scratch gate workspace
+because the ambient resolve was broken (theSix 0.6.1 vs theDAF's
+`=0.6.0` pin, outside this tree). The scratch mirror is OBSOLETE —
+the pin was synced to `=0.6.1` in the sibling clone and the full
+battery (test/clippy/fmt/deny/machete) now holds on the real
+workspace; see docs/MATCHGOITHM.md "Known escalations" and
+docs/interchange.md (the scanner-findings ingest wave that closed it).
+
 ## What the clones contain
 
 **`RAliane/Trash`** — LICENSE only. No code. (Escalation note: the

@@ -19,8 +19,8 @@
 
 #![forbid(unsafe_code)]
 
-use crate::providers::{provider_info, OsintProvider};
 use crate::OsintError;
+use crate::providers::{OsintProvider, provider_info};
 
 pub use mitred_config::{OsintBudget, OsintCacheConfig, OsintConfig, RateLimitConfig};
 

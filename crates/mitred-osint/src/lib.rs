@@ -82,7 +82,7 @@ pub mod sectors;
 pub use config::OsintConfig;
 pub use entity::{Asset, DesignationStatus, Entity, Obligation, OsintFinding};
 pub use provenance::{Provenance, SourceRecord};
-pub use providers::{OsintProvider, ProviderInfo, PROVIDER_INVENTORY};
+pub use providers::{OsintProvider, PROVIDER_INVENTORY, ProviderInfo};
 
 use mitred_config::Config;
 use mitred_core::MitredError;
@@ -113,7 +113,9 @@ pub enum OsintError {
     #[error("unknown OSINT provider: {0}")]
     UnknownProvider(String),
     /// A configured rate limit above the provider's documented limit.
-    #[error("rate limit for provider {0} is above its documented limit (config may only lower a limit)")]
+    #[error(
+        "rate limit for provider {0} is above its documented limit (config may only lower a limit)"
+    )]
     RateLimitAboveDocumented(String),
     /// Any other invalid input.
     #[error("invalid OSINT input: {0}")]

@@ -73,10 +73,7 @@ impl AnalysisResult {
     /// True when no gate is breached: no hubs, no over-coupled
     /// modules, no cycles.
     pub fn gates_pass(&self) -> bool {
-        self.modules
-            .iter()
-            .all(|m| !m.is_hub && !m.is_over_coupled)
-            && self.cycles.is_empty()
+        self.modules.iter().all(|m| !m.is_hub && !m.is_over_coupled) && self.cycles.is_empty()
     }
 }
 

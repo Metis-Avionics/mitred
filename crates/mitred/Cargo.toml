@@ -25,7 +25,6 @@ mitred-analysis.workspace = true
 mitred-scanners.workspace = true
 mitred-proof.workspace = true
 mitred-gates.workspace = true
-mitred-quantify.workspace = true
 mitred-economics.workspace = true
 mitred-teams.workspace = true
 mitred-report.workspace = true

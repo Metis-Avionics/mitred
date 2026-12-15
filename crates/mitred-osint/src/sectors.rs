@@ -155,9 +155,8 @@ pub fn nis2_class(
     let is_medium = employees.is_some_and(|e| e >= NIS2_MEDIUM_EMPLOYEES)
         || (turnover_eur_m.is_some_and(|t| t > NIS2_MEDIUM_TURNOVER_EUR_M)
             && balance_sheet_eur_m.is_some_and(|b| b > NIS2_MEDIUM_TURNOVER_EUR_M));
-    let size_known = employees.is_some()
-        || turnover_eur_m.is_some()
-        || balance_sheet_eur_m.is_some();
+    let size_known =
+        employees.is_some() || turnover_eur_m.is_some() || balance_sheet_eur_m.is_some();
     if !size_known {
         return Nis2Class::Unknown;
     }
@@ -211,15 +210,15 @@ mod tests {
 
     #[test]
     fn missing_size_is_unknown_never_guessed() {
-        assert_eq!(nis2_class(Some(Nis2Annex::I), None, None, None), Nis2Class::Unknown);
+        assert_eq!(
+            nis2_class(Some(Nis2Annex::I), None, None, None),
+            Nis2Class::Unknown
+        );
         assert_eq!(
             nis2_class(Some(Nis2Annex::II), None, None, None),
             Nis2Class::Unknown
         );
-        assert_eq!(
-            nis2_class(None, Some(300), None, None),
-            Nis2Class::Unknown
-        );
+        assert_eq!(nis2_class(None, Some(300), None, None), Nis2Class::Unknown);
     }
 
     #[test]

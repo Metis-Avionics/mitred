@@ -51,6 +51,31 @@ enum Commands {
     },
     /// Fetch + normalize the pinned MITRE datasets (assess prerequisite).
     Ingest,
+    /// Ingest scanner findings v1 (mitred.findings/v1 — the directus-rs
+    /// scanning contract) into the ontology: TESTED_BY scan-ran edges
+    /// (surface/tool/posture/timestamp), EXPLOITS anchors behind the
+    /// active/high/high-confidence gate, catalog cross-references, and
+    /// the consumer mitred.findings.v1 document that
+    /// `mitred report attack-surface` renders — the loop
+    /// security CI → findings v1 → ontology edges → report.
+    IngestFindings {
+        /// Path to the findings artifact (mitred.findings/v1).
+        #[arg(long)]
+        findings: String,
+        /// Path to the interchange hypergraph (mitred.interchange.v1);
+        /// when given, the emitted tested-by rows resolve against its
+        /// surfaces and the skipped rows are recorded.
+        #[arg(long)]
+        interchange: Option<String>,
+        /// Output path for the graph emission (nodes + edges in the
+        /// mitred-graph vocabulary). Omit to print the summary only.
+        #[arg(long)]
+        graph_out: Option<String>,
+        /// Output path for the consumer findings document
+        /// (mitred.findings.v1). Omit to print the summary only.
+        #[arg(long)]
+        out: Option<String>,
+    },
     /// Build the threat graph from the enumeration (stage 2: assess).
     Graph,
     /// AST hypergraph, fan-in/fan-out, clusters, DB schemas (stage 2: assess).
@@ -180,6 +205,17 @@ fn run(cli: &Cli) -> Result<(), MitredError> {
             mitred_enumerate::enumerate(&config)?;
             Ok(())
         }
+        Commands::IngestFindings {
+            findings,
+            interchange,
+            graph_out,
+            out,
+        } => run_ingest_findings(
+            findings,
+            interchange.as_deref(),
+            graph_out.as_deref(),
+            out.as_deref(),
+        ),
         Commands::Osint { command } => run_osint(command, &config),
         Commands::Ingest => {
             mitred_ingest::ingest_all(&config)?;
@@ -372,6 +408,155 @@ fn run_attack_surface_report(
         surface_rows,
         report.len()
     );
+    Ok(())
+}
+
+/// Ingest scanner findings v1: parse (trust boundary), map into the
+/// graph vocabulary (TESTED_BY / EXPLOITS / cross-references) and the
+/// consumer `mitred.findings.v1` document; optionally filter against
+/// an interchange, write the artifacts and print the honesty stats.
+fn run_ingest_findings(
+    findings_path: &str,
+    interchange: Option<&str>,
+    graph_out: Option<&str>,
+    consumer_out: Option<&str>,
+) -> Result<(), MitredError> {
+    let text = std::fs::read_to_string(findings_path).map_err(|e| {
+        MitredError::Io(std::io::Error::other(format!(
+            "cannot read findings {findings_path}: {e}"
+        )))
+    })?;
+    let doc = mitred_scanners::findings::parse(&text)?;
+    let (catalog, _stats) = mitred_ingest::load_sample_catalog()
+        .map_err(|e| MitredError::InvalidInput(format!("sample catalog failed to load: {e}")))?;
+    let surfaces: Option<std::collections::BTreeSet<String>> = match interchange {
+        Some(path) => {
+            let interchange_text = std::fs::read_to_string(path).map_err(|e| {
+                MitredError::Io(std::io::Error::other(format!(
+                    "cannot read interchange {path}: {e}"
+                )))
+            })?;
+            let interchange = mitred_matchgorithm::interchange::parse(&interchange_text)?;
+            mitred_matchgorithm::interchange::validate(
+                &interchange,
+                &mitred_matchgorithm::interchange::ContractLimits::default(),
+            )?;
+            Some(interchange.nodes.iter().map(|n| n.id.clone()).collect())
+        }
+        None => None,
+    };
+    let ingest =
+        mitred_scanners::ontology::ingest_findings(&doc, Some(&catalog), surfaces.as_ref())?;
+    // Byte-stability: a re-ingest of the same artifact must produce
+    // identical emissions.
+    let again =
+        mitred_scanners::ontology::ingest_findings(&doc, Some(&catalog), surfaces.as_ref())?;
+    assert_eq!(
+        mitred_scanners::ontology::render_consumer(&ingest)?,
+        mitred_scanners::ontology::render_consumer(&again)?,
+        "the consumer emission is deterministic by contract"
+    );
+    assert_eq!(
+        mitred_scanners::ontology::render_graph(&ingest)?,
+        mitred_scanners::ontology::render_graph(&again)?,
+        "the graph emission is deterministic by contract"
+    );
+    if let Some(path) = graph_out {
+        let json = mitred_scanners::ontology::render_graph(&ingest)?;
+        std::fs::write(path, &json).map_err(|e| {
+            MitredError::Io(std::io::Error::other(format!(
+                "cannot write graph {path}: {e}"
+            )))
+        })?;
+    }
+    if let Some(path) = consumer_out {
+        let json = mitred_scanners::ontology::render_consumer(&ingest)?;
+        std::fs::write(path, &json).map_err(|e| {
+            MitredError::Io(std::io::Error::other(format!(
+                "cannot write consumer findings {path}: {e}"
+            )))
+        })?;
+    }
+    let stats = &ingest.stats;
+    println!(
+        "findings ingest: {} — {} at {} on {}",
+        doc.schema,
+        doc.tool.as_str(),
+        doc.generated_at,
+        doc.target_ref
+    );
+    println!(
+        "- {} observation(s) across {} scan run(s) ({}), posture {}",
+        stats.observations,
+        stats.scan_runs,
+        stats
+            .observations_by_tool
+            .iter()
+            .map(|(tool, n)| format!("{tool}:{n}"))
+            .collect::<Vec<_>>()
+            .join(", "),
+        doc.scan_kind.as_str()
+    );
+    let tests_edges = ingest
+        .graph
+        .edges
+        .iter()
+        .filter(|e| e.relation == mitred_graph::Predicate::Tests)
+        .count();
+    println!(
+        "- TESTED_BY: {tests_edges} graph edge(s) (surface → scan run); consumer rows kept/dropped {}/{}",
+        stats.tested_by_kept, stats.tested_by_dropped
+    );
+    println!(
+        "- EXPLOITS: {} qualified observation(s), {} anchor edge(s) — the gate is active + severity >= high + confidence high + request evidence",
+        stats.exploit_qualified, stats.exploit_anchors
+    );
+    println!(
+        "- cross-references: {} known / {} unknown (of {})",
+        stats.cross_refs_known, stats.cross_refs_unknown, stats.cross_refs
+    );
+    let unknown: Vec<String> = ingest
+        .cross_refs
+        .iter()
+        .filter(|r| !r.known)
+        .map(|r| match r.derived {
+            true => format!("{} (derived)", r.id),
+            false => r.id.clone(),
+        })
+        .collect();
+    if !unknown.is_empty() {
+        println!(
+            "  unknown (recorded, never invented): {}",
+            unknown.join(", ")
+        );
+    }
+    println!(
+        "- consumer document: {} finding(s), {} tested-by row(s); {} unlabelled-unknown observation(s) recorded, not labelled",
+        stats.consumer_findings, stats.tested_by_kept, stats.unlabelled_severity
+    );
+    if !stats.observed_paths.is_empty() {
+        println!("- observed paths: {}", stats.observed_paths.join(", "));
+    }
+    match (graph_out, consumer_out) {
+        (Some(g), Some(c)) => println!(
+            "wrote {g} ({} nodes, {} edges) and {c} ({} findings, {} tested-by rows)",
+            ingest.graph.nodes.len(),
+            ingest.graph.edges.len(),
+            ingest.consumer.findings.len(),
+            ingest.consumer.tested_by.len()
+        ),
+        (Some(g), None) => println!(
+            "wrote {g} ({} nodes, {} edges)",
+            ingest.graph.nodes.len(),
+            ingest.graph.edges.len()
+        ),
+        (None, Some(c)) => println!(
+            "wrote {c} ({} findings, {} tested-by rows)",
+            ingest.consumer.findings.len(),
+            ingest.consumer.tested_by.len()
+        ),
+        (None, None) => println!("no output paths given — summary only"),
+    }
     Ok(())
 }
 

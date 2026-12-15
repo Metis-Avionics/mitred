@@ -133,9 +133,7 @@ pub struct TableInventory {
 /// Reads the repos from config, walks each one (languages, modules,
 /// imports/exports, dependencies), and computes fan-in / fan-out.
 /// Scope-checked: the engagement must be in scope first.
-pub fn enumerate_repos(
-    _config: &mitred_config::Config,
-) -> Result<Vec<RepoInventory>, MitredError> {
+pub fn enumerate_repos(_config: &mitred_config::Config) -> Result<Vec<RepoInventory>, MitredError> {
     Err(MitredError::Scaffold(
         "mitred_enumerate::enumerate_repos is scaffold-only: AST walk + dependency graph not implemented yet",
     ))
@@ -174,10 +172,7 @@ mod tests {
     #[test]
     fn enumerate_is_scaffold() {
         let config = test_config();
-        assert!(matches!(
-            enumerate(&config),
-            Err(MitredError::Scaffold(_))
-        ));
+        assert!(matches!(enumerate(&config), Err(MitredError::Scaffold(_))));
         assert!(matches!(
             enumerate_repos(&config),
             Err(MitredError::Scaffold(_))

@@ -61,10 +61,7 @@ pub struct Report {
 
 /// Render the report (REPORT.md + findings.json + heatmaps).
 /// Scaffold — not implemented.
-pub fn render(
-    _report: &Report,
-    _config: &mitred_config::Config,
-) -> Result<(), MitredError> {
+pub fn render(_report: &Report, _config: &mitred_config::Config) -> Result<(), MitredError> {
     Err(MitredError::Scaffold(
         "mitred_report::render is scaffold-only: report rendering not implemented yet",
     ))

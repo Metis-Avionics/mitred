@@ -103,8 +103,8 @@ pub fn check_scope_record(config: &Config, today: NaiveDate) -> Result<(), Mitre
             "no scope expiry: [scope] expires is required".to_string(),
         ));
     }
-    let expires = NaiveDate::parse_from_str(config.scope.expires.trim(), "%Y-%m-%d")
-        .map_err(|_| {
+    let expires =
+        NaiveDate::parse_from_str(config.scope.expires.trim(), "%Y-%m-%d").map_err(|_| {
             MitredError::Scope(format!(
                 "scope expiry '{}' is not an ISO date (YYYY-MM-DD)",
                 config.scope.expires
@@ -118,13 +118,12 @@ pub fn check_scope_record(config: &Config, today: NaiveDate) -> Result<(), Mitre
     Ok(())
 }
 
-fn find_target<'a>(
-    config: &'a Config,
-    target: &str,
-) -> Option<&'a mitred_config::ScopeTarget> {
-    config.scope.targets.iter().find(|t| {
-        t.path.as_deref() == Some(target) || t.url.as_deref() == Some(target)
-    })
+fn find_target<'a>(config: &'a Config, target: &str) -> Option<&'a mitred_config::ScopeTarget> {
+    config
+        .scope
+        .targets
+        .iter()
+        .find(|t| t.path.as_deref() == Some(target) || t.url.as_deref() == Some(target))
 }
 
 #[cfg(test)]
@@ -158,14 +157,16 @@ mod tests {
     #[test]
     fn accepts_a_listed_test_only_target() {
         let config = test_config();
-        assert!(validate_run(
-            &config,
-            "http://127.0.0.1:8080",
-            Operation::Prove,
-            None,
-            date("2026-12-10"),
-        )
-        .is_ok());
+        assert!(
+            validate_run(
+                &config,
+                "http://127.0.0.1:8080",
+                Operation::Prove,
+                None,
+                date("2026-12-10"),
+            )
+            .is_ok()
+        );
     }
 
     #[test]
@@ -235,13 +236,15 @@ mod tests {
             allowed_types: vec!["RCE".to_string()],
             out_of_scope: vec![],
         });
-        assert!(validate_run(
-            &config,
-            "http://127.0.0.1:8080",
-            Operation::Prove,
-            Some("RCE"),
-            date("2026-12-10"),
-        )
-        .is_ok());
+        assert!(
+            validate_run(
+                &config,
+                "http://127.0.0.1:8080",
+                Operation::Prove,
+                Some("RCE"),
+                date("2026-12-10"),
+            )
+            .is_ok()
+        );
     }
 }

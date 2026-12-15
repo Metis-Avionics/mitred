@@ -19,8 +19,8 @@
 
 #![forbid(unsafe_code)]
 
-use crate::provenance::Provenance;
 use crate::OsintError;
+use crate::provenance::Provenance;
 use mitred_core::Severity;
 use serde::{Deserialize, Serialize};
 
@@ -386,18 +386,25 @@ mod tests {
 
     #[test]
     fn new_entity_defaults_to_candidate() {
-        let entity = Entity::new_candidate("ie-entity-0001", "Example", Jurisdiction::Ireland, provenance());
+        let entity = Entity::new_candidate(
+            "ie-entity-0001",
+            "Example",
+            Jurisdiction::Ireland,
+            provenance(),
+        );
         assert_eq!(entity.designation_status, DesignationStatus::Candidate);
         assert_eq!(entity.nis2_class, Nis2Class::Unknown);
     }
 
     #[test]
     fn official_requires_an_authoritative_source_url() {
-        let entity = Entity::new_candidate("ie-entity-0001", "Example", Jurisdiction::Ireland, provenance());
-        assert!(entity
-            .clone()
-            .with_official_designation("")
-            .is_err());
+        let entity = Entity::new_candidate(
+            "ie-entity-0001",
+            "Example",
+            Jurisdiction::Ireland,
+            provenance(),
+        );
+        assert!(entity.clone().with_official_designation("").is_err());
         let official = entity
             .with_official_designation("https://example-authority.ie/designated-list")
             .expect("official with a source URL");
@@ -406,8 +413,38 @@ mod tests {
 
     #[test]
     fn confidence_outside_zero_to_one_is_rejected() {
-        assert!(SectorMembership::new(Framework::Nis2, Some(Nis2Annex::I), "energy", None, 1.2, "x").is_err());
-        assert!(SectorMembership::new(Framework::Nis2, Some(Nis2Annex::I), "energy", None, -0.1, "x").is_err());
-        assert!(SectorMembership::new(Framework::Nis2, Some(Nis2Annex::I), "energy", None, 0.9, "x").is_ok());
+        assert!(
+            SectorMembership::new(
+                Framework::Nis2,
+                Some(Nis2Annex::I),
+                "energy",
+                None,
+                1.2,
+                "x"
+            )
+            .is_err()
+        );
+        assert!(
+            SectorMembership::new(
+                Framework::Nis2,
+                Some(Nis2Annex::I),
+                "energy",
+                None,
+                -0.1,
+                "x"
+            )
+            .is_err()
+        );
+        assert!(
+            SectorMembership::new(
+                Framework::Nis2,
+                Some(Nis2Annex::I),
+                "energy",
+                None,
+                0.9,
+                "x"
+            )
+            .is_ok()
+        );
     }
 }
