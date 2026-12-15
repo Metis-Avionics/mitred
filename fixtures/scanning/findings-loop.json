@@ -1,0 +1,48 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-15T12:00:00Z",
+  "tool": "aggregate",
+  "scan_kind": "active",
+  "target_ref": "http://127.0.0.1:8057",
+  "scan_meta": {
+    "note": "authored fixture — MITRED-SCANNING-INGEST wave (2026-12-15): the aggregate shape with sub-technique precision (T1059.001), exercising all three tool adapters through one findings-all artifact",
+    "contributing_files": "findings-nuclei.json, findings-zap.json, findings-sqlmap.json",
+    "nuclei_version": "3.11.1",
+    "templates_commit": "c57c4bb23c52adb11b48acdd986c830d02aca771",
+    "sqlmap_version": "1.10.12",
+    "zap_image": "zaproxy/zaproxy:2.15.0",
+    "workflow_run": "security.yml"
+  },
+  "observations": [
+    {
+      "id": "nuclei-sqli-detect",
+      "title": "SQL Injection detection",
+      "tool_id": "sqli-detect",
+      "severity": "high",
+      "confidence": "high",
+      "cwe_id": "CWE-89",
+      "attack_ids": ["T1059.001"],
+      "template_id": "sqli-detect",
+      "request_excerpt": "matched-at: http://127.0.0.1:8057/items/blog_posts curl: curl 'http://127.0.0.1:8057/items/blog_posts?probe=1'",
+      "remediation_ref": "parameterize storage-side queries (fixture note)"
+    },
+    {
+      "id": "sqlmap-union-blog-posts-title",
+      "title": "UNION query injection against the title filter (fixture)",
+      "tool_id": "union",
+      "severity": "high",
+      "confidence": "high",
+      "cwe_id": "CWE-89",
+      "request_excerpt": "target: http://127.0.0.1:8057/items/blog_posts?filter%5Btitle%5D%5B_eq%5D=parity%20alpha parameter: title (GET) payload: 1' UNION SELECT NULL, NULL--"
+    },
+    {
+      "id": "zap-40018",
+      "title": "SQL Injection",
+      "tool_id": "40018",
+      "severity": "medium",
+      "confidence": "medium",
+      "cwe_id": "CWE-89",
+      "request_excerpt": "http://127.0.0.1:8057/items/blog_posts GET title"
+    }
+  ]
+}

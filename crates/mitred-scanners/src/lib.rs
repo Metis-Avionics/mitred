@@ -1,4 +1,5 @@
-//! Scanner gates — sqlmap, OWASP ZAP, Nuclei, headers, IDOR checks.
+//! Scanner gates — sqlmap, OWASP ZAP, Nuclei, headers, IDOR checks —
+//! plus the scanner FINDINGS ingest (`mitred.findings/v1`).
 //!
 //! Purpose: the pentest stage's scanner gates. Each scanner runs
 //! against a TEST instance only (scope-checked, `test_only`
@@ -7,7 +8,31 @@
 //! target is secure, and any SQLMap injectable finding, ZAP
 //! High/Medium, or Nuclei Critical/High blocks publish.
 //!
-//! Status: SCAFFOLD — not implemented. The PoC's gate scripts
+//! ## Findings ingest (implemented)
+//!
+//! The directus-rs scanning pipeline normalizes every scanner into
+//! `mitred.findings/v1` (the contract lives in the producer's
+//! `.scanning/findings-schema.json`; see docs/interchange.md). This
+//! crate is the consumer the schema's `x-mitred-ontology` statement
+//! defers to:
+//!
+//! - [`findings`] — the contract model + [`findings::parse`] (trust
+//!   boundary: typed rejections, version-pin check, loopback-only
+//!   targets) + one real adapter per tool; unknown tool ids are loud
+//!   errors.
+//! - [`ontology`] — the mapping: TESTED_BY coverage edges (scan runs
+//!   via `mitred-graph`'s documented predicates), EXPLOITS anchors
+//!   behind the active/high/high-confidence/evidence gate, catalog
+//!   cross-references, and the consumer `mitred.findings.v1` document
+//!   the `mitred report attack-surface` validated use case renders —
+//!   the loop security CI → findings v1 → ontology edges → report.
+//!
+//! Contract row: `mitred.toml [contracts.scanning]` (machine-checked
+//! in the tests).
+//!
+//! ## Scanner runners (scaffold)
+//!
+//! Status: SCAFFOLD. The PoC's gate scripts
 //! (`~/workspace/metis/security-gates/`, sqlmap / ZAP / nuclei
 //! 3.11.1) are the reference implementation to port; see
 //! docs/migration.md. The scanners themselves are external
@@ -15,6 +40,9 @@
 //! them.
 
 #![forbid(unsafe_code)]
+
+pub mod findings;
+pub mod ontology;
 
 use mitred_core::MitredError;
 use serde::{Deserialize, Serialize};

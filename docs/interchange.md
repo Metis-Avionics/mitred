@@ -6,6 +6,54 @@ produce this shape; the validator in `crates/mitred-matchgorithm/src/
 interchange.rs` is the machine check, and `fixtures/interchange/v1.json`
 is the versioned example the tests always run against.
 
+## The scanner-findings ingest (consumer side)
+
+The ONTOLOGY-INGEST wave (2026-12-15) closed the loop between the
+scanning pipeline and this ontology. The scanning contract
+`mitred.findings/v1` (slash form — the *scanner* schema, authoritative
+in directus-rs's `.scanning/findings-schema.json`; pinned in
+`mitred.toml [contracts.scanning]`) is consumed by
+`crates/mitred-scanners/src/findings.rs` + `ontology.rs` — the
+consumer side the schema's `x-mitred-ontology` statement defers to
+mitred. The mapping it defines:
+
+1. **TESTED_BY coverage edges** — one scan-run node per contributing
+   tool (label carrying tool/posture/timestamp/scan_meta provenance),
+   `surface → Tests → test` edges per surface the run touched
+   (`mitred-graph`'s documented TESTED_BY mirror, surface → test).
+   Surfaces: the loopback scan target (`urn:mitred:surface:<host-port>`)
+   and the directus-rs collection surfaces observed through the
+   `/items/<collection>` route (`col:<name>` — in the graph as
+   `urn:mitred:surface:col:<name>`, in the consumer document verbatim,
+   joining the interchange surface vocabulary 1:1).
+2. **EXPLOITS anchors** — only `active` + severity ≥ high + confidence
+   high + request-evidence observations anchor
+   `test → Exploits → <CWE/CAPEC/ATT&CK node>`; passive observations
+   anchor only the TESTED_BY surface claim. The one tool-native
+   cross-walk the schema documents is implemented: sqlmap's confirmed
+   injection classes anchor `CAPEC-66` (SQL Injection), recorded
+   `derived` everywhere it appears.
+3. **Cross-references** — every `cwe_id`/`capec_id`/`attack_ids` value
+   is a recorded row checked against the `mitred-ingest` catalog
+   (`known: false` stays recorded, never invented).
+4. **Consumer emission** — the ingest also emits the SAME edges in the
+   `mitred.findings.v1` (dot form) document this file describes above,
+   so `mitred report attack-surface` renders findings the scanners
+   produced without a hand-authored fixture: the machine-checked loop
+   security CI → findings v1 → ontology edges → report
+   (`fixtures/scanning/findings-loop.json` +
+   `fixtures/scanning/interchange-scan-surfaces.json`; severity
+   `info` → `informational`; `unknown` severities are recorded
+   unlabelled, never graded).
+5. **Trust boundary** — [`mitred_scanners::findings::parse`]: JSON
+   shape → version pin (other versions are loud rejections naming
+   `mitred.findings/v1`) → enum vocabularies → field patterns →
+   bounds (2000-char excerpts, provenance-sized scan_meta) → per-tool
+   adapter invariants (ZAP pluginid/CAPEC-never-emitted, Nuclei
+   template_id≡tool_id, sqlmap technique classes + CWE-89 rule,
+   aggregate per-tool id prefixes). Loopback-only targets are
+   machine-checked (the scope guardrail travels in the data parse).
+
 ## Open-methodology statement
 
 MITRED's ontology mapping is deliberately open — MIT licence lineage

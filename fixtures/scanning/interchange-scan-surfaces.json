@@ -1,0 +1,29 @@
+{
+  "contract": "mitred.interchange.v1",
+  "generated_by": "authored fixture — MITRED-SCANNING-INGEST wave (2026-12-15): the directus-rs surfaces the committed scanning fixtures exercise (col:blog_posts via the /items route, with the title field the scans hit); regenerable by the schema emitter wave",
+  "license": "MIT — see docs/MATCHGOITHM.md (open methodology)",
+  "nodes": [
+    {
+      "id": "col:blog_posts",
+      "kind": "collection",
+      "label": "blog_posts",
+      "tactics": ["TA0002"],
+      "cwes": ["CWE-89"]
+    },
+    {
+      "id": "fld:blog_posts.title",
+      "kind": "field",
+      "label": "blog_posts.title",
+      "parent": "col:blog_posts",
+      "tactics": ["TA0001"],
+      "cwes": ["CWE-89"]
+    }
+  ],
+  "edges": [
+    {
+      "from": "col:blog_posts",
+      "to": "fld:blog_posts.title",
+      "kind": "fan-out"
+    }
+  ]
+}

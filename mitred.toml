@@ -253,6 +253,28 @@ schema_version = 1
 severities = ["critical", "high", "medium", "low", "informational"]
 fixture = "fixtures/findings/v1.json"
 
+# --- Scanner findings contract (ingest consumer row) --------------------------
+# mitred.findings/v1 — the schema the directus-rs scanning pipeline
+# normalizes every scanner into (authoritative schema: that repo's
+# .scanning/findings-schema.json). `mitred-scanners/src/findings.rs`
+# is the consumer; the tests cross-assert these rows against its
+# machine-checked constants (version pin, vocabularies, bounds).
+[contracts.scanning]
+schema = "mitred.findings/v1"
+tools = ["zap", "nuclei", "sqlmap", "aggregate"]
+scan_kinds = ["passive", "active"]
+severities = ["critical", "high", "medium", "low", "info", "unknown"]
+confidences = ["high", "medium", "low", "unknown", "false-positive"]
+max_request_excerpt = 2000
+fixtures = [
+    "fixtures/scanning/findings-zap.json",
+    "fixtures/scanning/findings-nuclei.json",
+    "fixtures/scanning/findings-sqlmap.json",
+    "fixtures/scanning/findings-baseline.json",
+    "fixtures/scanning/findings-invalid.json",
+    "fixtures/scanning/findings-loop.json",
+]
+
 # --- Outputs -----------------------------------------------------------------
 [outputs]
 graph_json = "graph/graph.json"

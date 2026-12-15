@@ -523,6 +523,10 @@ pub struct ContractsConfig {
     /// `[contracts.findings]` — the findings-v1 contract.
     #[serde(default)]
     pub findings: FindingsContract,
+    /// `[contracts.scanning]` — the scanner findings contract
+    /// (`mitred.findings/v1`, the producer-side schema).
+    #[serde(default)]
+    pub scanning: ScanningContract,
 }
 
 /// `[contracts.heatmap]` — `mitred.heatmap.v1`.
@@ -670,6 +674,96 @@ fn default_findings_severities() -> Vec<String> {
 }
 fn default_findings_fixture() -> String {
     "fixtures/findings/v1.json".to_string()
+}
+
+/// `[contracts.scanning]` — the scanner findings contract
+/// (`mitred.findings/v1`), the producer-side schema the directus-rs
+/// scanning pipeline normalizes into and `mitred-scanners`
+/// ingests. The row mirrors the crate's machine-checked constants
+/// (see `crates/mitred-scanners/src/findings.rs`); the config and the
+/// implementation cannot drift apart silently.
+#[derive(Debug, Clone, Deserialize)]
+pub struct ScanningContract {
+    /// The schema/version pin — any other value is rejected loudly.
+    #[serde(default = "default_scanning_schema")]
+    pub schema: String,
+    /// The tools the v1 contract defines.
+    #[serde(default = "default_scanning_tools")]
+    pub tools: Vec<String>,
+    /// The scan postures the v1 contract defines.
+    #[serde(default = "default_scanning_scan_kinds")]
+    pub scan_kinds: Vec<String>,
+    /// The normalized severities the v1 contract defines.
+    #[serde(default = "default_scanning_severities")]
+    pub severities: Vec<String>,
+    /// The normalized confidences the v1 contract defines.
+    #[serde(default = "default_scanning_confidences")]
+    pub confidences: Vec<String>,
+    /// The request-evidence cap (chars): the producer truncates
+    /// deterministically; the consumer rejects longer inputs.
+    #[serde(default = "default_scanning_max_request_excerpt")]
+    pub max_request_excerpt: u32,
+    /// The committed fixture set the ingest tests run against.
+    #[serde(default = "default_scanning_fixtures")]
+    pub fixtures: Vec<String>,
+}
+
+impl Default for ScanningContract {
+    fn default() -> Self {
+        Self {
+            schema: default_scanning_schema(),
+            tools: default_scanning_tools(),
+            scan_kinds: default_scanning_scan_kinds(),
+            severities: default_scanning_severities(),
+            confidences: default_scanning_confidences(),
+            max_request_excerpt: default_scanning_max_request_excerpt(),
+            fixtures: default_scanning_fixtures(),
+        }
+    }
+}
+
+fn default_scanning_schema() -> String {
+    "mitred.findings/v1".to_string()
+}
+fn default_scanning_tools() -> Vec<String> {
+    ["zap", "nuclei", "sqlmap", "aggregate"]
+        .iter()
+        .map(|s| s.to_string())
+        .collect()
+}
+fn default_scanning_scan_kinds() -> Vec<String> {
+    ["passive", "active"]
+        .iter()
+        .map(|s| s.to_string())
+        .collect()
+}
+fn default_scanning_severities() -> Vec<String> {
+    ["critical", "high", "medium", "low", "info", "unknown"]
+        .iter()
+        .map(|s| s.to_string())
+        .collect()
+}
+fn default_scanning_confidences() -> Vec<String> {
+    ["high", "medium", "low", "unknown", "false-positive"]
+        .iter()
+        .map(|s| s.to_string())
+        .collect()
+}
+fn default_scanning_max_request_excerpt() -> u32 {
+    2000
+}
+fn default_scanning_fixtures() -> Vec<String> {
+    [
+        "fixtures/scanning/findings-zap.json",
+        "fixtures/scanning/findings-nuclei.json",
+        "fixtures/scanning/findings-sqlmap.json",
+        "fixtures/scanning/findings-baseline.json",
+        "fixtures/scanning/findings-invalid.json",
+        "fixtures/scanning/findings-loop.json",
+    ]
+    .iter()
+    .map(|s| s.to_string())
+    .collect()
 }
 
 /// `[outputs]` — where run artifacts land.
