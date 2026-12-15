@@ -1,0 +1,86 @@
+# pages.yml — GitHub Pages deployment for MITRED (the public static site).
+#
+# Separate from ci.yml (owned by its own wave): this workflow exists only
+# to render docs/blog + docs/site deterministically and deploy the result.
+#
+# Key constraint: the mitred repository is a SHA-256 object-format repo.
+# actions/checkout@v4 expects SHA-1 and FAILS on sha256 repos, so the
+# checkout is done with raw git — `git init --object-format=sha256`,
+# fetch the exact commit SHA, `--detach`, and the resulting HEAD id must
+# byte-match the pushed sha256 commit (fail-closed). This is the pattern
+# proven in directus-rs 31c4031.
+#
+# Determinism: tools/pages/render.py (stdlib-only Python) produces the
+# site; consecutive runs are byte-identical. No JS, no frameworks.
+
+name: pages
+
+"on":
+  push:
+    branches: [main]
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: render site (deterministic)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Materialize main (raw git, sha256 object format)
+        env:
+          GH_SHA: ${{ github.sha }}
+          GH_REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+        run: |
+          set -euo pipefail
+          SRC="$RUNNER_TEMP/src"
+          git init --object-format=sha256 "$SRC"
+          cd "$SRC"
+          git remote add origin "$GH_REPO_URL"
+          git fetch --no-tags --depth 1 origin "$GH_SHA"
+          git checkout --detach FETCH_HEAD
+          echo "materialized commit: $(git rev-parse HEAD)"
+          test "$(git rev-parse HEAD)" = "$GH_SHA" || {
+            echo "FAIL-CLOSED: sha256 commit id mismatch (expected $GH_SHA)" >&2
+            exit 1
+          }
+
+      - name: Render the site (two runs, byte-identical)
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/src"
+          python3 tools/pages/render.py selftest
+          python3 tools/pages/render.py --out "$RUNNER_TEMP/run-a"
+          python3 tools/pages/render.py --out "$RUNNER_TEMP/run-b"
+          diff -r "$RUNNER_TEMP/run-a" "$RUNNER_TEMP/run-b"   # byte-identical proof, fail-closed
+          (cd "$RUNNER_TEMP/run-a" && find . -type f -print0 | sort -z | xargs -0 md5sum)
+          rm -rf "$RUNNER_TEMP/run-b"
+          mv "$RUNNER_TEMP/run-a" "$RUNNER_TEMP/site"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    name: deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
