@@ -58,7 +58,7 @@ ingestable via the shipped loaders, but it has not been wired to a
 live-data source yet — noted plainly in the evidence record, not
 buried. The sample fixtures carry provenance headers inside each file.
 
-The directus-rs schema emitter side is proven the same way: the live
+The reference implementation's schema emitter side is proven the same way: the live
 emitter's `mitred.interchange.v1` output byte-matches the committed
 interchange golden (21 nodes / 19 edges) — proven three ways: golden
 test, proptest, and the flag-gated live round-trip.

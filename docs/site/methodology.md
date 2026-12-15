@@ -15,7 +15,7 @@ consumers reject — fail-closed.
 
 ## The interchange contract — `mitred.interchange.v1`
 
-The hypergraph a directus-rs schema emitter must produce. Node kinds:
+The hypergraph contract any surface producer emits — the reference implementation's schema emitter is one such producer. Node kinds:
 `collection`, `field`, `relation`, `policy`, `permission`, `agent`.
 Edge kinds: `fan-out` (collection → its fields/relations), `fan-in`
 (relation → referenced collection), `policy-coverage` (permission →

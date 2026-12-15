@@ -9,13 +9,56 @@ summary: MITRED — pentesting and automated security reporting across your repo
 # MITRED — static evidence pages
 
 MITRED (MITRE + maître d') is a Rust workspace that orchestrates a
-security assessment the way a maître d' runs a dining room: ATT&CK,
-D3FEND, CAPEC and CWE ingested into one normalized catalog; directus-rs
-engine surfaces mapped to techniques and defenses; scanners run and
-normalized into findings; quantified risk and economics; and one
-deterministic report at the end. It is also the CI gate for the
-Metis-Avionics repos: baselines only shrink, and a run fails when any
-gate fails.
+security assessment **for your codebase** the way a maître d' runs a
+dining room: ATT&CK, D3FEND, CAPEC and CWE ingested into one normalized
+catalog; your repository's surfaces enumerated and mapped to techniques
+and defenses; scanners (OWASP ZAP, nuclei, SQLMap) run and normalized
+into typed findings; quantified risk and economics under real regulatory
+deadlines; and one deterministic report that ranks what to defend, when,
+and why.
+
+## It lives in a real pipeline
+
+Three enforcement points, all evidence-first:
+
+- **`pre-commit`** — the fast lane: formatting, lint, and Power-of-Ten
+  structural greps over the staged diff; a `.unwrap()` that clippy cannot
+  see or an `unsafe` block refuses the commit with a true line number.
+- **`pre-push`** — the full battery: locked resolution, fmt, clippy
+  `-D warnings`, workspace tests, rustdoc, dependency policy
+  (`cargo-deny`), crate hygiene (`cargo-machete`), and the report
+  contract. Locally what CI runs — one shared battery script so the two
+  cannot drift.
+- **CI** — the same battery on every push, the scanner cadence (cheap
+  passive ZAP per push; full-strict, nuclei templates and SQLMap
+  scheduled), and the rolling readout: findings-v1 → ontology →
+  evidence edges → the attack-surface report, fast-forward-only.
+
+Baselines only shrink; a run fails when any gate fails; a clean scan is
+reported with its tool, version, date, target, and config — never as
+"provably secure". The [full integration walk](pipeline.html) carries
+the how: hooks, battery, cadence, and the loop end to end.
+
+## What it has actually caught
+
+On its first real target, the loop surfaced a HIGH-class
+privilege-escalation defect: a create gate answering `200` where the
+authorization contract demanded `403` — caught **because** the D3FEND
+mapping flagged the permission surface as defense-critical, which caused
+an adversarial persona test to be written. That is the methodology's
+core claim: the ontology is not decoration, it drives the tests that
+find real authorization and injection-class defects (the classes behind
+most CVEs). Cacheability hygiene, contract violations, and typed
+rejection behavior come out of the same loop; every finding is
+schema-typed, provenance-tagged, and fed back into the graph as
+TESTED_BY evidence.
+
+## The reference implementation is a witness, not the subject
+
+[directus-rs](https://github.com/Metis-Avionics/directus-rs) is the large
+Node-to-Rust migration MITRED was first validated against — the dogfood
+target that proved the loop on a live codebase. The instrument is the
+point; the witness appears only as evidence.
 
 These pages are the project's public face: static HTML, no JavaScript,
 rendered deterministically from the repository's own documentation.
