@@ -225,15 +225,15 @@ fn tier_prior(tier: usize, tier_order: &[usize], tiers: usize) -> f64 {
 
 /// Rank surfaces by outstanding-gap priority: the λ blend of the GBDT
 /// exposure prediction and the K-means tier prior, sorted descending
-/// (ties break on id ascending). Deterministic end to end.
-#[must_use]
+/// (ties break on id ascending). Deterministic end to end; analysis
+/// failures are typed errors, never panics.
 pub fn rank_gap_priority(
     interchange: &Interchange,
     mapped: &mapping::MappedSurfaces,
     findings: &FindingsV1,
-) -> Vec<(String, f64)> {
+) -> Result<Vec<(String, f64)>, MitredError> {
     let mut features = build_features(interchange, mapped, findings);
-    assign_tiers(&mut features, findings);
+    assign_tiers(&mut features, findings)?;
     // Tier ordering by mean recorded exposure (deterministic tie-break
     // on tier index).
     let tiers = RISK_TIERS;
@@ -257,11 +257,13 @@ pub fn rank_gap_priority(
     // source, the graph features are the predictors).
     let rows: Vec<Vec<f64>> = features.iter().map(feature_row).collect();
     let labels: Vec<f64> = features.iter().map(|f| f.exposure).collect();
-    let params = boosting::BoostParams::build(50, 0.5, ANALYSIS_SEED)
-        .expect("analysis params are constants in range");
-    let gbdt = boosting::train(&rows, &labels, &params)
-        .expect("fixture-scale training set is inside the caps");
-    let lambda = calibrate_lambda(&features, &gbdt, &tier_order, tiers);
+    let params = boosting::BoostParams::build(50, 0.5, ANALYSIS_SEED).map_err(|e| {
+        MitredError::InvalidInput(format!("ranking: analysis params rejected: {e}"))
+    })?;
+    let gbdt = boosting::train(&rows, &labels, &params).map_err(|e| {
+        MitredError::InvalidInput(format!("ranking: exposure GBDT failed to train: {e}"))
+    })?;
+    let lambda = calibrate_lambda(&features, &gbdt, &tier_order, tiers)?;
     let mut ranked: Vec<(String, f64)> = features
         .iter()
         .map(|f| {
@@ -286,7 +288,7 @@ pub fn rank_gap_priority(
             == ranked.len(),
         "one rank row per surface, ids unique"
     );
-    ranked
+    Ok(ranked)
 }
 
 /// Fan counts, mapping/heatmap fields and recorded exposure.
@@ -376,7 +378,10 @@ fn build_features(
 
 /// K-means risk tiers over `[fan_in, fan_out, heat]` with the
 /// deterministic seed; falls back to tier 0 for tiny surface sets.
-fn assign_tiers(features: &mut [SurfaceFeatures], _findings: &FindingsV1) {
+fn assign_tiers(
+    features: &mut [SurfaceFeatures],
+    _findings: &FindingsV1,
+) -> Result<(), MitredError> {
     let mut points: Vec<Vec<f64>> = Vec::with_capacity(features.len());
     for f in features.iter() {
         points.push(vec![f.fan_in as f64, f.fan_out as f64, f.heat]);
@@ -386,17 +391,20 @@ fn assign_tiers(features: &mut [SurfaceFeatures], _findings: &FindingsV1) {
             f.tier = 0;
             assert_eq!(f.tier, 0, "tiny inputs take the fixed tier");
         }
-        return;
+        return Ok(());
     }
-    let params =
-        kmeans::KMeansParams::new(RISK_TIERS, ANALYSIS_SEED).expect("RISK_TIERS is inside MAX_K");
-    let fit =
-        kmeans::fit(&points.clone(), &params).expect("fixture-scale point set is inside the caps");
+    let params = kmeans::KMeansParams::new(RISK_TIERS, ANALYSIS_SEED).map_err(|e| {
+        MitredError::InvalidInput(format!("ranking: risk-tier params rejected: {e}"))
+    })?;
+    let fit = kmeans::fit(&points.clone(), &params).map_err(|e| {
+        MitredError::InvalidInput(format!("ranking: risk-tier clustering failed: {e}"))
+    })?;
     for (i, f) in features.iter_mut().enumerate() {
         assert!(i < fit.assignments.len(), "assignment row per feature");
         f.tier = fit.assignments[i];
         assert!(f.tier < RISK_TIERS, "tier inside range");
     }
+    Ok(())
 }
 
 /// The λ blend objective: squared error against the recorded
@@ -448,32 +456,34 @@ fn clamp_lambda(v: f64) -> f64 {
 }
 
 /// Calibrate λ by bounded gradient descent from the neutral midpoint.
-#[must_use]
 fn calibrate_lambda(
     features: &[SurfaceFeatures],
     gbdt: &boosting::BoostModel,
     tier_order: &[usize],
     tiers: usize,
-) -> f64 {
+) -> Result<f64, MitredError> {
     let blend = Blend {
         features,
         gbdt,
         tier_order,
         tiers,
     };
-    let params = gradient::DescentParams::plain(0.05).expect("calibration params are constants");
+    let params = gradient::DescentParams::plain(0.05).map_err(|e| {
+        MitredError::InvalidInput(format!("ranking: calibration params rejected: {e}"))
+    })?;
     let mut params = params;
     params.max_iters = 500;
     params.tolerance = 1e-12;
-    let fit = gradient::minimize(&blend, &[0.5], &params)
-        .expect("1-D convex-ish calibration converges within the cap");
+    let fit = gradient::minimize(&blend, &[0.5], &params).map_err(|e| {
+        MitredError::InvalidInput(format!("ranking: lambda calibration failed: {e}"))
+    })?;
     assert!(fit.value.is_finite(), "calibration loss stays finite");
     let lambda = clamp_lambda(fit.solution[0]);
     assert!(
         (BLEND_BOUNDS.0..=BLEND_BOUNDS.1).contains(&lambda),
         "calibrated λ stays inside the recorded bounds"
     );
-    lambda
+    Ok(lambda)
 }
 
 /// Render the deterministic markdown report.
@@ -487,7 +497,7 @@ pub fn render_attack_surface_report(
     let findings = parse_findings(findings_text)?;
     let tested = tested_by_map(&findings, &doc)?;
     let mapped = mapping::map_surfaces(&doc, catalog, &tested);
-    let ranked = rank_gap_priority(&doc, &mapped, &findings);
+    let ranked = rank_gap_priority(&doc, &mapped, &findings)?;
     let mut out = String::with_capacity(2_048);
     let fmt_err = |e: std::fmt::Error| {
         MitredError::Io(std::io::Error::other(format!(
@@ -829,8 +839,8 @@ mod tests {
         let findings = parse_findings(FINDINGS).expect("parses");
         let tested = tested_by_map(&findings, &doc).expect("edges");
         let mapped = mapping::map_surfaces(&doc, &catalog, &tested);
-        let a = rank_gap_priority(&doc, &mapped, &findings);
-        let b = rank_gap_priority(&doc, &mapped, &findings);
+        let a = rank_gap_priority(&doc, &mapped, &findings).expect("ranks");
+        let b = rank_gap_priority(&doc, &mapped, &findings).expect("ranks");
         assert_eq!(a, b, "seeded analytics are deterministic");
         assert_eq!(a.len(), mapped.surfaces.len(), "one rank row per surface");
         assert!(a.iter().all(|(_, s)| s.is_finite()));

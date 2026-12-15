@@ -124,7 +124,7 @@ fn tested_by_edge_is_ingested_and_renders() {
         report.contains("[TESTED_BY ingested]"),
         "the ingested scan-ran edge appears in the report"
     );
-    let _ = rank_gap_priority(&doc, &map_surfaces(&doc, &cat, &tested), &findings);
+    let _ = rank_gap_priority(&doc, &map_surfaces(&doc, &cat, &tested), &findings).expect("ranks");
 }
 
 /// (e) The coverage-honesty line prints the D3FEND coverage % as a
