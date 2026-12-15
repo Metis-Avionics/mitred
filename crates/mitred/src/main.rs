@@ -85,8 +85,15 @@ enum Commands {
     /// Run the regression gates (G1-G6) — the CI gate. Exits 0 when
     /// all gates pass, 1 when any gate fails. Reads the pipeline
     /// artifacts, compares with gates/baseline.json, writes
-    /// gates/last-run.json.
+    /// gates/last-run.json. `mitred gate economic` runs the
+    /// ECONOMIC-GATES wave's gates against the GRC tenant fixture
+    /// instead (convergence, monotonicity, deadline feasibility, ALE
+    /// sanity, control coverage, registry markets, cost sum).
     Gate {
+        /// The gate section: omit for the regression gates (G1-G6);
+        /// `economic` runs the wave's economic gates.
+        #[command(subcommand)]
+        section: Option<GateSection>,
         /// Directory with the pipeline artifacts (default: graph).
         #[arg(long, default_value = "graph")]
         artifacts_dir: String,
@@ -178,6 +185,37 @@ enum ReportCommands {
         #[arg(long)]
         out: String,
     },
+    /// The risk-financial report (ECONOMIC-GATES wave): per surface —
+    /// CVSS v3.1/v4 severity correlation → loss-exceedance curve
+    /// params → BSM premium + implied volatility (contracted
+    /// assumptions) → the Almgren-Chriss mitigation schedule (per
+    /// step: time, disruption, residual) → NIST 800-53 controls to
+    /// execute next (priority ranked, cross-referenced to the
+    /// ontology's D3FEND defenses) — then the regulation deadline
+    /// calendar and the cents-exact cost breakdown. Deterministic
+    /// markdown + JSON (two-run byte equality asserted before write).
+    RiskFinancial {
+        /// Path to the GRC tenant fixture
+        /// (mitred.econ.tenant/v1 — fixture: fixtures/econ/healthcare-dc.toml).
+        #[arg(long)]
+        tenant: String,
+        /// Output report path (markdown, deterministic).
+        #[arg(long)]
+        out: String,
+        /// Output path for the JSON form (omit to write markdown only).
+        #[arg(long)]
+        json_out: Option<String>,
+    },
+}
+
+/// The gate sections.
+#[derive(Subcommand)]
+enum GateSection {
+    /// The economic gates (ECONOMIC-GATES wave): convergence,
+    /// monotonicity, deadline feasibility, ALE sanity, control
+    /// coverage, registry markets, cost sum — against the embedded
+    /// validated GRC tenant (the healthcare data-centre operator).
+    Economic,
 }
 
 fn main() -> ExitCode {
@@ -257,36 +295,40 @@ fn run(cli: &Cli) -> Result<(), MitredError> {
             Ok(())
         }
         Commands::Gate {
+            section,
             artifacts_dir,
             gates_dir,
             record_baseline,
-        } => {
-            let report = mitred_gates::run_gate_flow(
-                &config,
-                std::path::Path::new(artifacts_dir),
-                std::path::Path::new(gates_dir),
-                *record_baseline,
-            )?;
-            for result in &report.results {
+        } => match section {
+            Some(GateSection::Economic) => run_gate_economic(&config),
+            None => {
+                let report = mitred_gates::run_gate_flow(
+                    &config,
+                    std::path::Path::new(artifacts_dir),
+                    std::path::Path::new(gates_dir),
+                    *record_baseline,
+                )?;
+                for result in &report.results {
+                    println!(
+                        "{} {}: {}",
+                        if result.pass { "PASS" } else { "FAIL" },
+                        result.gate,
+                        result.detail
+                    );
+                }
                 println!(
-                    "{} {}: {}",
-                    if result.pass { "PASS" } else { "FAIL" },
-                    result.gate,
-                    result.detail
+                    "{}/{} gates passed (report: {}/last-run.json)",
+                    report.results.len() - report.failed.len(),
+                    report.results.len(),
+                    gates_dir
                 );
+                if report.all_pass() {
+                    Ok(())
+                } else {
+                    Err(MitredError::GateFailed(report.failed.join(", ")))
+                }
             }
-            println!(
-                "{}/{} gates passed (report: {}/last-run.json)",
-                report.results.len() - report.failed.len(),
-                report.results.len(),
-                gates_dir
-            );
-            if report.all_pass() {
-                Ok(())
-            } else {
-                Err(MitredError::GateFailed(report.failed.join(", ")))
-            }
-        }
+        },
         Commands::Prove => {
             let checklist = mitred_proof::ProofChecklist {
                 in_scope: true,
@@ -323,6 +365,11 @@ fn run(cli: &Cli) -> Result<(), MitredError> {
                 findings,
                 out,
             }) => run_attack_surface_report(interchange, findings, out),
+            Some(ReportCommands::RiskFinancial {
+                tenant,
+                out,
+                json_out,
+            }) => run_risk_financial_report(&config, tenant, out, json_out.as_deref()),
             None => {
                 let report = mitred_report::Report {
                     engagement: engagement_name(&config),
@@ -409,6 +456,166 @@ fn run_attack_surface_report(
         report.len()
     );
     Ok(())
+}
+
+/// The ECONOMIC-GATES wave's `mitred gate economic`: the seven
+/// economic gates (convergence, monotonicity, deadline feasibility,
+/// ALE sanity, control coverage, registry markets, cost sum) against
+/// the embedded validated GRC tenant. Fails closed: any gate failure
+/// is a non-zero exit with the failing gate names.
+fn run_gate_economic(config: &mitred_config::Config) -> Result<(), MitredError> {
+    let (tenant, catalog, nvd, registry) = mitred_economics::gates::load_econ_inputs()
+        .map_err(|e| MitredError::InvalidInput(format!("economic inputs failed to load: {e}")))?;
+    let params =
+        mitred_economics::gates::gate_params(&config.economics, &config.contracts.economics);
+    // The tenant fixture of record must agree with the config's
+    // currency before any money is computed (fail closed).
+    if tenant.operator.currency != config.economics.currency {
+        return Err(MitredError::InvalidInput(format!(
+            "tenant currency {} disagrees with the config [economics] currency {} — refusing",
+            tenant.operator.currency, config.economics.currency
+        )));
+    }
+    let gates_report =
+        mitred_economics::gates::run_economic_gates(&mitred_economics::gates::EconomicGateInputs {
+            tenant: &tenant,
+            catalog: &catalog,
+            nvd: &nvd,
+            registry: &registry,
+            params,
+        });
+    for result in &gates_report.results {
+        println!(
+            "{} {}: {}",
+            if result.pass { "PASS" } else { "FAIL" },
+            result.gate,
+            result.detail
+        );
+    }
+    println!(
+        "{}/{} economic gates passed (tenant: {})",
+        gates_report.results.len() - gates_report.failed().len(),
+        gates_report.results.len(),
+        tenant.operator.name
+    );
+    assert_eq!(
+        gates_report.results.len(),
+        7,
+        "the economic gate set is fixed"
+    );
+    if gates_report.all_pass() {
+        Ok(())
+    } else {
+        Err(MitredError::GateFailed(gates_report.failed().join(", ")))
+    }
+}
+
+/// `mitred report risk-financial --tenant <fixture>` — the
+/// deterministic risk-financial report. The tenant comes from the
+/// given fixture path; the ontology catalog, the NVD sample and the
+/// deadline registry come embedded; the run parameters come from
+/// `[economics]` + `[contracts.economics]`. The markdown and the
+/// JSON are re-rendered in-process and byte-compared before anything
+/// is written — the determinism contract enforced at the boundary.
+fn run_risk_financial_report(
+    config: &mitred_config::Config,
+    tenant_path: &str,
+    out_path: &str,
+    json_out_path: Option<&str>,
+) -> Result<(), MitredError> {
+    let (tenant, catalog, nvd, registry) = load_tenant_inputs(config, tenant_path)?;
+    let params =
+        mitred_economics::gates::gate_params(&config.economics, &config.contracts.economics);
+    let first =
+        mitred_economics::report::build_report(&tenant, &catalog, &registry, &nvd, &params)?;
+    let md_first = mitred_economics::report::render_markdown(&first);
+    let json_first = mitred_economics::report::render_json(&first)?;
+    // Byte-stability: re-render must equal the first render.
+    let second =
+        mitred_economics::report::build_report(&tenant, &catalog, &registry, &nvd, &params)?;
+    let md_again = mitred_economics::report::render_markdown(&second);
+    let json_again = mitred_economics::report::render_json(&second)?;
+    assert_eq!(
+        md_first, md_again,
+        "the report is deterministic by contract"
+    );
+    assert_eq!(
+        json_first, json_again,
+        "the JSON report is deterministic by contract"
+    );
+    assert!(!md_first.is_empty(), "a rendered report is never empty");
+    std::fs::write(out_path, &md_first).map_err(|e| {
+        MitredError::Io(std::io::Error::other(format!(
+            "cannot write report {out_path}: {e}"
+        )))
+    })?;
+    if let Some(json_path) = json_out_path {
+        std::fs::write(json_path, &json_first).map_err(|e| {
+            MitredError::Io(std::io::Error::other(format!(
+                "cannot write report {json_path}: {e}"
+            )))
+        })?;
+    }
+    print_report_summary(&first, out_path, json_out_path, md_first.len());
+    Ok(())
+}
+
+/// The tenant from the fixture path + embedded catalog/NVD/registry,
+/// with the tenant↔config currency check (fail closed, no money is
+/// computed on a mixed-currency run).
+fn load_tenant_inputs(
+    config: &mitred_config::Config,
+    tenant_path: &str,
+) -> Result<
+    (
+        mitred_economics::tenant::Tenant,
+        mitred_ingest::catalog::OntologyCatalog,
+        mitred_economics::cvss::NvdReport,
+        mitred_economics::deadlines::DeadlineRegistry,
+    ),
+    MitredError,
+> {
+    let tenant_text = std::fs::read_to_string(tenant_path).map_err(|e| {
+        MitredError::Io(std::io::Error::other(format!(
+            "cannot read tenant {tenant_path}: {e}"
+        )))
+    })?;
+    let tenant = mitred_economics::tenant::load_tenant(&tenant_text)?;
+    if tenant.operator.currency != config.economics.currency {
+        return Err(MitredError::InvalidInput(format!(
+            "tenant currency {} disagrees with the config [economics] currency {} — refusing",
+            tenant.operator.currency, config.economics.currency
+        )));
+    }
+    let (catalog, _stats) = mitred_ingest::load_sample_catalog()
+        .map_err(|e| MitredError::InvalidInput(format!("sample catalog failed to load: {e}")))?;
+    assert_eq!(_stats.len(), 4, "one sample dataset per loader");
+    let nvd = mitred_economics::cvss::load_nvd(mitred_economics::provenance::NVD_SAMPLE)
+        .map_err(|e| MitredError::InvalidInput(format!("NVD sample failed to load: {e}")))?;
+    let registry =
+        mitred_economics::deadlines::load_registry(mitred_economics::provenance::DEADLINE_REGISTRY)
+            .map_err(|e| {
+                MitredError::InvalidInput(format!("deadline registry failed to load: {e}"))
+            })?;
+    Ok((tenant, catalog, nvd, registry))
+}
+
+/// The one-line completion report.
+fn print_report_summary(
+    report: &mitred_economics::report::RiskFinancialReport,
+    out_path: &str,
+    json_out_path: Option<&str>,
+    bytes: usize,
+) {
+    let total_cents = report.totals.schedule_cost_cents;
+    println!(
+        "risk-financial report written to {out_path}{} ({} surfaces, schedule cost {:.2} {}, {} bytes, deterministic re-render verified)",
+        json_out_path.map_or(String::new(), |p| format!(" + {p}")),
+        report.surfaces.len(),
+        total_cents as f64 / 100.0,
+        report.currency,
+        bytes
+    );
 }
 
 /// Ingest scanner findings v1: parse (trust boundary), map into the
