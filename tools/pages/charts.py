@@ -236,6 +236,76 @@ def fig_tier_map(coupling: dict, out: Path) -> None:
 CAPTIONS: list[tuple[str, str]] = []
 
 
+def _numbers_details(name: str, data: dict) -> str:
+    """The fixture numbers behind one figure, as an interactive details table.
+
+    Fail-closed: a shape this function does not recognize is an error, matching
+    the renderer's contract. Content is fully deterministic.
+    """
+    import html
+
+    if name == "ac-schedule":
+        rows = []
+        for surface in data.get("surfaces", []):
+            sched = surface.get("schedule", {})
+            rows.append(
+                "<td>{name}</td><td>{kappa:.6f}</td><td>{steps} days</td>"
+                "<td>{total:.4f} EUR disruption</td><td>{horizon:.2f} EUR exposure</td>".format(
+                    name=html.escape(str(surface.get("name", "?"))),
+                    kappa=float(sched.get("kappa", 0.0)),
+                    steps=len(sched.get("steps", [])),
+                    total=float(sched.get("total_disruption", 0.0)),
+                    horizon=float(sched.get("exposure", 0.0)),
+                )
+            )
+        head = "<th>surface</th><th>κ</th><th>horizon</th><th>total disruption</th><th>exposure</th>"
+    elif name == "loss-percentiles":
+        rows = []
+        for surface in data.get("surfaces", []):
+            curve = surface.get("loss_curve", {})
+            pairs = {int(p[0]): float(p[1]) for p in curve.get("percentiles", [])}
+            rows.append(
+                "<td>{name}</td><td>{p50:.2f}</td><td>{p90:.2f}</td><td>{p95:.2f}</td>"
+                "<td>{p99:.2f}</td><td>{se:.2f} (SE)</td>".format(
+                    name=html.escape(str(surface.get("name", "?"))),
+                    p50=pairs.get(50, 0.0), p90=pairs.get(90, 0.0),
+                    p95=pairs.get(95, 0.0), p99=pairs.get(99, 0.0),
+                    se=float(curve.get("standard_error", 0.0)),
+                )
+            )
+        head = "<th>surface</th><th>P50</th><th>P90</th><th>P95</th><th>P99</th><th>standard error</th>"
+    elif name == "tier-map":
+        tm = data.get("coupling", {}).get("tier_map", {})
+        rows = [
+            "<td>tier {t}</td><td>{e:.4f}</td>".format(t=int(t), e=float(e))
+            for t, e in zip(tm.get("tier_order", []), tm.get("tier_mean_exposure", []))
+        ]
+        head = "<th>tier</th><th>mean exposure</th>"
+    elif name == "dual-engine":
+        rows = []
+        for surface in data.get("surfaces", []):
+            cross = surface.get("cross_model")
+            if cross is None:
+                continue
+            rows.append(
+                "<td>{name}</td><td>{mc:.2f} (MC)</td><td>{gbdt:.2f} (GBDT)</td>"
+                "<td>{delta:.2f}% {conf}</td>".format(
+                    name=html.escape(str(surface.get("name", "?"))),
+                    mc=float(cross["mc_loss"]), gbdt=float(cross["gbdt_loss"]),
+                    delta=float(cross["delta_pct"]),
+                    conf=html.escape(str(cross.get("confidence", ""))),
+                )
+            )
+        head = "<th>surface</th><th>Monte-Carlo</th><th>GBDT</th><th>delta</th>"
+    else:
+        raise ValueError(f"charts: no numbers-detail contract for figure '{name}'")
+    return (
+        "<details class=\"interactive\"><summary>the numbers behind this figure</summary>"
+        "<div><table><thead><tr>{head}</tr></thead><tbody><tr>{rows}"
+        "</tr></tbody></table></div></details>"
+    ).format(head=head, rows="</tr><tr>".join(rows))
+
+
 def build(out: Path) -> None:
     data = _load_golden()
     surfaces = list(_require(data, "surfaces"))
@@ -273,9 +343,17 @@ def build(out: Path) -> None:
     for name, title, series in drawn:
         body.append("<figure class=\"chart\">")
         body.append(f"<img src=\"charts/{name}.svg\" alt=\"{title}\">")
-        body.append(f"<figcaption><strong>{title}</strong>"
-                    f"<br><span class=\"meta\">source: {series}</span></figcaption>")
+        body.append(f"<figcaption><strong>{title}</strong> — {series}</figcaption>")
+        body.append(_numbers_details(name, data))
         body.append("</figure>")
+    body.append(
+        "<p class=\"meta\">Interactivity note: every control on this site is CSS — "
+        "the theme toggle flips the design tokens, the panels are native "
+        "<code>details</code> disclosure, and the chart reveals are scroll-driven "
+        "animations guarded by <code>prefers-reduced-motion</code>. There is still "
+        "no JavaScript anywhere: the HTML bytes of this page are "
+        "deterministic and CI-verified across two runs.</p>"
+    )
     html_page = page("Data visuals", "Deterministic figures from the committed golden fixtures",
                      "\n".join(body))
     (out / "charts.html").write_text(html_page, encoding="utf-8", newline="\n")
