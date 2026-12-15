@@ -575,22 +575,141 @@ config file; placeholders are marked as placeholders.
   framework tables and PCI DSS v4.0.1, which are verified (see
   above). Nothing here is legal or accounting advice.
 
+## Power-of-Ten notes (the mitred convention, ECONOMIC-GATES wave)
+
+App code in this wave passes the POT checker (`theDAF/scripts/power_of_ten_rust.py`,
+run over the wave's delta by invoking its `check_file` per file — see
+class 6) with rules 2/3/4 clean and zero unwraps in application paths.
+The checker is heuristic; these are the **known false-positive classes**
+this wave accepts rather than "fixes" — the acceptance is per-class
+mechanical, never discretionary:
+
+1. **Rule 7 `.expect()` inside inline `#[cfg(test)]` modules** — the
+   checker only exempts `/tests/`-path and `*_test.rs` files, so unit
+   tests embedded as `#[cfg(test)] mod tests` are reported as
+   application code. Every flagged `.expect()` in this delta sits in a
+   test module.
+2. **Rule 1 `unsafe` on `#![forbid(unsafe_code)]` lines** — the checker
+   greps the substring "unsafe" on non-comment lines; the lint attribute
+   itself (which *forbids* unsafe) trips it. Mitred sources are
+   `forbid(unsafe_code)` end to end.
+3. **Rule 5 assertion density on trivial accessors and serde-default
+   constructors** — one-line `&'static`-table getters (e.g.
+   `singapore_frameworks`), field accessors, and the `default_*` config
+   constructors carry no meaningful invariant to assert. The density
+   rule holds on the functions with bodies that compute (the parse
+   loops, the pricing core, the scheduler, the report builders, the
+   seeded RNG).
+4. **Rule 4 on pre-existing `crates/mitred/src/main.rs` functions**
+   (`run`, `run_ingest_findings`) — recorded debt from the earlier
+   waves the CLI dispatcher grew from, not this wave's delta; paying
+   it is a dedicated CLI-split wave, named here as the payer.
+5. **The checker's `main()` ignores its argv** (it always scans
+   `theDAF/crates`) — running it "on mitred" requires invoking its
+   `check_file` per delta file; violations it prints for DAF crates
+   that way are the DAF waves' recorded debt, not mitred's.
+6. **`assert!` as a load-bearing invariant (rule 5's own intent)** —
+   the seeded-RNG range checks, the sinh-ratio/exponent bounds, and
+   the cents-exact sum asserts are runtime contracts on data paths,
+   not test scaffolding; iterator chains (`for k in 1..=n`,
+   `for _ in 0..cfg.batch_size`) are bounded by validated parameters,
+   which is rule 2's "provable bound" made literal.
+
+The same pass applies the rule-2/3/4 letter inside tests too (no
+`Box::leak` test scaffolding, bounded loops).
+
 ## Status
 
-Scaffold — method and shapes only, with the market tables and
-PCI DSS reference real (see the status note at the top). The
-Rust port has landed (`crates/mitred-economics`); real
-implementation needs: the prv engine wiring (native crate
-dependency behind the `prv-engine` feature — and the PR #9 merge
-status re-verified at that point, since the convergence
-machinery is an open-PR dependency); the small-path correctness
-run with convergence checks (Welford / antithetic / control
-variates from PR #9); the Almgren-Chriss trajectory optimisation
-(prv-policy / prv-optimizer); the BSM valuation and BSM/FAIR-U
-reconciliation; the DCF/NPV and three-statement builders; the
-compliance-matrix data (verified against standard texts — Phases
-3–5 still slots); the C-suite report wiring; the falsifiability
-harness for economics runs (preregistered baselines, leakage
-checks, `Inconclusive` outcomes — ported from PR #9's
-`prv-pipeline` contracts); and a calibration run replacing the
-placeholder defaults.
+**MITRED-ECON wave (2026-12-15) — ECONOMIC GATES IMPLEMENTED.**
+
+The crates/mitred-economics module is real end to end on the small-path
+convention machine (`[economics] small_paths`):
+
+- **CVSS correlation** (`src/cvss.rs`): NVD CVE API 2.0-shaped ingestion of
+  the embedded sample fixture (`data/samples/nvd-sample.json` — authored,
+  provenance header, v3.1 + v4 metric rows); CVSS v3.1 base/temporal/
+  environmental + v4.0 severity model with the FIRST qualitative scales as
+  machine-checked constants; correlation onto the ontology catalog's
+  weakness nodes with the CAPEC↔CWE↔CVE crosswalk the ingest types carry —
+  CVE → CWE (NVD configurations) → weakness node → CAPEC patterns;
+  unresolvable CVEs land in `unresolved`, never dropped silently. The
+  live-feed retrieval half stays the documented follow-up.
+- **Loss quantification** (`src/montecarlo.rs`, `src/loss.rs`): the native
+  convergence harness (see the reuse decision below) → loss-exceedance
+  curves per surface (mean/SE, P50/90/95/99, exceedance at asset
+  thresholds, method-of-moments lognormal fit), the ALE ≤ asset-value
+  sanity gate.
+- **BSM/Black-76** (`src/bsm.rs`): a pricing analogy with CONTRACTED
+  assumptions (`PricingAssumptions` is a required parameter — model,
+  horizon `quarter`, disclosed risk-free proxy from
+  `[contracts.economics]`; an undisclosed proxy is a typed refusal).
+  Proptest invariants: premium monotone in volatility and in time;
+  zero-vol collapses deterministically to the discounted forward
+  intrinsic; overflow hardening (|r·t| ≥ 700 and non-finite outputs are
+  typed refusals). BSM is never presented as a hedge instrument — the ALE
+  stays the baseline; a sharp BSM-vs-ALE disagreement is an input finding.
+- **Almgren-Chriss** (`src/ac.rs`): temporary impact → disruption η(Δx)²
+  (η constructed so full front-loading costs exactly the tenant's cutover
+  cost); the permanent-impact analog → exposure accrual σ·x (σ = the
+  daily loss-event hazard, LEF/365). The classic closed form in its
+  exponent-stable arrangement (κ = √(λσ²/η); λ = 0 degrades to linear).
+  Hard deadline constraints: the binding window from the tenant's
+  schedule-binding row (NIS2 Art. 23 final report, 720 h = 30 days) and
+  the front-load clock (the earliest fixed-hour notice among the
+  applicable regimes — NIS2's 24 h early warning must state containment
+  measures) — an unfulfillable clock is a typed `impossible deadline`
+  refusal. Every schedule carries its preregistered baselines (A:
+  mitigate immediately; B: mitigate at the deadline) and the honest
+  falsifiability verdict (beats both = supported; otherwise
+  `inconclusive` — reported as a hypothesis, never a winner).
+- **The regulation registry** (`src/deadlines.rs`,
+  `fixtures/econ/regulation-deadlines.toml`): the machine-checked
+  per-regulation table set — NIS2 (24 h/72 h/1 month), CER, UK NIS,
+  GDPR, HIPAA, CCPA/CPRA, FedRAMP, SG PDPA+CSA (3-day), MY PDPA, ID
+  PDPL (3×24 h) + VN/TH/PH, DORA — each row: obligation id → deadline
+  kind → hours → market tag (EMEA/NA/ASEAN) → source note; provenance
+  = living.toml `[[frameworks]]` rows + economics.md market tables.
+  The record gate asserts the three markets are covered. NOT LEGAL ADVICE.
+- **The GRC tenant** (`src/tenant.rs`, `fixtures/econ/healthcare-dc.toml`):
+  a healthcare data-centre operator — NIS2 health sector, CER critical
+  entity, ASEAN site under SG PDPA/CSA. Asset register, service
+  dependencies, risk appetite + ALE budget, applicable regimes declared
+  explicitly. Machine-checked: schema pin, loss inputs bounded inside the
+  asset values, dependency resolution, control-id resolution, currency
+  consistency.
+- **Controls** (`src/controls.rs`): the NIST 800-53 Rev. 5 subset →
+  D3FEND defense crosswalk (the ontology bridge), the "execute next"
+  priority ranking per surface, each ranking citing the regimes it
+  satisfies, tenant-present controls excluded.
+- **The report** (`src/report.rs`): `mitred report risk-financial
+  --tenant fixtures/econ/healthcare-dc.toml` → deterministic markdown +
+  JSON; per surface: severity table → loss curve params → BSM premium +
+  implied vol → AC schedule (per-step time/disruption/residual) →
+  800-53 controls to execute next → then the deadline calendar and the
+  cents-exact cost breakdown. Goldens committed
+  (`fixtures/golden/risk-financial-v1.md` + `.json`); two-run byte
+  equality asserted at the CLI boundary and in tests.
+- **The gates** (`src/gates.rs`): `mitred gate economic` — seven gates,
+  each PASS/FAIL with detail: convergence, monotonicity, deadline
+  feasibility, ALE ≤ asset, control coverage, registry markets, cost sum.
+
+**REUSE DECISION (prv → native, recorded per the wave brief):** the PR #9
+convergence machinery is used *by discipline, not by dependency*: PR #9 is
+OPEN (not merged) and the published prv-* crates do not contain it, so
+mitred implements the harness natively with the SAME discipline (streaming
+Welford, true antithetic pairs with all uniforms mirrored, an analytic
+Gaussian control variate with β frozen from the preflight batch,
+deterministic splitmix64 batch seeds, atomic checkpoints with
+manifest-identity resume validation, finite-metric rejection) — and the
+prv integration point stays behind the default-off `prv-engine` feature
+for the PR #9 merge. The reuse decision and its status are recorded in
+docs/dependencies.md and travel in the module docs of `src/montecarlo.rs`.
+
+Still scaffold: DCF/NPV per market, three-statement effects, the
+whole-engagement executive summary (the risk-financial report is this
+wave's C-suite view), the 100M-path production run (prv engine, target
+hardware), the live NVD fetch half, Phase 3–5 compliance-matrix mappings.
+Cross-suite RNG convention: `src/rng.rs` carries the seeded splitmix64
+finalizer with a fixed-vector test shared with
+`crates/mitred-matchgorithm/src/rng.rs` — any divergence between the two
+suites fails a suite loudly.

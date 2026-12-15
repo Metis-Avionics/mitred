@@ -210,7 +210,7 @@ path is [docs/migration.md](docs/migration.md):
 | `security-gates/*.sh`, `test-server/` | `crates/mitred-scanners` (external binaries, not reimplemented) |
 | `team-analysis/REPORT.md` + findings register | `crates/mitred-teams`, `crates/mitred-report` |
 | `osint/` (5 design docs, verified 2026-12-10) | `crates/mitred-osint` (design integrated) |
-| `economic-prv` (+ PR #9 convergence harness) | `crates/mitred-economics` (`prv-engine` feature) |
+| `economic-prv` (+ PR #9 convergence harness) | `crates/mitred-economics` (`prv-engine` feature for the 100M production run) — **MITRED-ECON wave implemented the gates end to end natively** (CVSS correlation, convergence-harness Monte Carlo, BSM pricing, Almgren-Chriss scheduling under NIS2/CER/SG/ID deadline clocks, regulation registry, GRC tenant, `mitred gate economic`, deterministic `mitred report risk-financial`) |
 
 ## Roadmap — market rollout order (Leo, 2026-12-10 23:45)
 

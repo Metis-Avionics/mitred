@@ -20,11 +20,24 @@ version, and do not bump without recording why.
 | `daf-six` | Exists locally, path dep active, v0.3.2 (coordinator branch `feat/platform-w0-recovery`, synced into `~/Downloads/theDAF` `feat/w0-recovery-sync` 2026-12-15) | theDAF coordinator publishes it to crates.io | Optional path dep `../../../theDAF/crates/daf-six` v0.3.2 behind the `daf-six` feature (default off) in `mitred-graph`; plain `cargo check` never touches it. With the feature on, cargo resolves the dual-version graph (see warts) and the gate is green |
 | `daf-crypto` | Created 2026-12-15, v0.3.2 (path-local alongside daf-six; the ML-KEM/ML-DSA sealed-envelope authority that owns `sealed_canonical_bytes`/keyring/envelope surfaces) | Publish alongside daf-core 0.3.2 (daf-core depends on it) | No mitred use yet; encrypted-tier work lands on it once daf-core 0.3.2 reaches the registry |
 | `daf-agents` | Created 2026-12-15, v0.1.0 (rig `=0.48.0-rc.2`, tools over DataAccess only) | Publish last (top of the coordinator graph) | Stub traits; agentic work waits on it |
-| `prv-*` (`prv-core`, `prv-filter`, `prv-monte-carlo`, `prv-policy`, `prv-evaluation`, `prv-optimizer`) | Published (`=0.2.1`, `prv-evaluation =0.2.2`) | Nothing — but the convergence harness mitred needs lives on economic-prv PR #9 (OPEN, not merged) | Optional `prv-engine` feature (default off) in `mitred-economics`; the PR-branch work is documented, not depended on, until merged |
+| `prv-*` (`prv-core`, `prv-filter`, `prv-monte-carlo`, `prv-policy`, `prv-evaluation`, `prv-optimizer`) | Published (`=0.2.1`, `prv-evaluation =0.2.2`) | Nothing — but the convergence harness mitred needs lives on economic-prv PR #9 (OPEN, not merged) | Optional `prv-engine` feature (default off) in `mitred-economics`; the PR-branch work is documented, not depended on, until merged — **and the MITRED-ECON wave implemented the harness NATIVELY with the same discipline (see the reuse decision below)** |
 | BetterAuth.rs / `even_better_auth` | Optional daf-http integrations, in progress | Coordinator lands them | Not a mitred dependency; mitred consumes theDAF's auth, it does not implement its own |
 
 ### Known warts (recorded, not hidden)
 
+- **MITRED-ECON reuse decision (2026-12-15, the record row for the
+  wave brief):** the PR #9 convergence harness is consumed *by
+  discipline, not by dependency*. PR #9 is OPEN and unpublished, so
+  `mitred-economics` implements the harness natively
+  (`src/montecarlo.rs`): streaming Welford, true antithetic pairs,
+  an analytic Gaussian control variate (β frozen from the preflight
+  batch), deterministic splitmix64 batch seeds, atomic checkpoints
+  with manifest-identity resume validation, finite-metric
+  rejection. The `prv-engine` feature remains the integration point
+  for the merge; when PR #9 lands, the native harness stays the
+  correctness reference and the engine takes the 100M-path
+  production workload. The decision is recorded in the module docs
+  and in docs/economics.md (Status).
 - **Dual daf-core versions:** `mitred-graph`'s optional `daf-six`
   path dep pulls daf-core 0.3.2 (local) alongside the registry
   0.3.1. Only when the `daf-six` feature is enabled. Gate-verified
