@@ -127,7 +127,7 @@ impl ScanKind {
 }
 
 /// Normalized observation severity (`severity` enum).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Severity {
     Critical,
@@ -136,6 +136,42 @@ pub enum Severity {
     Low,
     Info,
     Unknown,
+}
+
+impl Severity {
+    /// The explicit severity rank — critical ranks HIGHEST, unknown
+    /// LOWEST (critical > high > medium > low > info > unknown).
+    /// The exploit gate's `>= high` floor compares through this
+    /// ladder, so the direction is load-bearing: a derived (declare-
+    /// order) ladder ranked critical first-declared = SMALLEST and
+    /// let info/unknown qualify while critical did not (the inverted
+    /// ordering this explicit ladder replaced; regression test
+    /// `the_exploit_gate_severity_floor_is_explicit` pins it).
+    #[must_use]
+    pub fn rank(self) -> u8 {
+        match self {
+            Self::Critical => 5,
+            Self::High => 4,
+            Self::Medium => 3,
+            Self::Low => 2,
+            Self::Info => 1,
+            Self::Unknown => 0,
+        }
+    }
+}
+
+/// The explicit total order: severity ranks by [`Severity::rank`]
+/// (critical highest, unknown lowest) — never declaration order.
+impl Ord for Severity {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        self.rank().cmp(&other.rank())
+    }
+}
+
+impl PartialOrd for Severity {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
 }
 
 impl Severity {
@@ -1219,6 +1255,51 @@ mod tests {
         assert!(!is_exploit_qualified(&confident, ScanKind::Passive));
         assert_eq!(Severity::Unknown.as_consumer_label(), None);
         assert_eq!(Severity::Info.as_consumer_label(), Some("informational"));
+    }
+
+    #[test]
+    fn the_exploit_gate_severity_floor_is_explicit() {
+        // REGRESSION (severity-ordering inversion): the derived
+        // declare-order ladder ranked critical SMALLEST, so the gate's
+        // `>= high` floor let info/unknown/medium qualify while the
+        // critical findings it exists for did not. The explicit
+        // `Severity::rank` ladder fixes the direction — pinned here.
+        // Critical qualifies (it never did under the inverted order).
+        assert!(Severity::Critical.meets_or_exceeds(Severity::High));
+        assert!(Severity::High.meets_or_exceeds(Severity::High));
+        // Everything strictly below high never qualifies — info and
+        // unknown (the inverted order's false positives) included.
+        for below in [
+            Severity::Medium,
+            Severity::Low,
+            Severity::Info,
+            Severity::Unknown,
+        ] {
+            assert!(
+                !below.meets_or_exceeds(Severity::High),
+                "{below:?} must not qualify the exploit gate"
+            );
+        }
+        // The ladder itself is explicit: unknown < info < low <
+        // medium < high < critical (adjacent pairs only — the total
+        // order follows).
+        let ladder = [
+            Severity::Unknown,
+            Severity::Info,
+            Severity::Low,
+            Severity::Medium,
+            Severity::High,
+            Severity::Critical,
+        ];
+        for pair in ladder.windows(2) {
+            assert!(
+                pair[0] < pair[1],
+                "{:?} must rank below {:?}",
+                pair[0],
+                pair[1]
+            );
+        }
+        assert_eq!(Severity::Critical.max(Severity::Info), Severity::Critical);
     }
 
     mod proptests {
