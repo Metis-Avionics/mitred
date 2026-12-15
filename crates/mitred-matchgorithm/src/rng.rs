@@ -61,6 +61,25 @@ mod tests {
     }
 
     #[test]
+    fn fixed_vector_seed_42_matches_the_economics_convention() {
+        // Cross-suite pin: `mitred-economics/src/rng.rs` asserts this
+        // exact sequence at seed 42 (SEQUENCE_42). The two crates carry
+        // the standard splitmix64 finalizer independently — if either
+        // implementation ever diverges, one of the two fixtures fails
+        // and the convention is repaired, not quietly forked.
+        let expected: [u64; 4] = [
+            0xbdd7_3226_2feb_6e95,
+            0x28ef_e333_b266_f103,
+            0x4752_6757_130f_9f52,
+            0x581c_e1ff_0e4a_e394,
+        ];
+        let mut rng = SplitMix64::new(42);
+        for value in expected {
+            assert_eq!(rng.next_u64(), value, "splitmix64(42) fixed vector");
+        }
+    }
+
+    #[test]
     fn different_seeds_diverge() {
         let mut a = SplitMix64::new(42);
         let mut b = SplitMix64::new(43);
