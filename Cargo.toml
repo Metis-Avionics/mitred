@@ -18,6 +18,7 @@ members = [
     "crates/mitred-teams",
     "crates/mitred-report",
     "crates/mitred-disclosure",
+    "crates/mitred-matchgorithm",
 ]
 
 [workspace.package]
@@ -40,6 +41,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 toml = "0.9"
 thiserror = "2"
+proptest = "1"
 chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
 
 # --- Foundation: theDAF framework + theSix (crates.io, versions verified
@@ -53,6 +55,7 @@ daf-application = "=0.3.1"
 # --- Internal crates.
 mitred-core = { path = "crates/mitred-core", version = "0.1.0" }
 mitred-config = { path = "crates/mitred-config", version = "0.1.0" }
+mitred-matchgorithm = { path = "crates/mitred-matchgorithm", version = "0.1.0" }
 mitred-scope = { path = "crates/mitred-scope", version = "0.1.0" }
 mitred-enumerate = { path = "crates/mitred-enumerate", version = "0.1.0" }
 mitred-osint = { path = "crates/mitred-osint", version = "0.1.0" }

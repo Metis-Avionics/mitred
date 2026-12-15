@@ -1375,6 +1375,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "mitred-matchgorithm"
+version = "0.1.0"
+dependencies = [
+ "mitred-core",
+ "serde",
+]
+
+[[package]]
 name = "mitred-osint"
 version = "0.1.0"
 dependencies = [

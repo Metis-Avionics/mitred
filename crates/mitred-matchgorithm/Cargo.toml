@@ -1,0 +1,15 @@
+[package]
+name = "mitred-matchgorithm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Matchgorithm algorithm suite (K-means, gradient descent, boosting, constraint/assignment solving) ported from the MoreTrash/Matcher lineage for the MITRE ontology mapping"
+repository.workspace = true
+
+[dependencies]
+mitred-core.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
