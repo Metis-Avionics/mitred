@@ -2,21 +2,38 @@
 //!
 //! Purpose: fetch and normalize the pinned MITRE datasets into
 //! `data/` — ATT&CK (enterprise STIX 2.1), D3FEND (OWL + inference
-//! output), CAPEC (STIX 2.1) and CWE (XML). Ingest is a data
-//! preparation step: it runs before the assess stage, so the threat
-//! graph builds from pinned, versioned data — never from whatever
-//! happens to be lying around.
+//! output), CAPEC (STIX 2.1) and CWE (XML) — and load them into the
+//! [`OntologyCatalog`] the graph, mapping and report stages consume.
 //!
 //! Datasets are pinned by version and fetched on demand; they are
 //! never vendored and never committed. Every report records the
-//! versions it ran with (see docs/sources.md).
+//! versions it ran with (see docs/sources.md). The samples in
+//! `data/samples/` are authored fixtures (see docs/MATCHGOITHM.md
+//! data-provenance) that make the loaders runnable today; full-bundle
+//! *fetching* is the remaining scaffold half.
 //!
-//! Status: SCAFFOLD — not implemented. The PoC's working ingest
-//! (`~/workspace/metis/threat-graph/src/threatgraph/ingest.py`,
-//! producing `graph/normalized/*.json`) is the reference
-//! implementation to port; see docs/migration.md.
+//! Loaders (all trust boundaries — malformed inputs are typed
+//! rejections, never silently skipped):
+//!
+//! - [`attack`] — ATT&CK enterprise STIX bundle.
+//! - [`d3fend`] — D3FEND published-inference JSONL.
+//! - [`capec`] — CAPEC STIX bundle (mitre/cti).
+//! - [`cwe`] — CWE weaknesses document (JSON form; full XML later).
+//! - [`quads`] — the catalogue in the PoC's `urn:mitred:` IRI scheme,
+//!   ready for the Oxigraph tier (durable) and the HelixDB mirror.
+//!
+//! Status: LOADERS IMPLEMENTED (samples + any well-formed bundle);
+//! `ingest_all` (network fetch + pin verification) remains scaffold.
 
 #![forbid(unsafe_code)]
+
+pub mod attack;
+pub mod capec;
+pub mod catalog;
+pub mod cwe;
+pub mod d3fend;
+pub mod quads;
+pub mod stix;
 
 use mitred_core::MitredError;
 use serde::{Deserialize, Serialize};
@@ -31,6 +48,18 @@ pub const D3FEND_VERSION: &str = "1.6.0";
 pub const CAPEC_VERSION: &str = "3.9 (STIX 2.1, mitre/cti)";
 /// Pinned CWE version. Source: cwe.mitre.org.
 pub const CWE_VERSION: &str = "5.0";
+
+/// The embedded sample fixtures — the loaders' runnable inputs.
+pub mod samples {
+    /// ATT&CK enterprise sample (STIX bundle).
+    pub const ATTACK: &str = include_str!("../../../data/samples/attack-sample.json");
+    /// D3FEND sample (published-inference JSONL form).
+    pub const D3FEND: &str = include_str!("../../../data/samples/d3fend-sample.jsonl");
+    /// CAPEC sample (STIX bundle).
+    pub const CAPEC: &str = include_str!("../../../data/samples/capec-sample.json");
+    /// CWE sample (weaknesses document).
+    pub const CWE: &str = include_str!("../../../data/samples/cwe-sample.json");
+}
 
 /// Whether one dataset was fetched, is missing, or is stale.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -59,16 +88,52 @@ pub struct IngestReport {
     pub datasets: Vec<DatasetStatus>,
 }
 
-/// Fetch + normalize all pinned datasets. Scaffold — not implemented.
+/// Fetch + normalize all pinned datasets. Scaffold — the fetch half.
 ///
 /// Downloads each dataset from its pinned source into `data/`,
-/// normalizes it, and records the versions. A dataset that cannot
+/// checks the pin, and records the versions. A dataset that cannot
 /// be fetched is `Missing`, never silently skipped — the graph
-/// stage refuses to build from incomplete data.
+/// stage refuses to build from incomplete data. The loaders in this
+/// crate are the normalization half and are implemented; this entry
+/// point wires fetching, which needs the pinned-source downloaders.
 pub fn ingest_all(_config: &mitred_config::Config) -> Result<IngestReport, MitredError> {
     Err(MitredError::Scaffold(
-        "mitred_ingest::ingest_all is scaffold-only: port the PoC ingest (threat-graph/src/threatgraph/ingest.py)",
+        "mitred_ingest::ingest_all fetch half is scaffold: wire the pinned-source downloaders; the loaders (attack/d3fend/capec/cwe) are implemented",
     ))
+}
+
+/// Load the bundled sample datasets and merge them into one catalog
+/// plus the per-dataset load stats — the "working from embedded
+/// sample data" path the ontology wave ships, and the exact pipeline
+/// the full-bundle path will follow later.
+pub fn load_sample_catalog()
+-> Result<(catalog::OntologyCatalog, Vec<catalog::CatalogLoadStats>), MitredError> {
+    let mut catalog = catalog::OntologyCatalog::default();
+    let mut stats: Vec<catalog::CatalogLoadStats> = Vec::new();
+    for (dataset, text) in [
+        ("attack", samples::ATTACK),
+        ("d3fend", samples::D3FEND),
+        ("capec", samples::CAPEC),
+        ("cwe", samples::CWE),
+    ] {
+        let text_len = text.len();
+        assert!(text_len > 0, "each embedded sample is non-empty");
+        let loaded = match dataset {
+            "attack" => attack::load(text)?,
+            "d3fend" => d3fend::load(text)?,
+            "capec" => capec::load(text)?,
+            "cwe" => cwe::load(text)?,
+            other => {
+                return Err(MitredError::InvalidInput(format!(
+                    "ingest: unknown dataset {other:?}"
+                )));
+            }
+        };
+        stats.push(loaded.1);
+        catalog.merge(loaded.0);
+    }
+    catalog.assert_shape();
+    Ok((catalog, stats))
 }
 
 #[cfg(test)]
@@ -84,12 +149,60 @@ mod tests {
     }
 
     #[test]
-    fn ingest_is_scaffold() {
+    fn ingest_fetch_half_is_still_scaffold() {
         let toml = "schema_version = 1\n[scope]\nowner = \"Leo\"\n[[scope.targets]]\nkind = \"repo\"\npath = \"/tmp/x\"\n";
         let config: mitred_config::Config = toml::from_str(toml).expect("parses");
-        assert!(matches!(
-            ingest_all(&config),
-            Err(MitredError::Scaffold(_))
-        ));
+        assert!(matches!(ingest_all(&config), Err(MitredError::Scaffold(_))));
+    }
+
+    #[test]
+    fn samples_merge_into_one_catalog() {
+        let (catalog, stats) = load_sample_catalog().expect("samples load");
+        catalog.assert_shape();
+        assert_eq!(stats.len(), 4, "one stats row per dataset");
+        // The joined sample catalogue: techniques, tactics,
+        // mitigations, patterns, weaknesses, defenses — non-empty.
+        assert!(catalog.techniques.len() >= 3);
+        assert!(catalog.tactics.len() >= 3);
+        assert!(catalog.mitigations.len() >= 2);
+        assert!(catalog.patterns.len() >= 2);
+        assert!(catalog.weaknesses.len() >= 2);
+        assert!(catalog.defenses.len() >= 3);
+        // Cross-dataset honesty: every counters edge targets a technique
+        // that exists in the catalogue.
+        for defense in &catalog.defenses {
+            for c in &defense.counters {
+                assert!(
+                    catalog.technique(c).is_some(),
+                    "defense {} counters unknown technique {c}",
+                    defense.id
+                );
+            }
+        }
+        // Datasets recorded their names + counts.
+        let names: Vec<&str> = stats.iter().map(|s| s.dataset.as_str()).collect();
+        assert_eq!(names, vec!["attack", "d3fend", "capec", "cwe"]);
+    }
+
+    #[test]
+    fn sample_catalog_emits_valid_quads() {
+        let (catalog, _stats) = load_sample_catalog().expect("samples load");
+        let emission = quads::emit_catalog(&catalog);
+        assert!(!emission.nquads.is_empty());
+        // Every technique node has its IRI from the PoC scheme.
+        let first = catalog.techniques.first().expect("technique");
+        assert!(
+            emission
+                .nquads
+                .contains(&quads::node_iri("attack", &first.id))
+        );
+    }
+
+    #[test]
+    fn determinism_same_samples_same_catalog() {
+        let (a, sa) = load_sample_catalog().expect("loads");
+        let (b, sb) = load_sample_catalog().expect("loads");
+        assert_eq!(a, b);
+        assert_eq!(sa, sb);
     }
 }

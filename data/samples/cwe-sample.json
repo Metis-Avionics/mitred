@@ -1,0 +1,18 @@
+{
+  "provenance": {
+    "source": "authored sample for the MITRED-ONTOLOGY wave (2026-12-15) — the PoC-normalised weakness form; the full cwec_v5.0.xml ingestion is the documented follow-up",
+    "license": "sample data, MIT; CWE itself is MITRE Corporation work (docs/sources.md: attribution rules)"
+  },
+  "weaknesses": [
+    {
+      "id": "CWE-89",
+      "name": "Improper Neutralization of Special Elements used in an SQL Command",
+      "mitigations": []
+    },
+    {
+      "id": "CWE-22",
+      "name": "Improper Limitation of a Pathname to a Restricted Directory",
+      "mitigations": []
+    }
+  ]
+}

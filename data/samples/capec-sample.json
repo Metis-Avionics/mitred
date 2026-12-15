@@ -1,0 +1,26 @@
+{
+  "type": "bundle",
+  "id": "bundle--00000000-0000-4000-8000-000000000002",
+  "objects": [
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--2b7149d8-1c6b-4b1b-b0d0-000000000066",
+      "name": "SQL Injection",
+      "description": "SQL injection attempts to exploit input that is parsed as SQL.",
+      "external_references": [
+        {"source_name": "capec", "external_id": "CAPEC-66"}
+      ],
+      "x_capec_related_weaknesses": ["CWE-89"]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--2b7149d8-1c6b-4b1b-b0d0-000000000126",
+      "name": "Path Traversal",
+      "description": "An adversary uses path manipulation to reach files outside the intended directory.",
+      "external_references": [
+        {"source_name": "capec", "external_id": "CAPEC-126"}
+      ],
+      "x_capec_related_weaknesses": ["CWE-22"]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{"kind":"provenance","source":"authored sample for the MITRED-ONTOLOGY wave (2026-12-15) — the D3FEND-style normalised triple form; full OWL inference-output ingestion is the documented follow-up","license":"sample data, MIT; D3FEND itself is MITRE Corporation work (docs/sources.md: attribution rules)"}
+{"kind":"defense","id":"d3f:DiskEncryption","label":"Disk Encryption"}
+{"kind":"defense","id":"d3f:MultiFactorAuthentication","label":"Multi-Factor Authentication"}
+{"kind":"defense","id":"d3f:CredentialRotation","label":"Credential Rotation"}
+{"kind":"defense","id":"d3f:SqlParameterization","label":"SQL Parameterization"}
+{"kind":"counters","defense":"d3f:MultiFactorAuthentication","technique":"T1110.001"}
+{"kind":"counters","defense":"d3f:CredentialRotation","technique":"T1110.001"}
+{"kind":"counters","defense":"d3f:DiskEncryption","technique":"T1059.001"}
+{"kind":"counters","defense":"d3f:MultiFactorAuthentication","technique":"T1110.001"}
