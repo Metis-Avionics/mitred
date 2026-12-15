@@ -20,7 +20,7 @@
 use mitred_core::MitredError;
 
 use crate::catalog::{CatalogLoadStats, Defense, OntologyCatalog};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
 /// One JSONL line of the D3FEND inference output.
@@ -132,6 +132,174 @@ pub fn load(text: &str) -> Result<(OntologyCatalog, CatalogLoadStats), MitredErr
         "the typed error above keeps this invariant"
     );
     Ok((catalog, stats))
+}
+
+/// One SPARQL-JSON term — literals and IRIs both carry `value`.
+#[derive(Debug, Clone, Deserialize)]
+struct SparqlTerm {
+    #[serde(default)]
+    value: String,
+}
+
+/// The published counter-mapping document (`off_to_def` SPARQL 1.1
+/// JSON — the `tools/build_d3fend_counters.py` merge shape).
+#[derive(Debug, Deserialize)]
+struct SparqlDoc {
+    results: SparqlResults,
+}
+
+#[derive(Debug, Deserialize)]
+struct SparqlResults {
+    bindings: Vec<SparqlRow>,
+}
+
+/// One SPARQL result binding: var name → term.
+type SparqlRow = std::collections::BTreeMap<String, SparqlTerm>;
+
+/// The counter-mapping accounting: every SPARQL binding the document
+/// carries is either RESOLVED into a counters edge or RECORDED in one
+/// of the three skip classes — nothing invented, nothing silently
+/// dropped; these numbers are the record.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CounterMappingStats {
+    /// SPARQL result bindings the document carried.
+    pub bindings: usize,
+    /// Counters edges resolved (defense → technique, the technique
+    /// present in the ATT&CK catalog the loader resolved against).
+    pub resolved_edges: usize,
+    /// Distinct D3FEND defense records emitted.
+    pub defenses: usize,
+    /// Skips recorded — the row named no defense side (offense-only).
+    pub skipped_no_defense: usize,
+    /// Skips recorded — the offensive id is a D3FEND-internal counter
+    /// id (DE-…), not an ATT&CK technique.
+    pub skipped_internal_counter: usize,
+    /// Skips recorded — the T-id does not resolve in the ATT&CK
+    /// catalog given (another framework's technique, e.g. ICS T08xx).
+    pub skipped_technique_not_in_catalog: usize,
+}
+
+impl CounterMappingStats {
+    /// Every binding, in one number: resolved + all skip classes.
+    #[must_use]
+    pub fn accounted(&self) -> usize {
+        self.resolved_edges
+            + self.skipped_no_defense
+            + self.skipped_internal_counter
+            + self.skipped_technique_not_in_catalog
+    }
+}
+
+/// The D3FEND published counter mappings → `Defense` rows, resolved
+/// against the loaded ATT&CK catalog.
+///
+/// The document is the merged `off_to_def` SPARQL-JSON the mapping
+/// builder assembles (`tools/build_d3fend_counters.py`, the
+/// d3fend-counters.json shape): one binding per published
+/// inferred-relationship row. Every binding is resolved or recorded
+/// (the skip classes in [`CounterMappingStats`]); the emitted rows
+/// merge into the catalog snapshot via `OntologyCatalog::merge` —
+/// the same normal form the sample loader path carries.
+///
+/// The full D3FEND OWL JSON-LD itself stays the documented follow-up;
+/// the published mappings are the ATT&CK-facing edge material the
+/// reports need.
+pub fn load_counter_mappings(
+    text: &str,
+    attack: &OntologyCatalog,
+) -> Result<(OntologyCatalog, CounterMappingStats), MitredError> {
+    let doc: SparqlDoc = serde_json::from_str(text).map_err(|e| {
+        MitredError::InvalidInput(format!("d3fend: counters doc is not SPARQL JSON: {e}"))
+    })?;
+    let mut stats = CounterMappingStats::default();
+    let mut row_catalog = OntologyCatalog::default();
+    let mut by_id: BTreeMap<String, usize> = BTreeMap::new();
+    for binding in &doc.results.bindings {
+        stats.bindings += 1;
+        // The offensive side: an ATT&CK technique id (T…) or a
+        // D3FEND-internal counter id (DE-…) — the document merges both
+        // classes of published row.
+        let offense = binding
+            .get("off_tech_id")
+            .map_or_else(String::new, |t| t.value.clone());
+        if !offense.starts_with('T') {
+            stats.skipped_internal_counter += 1;
+            continue;
+        }
+        let defense_iri = binding
+            .get("def_tech")
+            .map_or_else(String::new, |t| t.value.clone());
+        if defense_iri.is_empty() {
+            stats.skipped_no_defense += 1;
+            continue;
+        }
+        let label = binding
+            .get("def_tech_label")
+            .map_or_else(String::new, |t| t.value.clone());
+        let defense = d3fend_class_id(&defense_iri)?;
+        if label.is_empty() {
+            return Err(MitredError::InvalidInput(format!(
+                "d3fend: counter-mapping row for {defense} ({offense}) carries no def_tech_label"
+            )));
+        }
+        if attack.technique(&offense).is_none() {
+            stats.skipped_technique_not_in_catalog += 1;
+            continue;
+        }
+        stats.resolved_edges += 1;
+        let ix = match by_id.get(&defense) {
+            Some(&ix) => ix,
+            None => {
+                row_catalog.defenses.push(Defense {
+                    id: defense.clone(),
+                    label,
+                    counters: vec![],
+                });
+                let ix = row_catalog.defenses.len() - 1;
+                by_id.insert(defense.clone(), ix);
+                ix
+            }
+        };
+        row_catalog.defenses[ix].counters.push(offense.clone());
+        assert!(
+            !row_catalog.defenses[ix].counters.is_empty(),
+            "resolved edge attached"
+        );
+    }
+    // Same normal form as every loader: dedup + sort + shape check.
+    row_catalog.defenses.iter_mut().for_each(|d| {
+        d.counters.sort();
+        d.counters.dedup();
+    });
+    row_catalog.defenses.sort_by(|a, b| a.id.cmp(&b.id));
+    row_catalog.assert_shape();
+    stats.defenses = row_catalog.defenses.len();
+    assert_eq!(
+        stats.accounted(),
+        stats.bindings,
+        "every binding is resolved or recorded — the accounting closes"
+    );
+    Ok((row_catalog, stats))
+}
+
+/// The defense id from one D3FEND class IRI — the `d3f:` fragment
+/// form the catalog carries (`…/ontologies/d3fend.owl#DiskEncryption`
+/// → `d3f:DiskEncryption`). Out-of-namespace classes are typed
+/// rejections: the document's contract is D3FEND-only.
+fn d3fend_class_id(iri: &str) -> Result<String, MitredError> {
+    const ONTOLOGY: &str = "http://d3fend.mitre.org/ontologies/d3fend.owl#";
+    if !iri.starts_with(ONTOLOGY) {
+        return Err(MitredError::InvalidInput(format!(
+            "d3fend: counter-mapping defense IRI is outside the D3FEND ontology: {iri}"
+        )));
+    }
+    let fragment = iri.strip_prefix(ONTOLOGY).expect("prefix checked above");
+    if fragment.is_empty() {
+        return Err(MitredError::InvalidInput(format!(
+            "d3fend: counter-mapping defense IRI carries no class fragment: {iri}"
+        )));
+    }
+    Ok(format!("d3f:{fragment}"))
 }
 
 /// Attach one counters edge, rejecting unknown defenses.

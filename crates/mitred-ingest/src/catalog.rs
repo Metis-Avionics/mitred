@@ -163,6 +163,14 @@ pub struct CatalogLoadStats {
     /// Objects recognised but routed elsewhere / not mapped by this
     /// loader — recorded, never silently skipped.
     pub unmapped_objects: usize,
+    /// ATT&CK mitigation stubs carried under
+    /// `x_mitre_deprecated: true` — recorded skip accounting, never
+    /// admitted mitigations. The full 20.1 enterprise bundle proves
+    /// the shape: its 268 courses-of-action are 44 M-id mitigation
+    /// records plus 224 such stubs whose external references carry
+    /// technique (T…) ids (see the `attack` loader's invariant).
+    #[serde(default)]
+    pub deprecated_stubs: usize,
     /// The provenance string the source document carries (source +
     /// licence when present) — recorded with every load.
     #[serde(default)]

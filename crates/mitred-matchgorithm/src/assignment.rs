@@ -25,7 +25,12 @@ use mitred_core::MitredError;
 use serde::{Deserialize, Serialize};
 
 /// Hard cap on matrix size — bounded-loop/allocation discipline.
-pub const MAX_SIZE: usize = 512;
+/// Consciously re-pinned at the MITRED-GRADUATION wave: the pinned
+/// 20.1 ATT&CK corpus carries 867 techniques, so the full-bundle
+/// report's surface assignment pads to an 867² solve. 1024 holds the
+/// real corpus with headroom; the discipline (bounded loops, bounded
+/// allocation) is the constant's point, not the old 512.
+pub const MAX_SIZE: usize = 1024;
 
 /// The assignment result: injective `(row, col)` pairs and the optimal
 /// total cost.

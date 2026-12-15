@@ -50,7 +50,30 @@ enum Commands {
         command: OsintCommands,
     },
     /// Fetch + normalize the pinned MITRE datasets (assess prerequisite).
-    Ingest,
+    /// No path args: the fetch half (still scaffold). With `--attack`:
+    /// the full-bundle load half — the fetched pinned files (data/,
+    /// never committed; data/README.md) load into one catalog snapshot
+    /// `mitred report attack-surface --catalog` renders.
+    Ingest {
+        /// Path to the fetched ATT&CK enterprise STIX bundle
+        /// (data/enterprise-attack.json, the version pin in
+        /// docs/sources.md). Carries the M-id / `x_mitre_deprecated`
+        /// invariant: 20.1 proves 268 courses-of-action = 44 M-id
+        /// mitigations + 224 deprecated stubs (skip accounting).
+        #[arg(long)]
+        attack: Option<String>,
+        /// Path to the D3FEND published counter mappings
+        /// (data/d3fend-counters.json, the
+        /// tools/build_d3fend_counters.py merge) — resolved against
+        /// the ATT&CK catalog; skip classes recorded, never silent.
+        /// Requires --attack (the resolutions run against it).
+        #[arg(long)]
+        counters: Option<String>,
+        /// Snapshot output path — deterministic JSON (the
+        /// OntologyCatalog the report's --catalog mode takes).
+        #[arg(long)]
+        catalog_out: Option<String>,
+    },
     /// Ingest scanner findings v1 (mitred.findings/v1 — the directus-rs
     /// scanning contract) into the ontology: TESTED_BY scan-ran edges
     /// (surface/tool/posture/timestamp), EXPLOITS anchors behind the
@@ -272,10 +295,16 @@ fn run(cli: &Cli) -> Result<(), MitredError> {
             out.as_deref(),
         ),
         Commands::Osint { command } => run_osint(command, &config),
-        Commands::Ingest => {
-            mitred_ingest::ingest_all(&config)?;
-            Ok(())
-        }
+        Commands::Ingest {
+            attack,
+            counters,
+            catalog_out,
+        } => run_full_bundle_ingest(
+            attack.as_deref(),
+            counters.as_deref(),
+            catalog_out.as_deref(),
+            &config,
+        ),
         Commands::Graph => {
             // The graph builds from the enumeration; no
             // enumeration file exists yet, so the empty
@@ -624,6 +653,105 @@ fn run_gate_economic(config: &mitred_config::Config) -> Result<(), MitredError> 
     } else {
         Err(MitredError::GateFailed(gates_report.failed().join(", ")))
     }
+}
+
+/// `mitred ingest --attack … [--counters …] [--catalog-out …]` — the
+/// full-bundle load half. Loads the fetched pinned ATT&CK enterprise
+/// bundle (the M-id / `x_mitre_deprecated` invariant: the deprecated
+/// stubs are skip accounting, never admitted, never a panic), then —
+/// when given — resolves the D3FEND published counter mappings
+/// against it (resolve-or-record accounting), then — when given —
+/// writes the deterministic catalog snapshot the report's `--catalog`
+/// mode renders from. No `--attack`: the fetch half (`ingest_all`,
+/// still scaffold), unchanged.
+fn run_full_bundle_ingest(
+    attack: Option<&str>,
+    counters: Option<&str>,
+    catalog_out: Option<&str>,
+    config: &mitred_config::Config,
+) -> Result<(), MitredError> {
+    let Some(attack_path) = attack else {
+        // The documented fetch half keeps its scaffold refusal — the
+        // pinned-source downloaders are explicitly not landed yet.
+        mitred_ingest::ingest_all(config)?;
+        return Ok(());
+    };
+    if counters.is_some() && catalog_out.is_none() {
+        return Err(MitredError::InvalidInput(
+            "ingest: --counters resolves into the catalog snapshot; give --catalog-out (or drop --counters)".to_string(),
+        ));
+    }
+    let attack_text = std::fs::read_to_string(attack_path).map_err(|e| {
+        MitredError::Io(std::io::Error::other(format!(
+            "cannot read the ATT&CK bundle {attack_path}: {e} — the pinned fetch is documented in data/README.md"
+        )))
+    })?;
+    let (mut catalog, attack_stats) = mitred_ingest::attack::load(&attack_text)?;
+    assert!(
+        attack_stats.mitigations > 0,
+        "a real bundle carries its mitigations"
+    );
+    println!(
+        "full-bundle ATT&CK ingest: {} objects — tactics {}, techniques {}, mitigations {}, deprecated stubs recorded {} (every course-of-action accounted: {} = {} + {})",
+        attack_stats.objects,
+        attack_stats.tactics,
+        attack_stats.techniques,
+        attack_stats.mitigations,
+        attack_stats.deprecated_stubs,
+        attack_stats.mitigations + attack_stats.deprecated_stubs,
+        attack_stats.mitigations,
+        attack_stats.deprecated_stubs,
+    );
+    if let Some(counters_path) = counters {
+        let counters_text = std::fs::read_to_string(counters_path).map_err(|e| {
+            MitredError::Io(std::io::Error::other(format!(
+                "cannot read the D3FEND counter mappings {counters_path}: {e}"
+            )))
+        })?;
+        let (defense_catalog, stats) =
+            mitred_ingest::d3fend::load_counter_mappings(&counters_text, &catalog)?;
+        println!(
+            "d3fend counters: {} bindings — resolved {} counters edges over {} defenses; skips recorded: offense-only {}, internal-counter ids {}, technique-not-in-catalog {}",
+            stats.bindings,
+            stats.resolved_edges,
+            stats.defenses,
+            stats.skipped_no_defense,
+            stats.skipped_internal_counter,
+            stats.skipped_technique_not_in_catalog,
+        );
+        catalog.merge(defense_catalog);
+    }
+    let Some(out_path) = catalog_out else {
+        return Ok(());
+    };
+    // The snapshot: deterministic pretty JSON (sorted ids at load
+    // time), re-serialized and byte-compared before the write — the
+    // report's `--catalog` mode byte-trusts it.
+    let first = serde_json::to_string_pretty(&catalog).map_err(|e| {
+        MitredError::Io(std::io::Error::other(format!(
+            "snapshot serialization: {e}"
+        )))
+    })?;
+    let again = serde_json::to_string_pretty(&catalog).map_err(|e| {
+        MitredError::Io(std::io::Error::other(format!(
+            "snapshot serialization: {e}"
+        )))
+    })?;
+    assert_eq!(
+        first, again,
+        "the snapshot serializes deterministically by contract"
+    );
+    std::fs::write(out_path, &first).map_err(|e| {
+        MitredError::Io(std::io::Error::other(format!(
+            "cannot write catalog snapshot {out_path}: {e}"
+        )))
+    })?;
+    println!(
+        "catalog snapshot written to {out_path} ({} techniques / {} defenses)",
+        catalog.techniques.len(),
+        catalog.defenses.len(),
+    );
+    Ok(())
 }
 
 /// `mitred report risk-financial --tenant <fixture>` — the

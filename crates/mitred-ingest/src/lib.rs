@@ -16,14 +16,21 @@
 //! rejections, never silently skipped):
 //!
 //! - [`attack`] — ATT&CK enterprise STIX bundle.
-//! - [`d3fend`] — D3FEND published-inference JSONL.
+//! - [`d3fend`] — D3FEND published-inference JSONL + the published
+//!   counter mappings (resolved against the loaded ATT&CK catalog).
 //! - [`capec`] — CAPEC STIX bundle (mitre/cti).
 //! - [`cwe`] — CWE weaknesses document (JSON form; full XML later).
 //! - [`quads`] — the catalogue in the PoC's `urn:mitred:` IRI scheme,
 //!   ready for the Oxigraph tier (durable) and the HelixDB mirror.
 //!
-//! Status: LOADERS IMPLEMENTED (samples + any well-formed bundle);
-//! `ingest_all` (network fetch + pin verification) remains scaffold.
+//! Status: LOADERS IMPLEMENTED for the embedded samples AND the
+//! fetched full bundles (`mitred ingest --attack … --counters …
+//! --catalog-out …`): the ATT&CK enterprise bundle carries the
+//! M-id / `x_mitre_deprecated` invariant (20.1: 268 courses-of-action
+//! = 44 M-id mitigations + 224 deprecated stubs, the data proved it)
+//! and the D3FEND published counter mappings resolve-or-record.
+//! `ingest_all`'s network fetch + pin verification remains the
+//! scaffold half.
 
 #![forbid(unsafe_code)]
 
