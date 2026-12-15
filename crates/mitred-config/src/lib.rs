@@ -52,7 +52,7 @@ pub struct Config {
     /// Economics defaults.
     #[serde(default)]
     pub economics: EconomicsConfig,
-    /// OSINT defaults ([osint] — see mitred_osint::config for the
+    /// OSINT defaults (\[osint\] — see mitred_osint::config for the
     /// fail-closed validation; the shape lives here so the whole
     /// file deserializes in one place).
     #[serde(default)]

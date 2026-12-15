@@ -52,7 +52,7 @@ impl Provenance {
 pub const NVD_SAMPLE: &str = include_str!("../../../data/samples/nvd-sample.json");
 
 /// The deadline registry fixture (ECONOMIC-GATES wave): rows sourced
-/// from living.toml [[frameworks]] + docs/economics.md market tables.
+/// from living.toml \[\[frameworks\]\] + docs/economics.md market tables.
 pub const DEADLINE_REGISTRY: &str =
     include_str!("../../../fixtures/econ/regulation-deadlines.toml");
 

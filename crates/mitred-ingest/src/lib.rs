@@ -3,7 +3,7 @@
 //! Purpose: fetch and normalize the pinned MITRE datasets into
 //! `data/` — ATT&CK (enterprise STIX 2.1), D3FEND (OWL + inference
 //! output), CAPEC (STIX 2.1) and CWE (XML) — and load them into the
-//! [`OntologyCatalog`] the graph, mapping and report stages consume.
+//! `OntologyCatalog` the graph, mapping and report stages consume.
 //!
 //! Datasets are pinned by version and fetched on demand; they are
 //! never vendored and never committed. Every report records the

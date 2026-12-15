@@ -1,0 +1,7 @@
+{
+  "contract": "mitred.findings.v1",
+  "generated_by": "authored empty ledger — MITRED-CI+LEAN wave self-dogfood (2026-12-15): NO scanner evidence exists for mitred's own surface yet (no serveable HTTP target inside the mitred repo — recorded escalation; the scanner sweep against a mitred serve mode rides its own wave). The ledger ships empty on purpose: the empty-ledger row renders loud rather than pretending the surface went untested-while-tested.",
+  "license": "MIT — see docs/MATCHGOITHM.md (open methodology)",
+  "findings": [],
+  "tested_by": []
+}

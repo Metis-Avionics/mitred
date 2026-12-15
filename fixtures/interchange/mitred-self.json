@@ -1,0 +1,274 @@
+{
+  "contract": "mitred.interchange.v1",
+  "generated_by": "authored fixture — MITRED-CI+LEAN wave self-dogfood (2026-12-15): mitred's own nine battery crates (core, config, scanners, ingest, graph, matchgorithm, gates, economics, report) as surface nodes; the relation rows are the committed dependency truth of Cargo.toml at the fixture's commit; only relations inside the nine-crate slice are modeled (teams/quantify/enumerate/osint ride the later enumerate-walker wave). The real `mitred enumerate` walker regenerates this file from the live tree; until then this is the hand-rated, provisional surface map — tactics/cwes are claims of record, not measurements.",
+  "license": "MIT — see docs/MATCHGOITHM.md (open methodology)",
+  "nodes": [
+    {
+      "id": "crate:mitred-core",
+      "kind": "collection",
+      "label": "crates/mitred-core — shared foundation types + MitredError",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:mitred-config",
+      "kind": "collection",
+      "label": "crates/mitred-config — mitred.toml loading + fail-closed validation",
+      "tactics": ["TA0007"],
+      "cwes": []
+    },
+    {
+      "id": "crate:mitred-scanners",
+      "kind": "collection",
+      "label": "crates/mitred-scanners — scanner gate runners + mitred.findings/v1 ingest",
+      "tactics": ["TA0007"],
+      "cwes": []
+    },
+    {
+      "id": "crate:mitred-ingest",
+      "kind": "collection",
+      "label": "crates/mitred-ingest — MITRE ATT&CK / D3FEND / CAPEC / CWE ingest",
+      "tactics": ["TA0007"],
+      "cwes": []
+    },
+    {
+      "id": "crate:mitred-graph",
+      "kind": "collection",
+      "label": "crates/mitred-graph — threat-graph stores",
+      "tactics": ["TA0007"],
+      "cwes": []
+    },
+    {
+      "id": "crate:mitred-matchgorithm",
+      "kind": "collection",
+      "label": "crates/mitred-matchgorithm — k-means, gradient, boosting, assignment solver + interchange contract",
+      "tactics": ["TA0007"],
+      "cwes": []
+    },
+    {
+      "id": "crate:mitred-gates",
+      "kind": "collection",
+      "label": "crates/mitred-gates — G1-G6 regression gates (baselines only shrink)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:mitred-economics",
+      "kind": "collection",
+      "label": "crates/mitred-economics — Almgren-Chriss governor, BSM, economic gates",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:mitred-report",
+      "kind": "collection",
+      "label": "crates/mitred-report — deterministic report rendering",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "agent:mitred-cli",
+      "kind": "agent",
+      "label": "the mitred CLI binary (crates/mitred) — the instrument applied to its own author's codebase",
+      "tactics": ["TA0002"],
+      "cwes": []
+    },
+    {
+      "id": "pol:self-scan-guardrails",
+      "kind": "policy",
+      "label": "self-scan guardrails: active scans only against test_only targets, proof-not-harm, findings never invented",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "fld:mitred-ingest.stix-parser",
+      "kind": "field",
+      "label": "src/stix.rs — the external-bundle STIX parse surface (untrusted deserialization)",
+      "parent": "crate:mitred-ingest",
+      "tactics": ["TA0007"],
+      "cwes": ["CWE-502"]
+    },
+    {
+      "id": "fld:mitred-scanners.runner-shell",
+      "kind": "field",
+      "label": "scanner runners shell out to zap/nuclei/sqlmap with target arguments",
+      "parent": "crate:mitred-scanners",
+      "tactics": ["TA0002"],
+      "cwes": ["CWE-78"]
+    },
+    {
+      "id": "fld:mitred-config.toml-loader",
+      "kind": "field",
+      "label": "config loading — operator-controlled values flow into scope/gates decisions",
+      "parent": "crate:mitred-config",
+      "tactics": ["TA0007"],
+      "cwes": ["CWE-20"]
+    },
+    {
+      "id": "fld:mitred-matchgorithm.rng-assignment",
+      "kind": "field",
+      "label": "deterministic splitmix64 assignment/k-means surfaces — randomness must stay seeded, never ambient",
+      "parent": "crate:mitred-matchgorithm",
+      "tactics": ["TA0007"],
+      "cwes": ["CWE-338"]
+    },
+    {
+      "id": "rel:config-core",
+      "kind": "relation",
+      "label": "mitred-config depends on mitred-core",
+      "parent": "crate:mitred-config",
+      "target": "crate:mitred-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:scanners-core",
+      "kind": "relation",
+      "label": "mitred-scanners depends on mitred-core",
+      "parent": "crate:mitred-scanners",
+      "target": "crate:mitred-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:scanners-config",
+      "kind": "relation",
+      "label": "mitred-scanners depends on mitred-config",
+      "parent": "crate:mitred-scanners",
+      "target": "crate:mitred-config",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:ingest-core",
+      "kind": "relation",
+      "label": "mitred-ingest depends on mitred-core",
+      "parent": "crate:mitred-ingest",
+      "target": "crate:mitred-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:ingest-config",
+      "kind": "relation",
+      "label": "mitred-ingest depends on mitred-config",
+      "parent": "crate:mitred-ingest",
+      "target": "crate:mitred-config",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:graph-core",
+      "kind": "relation",
+      "label": "mitred-graph depends on mitred-core",
+      "parent": "crate:mitred-graph",
+      "target": "crate:mitred-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:graph-config",
+      "kind": "relation",
+      "label": "mitred-graph depends on mitred-config",
+      "parent": "crate:mitred-graph",
+      "target": "crate:mitred-config",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:matchgorithm-core",
+      "kind": "relation",
+      "label": "mitred-matchgorithm depends on mitred-core",
+      "parent": "crate:mitred-matchgorithm",
+      "target": "crate:mitred-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:matchgorithm-ingest",
+      "kind": "relation",
+      "label": "mitred-matchgorithm depends on mitred-ingest",
+      "parent": "crate:mitred-matchgorithm",
+      "target": "crate:mitred-ingest",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:gates-core",
+      "kind": "relation",
+      "label": "mitred-gates depends on mitred-core",
+      "parent": "crate:mitred-gates",
+      "target": "crate:mitred-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:gates-config",
+      "kind": "relation",
+      "label": "mitred-gates depends on mitred-config",
+      "parent": "crate:mitred-gates",
+      "target": "crate:mitred-config",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:economics-core",
+      "kind": "relation",
+      "label": "mitred-economics depends on mitred-core",
+      "parent": "crate:mitred-economics",
+      "target": "crate:mitred-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:economics-config",
+      "kind": "relation",
+      "label": "mitred-economics depends on mitred-config",
+      "parent": "crate:mitred-economics",
+      "target": "crate:mitred-config",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:report-core",
+      "kind": "relation",
+      "label": "mitred-report depends on mitred-core",
+      "parent": "crate:mitred-report",
+      "target": "crate:mitred-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:report-economics",
+      "kind": "relation",
+      "label": "mitred-report depends on mitred-economics",
+      "parent": "crate:mitred-report",
+      "target": "crate:mitred-economics",
+      "tactics": [],
+      "cwes": []
+    }
+  ],
+  "edges": [
+    { "from": "crate:mitred-ingest", "to": "fld:mitred-ingest.stix-parser", "kind": "fan-out" },
+    { "from": "crate:mitred-scanners", "to": "fld:mitred-scanners.runner-shell", "kind": "fan-out" },
+    { "from": "crate:mitred-config", "to": "fld:mitred-config.toml-loader", "kind": "fan-out" },
+    { "from": "crate:mitred-matchgorithm", "to": "fld:mitred-matchgorithm.rng-assignment", "kind": "fan-out" },
+    { "from": "rel:config-core", "to": "crate:mitred-core", "kind": "fan-in" },
+    { "from": "rel:scanners-core", "to": "crate:mitred-core", "kind": "fan-in" },
+    { "from": "rel:scanners-config", "to": "crate:mitred-config", "kind": "fan-in" },
+    { "from": "rel:ingest-core", "to": "crate:mitred-core", "kind": "fan-in" },
+    { "from": "rel:ingest-config", "to": "crate:mitred-config", "kind": "fan-in" },
+    { "from": "rel:graph-core", "to": "crate:mitred-core", "kind": "fan-in" },
+    { "from": "rel:graph-config", "to": "crate:mitred-config", "kind": "fan-in" },
+    { "from": "rel:matchgorithm-core", "to": "crate:mitred-core", "kind": "fan-in" },
+    { "from": "rel:matchgorithm-ingest", "to": "crate:mitred-ingest", "kind": "fan-in" },
+    { "from": "rel:gates-core", "to": "crate:mitred-core", "kind": "fan-in" },
+    { "from": "rel:gates-config", "to": "crate:mitred-config", "kind": "fan-in" },
+    { "from": "rel:economics-core", "to": "crate:mitred-core", "kind": "fan-in" },
+    { "from": "rel:economics-config", "to": "crate:mitred-config", "kind": "fan-in" },
+    { "from": "rel:report-core", "to": "crate:mitred-core", "kind": "fan-in" },
+    { "from": "rel:report-economics", "to": "crate:mitred-economics", "kind": "fan-in" },
+    { "from": "pol:self-scan-guardrails", "to": "agent:mitred-cli", "kind": "policy-coverage" },
+    { "from": "pol:self-scan-guardrails", "to": "crate:mitred-scanners", "kind": "policy-coverage" }
+  ]
+}

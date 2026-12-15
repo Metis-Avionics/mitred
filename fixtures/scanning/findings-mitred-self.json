@@ -1,0 +1,13 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-15T12:00:00Z",
+  "tool": "aggregate",
+  "scan_kind": "passive",
+  "target_ref": "http://127.0.0.1:8857",
+  "scan_meta": {
+    "note": "mitred self-dogfood empty ledger (MITRED-CI+LEAN wave, 2026-12-15): no scanner executed against mitred's own surface yet — the repo has no serveable HTTP target, so the scanner slice is recorded as NOT RUN and this ledger ships deliberately empty. target_ref is the RESERVED self-scan address (mitred serve mode is an escalation; nothing listens there). The empty row plus this note is the honest posture; a serve mode + the external scanner sweep ride their own wave.",
+    "missing_tools": "zap, nuclei, sqlmap",
+    "synthetic": "false"
+  },
+  "observations": []
+}

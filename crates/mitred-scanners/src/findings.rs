@@ -22,7 +22,7 @@
 //!    (surface → test; see [`crate::ontology`]).
 //! 2. **EXPLOITS-anchored nodes** — only observations that are
 //!    `active` + severity ≥ high + confidence high + carrying
-//!    request evidence qualify ([`Observation::is_exploit_qualified`]);
+//!    request evidence qualify (`is_exploit_qualified`, [`Observation`];
 //!    passive observations may anchor surface-observed claims, never
 //!    exploit claims.
 //! 3. **Cross-references** — `cwe_id` / `capec_id` / `attack_ids` join

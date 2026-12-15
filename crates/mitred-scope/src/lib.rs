@@ -22,7 +22,7 @@
 //!   default.
 //! - Any refusal exits non-zero with a message naming the rule.
 //!
-//! Inputs: the loaded [`Config`](mitred_config::Config) plus the
+//! Inputs: the loaded [`mitred_config::Config`] plus the
 //! target, the operation, the testing type (if known), and today's
 //! date (passed in so the gate is pure and testable — the CLI
 //! supplies the real date).

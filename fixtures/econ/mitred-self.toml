@@ -1,0 +1,111 @@
+# mitred-self.toml — the mitred workspace as the priced GRC tenant (self-dogfood)
+#
+# MITRED-CI+LEAN wave (2026-12-15): the quantitative economic suite prices
+# its OWN author's codebase — the self-referential validation before the
+# instrument is trusted on client estates. Every value here is
+# machine-checked by `mitred-economics::tenant` (schema + bounds + registry
+# resolution) exactly like fixtures/econ/healthcare-dc.toml.
+#
+# PROVENANCE: authored fixture. Loss inputs are CALIBRATION PLACEHOLDERS —
+# do not present them as measured facts (docs/economics.md honest-limits
+# rule). All monetary values are EUR (the [economics] reporting currency).
+
+# Risk appetite + ALE budget (EUR, annual).
+risk_aversion_lambda = 1.5
+ale_budget_eur = 40000
+
+# 800-53 controls already in force at the tenant (ids must resolve in the
+# economics registry): SI-2 (flaw remediation — the CI battery itself) and
+# IA-5 (authenticator management — the pinned-fetch supply-chain discipline).
+controls_present = ["SI-2", "IA-5"]
+
+schema = "mitred.econ.tenant/v1"
+provenance = "authored fixture — MITRED-CI+LEAN wave self-dogfood (2026-12-15); the mitred workspace priced as its own tenant; loss inputs are calibration placeholders"
+
+[operator]
+name = "Metis-Avionics mitred — the instrument's own workspace"
+nis2_sector = "digital infrastructure"
+cer_critical_entity = false
+markets = ["EMEA"]
+currency = "EUR"
+reporting_currency = "EUR"
+
+# Applicable regimes — declared explicitly (never inferred). Only NIS2 and
+# GDPR are claimed for the self-tenant: the instrument is not yet a certified
+# or critical entity, so no CER / sector-regime rows are asserted.
+regimes = ["NIS2", "GDPR"]
+
+# The scheduling-horizon authority: mitigation must be scheduled inside this
+# obligation's window (machine-checked against the deadline registry, same
+# NIS2 row the healthcare tenant binds).
+[schedule_binding]
+regime = "NIS2"
+obligation_id = "Art.23(3) final report"
+hours = 720
+
+# Surfaces. The workspace itself is the asset; the CI pipeline and the
+# published evidence page are the services. LEF/LM are placeholders set to
+# reflect a small self-hosted estate (workspace ≈ build/replace + the
+# programme's opportunity cost) — calibration, not measurement.
+[surfaces.workspace]
+kind = "asset"
+name = "the mitred workspace — 18 crates, CI battery, committed fixture corpus"
+criticality = 4
+asset_value_eur = 120000
+cutover_cost_eur = 15000
+cwes = ["CWE-502"]
+techniques = ["T1190"]
+depends_on = []
+lef_median_per_year = 0.4
+lef_sigma = 0.5
+lm_min_eur = 10000
+lm_mode_eur = 50000
+lm_max_eur = 100000
+
+[surfaces.ci-pipeline]
+kind = "service"
+name = "the mitred GitHub Actions CI — raw-git sha256 materialization + pinned sibling fetches"
+criticality = 3
+asset_value_eur = 30000
+cutover_cost_eur = 5000
+cwes = ["CWE-494"]
+techniques = ["T1195.002"]
+depends_on = ["workspace"]
+lef_median_per_year = 0.6
+lef_sigma = 0.3
+lm_min_eur = 2000
+lm_mode_eur = 8000
+lm_max_eur = 20000
+
+[surfaces.reports-page]
+kind = "service"
+name = "the published rolling evidence page (reports/latest.md — attack-surface + economics readouts)"
+criticality = 2
+asset_value_eur = 8000
+cutover_cost_eur = 1200
+cwes = []
+techniques = ["T1565.001"]
+depends_on = ["ci-pipeline"]
+lef_median_per_year = 1.0
+lef_sigma = 0.3
+lm_min_eur = 400
+lm_mode_eur = 2000
+lm_max_eur = 6000
+
+[surfaces.ontology-corpus]
+kind = "service"
+name = "the embedded sample ontology + committed fixture corpus (the mapping's ground truth)"
+criticality = 3
+asset_value_eur = 15000
+cutover_cost_eur = 2000
+cwes = []
+techniques = ["T1565.001"]
+depends_on = ["workspace"]
+lef_median_per_year = 0.6
+lef_sigma = 0.4
+lm_min_eur = 800
+lm_mode_eur = 3500
+lm_max_eur = 11000
+
+[economics_note]
+model_note = "Self-tenant note: the priced asset is the instrument itself — BSM is a pricing analogy with declared assumptions (lognormal loss process, quarter horizon, disclosed risk-free proxy), never a hedge instrument. AC mitigation scheduling is a decision aid, not a proven optimum (docs/economics.md falsifiability discipline). A supply-chain compromise of the CI fetch path (CWE-494 / T1195.002) is the surface the pinned raw-git materialization exists to bound."
