@@ -527,6 +527,11 @@ pub struct ContractsConfig {
     /// (`mitred.findings/v1`, the producer-side schema).
     #[serde(default)]
     pub scanning: ScanningContract,
+    /// `[contracts.economics]` — the ECONOMIC-GATES wave's machine-checked
+    /// economic contract rows (seed convention, convergence tolerance,
+    /// pricing assumptions, fixture paths).
+    #[serde(default)]
+    pub economics: EconomicsContract,
 }
 
 /// `[contracts.heatmap]` — `mitred.heatmap.v1`.
@@ -766,6 +771,80 @@ fn default_scanning_fixtures() -> Vec<String> {
     .collect()
 }
 
+/// `[contracts.economics]` — the ECONOMIC-GATES wave's machine-checked
+/// contract rows. The row mirrors the constants in
+/// `crates/mitred-economics` (seed convention, convergence tolerance,
+/// pricing assumptions, deadline-registry fixture); the tests cross-
+/// assert the config row against the in-code constants so the config
+/// and the implementation cannot drift apart silently.
+#[derive(Debug, Clone, Deserialize)]
+pub struct EconomicsContract {
+    /// The report schema pin — any other value is rejected loudly.
+    #[serde(default = "default_econ_schema")]
+    pub schema: String,
+    /// The seeded RNG convention of record (splitmix64).
+    #[serde(default = "default_econ_seed_convention")]
+    pub seed_convention: String,
+    /// Relative mean-stability tolerance the convergence gates run at.
+    #[serde(default = "default_econ_convergence_tol")]
+    pub convergence_rel_tol: f64,
+    /// The contracted pricing model statement (BSM/Black-76).
+    #[serde(default = "default_econ_pricing_model")]
+    pub pricing_model: String,
+    /// The contracted reporting horizon for pricing.
+    #[serde(default = "default_econ_horizon")]
+    pub horizon: String,
+    /// The disclosed risk-free proxy (never implied).
+    #[serde(default = "default_econ_risk_free_proxy")]
+    pub risk_free_proxy: String,
+    /// The committed deadline-registry fixture(s).
+    #[serde(default = "default_econ_deadline_registries")]
+    pub deadline_registries: Vec<String>,
+    /// The committed GRC tenant fixture(s).
+    #[serde(default = "default_econ_tenants")]
+    pub tenants: Vec<String>,
+}
+
+impl Default for EconomicsContract {
+    fn default() -> Self {
+        Self {
+            schema: default_econ_schema(),
+            seed_convention: default_econ_seed_convention(),
+            convergence_rel_tol: default_econ_convergence_tol(),
+            pricing_model: default_econ_pricing_model(),
+            horizon: default_econ_horizon(),
+            risk_free_proxy: default_econ_risk_free_proxy(),
+            deadline_registries: default_econ_deadline_registries(),
+            tenants: default_econ_tenants(),
+        }
+    }
+}
+
+fn default_econ_schema() -> String {
+    "mitred.econ.report/v1".to_string()
+}
+fn default_econ_seed_convention() -> String {
+    "splitmix64".to_string()
+}
+fn default_econ_convergence_tol() -> f64 {
+    0.05
+}
+fn default_econ_pricing_model() -> String {
+    "BSM/Black-76".to_string()
+}
+fn default_econ_horizon() -> String {
+    "quarter".to_string()
+}
+fn default_econ_risk_free_proxy() -> String {
+    "config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)".to_string()
+}
+fn default_econ_deadline_registries() -> Vec<String> {
+    ["fixtures/econ/regulation-deadlines.toml".to_string()].to_vec()
+}
+fn default_econ_tenants() -> Vec<String> {
+    ["fixtures/econ/healthcare-dc.toml".to_string()].to_vec()
+}
+
 /// `[outputs]` — where run artifacts land.
 #[derive(Debug, Clone, Default, Deserialize)]
 pub struct OutputsConfig {
@@ -829,6 +908,14 @@ mod tests {
         assert_eq!(config.contracts.interchange.schema_version, 1);
         assert_eq!(config.contracts.interchange.node_kinds.len(), 6);
         assert_eq!(config.contracts.findings.severities.len(), 5);
+        // ECONOMIC-GATES contract rows load with the file and default
+        // to the same constants the economics crate asserts.
+        assert_eq!(config.contracts.economics.schema, "mitred.econ.report/v1");
+        assert_eq!(config.contracts.economics.seed_convention, "splitmix64");
+        assert!((config.contracts.economics.convergence_rel_tol - 0.05).abs() < 1e-12);
+        assert_eq!(config.contracts.economics.horizon, "quarter");
+        assert_eq!(config.contracts.economics.tenants.len(), 1);
+        assert_eq!(config.contracts.economics.deadline_registries.len(), 1);
     }
 
     #[test]

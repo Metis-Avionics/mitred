@@ -1,0 +1,155 @@
+# regulation-deadlines.toml — the mitred regulation registry (ECONOMIC-GATES wave)
+#
+# Deadline authority for the Almgren-Chriss horizon constraints and the
+# risk-financial report calendar. Provenance of record:
+#   - /home/mint/metis-program/living.toml [[frameworks]] rows (2026-12-15),
+#   - docs/economics.md Phase 1/2 market tables (framework names verified
+#     2026-12-10 against the standard texts).
+# The healthcare-DC tenant declares its applicable regimes explicitly;
+# every generated control task cites the framework ids it satisfies, and
+# the record gate asserts the three markets (EMEA, NA, ASEAN) are covered.
+#
+# Row shape (mitred.econ.deadlines/v1):
+#   regime_id      — the living.toml/framework id of record
+#   obligation_id  — the obligation inside that regime
+#   kind           — early-warning | notification | final-report
+#                    | resilience-measure | breach-notification
+#   hours          — the deadline, in hours from incident detection
+#                    (0 = no fixed hour deadline; note carries the rule)
+#   market         — EMEA | NA | ASEAN
+#   source_note    — the verified provenance line (never invented)
+#
+# NOT LEGAL ADVICE: engineering deadline data for scheduling gates, verified
+# against the sources above at 2026-12-15; the verification note travels
+# with each row.
+
+schema = "mitred.econ.deadlines/v1"
+provenance = "living.toml [[frameworks]] rows (2026-12-15) + docs/economics.md market tables (verified 2026-12-10) — NOT legal advice"
+
+[[rows]]
+regime_id = "NIS2"
+obligation_id = "Art.23(3) early warning"
+kind = "early-warning"
+hours = 24
+market = "EMEA"
+source_note = "NIS2 Directive (EU) 2022/2555 Art. 23: 24-hour early warning, verified in economics.md Phase 2; early warning indicates suspected cause and containment measures (Art. 23(4))."
+
+[[rows]]
+regime_id = "NIS2"
+obligation_id = "Art.23(3) incident notification"
+kind = "notification"
+hours = 72
+market = "EMEA"
+source_note = "NIS2 Art. 23: 72-hour incident notification, verified in economics.md Phase 2."
+
+[[rows]]
+regime_id = "NIS2"
+obligation_id = "Art.23(3) final report"
+kind = "final-report"
+hours = 720
+market = "EMEA"
+source_note = "NIS2 Art. 23: final report within one month, verified in economics.md Phase 2."
+
+[[rows]]
+regime_id = "CER"
+obligation_id = "Art.15(5) incident notification"
+kind = "notification"
+hours = 24
+market = "EMEA"
+source_note = "CER Directive (EU) 2022/2557: entities notify their competent authority without undue delay; the 24-hour figure follows the NIS2-aligned transposition practice recorded in living.toml — VERIFY against the national designation law of record before operational use."
+
+[[rows]]
+regime_id = "UK-NIS-REGS"
+obligation_id = "24-hour initial incident report"
+kind = "early-warning"
+hours = 24
+market = "EMEA"
+source_note = "Cyber Security and Resilience (Network and Information Systems) Bill (introduced 12 November 2025): 24-hour initial / 72-hour full incident reporting — status 'not yet law' per economics.md Phase 1; row retained for horizon planning only."
+
+[[rows]]
+regime_id = "UK-NIS-REGS"
+obligation_id = "72-hour full incident report"
+kind = "notification"
+hours = 72
+market = "EMEA"
+source_note = "Cyber Security and Resilience Bill: 72-hour full incident reporting — status 'not yet law' per economics.md Phase 1."
+
+[[rows]]
+regime_id = "GDPR"
+obligation_id = "Art.33(1) breach notification"
+kind = "breach-notification"
+hours = 72
+market = "EMEA"
+source_note = "GDPR (EU) 2016/679 Art. 33: notification within 72 hours of becoming aware, standard text; economics.md lists GDPR breach notification in scope."
+
+[[rows]]
+regime_id = "HIPAA"
+obligation_id = "45 CFR 164.400-414 breach notification"
+kind = "breach-notification"
+hours = 1440
+market = "NA"
+source_note = "HIPAA Breach Notification Rule: notice to individuals without unreasonable delay and no later than 60 days (1440 h) after discovery; living.toml HIPAA row maps the risk-analysis and security obligations."
+
+[[rows]]
+regime_id = "CCPA/CPRA"
+obligation_id = "1798.150 reasonable security (private action window)"
+kind = "resilience-measure"
+hours = 0
+market = "NA"
+source_note = "CCPA/CPRA: no fixed hour reporting deadline; the obligation records the reasonable-security duty (private action after a breach) — living.toml row retained in the registry for coverage."
+
+[[rows]]
+regime_id = "FedRAMP"
+obligation_id = "rev5 incident reporting (NIST 800-53 IR family)"
+kind = "notification"
+hours = 0
+market = "NA"
+source_note = "FedRAMP rev5 baselines (NIST 800-53 superset, living.toml): incident reporting per the IR family and the FedRAMP SIMH — timeline set in the incident-response plan, not a fixed universal hour figure."
+
+[[rows]]
+regime_id = "SG-PDPA+CSA+MAS-TRM"
+obligation_id = "PDPA Part IV data breach notification"
+kind = "breach-notification"
+hours = 72
+market = "ASEAN"
+source_note = "Singapore PDPA Part IV: notify the PDPC within 3 days (72 h) of assessing a notifiable breach — living.toml row 'PDPA Part IV data breach notification (3 days)'."
+
+[[rows]]
+regime_id = "SG-PDPA+CSA+MAS-TRM"
+obligation_id = "Cybersecurity Act CII incident report"
+kind = "notification"
+hours = 0
+market = "ASEAN"
+source_note = "Singapore Cybersecurity Act 2018: CII owners report incidents to the CSA; living.toml maps the obligation, economics.md flags the reported window for verification against CSA text (economics.md Phase 5)."
+
+[[rows]]
+regime_id = "MY-PDPA+BNM-RMIT"
+obligation_id = "PDPA 2010 s.38A breach notice"
+kind = "breach-notification"
+hours = 72
+market = "ASEAN"
+source_note = "Malaysia PDPA 2010 s.38A: notify the Commissioner as soon as practicable after becoming aware — living.toml row; the 72-hour figure is the NIS2-aligned planning placeholder pending regulator guidance, VERIFY before operational use."
+
+[[rows]]
+regime_id = "ID-PDPL+VN-Dec13+TH-PDPA+PH-DPA"
+obligation_id = "ID UU 27/2022 Art.46 breach notice"
+kind = "breach-notification"
+hours = 72
+market = "ASEAN"
+source_note = "Indonesia UU 27/2022 Art. 46: written failure/confidentiality notice within 3 x 24 hours (72 h) — living.toml row 'ID UU 27/2022 Art.46 (3x24h breach notice)'."
+
+[[rows]]
+regime_id = "ID-PDPL+VN-Dec13+TH-PDPA+PH-DPA"
+obligation_id = "TH PDPA breach rules"
+kind = "breach-notification"
+hours = 72
+market = "ASEAN"
+source_note = "Thailand PDPA: notify the PDPC within 72 hours of awareness of a data-breach-ready-to-cause-high-risk event — living.toml row; aligned planning value, VERIFY against PDPC guidance before operational use."
+
+[[rows]]
+regime_id = "DORA"
+obligation_id = "Art.19 ICT incident classification + reporting"
+kind = "notification"
+hours = 24
+market = "EMEA"
+source_note = "DORA (EU) 2022/2554 Art. 19: major ICT incidents reported within 24 hours of classification, verified framework in economics.md Phase 2; the 4-hour classification step precedes it (see the deadline convention note in docs/economics.md)."

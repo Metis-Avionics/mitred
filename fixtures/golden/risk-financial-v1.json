@@ -1,0 +1,2170 @@
+{
+  "operator_name": "Ardmore Regional Health Data Centre",
+  "nis2_sector": "health",
+  "cer_critical_entity": true,
+  "markets": [
+    "EMEA",
+    "ASEAN"
+  ],
+  "regimes": [
+    "NIS2",
+    "CER",
+    "GDPR",
+    "SG-PDPA+CSA+MAS-TRM"
+  ],
+  "currency": "EUR",
+  "binding_hours": 720,
+  "binding_days": 30,
+  "binding_source": "NIS2 | Art.23(3) final report | 720 h",
+  "front_load_hours": 24,
+  "catalog_summary": "6 techniques / 2 weaknesses / 6 defenses / 2 patterns",
+  "cvss_correlated": 2,
+  "cvss_unresolved": [
+    {
+      "cve_id": "CVE-2026-7003",
+      "cwe": "CWE-345",
+      "reason": "CWE is outside the ingested catalog (extend the catalog or the fixture)"
+    },
+    {
+      "cve_id": "CVE-2026-7004",
+      "cwe": null,
+      "reason": "NVD row publishes no CWE configuration — correlation is not possible"
+    }
+  ],
+  "params": {
+    "seed": 42,
+    "small_paths": 100000,
+    "pricing_model": "BSM/Black-76",
+    "horizon": "quarter",
+    "risk_free_rate": 0.03,
+    "risk_free_disclosure": "config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)",
+    "convergence_rel_tol": 0.05
+  },
+  "calendar": [
+    {
+      "regime_id": "NIS2",
+      "obligation_id": "Art.23(3) early warning",
+      "kind": "early-warning",
+      "hours": 24,
+      "market": "EMEA",
+      "source_note": "NIS2 Directive (EU) 2022/2555 Art. 23: 24-hour early warning, verified in economics.md Phase 2; early warning indicates suspected cause and containment measures (Art. 23(4))."
+    },
+    {
+      "regime_id": "NIS2",
+      "obligation_id": "Art.23(3) incident notification",
+      "kind": "notification",
+      "hours": 72,
+      "market": "EMEA",
+      "source_note": "NIS2 Art. 23: 72-hour incident notification, verified in economics.md Phase 2."
+    },
+    {
+      "regime_id": "NIS2",
+      "obligation_id": "Art.23(3) final report",
+      "kind": "final-report",
+      "hours": 720,
+      "market": "EMEA",
+      "source_note": "NIS2 Art. 23: final report within one month, verified in economics.md Phase 2."
+    },
+    {
+      "regime_id": "CER",
+      "obligation_id": "Art.15(5) incident notification",
+      "kind": "notification",
+      "hours": 24,
+      "market": "EMEA",
+      "source_note": "CER Directive (EU) 2022/2557: entities notify their competent authority without undue delay; the 24-hour figure follows the NIS2-aligned transposition practice recorded in living.toml — VERIFY against the national designation law of record before operational use."
+    },
+    {
+      "regime_id": "GDPR",
+      "obligation_id": "Art.33(1) breach notification",
+      "kind": "breach-notification",
+      "hours": 72,
+      "market": "EMEA",
+      "source_note": "GDPR (EU) 2016/679 Art. 33: notification within 72 hours of becoming aware, standard text; economics.md lists GDPR breach notification in scope."
+    },
+    {
+      "regime_id": "SG-PDPA+CSA+MAS-TRM",
+      "obligation_id": "PDPA Part IV data breach notification",
+      "kind": "breach-notification",
+      "hours": 72,
+      "market": "ASEAN",
+      "source_note": "Singapore PDPA Part IV: notify the PDPC within 3 days (72 h) of assessing a notifiable breach — living.toml row 'PDPA Part IV data breach notification (3 days)'."
+    },
+    {
+      "regime_id": "SG-PDPA+CSA+MAS-TRM",
+      "obligation_id": "Cybersecurity Act CII incident report",
+      "kind": "notification",
+      "hours": 0,
+      "market": "ASEAN",
+      "source_note": "Singapore Cybersecurity Act 2018: CII owners report incidents to the CSA; living.toml maps the obligation, economics.md flags the reported window for verification against CSA text (economics.md Phase 5)."
+    }
+  ],
+  "surfaces": [
+    {
+      "surface_id": "backup-gateway",
+      "name": "Backup replication gateway",
+      "kind": "service",
+      "criticality": 3,
+      "asset_value": 400000.0,
+      "cutover_cost": 25000.0,
+      "severity": {
+        "cve_ids": [
+          "CVE-2026-7001"
+        ],
+        "counts": [
+          [
+            "HIGH",
+            1
+          ]
+        ],
+        "mean_base_score": 7.5,
+        "median_base_score": 7.5,
+        "max_base_score": 7.5
+      },
+      "severity_rows": [
+        {
+          "cve_id": "CVE-2026-7001",
+          "cwe": "CWE-22",
+          "base_score": 7.5,
+          "base_severity": "HIGH",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+          "v4_score": null,
+          "capec_ids": [
+            "CAPEC-126"
+          ],
+          "metric_source": "nvd@nist.gov",
+          "published": "2026-02-03T10:14:00.000"
+        }
+      ],
+      "loss_curve": {
+        "surface_id": "backup-gateway",
+        "expected_quarterly_loss": 7374.871604700176,
+        "standard_error": 9.008142023205144,
+        "percentiles": [
+          [
+            50,
+            6701.132095859064
+          ],
+          [
+            90,
+            9563.151140568107
+          ],
+          [
+            95,
+            11111.887904757734
+          ],
+          [
+            99,
+            15411.880302130337
+          ]
+        ],
+        "ale": 29499.486418800705,
+        "lognormal_fit": {
+          "mean_quarterly": 7374.871604700176,
+          "variance_quarterly": 3988518.799453444,
+          "mu": 8.870449134620902,
+          "sigma": 0.2660249495945483
+        },
+        "exceedance": [
+          {
+            "threshold": 17500.0,
+            "exceedance_probability": 0.005126953125
+          },
+          {
+            "threshold": 35000.0,
+            "exceedance_probability": 0.00006103515625
+          },
+          {
+            "threshold": 87500.0,
+            "exceedance_probability": 0.0
+          },
+          {
+            "threshold": 175000.0,
+            "exceedance_probability": 0.0
+          }
+        ],
+        "ale_within_asset": true,
+        "asset_value": 400000.0,
+        "currency": "EUR",
+        "provenance": {
+          "source": "FAIR-U loss model (mitred-quantify convention), quarter horizon",
+          "version": "mitred.econ/v1",
+          "basis": "calibration placeholder — tenant-owned distributions; provenance on every number"
+        }
+      },
+      "bsm": {
+        "surface_id": "backup-gateway",
+        "premium": 0.0,
+        "delta": 0.0,
+        "vega": 2.120468552941074e-11,
+        "black76_premium": 0.0,
+        "implied_volatility": null,
+        "input_volatility": 0.5320498991890966,
+        "time_years": 0.08213552361396304,
+        "spot": 7374.871604700176,
+        "strike": 25000.0,
+        "provenance": {
+          "source": "Black-Scholes-Merton (1973) / Black-76 (1976) pricing analogy",
+          "version": "standard formulation",
+          "basis": "declared assumptions only — lognormal loss process, quarter horizon, disclosed proxy; a decision lens, never a hedge instrument"
+        },
+        "disclosure": "assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process"
+      },
+      "schedule": {
+        "surface_id": "backup-gateway",
+        "steps": [
+          {
+            "step": 1,
+            "day": 1,
+            "executed": 295.1012627178425,
+            "remaining_exposure": 7079.770341982334,
+            "disruption_cost": 40.02885954452121,
+            "residual_expected_loss": 2.90949466108863
+          },
+          {
+            "step": 2,
+            "day": 2,
+            "executed": 289.89841076291395,
+            "remaining_exposure": 6789.87193121942,
+            "disruption_cost": 38.62982585296314,
+            "residual_expected_loss": 2.7903583278983914
+          },
+          {
+            "step": 3,
+            "day": 3,
+            "executed": 284.9086022317588,
+            "remaining_exposure": 6504.963328987661,
+            "disruption_cost": 37.311456737396796,
+            "residual_expected_loss": 2.6732726009538332
+          },
+          {
+            "step": 4,
+            "day": 4,
+            "executed": 280.1281701643138,
+            "remaining_exposure": 6224.835158823347,
+            "disruption_cost": 36.069876061052405,
+            "residual_expected_loss": 2.5581514351328822
+          },
+          {
+            "step": 5,
+            "day": 5,
+            "executed": 275.55360146917883,
+            "remaining_exposure": 5949.281557354168,
+            "disruption_cost": 34.90143345283672,
+            "residual_expected_loss": 2.444910229049658
+          },
+          {
+            "step": 6,
+            "day": 6,
+            "executed": 271.1815343418666,
+            "remaining_exposure": 5678.100023012302,
+            "disruption_cost": 33.80269357487393,
+            "residual_expected_loss": 2.333465762881768
+          },
+          {
+            "step": 7,
+            "day": 7,
+            "executed": 267.00875579426156,
+            "remaining_exposure": 5411.09126721804,
+            "disruption_cost": 32.77042602227327,
+            "residual_expected_loss": 2.223736137212893
+          },
+          {
+            "step": 8,
+            "day": 8,
+            "executed": 263.0321992934105,
+            "remaining_exposure": 5148.05906792463,
+            "disruption_cost": 31.801595825412104,
+            "residual_expected_loss": 2.115640712845738
+          },
+          {
+            "step": 9,
+            "day": 9,
+            "executed": 259.2489425079748,
+            "remaining_exposure": 4888.810125416655,
+            "disruption_cost": 30.893354526826432,
+            "residual_expected_loss": 2.009100051541091
+          },
+          {
+            "step": 10,
+            "day": 10,
+            "executed": 255.6562051606261,
+            "remaining_exposure": 4633.153920256029,
+            "disruption_cost": 30.04303180645857,
+            "residual_expected_loss": 1.9040358576394638
+          },
+          {
+            "step": 11,
+            "day": 11,
+            "executed": 252.25134698485454,
+            "remaining_exposure": 4380.902573271174,
+            "disruption_cost": 29.24812763065121,
+            "residual_expected_loss": 1.8003709205224003
+          },
+          {
+            "step": 12,
+            "day": 12,
+            "executed": 249.03186578466284,
+            "remaining_exposure": 4131.8707074865115,
+            "disruption_cost": 28.506304901798824,
+            "residual_expected_loss": 1.698029057871169
+          },
+          {
+            "step": 13,
+            "day": 13,
+            "executed": 245.9953955957253,
+            "remaining_exposure": 3885.875311890786,
+            "disruption_cost": 27.815382587046876,
+            "residual_expected_loss": 1.596935059681145
+          },
+          {
+            "step": 14,
+            "day": 14,
+            "executed": 243.13970494666728,
+            "remaining_exposure": 3642.735606944119,
+            "disruption_cost": 27.173329305838266,
+            "residual_expected_loss": 1.4970146329907337
+          },
+          {
+            "step": 15,
+            "day": 15,
+            "executed": 240.46269521917839,
+            "remaining_exposure": 3402.2729117249405,
+            "disruption_cost": 26.578257357451538,
+            "residual_expected_loss": 1.398194347284222
+          },
+          {
+            "step": 16,
+            "day": 16,
+            "executed": 237.96239910575923,
+            "remaining_exposure": 3164.3105126191813,
+            "disruption_cost": 26.028417170972403,
+            "residual_expected_loss": 1.3004015805284306
+          },
+          {
+            "step": 17,
+            "day": 17,
+            "executed": 235.63697916396313,
+            "remaining_exposure": 2928.673533455218,
+            "disruption_cost": 25.52219216137983,
+            "residual_expected_loss": 1.2035644658035143
+          },
+          {
+            "step": 18,
+            "day": 18,
+            "executed": 233.48472646608707,
+            "remaining_exposure": 2695.188806989131,
+            "disruption_cost": 25.058093976626687,
+            "residual_expected_loss": 1.107611838488684
+          },
+          {
+            "step": 19,
+            "day": 19,
+            "executed": 231.504059343285,
+            "remaining_exposure": 2463.684747645846,
+            "disruption_cost": 24.63475812173341,
+            "residual_expected_loss": 1.0124731839640462
+          },
+          {
+            "step": 20,
+            "day": 20,
+            "executed": 229.69352222323278,
+            "remaining_exposure": 2233.9912254226133,
+            "disruption_cost": 24.250939947040308,
+            "residual_expected_loss": 0.918078585790115
+          },
+          {
+            "step": 21,
+            "day": 21,
+            "executed": 228.05178456042245,
+            "remaining_exposure": 2005.9394408621908,
+            "disruption_cost": 23.905510988809056,
+            "residual_expected_loss": 0.8243586743269277
+          },
+          {
+            "step": 22,
+            "day": 22,
+            "executed": 226.57763985837323,
+            "remaining_exposure": 1779.3618010038176,
+            "disruption_cost": 23.597455651429968,
+            "residual_expected_loss": 0.7312445757549935
+          },
+          {
+            "step": 23,
+            "day": 23,
+            "executed": 225.2700047829835,
+            "remaining_exposure": 1554.091796220834,
+            "disruption_cost": 23.325868221468284,
+            "residual_expected_loss": 0.6386678614606167
+          },
+          {
+            "step": 24,
+            "day": 24,
+            "executed": 224.12791836640167,
+            "remaining_exposure": 1329.9638778544324,
+            "disruption_cost": 23.089950204776766,
+            "residual_expected_loss": 0.5465604977483969
+          },
+          {
+            "step": 25,
+            "day": 25,
+            "executed": 223.15054130081444,
+            "remaining_exposure": 1106.813336553618,
+            "disruption_cost": 22.889007978841942,
+            "residual_expected_loss": 0.45485479584395255
+          },
+          {
+            "step": 26,
+            "day": 26,
+            "executed": 222.3371553216556,
+            "remaining_exposure": 884.4761812319624,
+            "disruption_cost": 22.722450753466273,
+            "residual_expected_loss": 0.3634833621501215
+          },
+          {
+            "step": 27,
+            "day": 27,
+            "executed": 221.68716267975935,
+            "remaining_exposure": 662.7890185522031,
+            "disruption_cost": 22.58978883378575,
+            "residual_expected_loss": 0.27237904872008345
+          },
+          {
+            "step": 28,
+            "day": 28,
+            "executed": 221.20008570207358,
+            "remaining_exposure": 441.5889328501295,
+            "disruption_cost": 22.49063218051671,
+            "residual_expected_loss": 0.1814749039110121
+          },
+          {
+            "step": 29,
+            "day": 29,
+            "executed": 220.87556644063255,
+            "remaining_exposure": 220.71336640949693,
+            "disruption_cost": 22.42468926320343,
+            "residual_expected_loss": 0.09070412318198504
+          },
+          {
+            "step": 30,
+            "day": 30,
+            "executed": 220.71336640949693,
+            "remaining_exposure": 0.0,
+            "disruption_cost": 22.391766203087936,
+            "residual_expected_loss": 0.0
+          }
+        ],
+        "exposure": 7374.871604700176,
+        "kappa": 0.02710802339743981,
+        "sigma_per_day": 0.000410958904109589,
+        "total_disruption": 840.49547684454,
+        "total_residual_loss": 41.59856729226689,
+        "total_cost": 882.0940441368069,
+        "horizon_days": 30,
+        "front_load_deadline_hours": 24,
+        "baseline_immediate_cost": 25000.000000000004,
+        "baseline_deadline_cost": 25090.9230745785,
+        "beats_baselines": true,
+        "provenance": {
+          "source": "Almgren-Chriss (2000, 2001) optimal execution, adapted to cyber mitigation",
+          "version": "adaptation per docs/economics.md mapping table",
+          "basis": "temporary impact → disruption η(Δx)², permanent analog → exposure accrual σ·x; decision aid on contracted assumptions, baselines preregistered with every schedule"
+        }
+      },
+      "controls": [
+        {
+          "surface_id": "backup-gateway",
+          "surface_rank": 1,
+          "control_id": "SC-28",
+          "control_name": "Protection of Information at Rest",
+          "d3fend_id": "d3f:DiskEncryption",
+          "d3fend_label": "Disk Encryption",
+          "satisfies_regimes": [
+            "NIS2",
+            "CER",
+            "GDPR",
+            "SG-PDPA+CSA+MAS-TRM"
+          ],
+          "living_status": "not-in-living-registry",
+          "provenance": {
+            "source": "NIST SP 800-53 Rev. 5 control catalog × D3FEND mapping",
+            "version": "Rev. 5 (living.toml NIST-800-53 registry 2026-12-15)",
+            "basis": "control names verified against the Rev. 5 control list; D3FEND ids resolve in the ingested ontology; unverified-against-text mappings stay flagged"
+          }
+        },
+        {
+          "surface_id": "backup-gateway",
+          "surface_rank": 1,
+          "control_id": "SC-8",
+          "control_name": "Transmission Confidentiality and Integrity",
+          "d3fend_id": "d3f:DiskEncryption",
+          "d3fend_label": "Disk Encryption",
+          "satisfies_regimes": [
+            "NIS2",
+            "CER",
+            "GDPR",
+            "SG-PDPA+CSA+MAS-TRM"
+          ],
+          "living_status": "not-in-living-registry",
+          "provenance": {
+            "source": "NIST SP 800-53 Rev. 5 control catalog × D3FEND mapping",
+            "version": "Rev. 5 (living.toml NIST-800-53 registry 2026-12-15)",
+            "basis": "control names verified against the Rev. 5 control list; D3FEND ids resolve in the ingested ontology; unverified-against-text mappings stay flagged"
+          }
+        }
+      ],
+      "cost": {
+        "mitigation_disruption_cents": 84050,
+        "exposure_accrual_cents": 4160,
+        "schedule_cost_cents": 88210,
+        "expected_loss_reduction_cents": 4932
+      }
+    },
+    {
+      "surface_id": "dc-fabric",
+      "name": "Data-centre network fabric",
+      "kind": "service",
+      "criticality": 5,
+      "asset_value": 2200000.0,
+      "cutover_cost": 90000.0,
+      "severity": {
+        "cve_ids": [],
+        "counts": [],
+        "mean_base_score": -0.0,
+        "median_base_score": 0.0,
+        "max_base_score": 0.0
+      },
+      "severity_rows": [],
+      "loss_curve": {
+        "surface_id": "dc-fabric",
+        "expected_quarterly_loss": 59871.68747069243,
+        "standard_error": 161.4425293221286,
+        "percentiles": [
+          [
+            50,
+            47664.25602749145
+          ],
+          [
+            90,
+            92974.8737972636
+          ],
+          [
+            95,
+            120886.68058234006
+          ],
+          [
+            99,
+            207354.17927153572
+          ]
+        ],
+        "ale": 239486.7498827697,
+        "lognormal_fit": {
+          "mean_quarterly": 59871.68747069243,
+          "variance_quarterly": 1281082504.344028,
+          "mu": 10.847179654105345,
+          "sigma": 0.5527736516823963
+        },
+        "exceedance": [
+          {
+            "threshold": 75000.0,
+            "exceedance_probability": 0.16957600911458334
+          },
+          {
+            "threshold": 150000.0,
+            "exceedance_probability": 0.027018229166666668
+          },
+          {
+            "threshold": 375000.0,
+            "exceedance_probability": 0.0012613932291666667
+          },
+          {
+            "threshold": 750000.0,
+            "exceedance_probability": 0.00006103515625
+          }
+        ],
+        "ale_within_asset": true,
+        "asset_value": 2200000.0,
+        "currency": "EUR",
+        "provenance": {
+          "source": "FAIR-U loss model (mitred-quantify convention), quarter horizon",
+          "version": "mitred.econ/v1",
+          "basis": "calibration placeholder — tenant-owned distributions; provenance on every number"
+        }
+      },
+      "bsm": {
+        "surface_id": "dc-fabric",
+        "premium": 1096.925447033661,
+        "delta": 0.131300196526891,
+        "vega": 3654.9222470256927,
+        "black76_premium": 1096.92544703366,
+        "implied_volatility": 1.1055473034666239,
+        "input_volatility": 1.1055473033647927,
+        "time_years": 0.08213552361396304,
+        "spot": 59871.68747069243,
+        "strike": 90000.0,
+        "provenance": {
+          "source": "Black-Scholes-Merton (1973) / Black-76 (1976) pricing analogy",
+          "version": "standard formulation",
+          "basis": "declared assumptions only — lognormal loss process, quarter horizon, disclosed proxy; a decision lens, never a hedge instrument"
+        },
+        "disclosure": "assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process"
+      },
+      "schedule": {
+        "surface_id": "dc-fabric",
+        "steps": [
+          {
+            "step": 1,
+            "day": 1,
+            "executed": 10524.251502107552,
+            "remaining_exposure": 49347.435968584876,
+            "disruption_cost": 2780.878074005744,
+            "residual_expected_loss": 33.79961367711293
+          },
+          {
+            "step": 2,
+            "day": 2,
+            "executed": 8674.38062969569,
+            "remaining_exposure": 40673.055338889186,
+            "disruption_cost": 1889.1935829866356,
+            "residual_expected_loss": 27.85825708143095
+          },
+          {
+            "step": 3,
+            "day": 3,
+            "executed": 7149.68337062627,
+            "remaining_exposure": 33523.371968262916,
+            "disruption_cost": 1283.4327881432284,
+            "residual_expected_loss": 22.96121367689241
+          },
+          {
+            "step": 4,
+            "day": 4,
+            "executed": 5893.003907308332,
+            "remaining_exposure": 27630.368060954585,
+            "disruption_cost": 871.9126325568212,
+            "residual_expected_loss": 18.92490963079081
+          },
+          {
+            "step": 5,
+            "day": 5,
+            "executed": 4857.233515863532,
+            "remaining_exposure": 22773.134545091052,
+            "disruption_cost": 592.348752219416,
+            "residual_expected_loss": 15.598037359651405
+          },
+          {
+            "step": 6,
+            "day": 6,
+            "executed": 4003.544617107,
+            "remaining_exposure": 18769.589927984052,
+            "disruption_cost": 402.4286182061155,
+            "residual_expected_loss": 12.855883512317844
+          },
+          {
+            "step": 7,
+            "day": 7,
+            "executed": 3299.935260037337,
+            "remaining_exposure": 15469.654667946716,
+            "disruption_cost": 273.40745435284833,
+            "residual_expected_loss": 10.595653882155284
+          },
+          {
+            "step": 8,
+            "day": 8,
+            "executed": 2720.029475373629,
+            "remaining_exposure": 12749.625192573087,
+            "disruption_cost": 185.75766030982692,
+            "residual_expected_loss": 8.732619994913073
+          },
+          {
+            "step": 9,
+            "day": 9,
+            "executed": 2242.088528392638,
+            "remaining_exposure": 10507.536664180448,
+            "disruption_cost": 126.21327181431874,
+            "residual_expected_loss": 7.19694292067154
+          },
+          {
+            "step": 10,
+            "day": 10,
+            "executed": 1848.1960062311828,
+            "remaining_exposure": 8659.340657949266,
+            "disruption_cost": 85.76213158230611,
+            "residual_expected_loss": 5.93105524517073
+          },
+          {
+            "step": 11,
+            "day": 11,
+            "executed": 1523.586191293086,
+            "remaining_exposure": 7135.75446665618,
+            "disruption_cost": 58.2818820365281,
+            "residual_expected_loss": 4.887503059353548
+          },
+          {
+            "step": 12,
+            "day": 12,
+            "executed": 1256.090543718744,
+            "remaining_exposure": 5879.663922937436,
+            "disruption_cost": 39.61333475691519,
+            "residual_expected_loss": 4.027167070505093
+          },
+          {
+            "step": 13,
+            "day": 13,
+            "executed": 1035.6815433901966,
+            "remaining_exposure": 4843.982379547239,
+            "disruption_cost": 26.93096934433341,
+            "residual_expected_loss": 3.3177961503748215
+          },
+          {
+            "step": 14,
+            "day": 14,
+            "executed": 854.0967916291315,
+            "remaining_exposure": 3989.885587918108,
+            "disruption_cost": 18.31528549456524,
+            "residual_expected_loss": 2.732798347889115
+          },
+          {
+            "step": 15,
+            "day": 15,
+            "executed": 704.5292814135214,
+            "remaining_exposure": 3285.3563065045864,
+            "disruption_cost": 12.462282949561699,
+            "residual_expected_loss": 2.250244045551087
+          },
+          {
+            "step": 16,
+            "day": 16,
+            "executed": 581.372225375871,
+            "remaining_exposure": 2703.9840811287154,
+            "disruption_cost": 8.486098559963043,
+            "residual_expected_loss": 1.8520438911840515
+          },
+          {
+            "step": 17,
+            "day": 17,
+            "executed": 480.00887603529554,
+            "remaining_exposure": 2223.97520509342,
+            "disruption_cost": 5.784929200156047,
+            "residual_expected_loss": 1.5232706884201506
+          },
+          {
+            "step": 18,
+            "day": 18,
+            "executed": 396.639459324618,
+            "remaining_exposure": 1827.3357457688019,
+            "disruption_cost": 3.9499477121762596,
+            "residual_expected_loss": 1.2515998258690424
+          },
+          {
+            "step": 19,
+            "day": 19,
+            "executed": 328.13873372731155,
+            "remaining_exposure": 1499.1970120414903,
+            "disruption_cost": 2.703426132049575,
+            "residual_expected_loss": 1.0268472685215688
+          },
+          {
+            "step": 20,
+            "day": 20,
+            "executed": 271.93883539119633,
+            "remaining_exposure": 1227.258176650294,
+            "disruption_cost": 1.8567010303266867,
+            "residual_expected_loss": 0.8405877922262288
+          },
+          {
+            "step": 21,
+            "day": 21,
+            "executed": 225.93301747271585,
+            "remaining_exposure": 1001.3251591775781,
+            "disruption_cost": 1.2816189405625,
+            "residual_expected_loss": 0.6858391501216289
+          },
+          {
+            "step": 22,
+            "day": 22,
+            "executed": 188.3966752207084,
+            "remaining_exposure": 812.9284839568697,
+            "disruption_cost": 0.8911400866314972,
+            "residual_expected_loss": 0.556800331477308
+          },
+          {
+            "step": 23,
+            "day": 23,
+            "executed": 157.92269629335226,
+            "remaining_exposure": 655.0057876635175,
+            "disruption_cost": 0.626164745845751,
+            "residual_expected_loss": 0.44863410113939556
+          },
+          {
+            "step": 24,
+            "day": 24,
+            "executed": 133.3687128071332,
+            "remaining_exposure": 521.6370748563843,
+            "disruption_cost": 0.44658839269268596,
+            "residual_expected_loss": 0.35728566770985226
+          },
+          {
+            "step": 25,
+            "day": 25,
+            "executed": 113.81427777303634,
+            "remaining_exposure": 407.82279708334795,
+            "disruption_cost": 0.32523180205978847,
+            "residual_expected_loss": 0.2793306829338
+          },
+          {
+            "step": 26,
+            "day": 26,
+            "executed": 98.52636060728338,
+            "remaining_exposure": 309.29643647606457,
+            "disruption_cost": 0.24372742143926576,
+            "residual_expected_loss": 0.21184687429867435
+          },
+          {
+            "step": 27,
+            "day": 27,
+            "executed": 86.93186825833757,
+            "remaining_exposure": 222.364568217727,
+            "disruption_cost": 0.18973940666430794,
+            "residual_expected_loss": 0.15230449877926508
+          },
+          {
+            "step": 28,
+            "day": 28,
+            "executed": 78.59616185883456,
+            "remaining_exposure": 143.76840635889243,
+            "disruption_cost": 0.15509656825934223,
+            "residual_expected_loss": 0.09847151120472085
+          },
+          {
+            "step": 29,
+            "day": 29,
+            "executed": 73.20676356333458,
+            "remaining_exposure": 70.56164279555786,
+            "disruption_cost": 0.13455564625715824,
+            "residual_expected_loss": 0.04832989232572456
+          },
+          {
+            "step": 30,
+            "day": 30,
+            "executed": 70.56164279555786,
+            "remaining_exposure": 0.0,
+            "disruption_cost": 0.12500773275694915,
+            "residual_expected_loss": 0.0
+          }
+        ],
+        "exposure": 59871.68747069243,
+        "kappa": 0.19331359000734372,
+        "sigma_per_day": 0.0006849315068493151,
+        "total_disruption": 8674.138694137006,
+        "total_residual_loss": 191.00288783099208,
+        "total_cost": 8865.141581967997,
+        "horizon_days": 30,
+        "front_load_deadline_hours": 24,
+        "baseline_immediate_cost": 90000.0,
+        "baseline_deadline_cost": 91230.24015350737,
+        "beats_baselines": true,
+        "provenance": {
+          "source": "Almgren-Chriss (2000, 2001) optimal execution, adapted to cyber mitigation",
+          "version": "adaptation per docs/economics.md mapping table",
+          "basis": "temporary impact → disruption η(Δx)², permanent analog → exposure accrual σ·x; decision aid on contracted assumptions, baselines preregistered with every schedule"
+        }
+      },
+      "controls": [
+        {
+          "surface_id": "dc-fabric",
+          "surface_rank": 2,
+          "control_id": "SI-4",
+          "control_name": "System Monitoring",
+          "d3fend_id": "d3f:NetworkTrafficAnalysis",
+          "d3fend_label": "Network Traffic Analysis",
+          "satisfies_regimes": [
+            "NIS2",
+            "CER",
+            "GDPR",
+            "SG-PDPA+CSA+MAS-TRM"
+          ],
+          "living_status": "not-in-living-registry",
+          "provenance": {
+            "source": "NIST SP 800-53 Rev. 5 control catalog × D3FEND mapping",
+            "version": "Rev. 5 (living.toml NIST-800-53 registry 2026-12-15)",
+            "basis": "control names verified against the Rev. 5 control list; D3FEND ids resolve in the ingested ontology; unverified-against-text mappings stay flagged"
+          }
+        },
+        {
+          "surface_id": "dc-fabric",
+          "surface_rank": 2,
+          "control_id": "AU-2",
+          "control_name": "Event Logging",
+          "d3fend_id": "d3f:NetworkTrafficAnalysis",
+          "d3fend_label": "Network Traffic Analysis",
+          "satisfies_regimes": [
+            "NIS2",
+            "CER",
+            "GDPR",
+            "SG-PDPA+CSA+MAS-TRM"
+          ],
+          "living_status": "planned",
+          "provenance": {
+            "source": "NIST SP 800-53 Rev. 5 control catalog × D3FEND mapping",
+            "version": "Rev. 5 (living.toml NIST-800-53 registry 2026-12-15)",
+            "basis": "control names verified against the Rev. 5 control list; D3FEND ids resolve in the ingested ontology; unverified-against-text mappings stay flagged"
+          }
+        }
+      ],
+      "cost": {
+        "mitigation_disruption_cents": 867414,
+        "exposure_accrual_cents": 19100,
+        "schedule_cost_cents": 886514,
+        "expected_loss_reduction_cents": 103924
+      }
+    },
+    {
+      "surface_id": "hl7-interface",
+      "name": "HL7/FHIR interface engine",
+      "kind": "service",
+      "criticality": 4,
+      "asset_value": 600000.0,
+      "cutover_cost": 45000.0,
+      "severity": {
+        "cve_ids": [
+          "CVE-2026-7001"
+        ],
+        "counts": [
+          [
+            "HIGH",
+            1
+          ]
+        ],
+        "mean_base_score": 7.5,
+        "median_base_score": 7.5,
+        "max_base_score": 7.5
+      },
+      "severity_rows": [
+        {
+          "cve_id": "CVE-2026-7001",
+          "cwe": "CWE-22",
+          "base_score": 7.5,
+          "base_severity": "HIGH",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+          "v4_score": null,
+          "capec_ids": [
+            "CAPEC-126"
+          ],
+          "metric_source": "nvd@nist.gov",
+          "published": "2026-02-03T10:14:00.000"
+        }
+      ],
+      "loss_curve": {
+        "surface_id": "hl7-interface",
+        "expected_quarterly_loss": 22392.38342263192,
+        "standard_error": 24.79331962917091,
+        "percentiles": [
+          [
+            50,
+            20815.907407039722
+          ],
+          [
+            90,
+            28372.85827883441
+          ],
+          [
+            95,
+            32564.17176134095
+          ],
+          [
+            99,
+            44067.6702344086
+          ]
+        ],
+        "ale": 89569.53369052768,
+        "lognormal_fit": {
+          "mean_quarterly": 22392.38342263192,
+          "variance_quarterly": 30214161.935608946,
+          "mu": 9.98722033123523,
+          "sigma": 0.24189180643696478
+        },
+        "exceedance": [
+          {
+            "threshold": 22500.0,
+            "exceedance_probability": 0.3179728190104167
+          },
+          {
+            "threshold": 45000.0,
+            "exceedance_probability": 0.008829752604166666
+          },
+          {
+            "threshold": 112500.0,
+            "exceedance_probability": 0.0
+          },
+          {
+            "threshold": 225000.0,
+            "exceedance_probability": 0.0
+          }
+        ],
+        "ale_within_asset": true,
+        "asset_value": 600000.0,
+        "currency": "EUR",
+        "provenance": {
+          "source": "FAIR-U loss model (mitred-quantify convention), quarter horizon",
+          "version": "mitred.econ/v1",
+          "basis": "calibration placeholder — tenant-owned distributions; provenance on every number"
+        }
+      },
+      "bsm": {
+        "surface_id": "hl7-interface",
+        "premium": 0.00021505641362218678,
+        "delta": 3.7725871009596e-7,
+        "vega": 0.012432222743818583,
+        "black76_premium": 0.0002150564136221853,
+        "implied_volatility": 0.483783612804763,
+        "input_volatility": 0.48378361287392957,
+        "time_years": 0.08213552361396304,
+        "spot": 22392.38342263192,
+        "strike": 45000.0,
+        "provenance": {
+          "source": "Black-Scholes-Merton (1973) / Black-76 (1976) pricing analogy",
+          "version": "standard formulation",
+          "basis": "declared assumptions only — lognormal loss process, quarter horizon, disclosed proxy; a decision lens, never a hedge instrument"
+        },
+        "disclosure": "assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process"
+      },
+      "schedule": {
+        "surface_id": "hl7-interface",
+        "steps": [
+          {
+            "step": 1,
+            "day": 1,
+            "executed": 2589.1318681482444,
+            "remaining_exposure": 19803.251554483675,
+            "disruption_cost": 601.6171533952859,
+            "residual_expected_loss": 16.276645113274252
+          },
+          {
+            "step": 2,
+            "day": 2,
+            "executed": 2290.6237178405318,
+            "remaining_exposure": 17512.627836643143,
+            "disruption_cost": 470.8899010345463,
+            "residual_expected_loss": 14.393940687651897
+          },
+          {
+            "step": 3,
+            "day": 3,
+            "executed": 2026.6437280817245,
+            "remaining_exposure": 15485.984108561419,
+            "disruption_cost": 368.6096392812735,
+            "residual_expected_loss": 12.728206116625822
+          },
+          {
+            "step": 4,
+            "day": 4,
+            "executed": 1793.2127453351186,
+            "remaining_exposure": 13692.7713632263,
+            "disruption_cost": 288.58616300593667,
+            "residual_expected_loss": 11.254332627309287
+          },
+          {
+            "step": 5,
+            "day": 5,
+            "executed": 1586.8121024418197,
+            "remaining_exposure": 12105.95926078448,
+            "disruption_cost": 225.97629205988667,
+            "residual_expected_loss": 9.950103502014642
+          },
+          {
+            "step": 6,
+            "day": 6,
+            "executed": 1404.330579309364,
+            "remaining_exposure": 10701.628681475117,
+            "disruption_cost": 176.9907523676979,
+            "residual_expected_loss": 8.79585919025352
+          },
+          {
+            "step": 7,
+            "day": 7,
+            "executed": 1243.0175053326911,
+            "remaining_exposure": 9458.611176142425,
+            "disruption_cost": 138.66484151389622,
+            "residual_expected_loss": 7.774200966692404
+          },
+          {
+            "step": 8,
+            "day": 8,
+            "executed": 1100.4412966276632,
+            "remaining_exposure": 8358.169879514762,
+            "disruption_cost": 108.67899904865034,
+            "residual_expected_loss": 6.869728668094325
+          },
+          {
+            "step": 9,
+            "day": 9,
+            "executed": 974.4528030801685,
+            "remaining_exposure": 7383.717076434594,
+            "disruption_cost": 85.21842207001781,
+            "residual_expected_loss": 6.068808555973638
+          },
+          {
+            "step": 10,
+            "day": 10,
+            "executed": 863.1529127152935,
+            "remaining_exposure": 6520.5641637193,
+            "disruption_cost": 66.86322973817856,
+            "residual_expected_loss": 5.359367805796685
+          },
+          {
+            "step": 11,
+            "day": 11,
+            "executed": 764.863925064984,
+            "remaining_exposure": 5755.700238654316,
+            "disruption_cost": 52.50252925937113,
+            "residual_expected_loss": 4.730712524921356
+          },
+          {
+            "step": 12,
+            "day": 12,
+            "executed": 678.1042620248336,
+            "remaining_exposure": 5077.595976629483,
+            "disruption_cost": 41.2671824416925,
+            "residual_expected_loss": 4.173366556133821
+          },
+          {
+            "step": 13,
+            "day": 13,
+            "executed": 601.5661349994052,
+            "remaining_exposure": 4476.0298416300775,
+            "disruption_cost": 32.477203720863784,
+            "residual_expected_loss": 3.6789286369562277
+          },
+          {
+            "step": 14,
+            "day": 14,
+            "executed": 534.0958316973902,
+            "remaining_exposure": 3941.9340099326873,
+            "disruption_cost": 25.60060607970936,
+            "residual_expected_loss": 3.23994576158851
+          },
+          {
+            "step": 15,
+            "day": 15,
+            "executed": 474.67632542577076,
+            "remaining_exposure": 3467.2576845069166,
+            "disruption_cost": 20.221204134438352,
+            "residual_expected_loss": 2.8498008365810272
+          },
+          {
+            "step": 16,
+            "day": 16,
+            "executed": 422.41194474087115,
+            "remaining_exposure": 3044.8457397660454,
+            "disruption_cost": 16.013425766397855,
+            "residual_expected_loss": 2.50261293679401
+          },
+          {
+            "step": 17,
+            "day": 17,
+            "executed": 376.5148723712532,
+            "remaining_exposure": 2668.330867394792,
+            "disruption_cost": 12.722607849083452,
+            "residual_expected_loss": 2.193148658132706
+          },
+          {
+            "step": 18,
+            "day": 18,
+            "executed": 336.29326990139725,
+            "remaining_exposure": 2332.037597493395,
+            "disruption_cost": 10.149583528569371,
+            "residual_expected_loss": 1.916743230816489
+          },
+          {
+            "step": 19,
+            "day": 19,
+            "executed": 301.1408492112598,
+            "remaining_exposure": 2030.8967482821351,
+            "disruption_cost": 8.138628248873557,
+            "residual_expected_loss": 1.6692302040675082
+          },
+          {
+            "step": 20,
+            "day": 20,
+            "executed": 270.52773347480047,
+            "remaining_exposure": 1760.3690148073347,
+            "disruption_cost": 6.568034991709026,
+            "residual_expected_loss": 1.4468786423073983
+          },
+          {
+            "step": 21,
+            "day": 21,
+            "executed": 243.9924699589376,
+            "remaining_exposure": 1516.376544848397,
+            "disruption_cost": 5.3427483253603505,
+            "residual_expected_loss": 1.2463368861767647
+          },
+          {
+            "step": 22,
+            "day": 22,
+            "executed": 221.13507422635553,
+            "remaining_exposure": 1295.2414706220416,
+            "disruption_cost": 4.388611460656727,
+            "residual_expected_loss": 1.0645820306482532
+          },
+          {
+            "step": 23,
+            "day": 23,
+            "executed": 201.61100089256524,
+            "remaining_exposure": 1093.6304697294763,
+            "disruption_cost": 3.647878134409999,
+            "residual_expected_loss": 0.8988743586817612
+          },
+          {
+            "step": 24,
+            "day": 24,
+            "executed": 185.12595005427556,
+            "remaining_exposure": 908.5045196752008,
+            "disruption_cost": 3.0757176905664565,
+            "residual_expected_loss": 0.7467160435686581
+          },
+          {
+            "step": 25,
+            "day": 25,
+            "executed": 171.4314311027631,
+            "remaining_exposure": 737.0730885724377,
+            "disruption_cost": 2.6375018396234835,
+            "residual_expected_loss": 0.605813497456798
+          },
+          {
+            "step": 26,
+            "day": 26,
+            "executed": 160.3210170525242,
+            "remaining_exposure": 576.7520715199134,
+            "disruption_cost": 2.3067088855876685,
+            "residual_expected_loss": 0.47404279850951786
+          },
+          {
+            "step": 27,
+            "day": 27,
+            "executed": 151.62723292410033,
+            "remaining_exposure": 425.1248385958131,
+            "disruption_cost": 2.063318580116026,
+            "residual_expected_loss": 0.3494176755582025
+          },
+          {
+            "step": 28,
+            "day": 28,
+            "executed": 145.21903127751955,
+            "remaining_exposure": 279.90580731829357,
+            "disruption_cost": 1.8926004572165902,
+            "residual_expected_loss": 0.23005956765887142
+          },
+          {
+            "step": 29,
+            "day": 29,
+            "executed": 140.99981684330925,
+            "remaining_exposure": 138.90599047498432,
+            "disruption_cost": 1.784222316111193,
+            "residual_expected_loss": 0.11416930723971314
+          },
+          {
+            "step": 30,
+            "day": 30,
+            "executed": 138.90599047498432,
+            "remaining_exposure": 0.0,
+            "disruption_cost": 1.7316248958681797,
+            "residual_expected_loss": 0.0
+          }
+        ],
+        "exposure": 22392.38342263192,
+        "kappa": 0.12269799135688722,
+        "sigma_per_day": 0.000821917808219178,
+        "total_disruption": 2786.627332121594,
+        "total_residual_loss": 133.60257338748406,
+        "total_cost": 2920.229905509078,
+        "horizon_days": 30,
+        "front_load_deadline_hours": 24,
+        "baseline_immediate_cost": 45000.0,
+        "baseline_deadline_cost": 45552.14096110599,
+        "beats_baselines": true,
+        "provenance": {
+          "source": "Almgren-Chriss (2000, 2001) optimal execution, adapted to cyber mitigation",
+          "version": "adaptation per docs/economics.md mapping table",
+          "basis": "temporary impact → disruption η(Δx)², permanent analog → exposure accrual σ·x; decision aid on contracted assumptions, baselines preregistered with every schedule"
+        }
+      },
+      "controls": [
+        {
+          "surface_id": "hl7-interface",
+          "surface_rank": 3,
+          "control_id": "AC-3",
+          "control_name": "Access Enforcement",
+          "d3fend_id": "d3f:MultiFactorAuthentication",
+          "d3fend_label": "Multi-Factor Authentication",
+          "satisfies_regimes": [
+            "NIS2",
+            "CER",
+            "GDPR",
+            "SG-PDPA+CSA+MAS-TRM"
+          ],
+          "living_status": "in-progress",
+          "provenance": {
+            "source": "NIST SP 800-53 Rev. 5 control catalog × D3FEND mapping",
+            "version": "Rev. 5 (living.toml NIST-800-53 registry 2026-12-15)",
+            "basis": "control names verified against the Rev. 5 control list; D3FEND ids resolve in the ingested ontology; unverified-against-text mappings stay flagged"
+          }
+        },
+        {
+          "surface_id": "hl7-interface",
+          "surface_rank": 3,
+          "control_id": "IA-5",
+          "control_name": "Authenticator Management",
+          "d3fend_id": "d3f:CredentialRotation",
+          "d3fend_label": "Credential Rotation",
+          "satisfies_regimes": [
+            "NIS2",
+            "CER",
+            "GDPR",
+            "SG-PDPA+CSA+MAS-TRM"
+          ],
+          "living_status": "not-in-living-registry",
+          "provenance": {
+            "source": "NIST SP 800-53 Rev. 5 control catalog × D3FEND mapping",
+            "version": "Rev. 5 (living.toml NIST-800-53 registry 2026-12-15)",
+            "basis": "control names verified against the Rev. 5 control list; D3FEND ids resolve in the ingested ontology; unverified-against-text mappings stay flagged"
+          }
+        }
+      ],
+      "cost": {
+        "mitigation_disruption_cents": 278663,
+        "exposure_accrual_cents": 13360,
+        "schedule_cost_cents": 292023,
+        "expected_loss_reduction_cents": 41854
+      }
+    },
+    {
+      "surface_id": "phr-api",
+      "name": "PHR access API",
+      "kind": "service",
+      "criticality": 5,
+      "asset_value": 950000.0,
+      "cutover_cost": 60000.0,
+      "severity": {
+        "cve_ids": [
+          "CVE-2026-7002"
+        ],
+        "counts": [
+          [
+            "CRITICAL",
+            1
+          ]
+        ],
+        "mean_base_score": 9.8,
+        "median_base_score": 9.8,
+        "max_base_score": 9.8
+      },
+      "severity_rows": [
+        {
+          "cve_id": "CVE-2026-7002",
+          "cwe": "CWE-89",
+          "base_score": 9.8,
+          "base_severity": "CRITICAL",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "v4_score": 9.4,
+          "capec_ids": [
+            "CAPEC-66"
+          ],
+          "metric_source": "cna@healthdc.example",
+          "published": "2026-03-11T08:00:00.000"
+        }
+      ],
+      "loss_curve": {
+        "surface_id": "phr-api",
+        "expected_quarterly_loss": 103058.06469666491,
+        "standard_error": 102.29014111363922,
+        "percentiles": [
+          [
+            50,
+            95037.7005819139
+          ],
+          [
+            90,
+            129292.46042089343
+          ],
+          [
+            95,
+            146596.3938746585
+          ],
+          [
+            99,
+            194250.5614808354
+          ]
+        ],
+        "ale": 412232.25878665963,
+        "lognormal_fit": {
+          "mean_quarterly": 103058.06469666491,
+          "variance_quarterly": 514290792.9746584,
+          "mu": 11.51940464541374,
+          "sigma": 0.2174543532710801
+        },
+        "exceedance": [
+          {
+            "threshold": 35000.0,
+            "exceedance_probability": 1.0
+          },
+          {
+            "threshold": 70000.0,
+            "exceedance_probability": 0.9970296223958334
+          },
+          {
+            "threshold": 175000.0,
+            "exceedance_probability": 0.0185546875
+          },
+          {
+            "threshold": 350000.0,
+            "exceedance_probability": 0.00008138020833333333
+          }
+        ],
+        "ale_within_asset": true,
+        "asset_value": 950000.0,
+        "currency": "EUR",
+        "provenance": {
+          "source": "FAIR-U loss model (mitred-quantify convention), quarter horizon",
+          "version": "mitred.econ/v1",
+          "basis": "calibration placeholder — tenant-owned distributions; provenance on every number"
+        }
+      },
+      "bsm": {
+        "surface_id": "phr-api",
+        "premium": 43205.739991263086,
+        "delta": 0.9999951129571678,
+        "vega": 0.6682323071968218,
+        "black76_premium": 43205.739991263086,
+        "implied_volatility": 0.4349087063125743,
+        "input_volatility": 0.4349087065421602,
+        "time_years": 0.08213552361396304,
+        "spot": 103058.06469666491,
+        "strike": 60000.0,
+        "provenance": {
+          "source": "Black-Scholes-Merton (1973) / Black-76 (1976) pricing analogy",
+          "version": "standard formulation",
+          "basis": "declared assumptions only — lognormal loss process, quarter horizon, disclosed proxy; a decision lens, never a hedge instrument"
+        },
+        "disclosure": "assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process"
+      },
+      "schedule": {
+        "surface_id": "phr-api",
+        "steps": [
+          {
+            "step": 1,
+            "day": 1,
+            "executed": 88485.96954529347,
+            "remaining_exposure": 14572.095151371439,
+            "disruption_cost": 44231.952717580956,
+            "residual_expected_loss": 47.9082580319061
+          },
+          {
+            "step": 2,
+            "day": 2,
+            "executed": 12511.645464822117,
+            "remaining_exposure": 2060.449686549322,
+            "disruption_cost": 884.3336363888995,
+            "residual_expected_loss": 6.774081161258044
+          },
+          {
+            "step": 3,
+            "day": 3,
+            "executed": 1769.10840262958,
+            "remaining_exposure": 291.34128391974195,
+            "disruption_cost": 17.680566477409272,
+            "residual_expected_loss": 0.9578343580923022
+          },
+          {
+            "step": 4,
+            "day": 4,
+            "executed": 250.1465174228451,
+            "remaining_exposure": 41.194766496896854,
+            "disruption_cost": 0.3534892467039636,
+            "residual_expected_loss": 0.13543484875692116
+          },
+          {
+            "step": 5,
+            "day": 5,
+            "executed": 35.36995250588916,
+            "remaining_exposure": 5.824813991007693,
+            "disruption_cost": 0.007067344120166729,
+            "residual_expected_loss": 0.019150073395093784
+          },
+          {
+            "step": 6,
+            "day": 6,
+            "executed": 5.0012031075136765,
+            "remaining_exposure": 0.8236108834940165,
+            "disruption_cost": 0.00014129808297870167,
+            "residual_expected_loss": 0.0027077618087474513
+          },
+          {
+            "step": 7,
+            "day": 7,
+            "executed": 0.7071548235310712,
+            "remaining_exposure": 0.11645605996294527,
+            "disruption_cost": 2.824986008037344e-6,
+            "residual_expected_loss": 0.00038286923823434055
+          },
+          {
+            "step": 8,
+            "day": 8,
+            "executed": 0.09998952925786428,
+            "remaining_exposure": 0.016466530705080987,
+            "disruption_cost": 5.6480213866806023e-8,
+            "residual_expected_loss": 0.00005413653930437584
+          },
+          {
+            "step": 9,
+            "day": 9,
+            "executed": 0.014138213625251472,
+            "remaining_exposure": 0.002328317079829514,
+            "disruption_cost": 1.1292142861466426e-9,
+            "residual_expected_loss": 7.654741084371004e-6
+          },
+          {
+            "step": 10,
+            "day": 10,
+            "executed": 0.0019991001657558606,
+            "remaining_exposure": 0.00032921691407365353,
+            "disruption_cost": 2.2576488592000223e-11,
+            "residual_expected_loss": 1.0823569777763952e-6
+          },
+          {
+            "step": 11,
+            "day": 11,
+            "executed": 0.0002826666493132732,
+            "remaining_exposure": 0.00004655026476038029,
+            "disruption_cost": 4.5137388305989167e-13,
+            "residual_expected_loss": 1.5304196633549684e-7
+          },
+          {
+            "step": 12,
+            "day": 12,
+            "executed": 0.0000399681996943773,
+            "remaining_exposure": 6.582065066002992e-6,
+            "disruption_cost": 9.024360961994669e-15,
+            "residual_expected_loss": 2.1639665970420792e-8
+          },
+          {
+            "step": 13,
+            "day": 13,
+            "executed": 5.651381196510366e-6,
+            "remaining_exposure": 9.306838694926261e-7,
+            "disruption_cost": 1.804249067763795e-16,
+            "residual_expected_loss": 3.059782584633291e-9
+          },
+          {
+            "step": 14,
+            "day": 14,
+            "executed": 7.990880167856036e-7,
+            "remaining_exposure": 1.315958527070224e-7,
+            "disruption_cost": 3.6072523165196996e-18,
+            "residual_expected_loss": 4.3264389931075855e-10
+          },
+          {
+            "step": 15,
+            "day": 15,
+            "executed": 1.1298860161205158e-7,
+            "remaining_exposure": 1.8607251094970813e-8,
+            "disruption_cost": 7.212013855251305e-20,
+            "residual_expected_loss": 6.117452414784925e-11
+          },
+          {
+            "step": 16,
+            "day": 16,
+            "executed": 1.5976242699272213e-8,
+            "remaining_exposure": 2.631008395698601e-9,
+            "disruption_cost": 1.4419047874787824e-21,
+            "residual_expected_loss": 8.6498906159954e-12
+          },
+          {
+            "step": 17,
+            "day": 17,
+            "executed": 2.258991855323785e-9,
+            "remaining_exposure": 3.720165403748162e-10,
+            "disruption_cost": 2.882813951668125e-23,
+            "residual_expected_loss": 1.223068077944601e-12
+          },
+          {
+            "step": 18,
+            "day": 18,
+            "executed": 3.1941453935546975e-10,
+            "remaining_exposure": 5.26020010193464e-11,
+            "disruption_cost": 5.763637344227044e-25,
+            "residual_expected_loss": 1.7293808554305665e-13
+          },
+          {
+            "step": 19,
+            "day": 19,
+            "executed": 4.516423895518784e-11,
+            "remaining_exposure": 7.437762064158563e-12,
+            "disruption_cost": 1.1523294944700132e-26,
+            "residual_expected_loss": 2.445291637531582e-14
+          },
+          {
+            "step": 20,
+            "day": 20,
+            "executed": 6.386085256223251e-12,
+            "remaining_exposure": 1.0516768079353116e-12,
+            "disruption_cost": 2.3038633149872383e-28,
+            "residual_expected_loss": 3.4575675877325313e-15
+          },
+          {
+            "step": 21,
+            "day": 21,
+            "executed": 9.029729237819362e-13,
+            "remaining_exposure": 1.4870388415337548e-13,
+            "disruption_cost": 4.606135831475162e-30,
+            "residual_expected_loss": 4.888894821480838e-16
+          },
+          {
+            "step": 22,
+            "day": 22,
+            "executed": 1.2767760973575028e-13,
+            "remaining_exposure": 2.1026274417625202e-14,
+            "disruption_cost": 9.209091164384919e-32,
+            "residual_expected_loss": 6.912747753739792e-17
+          },
+          {
+            "step": 23,
+            "day": 23,
+            "executed": 1.805322352254068e-14,
+            "remaining_exposure": 2.9730508950845204e-15,
+            "disruption_cost": 1.841182352775328e-33,
+            "residual_expected_loss": 9.774413901647738e-18
+          },
+          {
+            "step": 24,
+            "day": 24,
+            "executed": 2.5526705914387446e-15,
+            "remaining_exposure": 4.2038030364577573e-16,
+            "disruption_cost": 3.68109338448113e-35,
+            "residual_expected_loss": 1.382072231164194e-18
+          },
+          {
+            "step": 25,
+            "day": 25,
+            "executed": 3.6093981460358895e-16,
+            "remaining_exposure": 5.944048904218679e-17,
+            "disruption_cost": 7.359645011045171e-37,
+            "residual_expected_loss": 1.9542078589212095e-19
+          },
+          {
+            "step": 26,
+            "day": 26,
+            "executed": 5.1035787002740364e-17,
+            "remaining_exposure": 8.404702039446426e-18,
+            "disruption_cost": 1.4714208899850302e-38,
+            "residual_expected_loss": 2.763189711598825e-20
+          },
+          {
+            "step": 27,
+            "day": 27,
+            "executed": 7.216312183801527e-18,
+            "remaining_exposure": 1.1883898556448985e-18,
+            "disruption_cost": 2.941832291686896e-40,
+            "residual_expected_loss": 3.9070351418462414e-21
+          },
+          {
+            "step": 28,
+            "day": 28,
+            "executed": 1.020420989787957e-18,
+            "remaining_exposure": 1.6796886585694146e-19,
+            "disruption_cost": 5.882284854006068e-42,
+            "residual_expected_loss": 5.522264082967938e-22
+          },
+          {
+            "step": 29,
+            "day": 29,
+            "executed": 1.446841161618283e-19,
+            "remaining_exposure": 2.3284749695113163e-20,
+            "disruption_cost": 1.182575824103271e-43,
+            "residual_expected_loss": 7.655260173735833e-23
+          },
+          {
+            "step": 30,
+            "day": 30,
+            "executed": 2.3284749695113163e-20,
+            "remaining_exposure": 0.0,
+            "disruption_cost": 3.062883177159976e-45,
+            "residual_expected_loss": 0.0
+          }
+        ],
+        "exposure": 103058.06469666491,
+        "kappa": 1.956184155444866,
+        "sigma_per_day": 0.003287671232876712,
+        "total_disruption": 45134.3276212188,
+        "total_residual_loss": 55.797912156338114,
+        "total_cost": 45190.12553337514,
+        "horizon_days": 30,
+        "front_load_deadline_hours": 24,
+        "baseline_immediate_cost": 60000.00000000001,
+        "baseline_deadline_cost": 70164.63103857517,
+        "beats_baselines": true,
+        "provenance": {
+          "source": "Almgren-Chriss (2000, 2001) optimal execution, adapted to cyber mitigation",
+          "version": "adaptation per docs/economics.md mapping table",
+          "basis": "temporary impact → disruption η(Δx)², permanent analog → exposure accrual σ·x; decision aid on contracted assumptions, baselines preregistered with every schedule"
+        }
+      },
+      "controls": [
+        {
+          "surface_id": "phr-api",
+          "surface_rank": 4,
+          "control_id": "AC-3",
+          "control_name": "Access Enforcement",
+          "d3fend_id": "d3f:MultiFactorAuthentication",
+          "d3fend_label": "Multi-Factor Authentication",
+          "satisfies_regimes": [
+            "NIS2",
+            "CER",
+            "GDPR",
+            "SG-PDPA+CSA+MAS-TRM"
+          ],
+          "living_status": "in-progress",
+          "provenance": {
+            "source": "NIST SP 800-53 Rev. 5 control catalog × D3FEND mapping",
+            "version": "Rev. 5 (living.toml NIST-800-53 registry 2026-12-15)",
+            "basis": "control names verified against the Rev. 5 control list; D3FEND ids resolve in the ingested ontology; unverified-against-text mappings stay flagged"
+          }
+        }
+      ],
+      "cost": {
+        "mitigation_disruption_cents": 4513433,
+        "exposure_accrual_cents": 5580,
+        "schedule_cost_cents": 4519013,
+        "expected_loss_reduction_cents": 1010883
+      }
+    },
+    {
+      "surface_id": "phr-vault",
+      "name": "Patient health record store",
+      "kind": "asset",
+      "criticality": 5,
+      "asset_value": 1800000.0,
+      "cutover_cost": 140000.0,
+      "severity": {
+        "cve_ids": [
+          "CVE-2026-7001"
+        ],
+        "counts": [
+          [
+            "HIGH",
+            1
+          ]
+        ],
+        "mean_base_score": 7.5,
+        "median_base_score": 7.5,
+        "max_base_score": 7.5
+      },
+      "severity_rows": [
+        {
+          "cve_id": "CVE-2026-7001",
+          "cwe": "CWE-22",
+          "base_score": 7.5,
+          "base_severity": "HIGH",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+          "v4_score": null,
+          "capec_ids": [
+            "CAPEC-126"
+          ],
+          "metric_source": "nvd@nist.gov",
+          "published": "2026-02-03T10:14:00.000"
+        }
+      ],
+      "loss_curve": {
+        "surface_id": "phr-vault",
+        "expected_quarterly_loss": 65983.31843210066,
+        "standard_error": 112.68375923584715,
+        "percentiles": [
+          [
+            50,
+            57252.68072502133
+          ],
+          [
+            90,
+            92114.48341502046
+          ],
+          [
+            95,
+            111768.31024652558
+          ],
+          [
+            99,
+            167925.34531274793
+          ]
+        ],
+        "ale": 263933.2737284026,
+        "lognormal_fit": {
+          "mean_quarterly": 65983.31843210066,
+          "variance_quarterly": 624113889.8791155,
+          "mu": 11.030176274380679,
+          "sigma": 0.366008097320758
+        },
+        "exceedance": [
+          {
+            "threshold": 60000.0,
+            "exceedance_probability": 0.4230550130208333
+          },
+          {
+            "threshold": 120000.0,
+            "exceedance_probability": 0.038167317708333336
+          },
+          {
+            "threshold": 300000.0,
+            "exceedance_probability": 0.00054931640625
+          },
+          {
+            "threshold": 600000.0,
+            "exceedance_probability": 0.0
+          }
+        ],
+        "ale_within_asset": true,
+        "asset_value": 1800000.0,
+        "currency": "EUR",
+        "provenance": {
+          "source": "FAIR-U loss model (mitred-quantify convention), quarter horizon",
+          "version": "mitred.econ/v1",
+          "basis": "calibration placeholder — tenant-owned distributions; provenance on every number"
+        }
+      },
+      "bsm": {
+        "surface_id": "phr-vault",
+        "premium": 0.8712210369803941,
+        "delta": 0.0002611698836962265,
+        "vega": 18.38324001067198,
+        "black76_premium": 0.8712210369803935,
+        "implied_volatility": 0.7320161944326407,
+        "input_volatility": 0.732016194641516,
+        "time_years": 0.08213552361396304,
+        "spot": 65983.31843210066,
+        "strike": 140000.0,
+        "provenance": {
+          "source": "Black-Scholes-Merton (1973) / Black-76 (1976) pricing analogy",
+          "version": "standard formulation",
+          "basis": "declared assumptions only — lognormal loss process, quarter horizon, disclosed proxy; a decision lens, never a hedge instrument"
+        },
+        "disclosure": "assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process"
+      },
+      "schedule": {
+        "surface_id": "phr-vault",
+        "steps": [
+          {
+            "step": 1,
+            "day": 1,
+            "executed": 15779.355977884195,
+            "remaining_exposure": 50203.96245421646,
+            "disruption_cost": 8006.418308395683,
+            "residual_expected_loss": 55.01804104571668
+          },
+          {
+            "step": 2,
+            "day": 2,
+            "executed": 12005.857156640704,
+            "remaining_exposure": 38198.105297575756,
+            "disruption_cost": 4634.960879276806,
+            "residual_expected_loss": 41.86093731241179
+          },
+          {
+            "step": 3,
+            "day": 3,
+            "executed": 9134.758974986467,
+            "remaining_exposure": 29063.34632258929,
+            "disruption_cost": 2683.2053712734028,
+            "residual_expected_loss": 31.850242545303335
+          },
+          {
+            "step": 4,
+            "day": 4,
+            "executed": 6950.260028519911,
+            "remaining_exposure": 22113.086294069377,
+            "disruption_cost": 1553.3232229418254,
+            "residual_expected_loss": 24.233519226377403
+          },
+          {
+            "step": 5,
+            "day": 5,
+            "executed": 5288.166022676782,
+            "remaining_exposure": 16824.920271392595,
+            "disruption_cost": 899.2281460312437,
+            "residual_expected_loss": 18.43826879056723
+          },
+          {
+            "step": 6,
+            "day": 6,
+            "executed": 4023.548376818353,
+            "remaining_exposure": 12801.371894574242,
+            "disruption_cost": 520.5688581841268,
+            "residual_expected_loss": 14.028900706382732
+          },
+          {
+            "step": 7,
+            "day": 7,
+            "executed": 3061.3541715595893,
+            "remaining_exposure": 9740.017723014653,
+            "disruption_cost": 301.36088470440836,
+            "residual_expected_loss": 10.673992025221539
+          },
+          {
+            "step": 8,
+            "day": 8,
+            "executed": 2329.2616513684898,
+            "remaining_exposure": 7410.756071646163,
+            "disruption_cost": 174.4601663567025,
+            "residual_expected_loss": 8.121376516872509
+          },
+          {
+            "step": 9,
+            "day": 9,
+            "executed": 1772.2442779613157,
+            "remaining_exposure": 5638.511793684847,
+            "disruption_cost": 100.99663279414074,
+            "residual_expected_loss": 6.179191006777915
+          },
+          {
+            "step": 10,
+            "day": 10,
+            "executed": 1348.434750447611,
+            "remaining_exposure": 4290.0770432372365,
+            "disruption_cost": 58.468183518898364,
+            "residual_expected_loss": 4.701454293958616
+          },
+          {
+            "step": 11,
+            "day": 11,
+            "executed": 1025.9781180560376,
+            "remaining_exposure": 3264.098925181199,
+            "disruption_cost": 33.84822706170891,
+            "residual_expected_loss": 3.577094712527342
+          },
+          {
+            "step": 12,
+            "day": 12,
+            "executed": 780.6374548001022,
+            "remaining_exposure": 2483.4614703810967,
+            "disruption_cost": 19.595596974596674,
+            "residual_expected_loss": 2.7216016113765447
+          },
+          {
+            "step": 13,
+            "day": 13,
+            "executed": 593.9721305314667,
+            "remaining_exposure": 1889.48933984963,
+            "disruption_cost": 11.344669947250823,
+            "residual_expected_loss": 2.0706732491502797
+          },
+          {
+            "step": 14,
+            "day": 14,
+            "executed": 451.9517511007216,
+            "remaining_exposure": 1437.5375887489083,
+            "disruption_cost": 6.568162303458612,
+            "residual_expected_loss": 1.5753836589029133
+          },
+          {
+            "step": 15,
+            "day": 15,
+            "executed": 343.9015867021608,
+            "remaining_exposure": 1093.6360020467475,
+            "disruption_cost": 3.8030154369018985,
+            "residual_expected_loss": 1.1985052077224632
+          },
+          {
+            "step": 16,
+            "day": 16,
+            "executed": 261.70022324690865,
+            "remaining_exposure": 831.9357787998389,
+            "disruption_cost": 2.2022565753070236,
+            "residual_expected_loss": 0.9117104425203715
+          },
+          {
+            "step": 17,
+            "day": 17,
+            "executed": 199.16912954062218,
+            "remaining_exposure": 632.7666492592167,
+            "disruption_cost": 1.2755684819497624,
+            "residual_expected_loss": 0.6934429032977718
+          },
+          {
+            "step": 18,
+            "day": 18,
+            "executed": 151.60825807994092,
+            "remaining_exposure": 481.1583911792758,
+            "disruption_cost": 0.7391038165833309,
+            "residual_expected_loss": 0.5272968670457817
+          },
+          {
+            "step": 19,
+            "day": 19,
+            "executed": 115.44277366021652,
+            "remaining_exposure": 365.71561751905926,
+            "disruption_cost": 0.4285418444403578,
+            "residual_expected_loss": 0.4007842383770513
+          },
+          {
+            "step": 20,
+            "day": 20,
+            "executed": 87.95435672744844,
+            "remaining_exposure": 277.7612607916108,
+            "disruption_cost": 0.24875650271018837,
+            "residual_expected_loss": 0.3043959022373818
+          },
+          {
+            "step": 21,
+            "day": 21,
+            "executed": 67.07688532984523,
+            "remaining_exposure": 210.6843754617656,
+            "disruption_cost": 0.1446790024105712,
+            "residual_expected_loss": 0.23088698680741437
+          },
+          {
+            "step": 22,
+            "day": 22,
+            "executed": 51.241138436671065,
+            "remaining_exposure": 159.44323702509453,
+            "disruption_cost": 0.08443009328314077,
+            "residual_expected_loss": 0.17473231454804883
+          },
+          {
+            "step": 23,
+            "day": 23,
+            "executed": 39.25684800305967,
+            "remaining_exposure": 120.18638902203486,
+            "disruption_cost": 0.04955535389831365,
+            "residual_expected_loss": 0.13171111125702453
+          },
+          {
+            "step": 24,
+            "day": 24,
+            "executed": 30.223234416925848,
+            "remaining_exposure": 89.96315460510901,
+            "disruption_cost": 0.029372547064157997,
+            "residual_expected_loss": 0.09858975847135236
+          },
+          {
+            "step": 25,
+            "day": 25,
+            "executed": 23.461300870996865,
+            "remaining_exposure": 66.50185373411215,
+            "disruption_cost": 0.0176996185602129,
+            "residual_expected_loss": 0.0728787438182051
+          },
+          {
+            "step": 26,
+            "day": 26,
+            "executed": 18.462797677050183,
+            "remaining_exposure": 48.03905605706196,
+            "disruption_cost": 0.0109611154023659,
+            "residual_expected_loss": 0.052645540884451475
+          },
+          {
+            "step": 27,
+            "day": 27,
+            "executed": 14.852020508409623,
+            "remaining_exposure": 33.18703554865234,
+            "disruption_cost": 0.007093013878312799,
+            "residual_expected_loss": 0.036369354025920377
+          },
+          {
+            "step": 28,
+            "day": 28,
+            "executed": 12.357571198006838,
+            "remaining_exposure": 20.8294643506455,
+            "disruption_cost": 0.004910502898672536,
+            "residual_expected_loss": 0.022826810247282746
+          },
+          {
+            "step": 29,
+            "day": 29,
+            "executed": 10.791958538528537,
+            "remaining_exposure": 10.037505812116965,
+            "disruption_cost": 0.0037450728094731477,
+            "residual_expected_loss": 0.011000006369443252
+          },
+          {
+            "step": 30,
+            "day": 30,
+            "executed": 10.037505812116965,
+            "remaining_exposure": 0.0,
+            "disruption_cost": 0.00323974888164007,
+            "residual_expected_loss": 0.0
+          }
+        ],
+        "exposure": 65983.31843210066,
+        "kappa": 0.27330794716261875,
+        "sigma_per_day": 0.0010958904109589042,
+        "total_disruption": 19013.40023849124,
+        "total_residual_loss": 229.9184528891768,
+        "total_cost": 19243.318691380417,
+        "horizon_days": 30,
+        "front_load_deadline_hours": 24,
+        "baseline_immediate_cost": 140000.0,
+        "baseline_deadline_cost": 142169.3145785896,
+        "beats_baselines": true,
+        "provenance": {
+          "source": "Almgren-Chriss (2000, 2001) optimal execution, adapted to cyber mitigation",
+          "version": "adaptation per docs/economics.md mapping table",
+          "basis": "temporary impact → disruption η(Δx)², permanent analog → exposure accrual σ·x; decision aid on contracted assumptions, baselines preregistered with every schedule"
+        }
+      },
+      "controls": [
+        {
+          "surface_id": "phr-vault",
+          "surface_rank": 5,
+          "control_id": "AC-3",
+          "control_name": "Access Enforcement",
+          "d3fend_id": "d3f:MultiFactorAuthentication",
+          "d3fend_label": "Multi-Factor Authentication",
+          "satisfies_regimes": [
+            "NIS2",
+            "CER",
+            "GDPR",
+            "SG-PDPA+CSA+MAS-TRM"
+          ],
+          "living_status": "in-progress",
+          "provenance": {
+            "source": "NIST SP 800-53 Rev. 5 control catalog × D3FEND mapping",
+            "version": "Rev. 5 (living.toml NIST-800-53 registry 2026-12-15)",
+            "basis": "control names verified against the Rev. 5 control list; D3FEND ids resolve in the ingested ontology; unverified-against-text mappings stay flagged"
+          }
+        }
+      ],
+      "cost": {
+        "mitigation_disruption_cents": 1901340,
+        "exposure_accrual_cents": 22992,
+        "schedule_cost_cents": 1924332,
+        "expected_loss_reduction_cents": 193940
+      }
+    }
+  ],
+  "totals": {
+    "mitigation_disruption_cents": 7644900,
+    "exposure_accrual_cents": 65192,
+    "schedule_cost_cents": 7710092,
+    "expected_loss_reduction_cents": 1355533
+  },
+  "provenances": [
+    {
+      "source": "GRC tenant fixture: Ardmore Regional Health Data Centre",
+      "version": "mitred.econ.tenant/v1",
+      "basis": "authored fixture — ECONOMIC-GATES wave validated use case (2026-12-15); loss inputs are calibration placeholders"
+    },
+    {
+      "source": "regulation-deadlines.toml (the mitred regulation registry)",
+      "version": "mitred.econ.deadlines/v1",
+      "basis": "living.toml [[frameworks]] rows (2026-12-15) + docs/economics.md market tables (verified 2026-12-10) — NOT legal advice"
+    },
+    {
+      "source": "authored sample for the ECONOMIC-GATES wave (2026-12-15) — NVD CVE API 2.0 response shape; live-feed retrieval is the documented follow-up (docs/economics.md)",
+      "version": "NVD CVE API 2.0 shape",
+      "basis": "sample data, MIT; NVD and CVSS are NIST/FIRST work — attribution rules per docs/sources.md"
+    },
+    {
+      "source": "FIRST CVSS specifications",
+      "version": "v3.1 + v4.0",
+      "basis": "qualitative scales verified against the FIRST rating tables; scores are NVD/CNA published values"
+    }
+  ]
+}

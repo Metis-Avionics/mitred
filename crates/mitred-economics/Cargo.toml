@@ -10,8 +10,14 @@ repository.workspace = true
 [dependencies]
 mitred-core.workspace = true
 mitred-config.workspace = true
+mitred-ingest.workspace = true
 mitred-quantify.workspace = true
 serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
 
 # PENDING — the prv engine crates are published (see docs/dependencies.md),
 # but the convergence harness mitred's economics depends on lives on

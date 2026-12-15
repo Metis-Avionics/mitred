@@ -49,6 +49,11 @@ pub enum MitredError {
     /// The caller's input is invalid (bad target, bad parameter).
     #[error("invalid input: {0}")]
     InvalidInput(String),
+    /// Economics-domain failure: a numeric model error, an infeasible
+    /// deadline, a convergence-gate divergence. The message names the
+    /// quantity and the gate that caught it.
+    #[error("economics error: {0}")]
+    Economics(String),
     /// The named thing does not exist.
     #[error("not found: {0}")]
     NotFound(String),
@@ -207,5 +212,12 @@ mod tests {
         assert!(Operation::RedTeam.requires_test_only_target());
         assert!(!Operation::Scan.requires_test_only_target());
         assert!(!Operation::ReadOnly.requires_test_only_target());
+    }
+
+    #[test]
+    fn economics_error_is_a_first_class_variant() {
+        let err = MitredError::Economics("impossible deadline: 6h front-load".to_string());
+        let msg = format!("{err}");
+        assert_eq!(msg, "economics error: impossible deadline: 6h front-load");
     }
 }

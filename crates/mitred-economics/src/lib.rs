@@ -1,62 +1,89 @@
-//! Economics — Almgren-Chriss mitigation governor, BSM, DCF/NPV,
-//! three-statement effects, compliance matrices.
+//! Economics — the risk-financial suite: CVSS correlation, Monte
+//! Carlo loss quantification, BSM pricing, Almgren-Chriss mitigation
+//! scheduling, regulation deadlines, GRC tenants, deterministic
+//! reports and the economic gates.
 //!
-//! Purpose: the C-suite view of a supply-chain cyber risk. The
-//! Almgren-Chriss governor — repurposed from "best time to execute
-//! a trade" to "best time to mitigate a cyber risk" — watches
-//! Black-Scholes-Merton risk/volatility valuations against the
-//! FAIR-U annualized loss expectancy (ALE), and schedules
-//! mitigation across a horizon. The loss distribution is run
-//! through the DCF/NPV engine (100M paths per supply-chain risk,
-//! production target) and shown as effects on the three-statement
-//! model: balance sheet, profit & loss, cashflow forecast.
+//! Purpose: the C-suite view of a cyber risk, turned into a timed,
+//! priced, deadline-honouring decision. The Almgren-Chriss governor —
+//! repurposed from "best time to execute a trade" to "best time to
+//! mitigate a cyber risk" — watches BSM risk/volatility valuations
+//! against the FAIR-U ALE, and schedules mitigation across a horizon
+//! under hard regulatory constraints (NIS2 24 h/72 h/1 month, CER,
+//! SG-PDPA 3-day, ID 3×24 h — the deadline authority is the
+//! regulation registry fixture).
 //!
-//! Mapping (governor → risk):
-//! - position → FAIR-U ALE exposure
-//! - market impact → mitigation cost / disruption
-//! - timing risk → BSM loss volatility
-//! - λ (lambda) → risk appetite
-//! - efficient frontier → cost-vs-risk frontier
+//! Status: ECONOMIC GATES IMPLEMENTED (the MITRED-ECON wave):
+//!   - `cvss` — NVD-shaped ingestion onto the ontology crosswalk
+//!     (CAPEC ↔ CWE ↔ CVE), v3.1 + v4 severity model, provenance on
+//!     every number;
+//!   - `montecarlo` — the native convergence harness (Welford,
+//!     antithetic pairs, Gaussian control variates, deterministic
+//!     batch seeds, atomic checkpoints, finite-metric checks) with
+//!     the PR #9 discipline and a recorded REUSE DECISION (the prv
+//!     engine stays behind the `prv-engine` feature until economic-prv
+//!     PR #9 merges — the harness is mitred's own);
+//!   - `loss` — loss-exceedance curves and the ALE ≤ asset gate;
+//!   - `bsm` — BSM/Black-76 with CONTRACTED assumptions (lognormal
+//!     loss process, quarter horizon, disclosed risk-free proxy;
+//!     premium monotone in volatility and time; zero-vol
+//!     deterministic);
+//!   - `ac` — Almgren-Chriss mitigation scheduling: temporary impact
+//!     → disruption η(Δx)², permanent analog → exposure accrual σ·x;
+//!     hard deadline constraints, typed `impossible deadline`
+//!     refusals, preregistered baselines;
+//!   - `deadlines` — the regulation registry (the deadline
+//!     authority), market-coverage record gate;
+//!   - `tenant` — the machine-checked GRC tenant fixture;
+//!   - `controls` — the NIST 800-53 ↔ D3FEND crosswalk and the
+//!     priority ranking of what to execute next;
+//!   - `report` — the deterministic risk-financial report (markdown +
+//!     JSON, cents-exact cost decomposition);
+//!   - `gates` — `mitred gate economic`: convergence, monotonicity,
+//!     deadline feasibility, ALE sanity, control coverage, registry
+//!     market coverage, cost sum.
 //!
-//! BSM prices the OPTION to delay mitigation: the ALE is the
-//! baseline; where BSM and FAIR-U disagree sharply, the
-//! disagreement is reported as an input finding, never averaged
-//! away. Compliance deadlines are hard constraints on the
-//! schedule, never soft preferences.
+//! Still scaffold (documented): the DCF/NPV builder, the
+//! three-statement effects builder, and the whole-engagement
+//! executive summary (the risk-financial report is this wave's
+//! C-suite view). The heavy 100M-path production run stays with the
+//! prv engine behind the `prv-engine` feature; this VM's gate is the
+//! small-path correctness run (10k–100k paths) — see
+//! `[economics] small_paths`.
 //!
-//! Market rollout order (Leo, 2026-12-10): UK and Ireland FIRST,
-//! then EU, then EMEA, then NA, then APAC — Singapore and Hong
-//! Kong the priority APAC markets. The matrices below are built
-//! in that order: Phase 1 UK/IE populated first, later markets
-//! scaffolded as slots with status, never invented mappings.
-//!
-//! Integration shape: the heavy computation lives in the prv Rust
-//! engine (Metis-Avionics/economic-prv, `prv-*` crates, optional
-//! `prv-engine` feature). The 100M-path production run needs
-//! 32–64+ cores and 64+ GiB RAM, sharded by seed with streaming
-//! aggregation — this VM cannot run it; the gate is design + a
-//! 10k–100k-path correctness run. Falsifiability discipline from
-//! economic-prv PR #9 applies: explicit `Inconclusive` outcomes,
-//! preregistered baselines, leakage checks.
-//!
-//! Status: SCAFFOLD — not implemented. The types below are real
-//! design (ported from the Python prototype's economics module);
-//! every function returns the scaffold error. The `prv-engine`
-//! feature wires the published prv crates; the convergence
-//! harness mitred depends on lives on economic-prv PR #9 (branch
-//! `feat/prv-convergence-shock-falsification`), which is OPEN, not
-//! merged — documented, not depended on, until merged.
+//! Falsifiability discipline (adopted from PR #9): a simulated
+//! optimum is not a proven optimum — preregistered baselines travel
+//! with every schedule, and a schedule that does not beat both is
+//! reported `inconclusive`, never as a winner.
 
 #![forbid(unsafe_code)]
 
+pub mod ac;
+pub mod bsm;
+pub mod controls;
+pub mod cvss;
+pub mod deadlines;
+pub mod gates;
+pub mod loss;
+pub mod montecarlo;
+pub mod provenance;
+pub mod report;
+pub mod rng;
+pub mod tenant;
+
 use mitred_core::MitredError;
+use mitred_quantify::Distribution;
 use mitred_quantify::FindingQuantification;
 use serde::{Deserialize, Serialize};
+
+pub use crate::ac::AcSchedule;
+pub use crate::bsm::BsmValuation;
+pub use crate::bsm::PricingAssumptions;
+pub use crate::bsm::RiskFreeProxy;
+pub use crate::montecarlo::McResult;
 
 // ---------------------------------------------------------------------
 // Market rollout order (Leo, 2026-12-10 23:45)
 // ---------------------------------------------------------------------
-
 /// The market rollout order, in build order. Phase 1 UK + Ireland
 /// first, then EU, wider EMEA, NA, and APAC led by Singapore and
 /// Hong Kong.
@@ -478,9 +505,16 @@ pub static PCI_DSS_RELEVANT_SUBREQUIREMENTS: &[(&str, &str)] = &[
 
 // ---------------------------------------------------------------------
 // Core economics types (ported from the Python prototype)
+
+// ---------------------------------------------------------------------
+// Governor + pricing inputs (library forms)
 // ---------------------------------------------------------------------
 
 /// Black-Scholes-Merton inputs: the option to delay mitigation.
+///
+/// The assumptions of record ride with the inputs: the risk-free
+/// proxy must be disclosed (a `None` disclosure is a typed refusal —
+/// assumptions are contracted, never implied).
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BsmInputs {
     /// Current loss exposure (the "underlying").
@@ -489,22 +523,17 @@ pub struct BsmInputs {
     pub strike: f64,
     /// Time to the compliance deadline, in years.
     pub time_to_deadline_years: f64,
-    /// Risk-free rate (per market).
+    /// Risk-free rate (per market) — the disclosed proxy.
     pub risk_free_rate: f64,
-    /// Loss volatility, estimated from the FAIR-U ALE distribution.
+    /// The disclosure line for the risk-free proxy.
+    /// `None` = undisclosed = refused, by contract.
+    pub risk_free_disclosure: Option<String>,
+    /// Loss volatility, estimated from the FAIR-U loss curve.
     pub volatility: f64,
-}
-
-/// Black-Scholes-Merton valuation of delaying mitigation.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct BsmValuation {
-    /// Value of the option to delay (in reporting currency).
-    pub option_value: f64,
-    /// Delta: sensitivity to the underlying exposure.
-    pub delta: f64,
-    /// Whether BSM and FAIR-U disagree sharply — reported as an
-    /// input finding, never averaged away.
-    pub disagrees_with_fair: bool,
+    /// The contracted horizon label (must be `quarter`).
+    pub horizon: String,
+    /// The contracted model label (must be `BSM/Black-76`).
+    pub model: String,
 }
 
 /// Almgren-Chriss governor inputs.
@@ -512,7 +541,8 @@ pub struct BsmValuation {
 pub struct GovernorInputs {
     /// FAIR-U ALE exposure (the "position").
     pub ale_exposure: f64,
-    /// Mitigation cost / disruption (the "market impact").
+    /// Mitigation cost / disruption (the "market impact": the
+    /// cutover cost that full front-loading would incur).
     pub mitigation_cost: f64,
     /// BSM loss volatility (the "timing risk").
     pub volatility: f64,
@@ -520,39 +550,118 @@ pub struct GovernorInputs {
     pub risk_aversion_lambda: f64,
     /// Scheduling horizon, in days.
     pub horizon_days: u32,
-    /// Compliance deadlines: hard constraints on the schedule.
+    /// Compliance deadlines: hard constraints on the schedule, as
+    /// hour strings (`"24h"`, `"72h"`, `"720h"`, or `"30d"`). The
+    /// earliest parsed hour figure is the front-load clock.
     pub deadlines: Vec<String>,
 }
 
-/// The governor's mitigation schedule.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct GovernorSchedule {
-    /// Planned mitigation dates (ISO dates), in order.
-    pub dates: Vec<String>,
-    /// Expected cost of the schedule.
-    pub expected_cost: f64,
-    /// Residual risk after the schedule.
-    pub residual_risk: f64,
-    /// Cost-vs-risk frontier points (cost, risk).
-    pub frontier: Vec<(f64, f64)>,
+/// Parse a deadline string into hours (`"24h"` → 24, `"30d"` → 720).
+/// Unparseable deadlines are typed errors — a constraint the
+/// scheduler cannot read is a constraint the scheduler cannot honour.
+pub fn parse_deadline_hours(deadline: &str) -> Result<u32, MitredError> {
+    let trimmed = deadline.trim();
+    if let Some(hours) = trimmed.strip_suffix('h') {
+        let value: u32 = hours.trim().parse().map_err(|_| {
+            MitredError::InvalidInput(format!("deadline {deadline:?}: hours must parse as u32"))
+        })?;
+        assert!(value > 0, "a zero-hour deadline is not a deadline");
+        return Ok(value);
+    }
+    if let Some(days) = trimmed.strip_suffix('d') {
+        let value: u32 = days.trim().parse().map_err(|_| {
+            MitredError::InvalidInput(format!("deadline {deadline:?}: days must parse as u32"))
+        })?;
+        assert!(value > 0 && value <= 366_000, "day deadline out of range");
+        let hours = value.checked_mul(24).ok_or_else(|| {
+            MitredError::InvalidInput(format!("deadline {deadline:?}: days overflow hours"))
+        })?;
+        assert!(hours > 0, "the day conversion never yields zero");
+        return Ok(hours);
+    }
+    Err(MitredError::InvalidInput(format!(
+        "deadline {deadline:?} does not parse (expect \"<n>h\" or \"<n>d\")"
+    )))
 }
 
-/// Monte Carlo path results (per supply-chain risk).
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PathResults {
-    /// Number of paths run.
-    pub paths: u64,
-    /// Seed used — recorded with every result.
-    pub seed: u64,
-    /// Mean loss across paths.
-    pub mean_loss: f64,
-    /// Loss percentiles, in the order requested.
-    pub percentiles: Vec<(u32, f64)>,
-    /// Whether the run was conclusive, or `Inconclusive` (PR #9
-    /// falsifiability discipline: an inconclusive run is reported
-    /// as such, never as a pass).
-    pub conclusive: bool,
+/// The daily loss-event hazard from a FAIR-U LEF distribution (the
+/// σ construction the scheduler runs on: expected loss per day while
+/// exposed = hazard × at-risk exposure). Median-based for lognormal,
+/// mean-based for triangular, direct for a point.
+#[must_use]
+pub fn lef_daily_hazard(lef: &Distribution) -> f64 {
+    let per_year = match lef {
+        Distribution::Lognormal { median, .. } => *median,
+        Distribution::Triangular { min, mode, max } => (min + mode + max) / 3.0,
+        Distribution::Normal { mean, .. } => *mean,
+        Distribution::Point(value) => *value,
+    };
+    let hazard = per_year / 365.0;
+    assert!(hazard.is_finite() && hazard >= 0.0, "hazard stays finite");
+    hazard
 }
+
+/// Run the Almgren-Chriss governor — the library form. Schedules the
+/// mitigation exposure over the horizon under the deadline
+/// constraints: the earliest deadline is the front-load clock
+/// (the NIS2 24 h early warning must state containment measures —
+/// step 1 must land inside it), and the schedule must clear the
+/// exposure inside the horizon. Typed errors, never silent rounding.
+pub fn run_governor(
+    inputs: &GovernorInputs,
+    quantification: &FindingQuantification,
+) -> Result<AcSchedule, MitredError> {
+    let mut front_load = u32::MAX;
+    for deadline in &inputs.deadlines {
+        let hours = parse_deadline_hours(deadline)?;
+        front_load = front_load.min(hours);
+    }
+    if front_load == u32::MAX {
+        // No declared deadlines: the standing earliest-notice clock
+        // (the registry's earliest fixed-hour figure, NIS2 24 h).
+        front_load = 24;
+    }
+    let hazard = lef_daily_hazard(&quantification.lef);
+    let schedule_inputs = ac::ac_inputs_from_tenant(
+        "governor",
+        inputs.ale_exposure,
+        inputs.risk_aversion_lambda,
+        hazard,
+        inputs.mitigation_cost,
+        inputs.horizon_days,
+        front_load,
+    )?;
+    ac::optimize_schedule(&schedule_inputs)
+}
+
+/// Price the option to delay mitigation (BSM/Black-76) — the
+/// library form over [`BsmInputs`]. The risk-free proxy must come
+/// with its disclosure; an undisclosed proxy is a typed refusal.
+pub fn price_delay_option(inputs: &BsmInputs) -> Result<BsmValuation, MitredError> {
+    let disclosure = inputs.risk_free_disclosure.clone().ok_or_else(|| {
+        MitredError::Economics(
+            "the risk-free proxy is undisclosed — a pricing run without its disclosure is refused (assumptions are contracted, never implied)".to_string(),
+        )
+    })?;
+    let assumptions = PricingAssumptions::from_contract(
+        &inputs.model,
+        &inputs.horizon,
+        inputs.risk_free_rate,
+        &disclosure,
+    );
+    bsm::price_delay_option(
+        "governor",
+        inputs.spot,
+        inputs.strike,
+        inputs.time_to_deadline_years,
+        inputs.volatility,
+        &assumptions,
+    )
+}
+
+// ---------------------------------------------------------------------
+// DCF / NPV + three-statement + executive summary — scaffold
+// ---------------------------------------------------------------------
 
 /// DCF inputs.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -621,6 +730,10 @@ pub struct ComplianceMatrix {
 }
 
 /// The C-suite summary: one engagement's economics in one place.
+/// Status: scaffold — the risk-financial report
+/// (`crate::report`) is this wave's C-suite view; this whole-
+/// engagement roll-up (NPV per market, three-statement, matrices)
+/// lands with the DCF work.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ExecutiveSummary {
     /// Engagement name.
@@ -630,36 +743,13 @@ pub struct ExecutiveSummary {
     /// Total residual risk after controls.
     pub total_residual_risk: f64,
     /// Recommended mitigation schedule (governor output).
-    pub schedule: Option<GovernorSchedule>,
+    pub schedule: Option<AcSchedule>,
     /// NPV of mitigating now vs later, per market.
     pub npv_by_market: Vec<NpvResult>,
     /// Three-statement effects.
     pub three_statement: ThreeStatementEffect,
     /// Compliance matrices applied.
     pub compliance: Vec<ComplianceMatrix>,
-}
-
-// ---------------------------------------------------------------------
-// Scaffold functions
-// ---------------------------------------------------------------------
-
-/// Run the Almgren-Chriss governor. Scaffold — not implemented.
-/// The real implementation schedules mitigation via the prv engine
-/// (100M paths, production target) and returns the frontier.
-pub fn run_governor(
-    _inputs: &GovernorInputs,
-    _quantification: &FindingQuantification,
-) -> Result<GovernorSchedule, MitredError> {
-    Err(MitredError::Scaffold(
-        "mitred_economics::run_governor is scaffold-only: governor needs the prv engine (see docs/economics.md)",
-    ))
-}
-
-/// Price the option to delay mitigation (BSM). Scaffold — not implemented.
-pub fn price_delay_option(_inputs: &BsmInputs) -> Result<BsmValuation, MitredError> {
-    Err(MitredError::Scaffold(
-        "mitred_economics::price_delay_option is scaffold-only: BSM pricing not implemented yet",
-    ))
 }
 
 /// Run the DCF/NPV engine for one market. Scaffold — not implemented.
@@ -669,19 +759,37 @@ pub fn run_dcf(_inputs: &DcfInputs, _market: &str) -> Result<NpvResult, MitredEr
     ))
 }
 
-/// Build the executive summary for an engagement. Scaffold — not implemented.
+/// Build the executive summary for an engagement. Scaffold — not
+/// implemented (see `ExecutiveSummary` for what will land with it).
 pub fn executive_summary(
     _engagement: &str,
     _config: &mitred_config::Config,
 ) -> Result<ExecutiveSummary, MitredError> {
     Err(MitredError::Scaffold(
-        "mitred_economics::executive_summary is scaffold-only: C-suite summary not implemented yet",
+        "mitred_economics::executive_summary is scaffold-only: the whole-engagement C-suite roll-up (NPV per market, three-statement, matrices) is not implemented yet — `mitred report risk-financial` is the implemented C-suite view",
     ))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use mitred_quantify::LossMagnitude;
+
+    fn test_finding() -> FindingQuantification {
+        FindingQuantification {
+            finding_id: "F-1".to_string(),
+            lef: Distribution::Lognormal {
+                median: 0.5,
+                sigma: 0.5,
+            },
+            lm: LossMagnitude {
+                primary: Distribution::Point(50_000.0),
+                secondary: Distribution::Point(0.0),
+            },
+            controls: vec![],
+            input_quality: mitred_quantify::InputQuality::Estimated,
+        }
+    }
 
     #[test]
     fn rollout_order_is_uk_ie_first() {
@@ -798,28 +906,121 @@ mod tests {
     }
 
     #[test]
-    fn governor_is_scaffold() {
+    fn deadline_strings_parse_typed() {
+        assert_eq!(parse_deadline_hours("24h").expect("24h"), 24);
+        assert_eq!(parse_deadline_hours("72h").expect("72h"), 72);
+        assert_eq!(parse_deadline_hours("720h").expect("720h"), 720);
+        assert_eq!(parse_deadline_hours("30d").expect("30d"), 720);
+        assert!(matches!(
+            parse_deadline_hours("soon"),
+            Err(MitredError::InvalidInput(msg)) if msg.contains("does not parse")
+        ));
+        assert!(matches!(
+            parse_deadline_hours("24x"),
+            Err(MitredError::InvalidInput(msg)) if msg.contains("does not parse")
+        ));
+    }
+
+    #[test]
+    fn the_governor_schedules_under_deadlines() {
+        // NIS2 clock: 24 h early warning / 72 h notification / 720 h
+        // final report. The front-load clock is the earliest (24 h),
+        // the horizon is the final-report window.
         let inputs = GovernorInputs {
-            ale_exposure: 100_000.0,
-            mitigation_cost: 20_000.0,
-            volatility: 0.4,
-            risk_aversion_lambda: 1.0,
-            horizon_days: 365,
-            deadlines: vec![],
+            ale_exposure: 120_000.0,
+            mitigation_cost: 10_000.0,
+            volatility: 0.8,
+            risk_aversion_lambda: 2.0,
+            horizon_days: 30,
+            deadlines: vec!["24h".to_string(), "72h".to_string(), "720h".to_string()],
         };
-        let finding = FindingQuantification {
-            finding_id: "F-1".to_string(),
-            lef: mitred_quantify::Distribution::Point(0.5),
-            lm: mitred_quantify::LossMagnitude {
-                primary: mitred_quantify::Distribution::Point(50_000.0),
-                secondary: mitred_quantify::Distribution::Point(0.0),
-            },
-            controls: vec![],
-            input_quality: mitred_quantify::InputQuality::Estimated,
+        let finding = test_finding();
+        let schedule = run_governor(&inputs, &finding).expect("schedules");
+        assert_eq!(schedule.steps.len(), 30);
+        assert_eq!(schedule.front_load_deadline_hours, 24);
+        assert!((schedule.exposure - 120_000.0).abs() < 1e-9);
+        // The decomposition is exact.
+        assert!(
+            (schedule.total_cost - (schedule.total_disruption + schedule.total_residual_loss))
+                .abs()
+                < 1e-6
+        );
+    }
+
+    #[test]
+    fn the_governor_refuses_an_unparsable_deadline() {
+        let inputs = GovernorInputs {
+            ale_exposure: 120_000.0,
+            mitigation_cost: 10_000.0,
+            volatility: 0.8,
+            risk_aversion_lambda: 2.0,
+            horizon_days: 30,
+            deadlines: vec!["ASAP".to_string()],
         };
         assert!(matches!(
-            run_governor(&inputs, &finding),
+            run_governor(&inputs, &test_finding()),
+            Err(MitredError::InvalidInput(msg)) if msg.contains("does not parse")
+        ));
+    }
+
+    #[test]
+    fn the_pricing_wrapper_refuses_undisclosed_proxies() {
+        let inputs = BsmInputs {
+            spot: 100_000.0,
+            strike: 36_000.0,
+            time_to_deadline_years: 0.0822,
+            risk_free_rate: 0.03,
+            risk_free_disclosure: None,
+            volatility: 2.0,
+            horizon: "quarter".to_string(),
+            model: "BSM/Black-76".to_string(),
+        };
+        assert!(matches!(
+            price_delay_option(&inputs),
+            Err(MitredError::Economics(msg)) if msg.contains("undisclosed")
+        ));
+        let disclosed = BsmInputs {
+            risk_free_disclosure: Some(
+                "config [economics] risk_free_rate — placeholder pending treasury calibration"
+                    .to_string(),
+            ),
+            ..inputs
+        };
+        let valuation = price_delay_option(&disclosed).expect("prices");
+        assert!(valuation.premium >= 0.0);
+        assert!(valuation.disclosure.contains("risk_free_rate"));
+    }
+
+    #[test]
+    fn dcf_and_executive_summary_stay_honest_scaffolds() {
+        let dcf = DcfInputs {
+            cash_flows: vec![1.0],
+            discount_rate: 0.04,
+            periods_per_year: 4,
+        };
+        assert!(matches!(run_dcf(&dcf, "UK"), Err(MitredError::Scaffold(_))));
+        let toml = "schema_version = 1\n[scope]\nowner = \"Leo\"\n[[scope.targets]]\nkind = \"repo\"\npath = \"/tmp/x\"\n";
+        let config: mitred_config::Config = toml::from_str(toml).expect("parses");
+        assert!(matches!(
+            executive_summary("engagement", &config),
             Err(MitredError::Scaffold(_))
         ));
+    }
+
+    #[test]
+    fn lef_hazard_construction_matches_the_documented_form() {
+        let lognormal = Distribution::Lognormal {
+            median: 0.4,
+            sigma: 0.6,
+        };
+        assert!((lef_daily_hazard(&lognormal) - 0.4 / 365.0).abs() < 1e-15);
+        let triangular = Distribution::Triangular {
+            min: 0.0,
+            mode: 1.0,
+            max: 2.0,
+        };
+        assert!((lef_daily_hazard(&triangular) - (0.0 + 1.0 + 2.0) / 3.0 / 365.0).abs() < 1e-15);
+        let point = Distribution::Point(1.0);
+        assert!((lef_daily_hazard(&point) - 1.0 / 365.0).abs() < 1e-15);
     }
 }

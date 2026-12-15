@@ -599,7 +599,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "sqlx",
- "thesix 0.6.1",
+ "thesix 0.6.2",
  "thiserror",
  "tokio",
 ]
@@ -609,7 +609,7 @@ name = "daf-crypto"
 version = "0.3.2"
 dependencies = [
  "serde_json",
- "thesix 0.6.1",
+ "thesix 0.6.2",
  "thiserror",
 ]
 
@@ -1389,7 +1389,9 @@ version = "0.1.0"
 dependencies = [
  "mitred-config",
  "mitred-core",
+ "mitred-ingest",
  "mitred-quantify",
+ "proptest",
  "prv-core",
  "prv-evaluation",
  "prv-filter",
@@ -1397,6 +1399,8 @@ dependencies = [
  "prv-optimizer",
  "prv-policy",
  "serde",
+ "serde_json",
+ "toml",
 ]
 
 [[package]]
@@ -2606,7 +2610,7 @@ dependencies = [
 
 [[package]]
 name = "thesix"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "aes-gcm",
  "async-trait",

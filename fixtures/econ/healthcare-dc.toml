@@ -1,0 +1,129 @@
+# healthcare-dc.toml — the fictional GRC tenant (ECONOMIC-GATES wave)
+#
+# A healthcare data-center operator: NIS2 health sector (Annex I), a CER
+# critical entity, running an ASEAN site covered by Singapore PDPA/CSA.
+# Every value here is machine-checked by `mitred-economics::tenant`
+# (schema + bounds + registry resolution) and referenced by
+# `mitred.toml [contracts.economics]` — the fixture and the contract
+# cannot drift apart silently.
+#
+# PROVENANCE: authored fixture (validated-use-case pattern, MITRED-ECON
+# wave 2026-12-15). Loss inputs are CALIBRATION PLACEHOLDERS — do not
+# present them as measured facts (docs/economics.md honest-limits rule).
+# All monetary values are EUR (the [economics] reporting currency).
+
+# Risk appetite + ALE budget (EUR, annual) — tenant-root rows, declared
+# BEFORE any [table] header (TOML makes every key after a header part
+# of that table).
+risk_aversion_lambda = 2.0
+ale_budget_eur = 250000
+
+# 800-53 controls already in force at the tenant (ids must resolve in
+# the economics NIST 800-53 registry) — the "execute next" ranking
+# reports only the ones still to do.
+controls_present = ["IA-2"]
+
+schema = "mitred.econ.tenant/v1"
+provenance = "authored fixture — ECONOMIC-GATES wave validated use case (2026-12-15); loss inputs are calibration placeholders"
+
+[operator]
+name = "Ardmore Regional Health Data Centre"
+nis2_sector = "health"
+cer_critical_entity = true
+markets = ["EMEA", "ASEAN"]
+currency = "EUR"
+reporting_currency = "EUR"
+
+# Applicable regimes — declared explicitly (never inferred): every id must
+# resolve in the regulation registry (fixtures/econ/regulation-deadlines.toml).
+regimes = ["NIS2", "CER", "GDPR", "SG-PDPA+CSA+MAS-TRM"]
+
+# The scheduling-horizon authority: mitigation must be scheduled inside
+# this obligation's window (machine-checked against the registry).
+[schedule_binding]
+regime = "NIS2"
+obligation_id = "Art.23(3) final report"
+hours = 720
+
+# Attack surfaces. Each ties to the ontology crosswalk:
+#   cwes        — weakness ids (CVE correlation lands here)
+#   techniques  — ATT&CK technique ids the matchgorithm surface mapping found
+#   asset_value_eur, cutover_cost_eur — machine-checked bounds
+#   lef/lm      — FAIR-U calibration placeholders (lognormal LEF,
+#                 triangular LM); lm.max ≤ asset_value (ALE ≤ asset sanity).
+[surfaces.phr-vault]
+kind = "asset"
+name = "Patient health record store"
+criticality = 5
+asset_value_eur = 1800000
+cutover_cost_eur = 140000
+cwes = ["CWE-22"]
+techniques = ["T1098"]
+lef_median_per_year = 0.4
+lef_sigma = 0.6
+lm_min_eur = 50000
+lm_mode_eur = 400000
+lm_max_eur = 1200000
+
+[surfaces.phr-api]
+kind = "service"
+name = "PHR access API"
+criticality = 5
+asset_value_eur = 950000
+cutover_cost_eur = 60000
+cwes = ["CWE-89"]
+techniques = ["T1078"]
+depends_on = ["phr-vault"]
+lef_median_per_year = 1.2
+lef_sigma = 0.4
+lm_min_eur = 30000
+lm_mode_eur = 220000
+lm_max_eur = 700000
+
+[surfaces.hl7-interface]
+kind = "service"
+name = "HL7/FHIR interface engine"
+criticality = 4
+asset_value_eur = 600000
+cutover_cost_eur = 45000
+cwes = ["CWE-22"]
+techniques = ["T1110.001"]
+depends_on = ["phr-api"]
+lef_median_per_year = 0.3
+lef_sigma = 0.5
+lm_min_eur = 40000
+lm_mode_eur = 300000
+lm_max_eur = 450000
+
+[surfaces.dc-fabric]
+kind = "service"
+name = "Data-centre network fabric"
+criticality = 5
+asset_value_eur = 2200000
+cutover_cost_eur = 90000
+cwes = []
+techniques = ["T1071.001"]
+depends_on = []
+lef_median_per_year = 0.25
+lef_sigma = 0.8
+lm_min_eur = 80000
+lm_mode_eur = 500000
+lm_max_eur = 1500000
+
+[surfaces.backup-gateway]
+kind = "service"
+name = "Backup replication gateway"
+criticality = 3
+asset_value_eur = 400000
+cutover_cost_eur = 25000
+cwes = ["CWE-22"]
+techniques = ["T1059.001"]
+depends_on = ["dc-fabric"]
+lef_median_per_year = 0.15
+lef_sigma = 0.5
+lm_min_eur = 20000
+lm_mode_eur = 150000
+lm_max_eur = 350000
+
+[economics_note]
+model_note = "BSM is a pricing analogy with declared assumptions (lognormal loss process, quarter horizon, disclosed risk-free proxy) — never presented as a hedge instrument. AC mitigation scheduling is a decision aid, not a proven optimum: preregistered baselines and Inconclusive outcomes apply (docs/economics.md falsifiability discipline)."

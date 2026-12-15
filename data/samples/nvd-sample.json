@@ -1,0 +1,175 @@
+{
+  "provenance": {
+    "source": "authored sample for the ECONOMIC-GATES wave (2026-12-15) — NVD CVE API 2.0 response shape; live-feed retrieval is the documented follow-up (docs/economics.md)",
+    "license": "sample data, MIT; NVD and CVSS are NIST/FIRST work — attribution rules per docs/sources.md",
+    "nvd_api": "2.0",
+    "results_per_page": 4
+  },
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-2026-7001",
+        "published": "2026-02-03T10:14:00.000",
+        "descriptions": [
+          { "lang": "en", "value": "Path traversal in the archive export component allows reading files outside the intended directory." }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                "baseScore": 7.5,
+                "baseSeverity": "HIGH"
+              },
+              "temporalScore": 7.3,
+              "environmentalScore": 7.2
+            }
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "cpeMatch": [
+                  {
+                    "criteria": "cpe:2.3:a:healthdc:archive-export:*:*:*:*:*:*:*:*",
+                    "cweId": "CWE-22"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-7002",
+        "published": "2026-03-11T08:00:00.000",
+        "descriptions": [
+          { "lang": "en", "value": "SQL injection in the reporting query builder allows reading the patient record database with crafted report names." }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "cna@healthdc.example",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+                "baseScore": 9.8,
+                "baseSeverity": "CRITICAL"
+              },
+              "temporalScore": 9.5,
+              "environmentalScore": 9.6
+            }
+          ],
+          "cvssMetricV40": [
+            {
+              "source": "cna@healthdc.example",
+              "type": "Primary",
+              "cvssData": {
+                "version": "4.0",
+                "vectorString": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+                "baseScore": 9.4,
+                "baseSeverity": "CRITICAL"
+              }
+            }
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "cpeMatch": [
+                  {
+                    "criteria": "cpe:2.3:a:healthdc:report-builder:*:*:*:*:*:*:*:*",
+                    "cweId": "CWE-89"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-7003",
+        "published": "2026-05-20T14:30:00.000",
+        "descriptions": [
+          { "lang": "en", "value": "Session tokens lack integrity verification on the interface engine's management console." }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:L",
+                "baseScore": 5.0,
+                "baseSeverity": "MEDIUM"
+              },
+              "temporalScore": 5.0,
+              "environmentalScore": 5.0
+            }
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "cpeMatch": [
+                  {
+                    "criteria": "cpe:2.3:a:healthdc:interface-engine:*:*:*:*:*:*:*:*",
+                    "cweId": "CWE-345"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2026-7004",
+        "published": "2026-06-02T09:00:00.000",
+        "descriptions": [
+          { "lang": "en", "value": "A defect with no published weakness mapping; retained to exercise the unresolved-CWE provenance row." }
+        ],
+        "metrics": {
+          "cvssMetricV40": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {
+                "version": "4.0",
+                "vectorString": "CVSS:4.0/AV:L/AC:H/AT:N/PR:H/UI:A/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+                "baseScore": 2.1,
+                "baseSeverity": "LOW"
+              }
+            }
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "cpeMatch": [
+                  {
+                    "criteria": "cpe:2.3:a:healthdc:console:*:*:*:*:*:*:*:*"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

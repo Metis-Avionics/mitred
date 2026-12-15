@@ -131,12 +131,13 @@ default_lm_family = "triangular"
 
 # --- Economics (Almgren-Chriss governor, BSM, DCF/NPV, three-statement) -----
 # See `crates/mitred-economics` and docs/economics.md. Status:
-# SCAFFOLD — types and market tables real, functions scaffold.
-# Every default below is a PLACEHOLDER for the first real
-# calibration run unless marked otherwise; do not present a
-# placeholder as a measured fact. The heavy computation lives in
-# the prv Rust engine (see [economics.engine]); mitred wires it
-# as a native crate dependency behind the `prv-engine` feature —
+# ECONOMIC GATES IMPLEMENTED (MITRED-ECON wave, 2026-12-15) — the
+# convergence harness is native (PR #9 reuse decision recorded), and
+# `mitred gate economic` / `mitred report risk-financial` are real on
+# the small-path convention; the prv-engine feature stays the 100M
+# production-run integration point. Every default below is a
+# PLACEHOLDER for the first real calibration run unless marked
+# otherwise; do not present a placeholder as a measured fact.
 [economics]
 currency = "EUR"  # reporting currency for NPV / three-statement figures
 # Discount rates per market (annual). PLACEHOLDERS — calibrate against
@@ -274,6 +275,21 @@ fixtures = [
     "fixtures/scanning/findings-invalid.json",
     "fixtures/scanning/findings-loop.json",
 ]
+
+# --- Economic gates contract (MITRED-ECON wave) -------------------------------
+# Machine-checked rows: mitred-economics' tests cross-assert these values
+# against its in-code contract constants (seed convention, convergence
+# tolerance, horizon, fixture paths), so config and implementation cannot
+# drift apart silently. See docs/economics.md (Economic-gates section).
+[contracts.economics]
+schema = "mitred.econ.report/v1"
+seed_convention = "splitmix64"
+convergence_rel_tol = 0.05            # relative mean-stability tolerance per surface
+pricing_model = "BSM/Black-76"        # contracted pricing analogy — assumptions disclosed, never implied
+horizon = "quarter"                   # reporting horizon for loss curves and pricing
+risk_free_proxy = "config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)"
+deadline_registries = ["fixtures/econ/regulation-deadlines.toml"]
+tenants = ["fixtures/econ/healthcare-dc.toml"]
 
 # --- Outputs -----------------------------------------------------------------
 [outputs]
