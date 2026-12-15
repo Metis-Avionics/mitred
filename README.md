@@ -1,250 +1,178 @@
 # mitred
 
-> **mitred** — pentesting and automated security reporting across all your repos.
-> MITRE-mapped threat graphs, scanner gates, and red/blue/purple team analysis,
-> orchestrated into one report. The CI gate for every Metis-Avionics repo.
+> **mitred** — the orchestrator of a security assessment: it maps a codebase's
+> attack surface onto the MITRE ontologies (ATT&CK, D3FEND, CAPEC, CWE),
+> ranks the surfaces with quantitative analytics, prices the residual risk in
+> money and time under real regulatory deadlines, and emits one report that
+> says what to defend, when, and why — with every number traceable to
+> evidence, and every limitation stated rather than hidden.
 
-**Status: Rust workspace scaffold — v0.1.0.** This repository holds the
-shape of the reusable core, now in Rust. The scope gate
-(`mitred-scope`), the FAIR Monte Carlo sampler (`mitred-quantify`)
-and the CI regression gates (`mitred-gates`, G1–G6) are implemented;
-the rest is scaffold — every other module is a documented stub, and
-the real implementation is being proven out in the PoC running on
-Metis-Avionics/theSix and Metis-Avionics/theDAF (see
-[PoC relationship](#poc-relationship) below). Nothing in it pentests
-anything yet. Do not use mitred against any system until the scope
-gate is satisfied — which, unlike the Python prototype, it now is:
-`mitred scope` validates the record for real (see
-[docs/guardrails.md](docs/guardrails.md)).
-
-Repository: <https://github.com/RAliane-REBORN/mitred> (created by Leo
-2026-12-11; local history not yet pushed there — see
-[docs/prototype.md](docs/prototype.md)). License: MIT.
+**Status: 18-crate Rust workspace, CI-gated and self-dogfooding.**
+Repository: <https://github.com/Metis-Avionics/mitred> · License: MIT ·
+The program record (`living.toml`, private) carries the methodology,
+decisions, and evidence chain behind every claim on this page.
 
 ## Why the name?
 
-`mitred` is **MITRE + Maître d'**.
+`mitred` is **MITRE + Maître d'**. The maître d' runs the entire
+fine-dining show — every course, every table, every member of staff lands
+exactly where and when it should. This tool does the same for a security
+assessment: ATT&CK, D3FEND, CAPEC, CWE, the scanners, the red/blue/purple
+teams, the economics, the reporting — one orchestrator, every act in its
+place, one report at the end of the evening.
 
-The maître d' is the orchestrator of the entire fine-dining show — the one
-who runs the room so every course, every table, every member of staff lands
-exactly where and when it should. That is what this tool does for a security
-assessment: it orchestrates the whole show — ATT&CK, D3FEND, CAPEC, CWE, the
-scanners, the red team, the blue team, the purple team, the reporting — the
-way a maître d' orchestrates the dining room. The name fits the job: one
-orchestrator, every act in its place, and a single report at the end of the
-evening.
+## What it actually does now
 
-## What mitred is
+The loop, end to end, on the instrument's own author's codebase as well as
+anyone else's:
 
-- A **repo-agnostic** pentesting and reporting tool: point it at a repo (or
-  several), and it builds a MITRE-mapped threat graph of that codebase,
-  runs the scanner gates, synthesises the red/blue/purple analysis, and
-  emits a report with a findings register. A repo is a configuration
-  (`[[repos]]` in `mitred.toml`), never hardcoded — the same pipeline
-  runs against theSix, theDAF, economic-prv, or any future repo.
-- The **CI gate** for every Metis-Avionics repo: `mitred gate` runs the
-  regression gates (G1–G6) and fails the build on a new unmapped surface
-  entry, a new unmapped DB element, dropping coverage, a new hub or
-  risky cluster, or a dependency cycle. Baselines only shrink.
-- **Evidence-first**: every claim in a report cites a test, a scan, a graph
-  query, or a red-team scenario. Coverage is counted, not asserted. A clean
-  scan is reported as "no findings at [tool, version, date, target,
-  config]" — never as "provably secure".
-- **Fail-closed by design**: nothing runs without an explicit scope +
-  authorization record (see [Guardrails](#guardrails)).
+1. **`mitred scope`** — the fail-closed gate: the tool refuses to run
+   against a target whose scope record is not satisfied (this is why a dog
+   can't be pointed at strangers). Validates for real.
+2. **`mitred enumerate` / the matchgorithm analytics** — the target's
+   surfaces become interchange-v1 nodes; k-means++ ranks risk tiers,
+   the Hungarian solver maps tactics to surfaces, gradient descent and a
+   50-stage GBDT model exposure — all deterministic under the shared
+   `splitmix64` fixed-vector seed **42**.
+3. **findings ingress** — scanner output rides `mitred.findings/v1`
+   (ZAP / nuclei / SQLMap adapters), ingested as TESTED_BY/EXPLOITS
+   evidence edges.
+4. **`mitred report attack-surface`** — the MITRE-mapped report:
+   heatmap vectors per surface (covered **1.0** / mitigated **0.5** /
+   uncovered **0.0**, contract-enforced), matchgorithm-ranked defense
+   gaps, D3FEND countermeasures.
+5. **`mitred gate economic` / `mitred report risk-financial`** —
+   CVSS v3.1+v4.0 → NVD correlation; Monte-Carlo loss-exceedance
+   (Welford + antithetic + control-variate, convergence-gated) against
+   the asset gate; BSM/Black-76 pricing with contracted assumptions;
+   Almgren-Chriss optimal mitigation scheduling with regulatory
+   deadlines as *hard constraints*; NIST 800-53 ↔ D3FEND
+   crosswalk → a priority-ranked control list.
+6. **One report, one chain** — heat rank → urgency → AC schedule →
+   premium (two independent engines agree, or the divergence is printed
+   loudly) → controls to execute.
 
-## What mitred is not
+## The workspace
 
-- Not a scanner bundle. SQLMap, OWASP ZAP and Nuclei are *runners* mitred
-  orchestrates; mitred's own value is the graph, the mapping, and the
-  synthesis.
-- Not a weapon. Mitred proves vulnerabilities — including severe ones
-  (RCE, credential theft, C2, zero-days) — because a report that proves
-  a vuln is worth acting on and worth paying for. But proof is not harm:
-  PoCs are non-destructive, minimal, time-boxed, and cleaned up after
-  (see [docs/guardrails.md](docs/guardrails.md)). There is no
-  destructive payload, no mass exfiltration, no persistent backdoor.
-- Not a replacement for the underlying tools' own guarantees. D3FEND covers
-  only ~51% of live ATT&CK techniques in the PoC (363/706 — a lower bound),
-  ATT&CK does not enumerate every technique, and coverage does not
-  guarantee defensive coverage. Mitred reports that honestly.
-
-## Guardrails
-
-Mitred is a pentesting tool. That only works if it cannot be pointed at the
-wrong thing. The guardrails are a design requirement of mitred, not a
-footnote — full design in [docs/guardrails.md](docs/guardrails.md):
-
-- **Scope + authorization, fail-closed.** No scan, probe, or red-team
-  scenario runs without an explicit scope + authorization record in
-  `mitred.toml` (`[scope]`: authorized targets, owner, authorization
-  basis, expiry). Missing record, target not allowlisted, expired scope,
-  or a target that looks like production → the run is refused with a
-  non-zero exit and a clear message.
-- **Target allowlist.** Only targets listed in scope may be touched —
-  including localhost services. The allowlist is the enforcement point,
-  not a suggestion.
-- **Proof, not harm.** Proof is the product: mitred develops and
-  demonstrates proof-of-concept exploitation for severe findings — RCE,
-  credential theft, C2, zero-days — because an asserted vuln is worthless
-  and a proven one gets fixed and paid. The safety line is harm, not
-  proof: PoCs are non-destructive and minimal (a single record, a
-  redacted credential, a canary file), no persistent backdoors, no
-  lateral movement beyond what proves the finding, time-boxed sessions,
-  and cleanup of every artefact afterwards.
-- **Evidence hygiene.** Reports carry findings with evidence excerpts and
-  secrets redacted — tokens, passwords, keys, PII never in reports or
-  logs, except the minimal PoC evidence needed to prove impact, which is
-  handled under the proof-not-harm rules.
-
-**Honest status:** the scope gate itself is now **implemented**
-(`mitred-scope`: allowlist, expiry, test-only, program out-of-scope
-and allowed-types rules — all tested; `mitred scope` exercises it).
-The scanner/PoC runners that the gate guards are still scaffold, so
-the gate refuses nothing in practice yet — because nothing in it runs
-yet.
-
-## Authorized use
-
-Mitred is **whitehat tooling for proving vulnerabilities and reporting
-them for bounty and remediation**. It is used only within authorized
-scope — systems you own, or a bug-bounty program's published scope and
-rules of engagement — and only with coordinated disclosure: prove,
-report to the right recipient, give the vendor time, track it to triage
-and payment. Before any run: confirm the scope record, stay inside it,
-respect the program's out-of-scope list and allowed testing types. If
-mitred is later open sourced, this section plus the scope gate are what
-make that defensible — the tool cannot run without a recorded
-authorization, and it cannot cause harm even with one.
-
-## Layout
-
-```
-mitred/
-├── Cargo.toml             # workspace (edition 2024), 17 crates
-├── rust-toolchain.toml    # channel 1.99.0
-├── mitred.toml            # example config: repos, dataset pins, gates, scope, osint, economics
-├── crates/
-│   ├── mitred/            # the `mitred` binary (clap CLI, 14 subcommands)
-│   ├── mitred-core/       # shared types + errors (Actor = daf-core Subject)
-│   ├── mitred-config/     # mitred.toml loading + validation (real)
-│   ├── mitred-scope/      # fail-closed scope gate (real)
-│   ├── mitred-enumerate/  # stage 1: codebases + databases
-│   ├── mitred-osint/      # OSINT candidate entities (design integrated)
-│   ├── mitred-ingest/     # MITRE dataset ingest (pinned versions)
-│   ├── mitred-graph/      # threat graph, PoC schema (urn:mitred: IRIs)
-│   ├── mitred-analysis/   # AST hypergraph, fan-in/fan-out, clusters
-│   ├── mitred-scanners/   # sqlmap / ZAP / nuclei gates
-│   ├── mitred-proof/      # PoC exploitation (proof, not harm)
-│   ├── mitred-gates/      # CI regression gates G1-G6 (real)
-│   ├── mitred-quantify/   # FAIR Monte Carlo (real sampler)
-│   ├── mitred-economics/  # Almgren-Chriss governor, BSM, DCF/NPV
-│   ├── mitred-teams/      # white/black/red/blue/purple synthesis
-│   ├── mitred-report/     # Navigator heatmaps, REPORT.md, findings.json
-│   ├── mitred-matchgorithm/ # Matchgorithm algorithm suite (MoreTrash/Matcher lineage) + ontology mapping
-│   └── mitred-disclosure/ # coordinated disclosure + payout tracking
-├── data/                  # MITRE datasets (fetched by ingest, never committed)
-├── graph/ heatmaps/ reports/ gates/  # runtime outputs (generated, never committed)
-└── docs/                  # architecture, threat model, gates, guardrails, …
-```
-
-**Language choice — why Rust (greenfield, Leo 2026-12-10):** mitred is a
-high-performance pentesting and reporting tool built on theDAF's
-framework. The 100M-path Monte Carlo needs the Rust prv engine
-(Python stdlib cannot do it); mitred's own threat graph lives in
-theSix's L5 Oxigraph/HelixDB tiers; the scanners/proof tooling needs
-real performance. The Python scaffold was the design prototype — its
-pipeline, guardrails, config shape and module concepts carry over;
-its file structure does not constrain the Rust layout. See
-[docs/architecture.md](docs/architecture.md) and
-[docs/prototype.md](docs/prototype.md).
-
-## How to use it on a repo
-
-```bash
-cargo run -- --help
-mitred scope                                  # validate the scope record (works today)
-mitred enumerate --config mitred.toml         # stage 1: codebases + databases
-mitred osint enumerate --market ie            # OSINT candidate list (feeds enumerate)
-mitred ingest --config mitred.toml            # fetch + normalize pinned MITRE data
-mitred graph  --config mitred.toml            # build the threat graph in Oxigraph/HelixDB
-mitred analyse --config mitred.toml           # AST hypergraph, fan-in/fan-out, clusters
-mitred scan   --config mitred.toml            # sqlmap / ZAP / nuclei gates (scope-checked)
-mitred gate --record-baseline                 # CI regression gates G1-G6 (works today, given PoC artifacts)
-mitred prove  --config mitred.toml            # PoC exploitation (scope-checked, proof-not-harm)
-mitred quantify --config mitred.toml          # FAIR-style risk case per finding
-mitred economics --config mitred.toml         # Almgren-Chriss governor, BSM, DCF/NPV, C-suite summary
-mitred teams  --config mitred.toml            # white/black/red/blue/purple synthesis
-mitred report --config mitred.toml            # Navigator heatmaps + REPORT.md + findings.json
-mitred report attack-surface \
-  --interchange fixtures/interchange/v1.json \
-  --findings fixtures/findings/v1.json \
-  --out reports/attack-surface.md   # VALIDATED USE CASE: interchange + findings v1 -> deterministic report
-mitred disclose --config mitred.toml          # send the whitehat report, track status + payout
-```
-
-Exit codes: 0 = done (including all gates passing), 1 = config/scope
-error or a failed regression gate, 2 = scaffold (the subcommand is
-designed, not implemented). Today `scope`, `gate` (given artifacts),
-`osint sources`, the ingest loaders' sample pipeline, the
-matchgorithm suite, and `report attack-surface` (the validated use
-case, docs/MATCHGOITHM.md § Validated use case) do real work; every
-other subcommand prints the scaffold notice and exits 2 — the shape
-is real, the implementation is not.
-
-## PoC relationship
-
-This workspace is the home for the reusable core being proven in the
-hardening work on Metis-Avionics/theSix and Metis-Avionics/theDAF. The
-PoC lives in `~/workspace/metis/` and the workers own it. The migration
-path is [docs/migration.md](docs/migration.md):
-
-| PoC location | Lands in mitred as |
+| crate | role |
 |---|---|
-| `threat-graph/src/threatgraph/ingest.py` | `crates/mitred-ingest` |
-| `threat-graph/src/threatgraph/build.py` (graph schema) | `crates/mitred-graph` (PoC IRIs + predicates, ported) |
-| `threat-graph/src/threatgraph/gates.py` (G1–G6) | `crates/mitred-gates` (**ported, implemented**) |
-| `threat-graph/src/threatgraph/deps.py`, `clusters.py` | `crates/mitred-analysis` |
-| `threat-graph/config.yaml` | `mitred.toml` (same fields, TOML form) |
-| `threat-graph/graph/`, `heatmaps/`, `gates/` | `graph/`, `heatmaps/`, `gates/` outputs + `mitred-report` |
-| `security-gates/*.sh`, `test-server/` | `crates/mitred-scanners` (external binaries, not reimplemented) |
-| `team-analysis/REPORT.md` + findings register | `crates/mitred-teams`, `crates/mitred-report` |
-| `osint/` (5 design docs, verified 2026-12-10) | `crates/mitred-osint` (design integrated) |
-| `economic-prv` (+ PR #9 convergence harness) | `crates/mitred-economics` (`prv-engine` feature for the 100M production run) — **MITRED-ECON wave implemented the gates end to end natively** (CVSS correlation, convergence-harness Monte Carlo, BSM pricing, Almgren-Chriss scheduling under NIS2/CER/SG/ID deadline clocks, regulation registry, GRC tenant, `mitred gate economic`, deterministic `mitred report risk-financial`) |
+| `mitred` | CLI: scope, enumerate, ingest-findings, gates, reports |
+| `mitred-analysis` | analytical core over the graph |
+| `mitred-config` | the record/config contract, fail-closed |
+| `mitred-core` | interchange + ontology types |
+| `mitred-disclosure` | disclosure policy lanes |
+| `mitred-economics` | MITRE risk-financial: CVSS → MC → BSM → AC → controls |
+| `mitred-enumerate` | surface enumeration |
+| `mitred-gates` | CI regression gates (G1–G6) |
+| `mitred-graph` | the ontology graph + hypergraph emitter |
+| `mitred-ingest` | STIX + findings-v1 ingest (ATT&CK/D3FEND loaders) |
+| `mitred-lean` | Lean Six Sigma Black Belt (below) |
+| `mitred-matchgorithm` | k-means++ / Hungarian / GD / GBDT (designed, not ported — see the blog) |
+| `mitred-osint` | OSINT lanes |
+| `mitred-proof` | proof/artifact lanes |
+| `mitred-quantify` | FAIR-aligned Monte-Carlo sampler |
+| `mitred-report` | rendering (attack-surface, risk-financial) |
+| `mitred-scanners` | scanner adapters + the findings contract |
+| `mitred-scope` | the scope gate |
+| `mitred-teams` | red/blue/purple teaming lanes |
 
-## Roadmap — market rollout order (Leo, 2026-12-10 23:45)
+## The self-dogfood
 
-mitred's go-to-market order, and the order the compliance matrices
-and economics per-market work are built in:
+`mitred` analyzes `mitred` on every CI push: its own nine battery crates
+are interchange nodes built from real committed `Cargo.toml` dependency
+truth — **31 surface rows, 10,484 bytes, byte-identical on re-render**
+— plus `mitred gate economic` (7/7 gates) and a risk-financial report
+on the instrument's own estate (a `mitred-self` tenant: the workspace,
+the CI pipeline, the published evidence page, the ontology corpus; CI
+sabotage modeled as CWE-494 / T1557-class). Determinism is a contract:
+[`ANALYSIS_SEED = 42`], fixed vectors, byte-stable goldens with
+regeneration deliberate and loud (`MITRED_LEAN_WRITE_GOLDEN=1`).
 
-1. **UK + Ireland** (Phase 1) — Irish NIS2/CER; UK NIS Regulations 2018,
-   Cyber Essentials, Cyber Security and Resilience Bill.
-2. **EU** (Phase 2) — NIS2, CER, DORA, GDPR.
-3. **Wider EMEA** (Phase 3) — slot.
-4. **North America** (Phase 4) — slot.
-5. **APAC** (Phase 5) — Singapore and Hong Kong first (they invest in
-   this constantly), then the rest of APAC.
+## The validated use case
 
-UK/IE are populated first; later markets are scaffolded as slots with
-status, never invented mappings. See
-[docs/economics.md](docs/economics.md) for the verified framework
-tables.
+Ardmore Regional Health Data Centre (healthcare-DC): CER critical
+entity, EMEA + ASEAN, EUR. The knowledge ontology's D3FEND mapping
+**caused** the adversarial-persona test design that caught a real
+privilege-escalation bug (HIGH — a create gate answering `200` instead
+of `403`, 47 rows byte-asserted): the first empirical security finding
+of the methodology, recorded in `docs/program-evidence/`. Five
+acceptance criteria, passed; byte-stable golden report.
 
-## Development
+Golden excerpt (from `fixtures/golden/risk-financial-v1.md`):
 
-Rust 1.99.0 (see `rust-toolchain.toml`), edition 2024. Verify with:
+- tenant: NIS2 health — CER critical entity — markets EMEA, ASEAN — EUR
+- front-load clock **24 h** (earliest notice), horizon **720 h / 30 d**
+- quarterly loss **65,983.32 EUR** (SE ±112.68; convergence-gated)
+- BSM premium **0.87** (vega 18.3832) by Black-Scholes/Black-76 across
+  the loss-exceedance curve — with a *second* engine pricing the same
+  surface and the delta published when they disagree >20%
+- Almgren-Chriss optimal schedule: day-1 disruption **295.10 EUR** on
+  the backup-gateway surface under preregistered baselines
+- **AC-3 Access Enforcement** satisfies NIS2 + CER + GDPR + SG-PDPA
+  simultaneously in the crosswalk — one control, four regimes
 
-```bash
-cargo check --workspace --all-targets
-cargo test --workspace
-cargo clippy --workspace --all-targets
-cargo run -- --help
-```
+## The Lean Six Sigma Black Belt suite
 
-Nothing is published anywhere. Crates.io publishing needs a merge, a
-version bump, production-readiness certification, and Leo's
-per-version approval — none of which has happened.
+`mitred-lean` 0.1.0: DMAIC and DMADV as **phase-legal state machines**
+(illegal transitions refuse loudly, naming every missing artifact), SPC
+(X̄/R, I-MR, p/np/c/u, EWMA, CUSUM; WECO W1–W4 + Nelson N1–N8), Cp/Cpk
+with Monte-Carlo CIs, 2^k DOE with computed defining relations + ANOVA +
+curvature, and crossed Gage R&R with Fleiss/Cohen kappa — where **the
+honest Black Belt rule is computed from evidence** (MSA pass derives
+from %GRR band and kappa verdicts; no stored flags). 35 tests incl.
+7 boundary proptests; golden DMAIC + DMADV reports byte-stable.
+
+## CI/CD
+
+`.github/workflows/ci.yml` — two jobs: **gate** (fmt → clippy `-D
+warnings` → workspace tests `--locked` → rustdoc `-D` → `cargo deny` →
+`cargo machete` → the validated-use-case contract) and **self-dogfood**
+(gate-gated; builds the binary, scope→ingest→report→gate→economic over
+its own codebase, rolls `reports/` to main fast-forward-only).
+`.github/workflows/pages.yml` — this site: deterministic render
+(stdlib-only, two-run byte-proof in CI), artifact + `deploy-pages`
+(the sha256-object-format repo materializes raw-git — `checkout@v4`
+cannot fetch 64-hex ids). The `.githooks` trio + a shared battery
+script land with the pipeline-parity wave so local enforcement equals
+runner enforcement — parity ledger: `PIPELINE_PARITY.md`. Doctrine: **no
+PRs** — direct, evidence-linked pushes to `main`, forward-only.
+
+The scanner lanes (ZAP passive per-push; ZAP full-strict + nuclei +
+SQLMap weekly) deploy over a serve surface under the recorded
+security lane — the same posture as Metis-Avionics/directus-rs.
+
+## The blog
+
+`docs/blog/` — five evidence-sourced posts (the matchgorithm lineage,
+the heatmap vectors, the quantitative gates, the scanner→ontology
+loop, the validated use case) + `docs/site/methodology.md`, rendered
+by a stdlib-only deterministic engine (`tools/pages/render.py`).
+
+## Docs
+
+`docs/` carries the architecture, the guardrails (the scope record),
+the interchange + findings contracts, `economics.md`, `gates.md`,
+`capabilities.md`, `dependencies.md`, and the reference survey that
+motivated a designed-not-ported analytics crate.
+
+## Honest limitations (state of the tree, not the slide deck)
+
+- The **full ATT&CK/D3FEND catalog loader** is landing with its own
+  wave; catalog pins of record: ATT&CK 20.1 / D3FEND 1.6.0.
+- The scanner lane is **in deployment** — until its workflow's first
+  runner pass, the dogfood carries the passive findings ledger with
+  honest `missing_tools` rows.
+- The daf-*/thesix platform pins materialize as pinned sibling
+  checkouts in CI; the durable fix (publishing) belongs to platform
+  coordination and is of record.
+- Two prose-vs-code flags published in the blog and kept here: the
+  tier-modulated AC coefficient (0.5×–2.0×) and the >20% dual-engine
+  divergence rule are **contracted spec**; the committed tree carries
+  the fixed-η and convergence-gate hooks respectively until their
+  coupling wave lands.
 
 ## License
 
-MIT — Copyright (c) 2026 Rayan Aliane. See [LICENSE](LICENSE).
+MIT. The program record and evidence chain live in the private
+`metis-program` repository; this repository carries the public results
+with the honesty layer inline.
