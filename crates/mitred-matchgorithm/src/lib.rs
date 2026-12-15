@@ -26,6 +26,10 @@
 //! | [`gradient`] | Designed fresh (no source exists — escalation E3), GD/momentum/Adam + finite-difference verification. |
 //! | [`assignment`] | Designed fresh (OR-Tools was never used for matching), O(n³) Hungarian/JV, brute-force-verified. |
 //! | [`rng`] | SplitMix64 — the suite's only randomness, fully seeded. |
+//! | [`heatmap`] | The `mitred.heatmap.v1` contract (contract row in mitred.toml). |
+//! | [`interchange`] | The directus-rs hypergraph interchange reader + validator (docs/interchange.md, fixture fixtures/interchange/v1.json). |
+//! | [`mapping`] | Techniques → surfaces (assignment) and defenses → mitigations, producing surface heatmap vectors. |
+//! | [`attack_surface`] | The validated-use-case report renderer (`mitred report attack-surface`). |
 //!
 //! Discipline: `#![forbid(unsafe_code)]`, no `unwrap`/`expect` in
 //! non-test code, bounded loops with hard caps, ≥ 2 assertions in
@@ -35,10 +39,14 @@
 #![forbid(unsafe_code)]
 
 pub mod assignment;
+pub mod attack_surface;
 pub mod boosting;
 pub mod constraints;
 pub mod gradient;
+pub mod heatmap;
+pub mod interchange;
 pub mod kmeans;
+pub mod mapping;
 pub mod rng;
 
 /// The suite's shared determinism rule, stated as data: every

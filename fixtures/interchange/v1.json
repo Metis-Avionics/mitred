@@ -1,0 +1,69 @@
+{
+  "contract": "mitred.interchange.v1",
+  "generated_by": "authored fixture — MITRED-ONTOLOGY wave validated use case (2026-12-15); the directus-rs schema emitter regenerates this from live engine surfaces in a later wave",
+  "license": "MIT — see docs/MATCHGOITHM.md (open methodology)",
+  "nodes": [
+    {
+      "id": "col:messages",
+      "kind": "collection",
+      "label": "messages",
+      "tactics": ["TA0011"],
+      "cwes": []
+    },
+    {
+      "id": "fld:users.password_hash",
+      "kind": "field",
+      "label": "users.password_hash",
+      "parent": "col:users",
+      "tactics": ["TA0006"],
+      "cwes": ["CWE-916"]
+    },
+    {
+      "id": "col:users",
+      "kind": "collection",
+      "label": "users",
+      "tactics": ["TA0001"],
+      "cwes": ["CWE-916"]
+    },
+    {
+      "id": "rel:messages-author",
+      "kind": "relation",
+      "label": "messages.author",
+      "parent": "col:messages",
+      "target": "col:users",
+      "tactics": ["TA0002"],
+      "cwes": []
+    },
+    {
+      "id": "pol:content-admin",
+      "kind": "policy",
+      "label": "content-admin role policy",
+      "tactics": ["TA0043"],
+      "cwes": []
+    },
+    {
+      "id": "perm:messages-editor",
+      "kind": "permission",
+      "label": "messages update by content-admin",
+      "policy": "pol:content-admin",
+      "collection": "col:messages",
+      "action": "update",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "agent:sync-worker",
+      "kind": "agent",
+      "label": "message-sync automation agent",
+      "tactics": ["TA0003"],
+      "cwes": ["CWE-22"]
+    }
+  ],
+  "edges": [
+    { "from": "col:users", "to": "fld:users.password_hash", "kind": "fan-out" },
+    { "from": "col:messages", "to": "rel:messages-author", "kind": "fan-out" },
+    { "from": "rel:messages-author", "to": "col:users", "kind": "fan-in" },
+    { "from": "perm:messages-editor", "to": "pol:content-admin", "kind": "policy-coverage" },
+    { "from": "pol:content-admin", "to": "col:messages", "kind": "policy-coverage" }
+  ]
+}

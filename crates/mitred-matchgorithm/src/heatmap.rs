@@ -42,8 +42,9 @@ pub const MITIGATED_SCORE: f64 = 0.5;
 pub const UNCOVERED_SCORE: f64 = 0.0;
 
 /// Coverage inputs for one technique on one surface — the state the
-/// graph and the findings ingest produce.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+/// graph and the findings ingest produce. Not `Copy`: the id is an
+/// owned String and the rows travel through BTreeMaps.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct TechniqueCoverage {
     /// ATT&CK technique id, e.g. `T1059.001`.
     pub technique: String,
@@ -66,7 +67,7 @@ impl TechniqueCoverage {
 
     /// The contract score: covered / mitigated / uncovered.
     #[must_use]
-    pub fn score(self) -> f64 {
+    pub fn score(&self) -> f64 {
         if self.test_covered {
             assert_eq!(COVERED_SCORE, 1.0, "contract row is fixed at 1.0");
             COVERED_SCORE
@@ -144,11 +145,23 @@ mod tests {
     fn score_ladder_matches_the_contract_rows() {
         let bare = TechniqueCoverage::uncovered("T1059.001");
         assert_eq!(bare.score(), UNCOVERED_SCORE);
-        let mitigated = TechniqueCoverage { test_covered: false, defense_mitigated: true, ..bare };
+        let mitigated = TechniqueCoverage {
+            test_covered: false,
+            defense_mitigated: true,
+            ..bare.clone()
+        };
         assert_eq!(mitigated.score(), MITIGATED_SCORE);
-        let covered = TechniqueCoverage { test_covered: true, defense_mitigated: false, ..bare };
+        let covered = TechniqueCoverage {
+            test_covered: true,
+            defense_mitigated: false,
+            ..bare.clone()
+        };
         assert_eq!(covered.score(), COVERED_SCORE);
-        let both = TechniqueCoverage { test_covered: true, defense_mitigated: true, ..bare };
+        let both = TechniqueCoverage {
+            test_covered: true,
+            defense_mitigated: true,
+            ..bare.clone()
+        };
         assert_eq!(both.score(), COVERED_SCORE, "coverage dominates");
         // The named constants are the contract, not just implementation.
         assert_eq!(COVERED_SCORE, 1.0);
@@ -159,9 +172,21 @@ mod tests {
     #[test]
     fn aggregate_is_the_mean_and_empty_surfaces_are_zero() {
         let rows = vec![
-            TechniqueCoverage { technique: "T1".into(), test_covered: true, defense_mitigated: false },
-            TechniqueCoverage { technique: "T2".into(), test_covered: false, defense_mitigated: true },
-            TechniqueCoverage { technique: "T3".into(), test_covered: false, defense_mitigated: false },
+            TechniqueCoverage {
+                technique: "T1".into(),
+                test_covered: true,
+                defense_mitigated: false,
+            },
+            TechniqueCoverage {
+                technique: "T2".into(),
+                test_covered: false,
+                defense_mitigated: true,
+            },
+            TechniqueCoverage {
+                technique: "T3".into(),
+                test_covered: false,
+                defense_mitigated: false,
+            },
         ];
         let hm = surface_heatmap("s1", &rows);
         assert_eq!(hm.aggregate, (1.0 + 0.5 + 0.0) / 3.0);
@@ -190,11 +215,23 @@ mod tests {
     #[test]
     fn raising_coverage_never_lowers_the_score() {
         let bare = TechniqueCoverage::uncovered("T1");
-        let d1 = raises_coverage(bare, TechniqueCoverage { defense_mitigated: true, ..bare });
+        let d1 = raises_coverage(
+            bare.clone(),
+            TechniqueCoverage {
+                defense_mitigated: true,
+                ..bare.clone()
+            },
+        );
         assert_eq!(d1, 0.5);
-        let d2 = raises_coverage(bare, TechniqueCoverage { test_covered: true, ..bare });
+        let d2 = raises_coverage(
+            bare.clone(),
+            TechniqueCoverage {
+                test_covered: true,
+                ..bare.clone()
+            },
+        );
         assert_eq!(d2, 1.0);
-        let d3 = raises_coverage(bare, bare);
+        let d3 = raises_coverage(bare.clone(), bare);
         assert_eq!(d3, 0.0);
     }
 }

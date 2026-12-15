@@ -228,6 +228,31 @@ shodan_monthly_credits = 100  # free tier; raise when a paid plan exists
 censys_monthly_credits = 100
 warn_at_percent = 80
 
+# --- Matchgorithm ontology contracts (MITRED-ONTOLOGY wave) ------------------
+# Machine-checked rows: mitred-matchgorithm's tests cross-assert these
+# values against its in-code contract constants, so the config and the
+# implementation cannot drift apart silently. See docs/interchange.md
+# (the directus-rs hypergraph contract) and docs/MATCHGOITHM.md
+# (§ Validated use case).
+[contracts.heatmap]
+formula = "mitred.heatmap.v1"
+covered = 1.0    # test-covered technique (TESTED_BY from findings v1)
+mitigated = 0.5  # defense-mitigated, no test evidence
+uncovered = 0.0  # recorded, never claimed covered
+
+[contracts.interchange]
+schema_version = 1
+node_kinds = ["collection", "field", "relation", "policy", "permission", "agent"]
+edge_kinds = ["fan-out", "fan-in", "policy-coverage"]
+fixture = "fixtures/interchange/v1.json"
+max_fan_in = 12   # same blast-radius bound as [gates]
+max_fan_out = 10  # same coupling bound as [gates]
+
+[contracts.findings]
+schema_version = 1
+severities = ["critical", "high", "medium", "low", "informational"]
+fixture = "fixtures/findings/v1.json"
+
 # --- Outputs -----------------------------------------------------------------
 [outputs]
 graph_json = "graph/graph.json"

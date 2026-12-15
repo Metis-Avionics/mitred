@@ -80,8 +80,13 @@ enum Commands {
     Economics,
     /// White-box / black-box / red / blue / purple synthesis (feeds the report).
     Teams,
-    /// Render the whitehat report: REPORT.md, findings.json, heatmaps (stage 4: report).
-    Report,
+    /// Render the whitehat report (stage 4: report) — or an inner
+    /// report form: `mitred report attack-surface` is the validated
+    /// use case (interchange + findings v1 -> deterministic report).
+    Report {
+        #[command(subcommand)]
+        command: Option<ReportCommands>,
+    },
     /// Deliver the report under coordinated disclosure (stage 4: report).
     Disclose,
     /// Validate the scope record (fail-closed). Works today.
@@ -122,6 +127,31 @@ enum OsintCommands {
         /// Market: only `ie` and `gb` are verified (Phase 1).
         #[arg(long, default_value = "ie")]
         market: String,
+    },
+}
+
+#[derive(Subcommand)]
+enum ReportCommands {
+    /// The validated use case: interchange + findings v1 -> a
+    /// deterministic attack-surface report. Per directus-rs surface
+    /// node (collection/field/relation/policy/agent): mapped ATT&CK
+    /// techniques, CAPEC patterns, CWE weaknesses, D3FEND defenses,
+    /// the heatmap vector (mitred.heatmap.v1), TESTED_BY coverage
+    /// edges ingested from findings v1, and outstanding-defense gaps
+    /// ranked by matchgorithm analytics (k-means risk tiers + GBDT
+    /// exposure blend, λ calibrated by gradient descent).
+    AttackSurface {
+        /// Path to the interchange hypergraph JSON
+        /// (mitred.interchange.v1 — fixture: fixtures/interchange/v1.json).
+        #[arg(long)]
+        interchange: String,
+        /// Path to the findings-v1 JSON
+        /// (mitred.findings.v1 — fixture: fixtures/findings/v1.json).
+        #[arg(long)]
+        findings: String,
+        /// Output report path (markdown, deterministic).
+        #[arg(long)]
+        out: String,
     },
 }
 
@@ -249,15 +279,23 @@ fn run(cli: &Cli) -> Result<(), MitredError> {
             mitred_teams::synthesize(&engagement_name(&config), &config)?;
             Ok(())
         }
-        Commands::Report => {
-            let report = mitred_report::Report {
-                engagement: engagement_name(&config),
-                findings: vec![],
-                register: mitred_teams::FindingsRegister::default(),
-                executive_summary: None,
-            };
-            mitred_report::render(&report, &config)?;
-            Ok(())
+        Commands::Report { command } => match command {
+            Some(ReportCommands::AttackSurface {
+                interchange,
+                findings,
+                out,
+            }) => run_attack_surface_report(interchange, findings, out),
+            None => {
+                let report = mitred_report::Report {
+                    engagement: engagement_name(&config),
+                    findings: vec![],
+                    register: mitred_teams::FindingsRegister::default(),
+                    executive_summary: None,
+                };
+                mitred_report::render(&report, &config)?;
+                Ok(())
+            }
+        },
         }
         Commands::Disclose => {
             let disclosure = mitred_disclosure::Disclosure {
@@ -285,6 +323,55 @@ fn run(cli: &Cli) -> Result<(), MitredError> {
             Ok(())
         }
     }
+}
+
+/// The validated use case: read the two contract files, render the
+/// deterministic report, write it. The catalog comes from the
+/// embedded sample datasets until the pinned-fetch fetch half lands
+/// (see crates/mitred-ingest docs) — recorded in the report header.
+fn run_attack_surface_report(
+    interchange_path: &str,
+    findings_path: &str,
+    out_path: &str,
+) -> Result<(), MitredError> {
+    let interchange_text = std::fs::read_to_string(interchange_path).map_err(|e| {
+        MitredError::Io(std::io::Error::other(format!(
+            "cannot read interchange {interchange_path}: {e}"
+        )))
+    })?;
+    let findings_text = std::fs::read_to_string(findings_path).map_err(|e| {
+        MitredError::Io(std::io::Error::other(format!(
+            "cannot read findings {findings_path}: {e}"
+        )))
+    })?;
+    let (_catalog, stats) = mitred_ingest::load_sample_catalog()
+        .map_err(|e| MitredError::InvalidInput(format!("sample catalog failed to load: {e}")))?;
+    assert_eq!(stats.len(), 4, "one sample dataset per loader");
+    let report = mitred_matchgorithm::attack_surface::render_attack_surface_report(
+        &interchange_text,
+        &findings_text,
+        &_catalog,
+    )?;
+    // Byte-stability: re-render must equal the first render.
+    let again = mitred_matchgorithm::attack_surface::render_attack_surface_report(
+        &interchange_text,
+        &findings_text,
+        &_catalog,
+    )?;
+    assert_eq!(report, again, "the report is deterministic by contract");
+    assert!(!report.is_empty(), "a rendered report is never empty");
+    std::fs::write(out_path, &report).map_err(|e| {
+        MitredError::Io(std::io::Error::other(format!(
+            "cannot write report {out_path}: {e}"
+        )))
+    })?;
+    let surface_rows = report.matches("## ").count();
+    println!(
+        "attack-surface report written to {out_path} ({} surface rows, {} bytes, deterministic re-render verified)",
+        surface_rows,
+        report.len()
+    );
+    Ok(())
 }
 
 fn run_osint(

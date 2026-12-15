@@ -3,6 +3,12 @@
 {"kind":"defense","id":"d3f:MultiFactorAuthentication","label":"Multi-Factor Authentication"}
 {"kind":"defense","id":"d3f:CredentialRotation","label":"Credential Rotation"}
 {"kind":"defense","id":"d3f:SqlParameterization","label":"SQL Parameterization"}
+{"kind":"defense","id":"d3f:NetworkTrafficAnalysis","label":"Network Traffic Analysis"}
+{"kind":"defense","id":"d3f:SoftwareUpdate","label":"Software Update"}
+{"kind":"counters","defense":"d3f:NetworkTrafficAnalysis","technique":"T1071.001"}
+{"kind":"counters","defense":"d3f:SoftwareUpdate","technique":"T1595.002"}
+{"kind":"counters","defense":"d3f:MultiFactorAuthentication","technique":"T1098"}
+{"kind":"counters","defense":"d3f:MultiFactorAuthentication","technique":"T1078"}
 {"kind":"counters","defense":"d3f:MultiFactorAuthentication","technique":"T1110.001"}
 {"kind":"counters","defense":"d3f:CredentialRotation","technique":"T1110.001"}
 {"kind":"counters","defense":"d3f:DiskEncryption","technique":"T1059.001"}

@@ -56,6 +56,19 @@ seeds everywhere — the errors are typed (`MitredError`), never panics.
 - `assignment.rs` — optimal assignment (Hungarian / JV) for
   technique→surface pairing.
 - `rng.rs` — splitmix64, the suite's only randomness, fully seeded.
+- `heatmap.rs` — the deterministic heatmap-vector contract
+  (`mitred.heatmap.v1`): covered / mitigated / uncovered scoring per
+  technique and the per-surface aggregate.
+- `interchange.rs` — the directus-rs interchange contract reader +
+  validator (`docs/interchange.md`, fixture
+  `fixtures/interchange/v1.json`).
+- `mapping.rs` — techniques → surfaces (assignment with recorded
+  leftovers when infeasible) and defenses → mitigations, producing
+  heatmap vectors per surface.
+- `attack_surface.rs` — the validated-use-case report renderer
+  (`mitred report attack-surface`): findings v1 ingestion (TESTED_BY
+  scan-ran edges), gap ranking by the analytics suite, deterministic
+  markdown with the computed coverage-honesty line.
 
-Interchange/heatmap/mapping modules land with the ontology wave's
-interchange contract (see docs/interchange.md when present).
+Full-bundle ontology ingest (ATT&CK / D3FEND / CAPEC / CWE) lives in
+`crates/mitred-ingest`; this crate consumes its normalized shapes.

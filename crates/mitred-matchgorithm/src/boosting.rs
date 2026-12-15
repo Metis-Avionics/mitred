@@ -135,9 +135,27 @@ pub fn train(
     })
 }
 
-/// Predict one row: `F₀ + Σ η·stumpₘ(x)`.
+impl BoostModel {
+    /// Predict one row: `F₀ + Σ η·stumpₘ(x)` — inherent form the
+    /// ranking code uses; the free function delegates to this.
+    #[must_use]
+    pub fn predict(&self, features: &[f64]) -> f64 {
+        assert!(
+            !features.is_empty() || self.stumps.is_empty(),
+            "predicting on a stump-bearing model needs the full row"
+        );
+        boosting_predict_inner(self, features)
+    }
+}
+
+/// Free-function form of [`BoostModel::predict`].
 #[must_use]
 pub fn predict(model: &BoostModel, features: &[f64]) -> f64 {
+    model.predict(features)
+}
+
+/// Implementation body shared by both predict forms.
+fn boosting_predict_inner(model: &BoostModel, features: &[f64]) -> f64 {
     assert!(model.learning_rate <= 1.0, "shrinkage recorded in range");
     let mut out = model.base;
     for stump in &model.stumps {

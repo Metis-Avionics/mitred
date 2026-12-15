@@ -42,6 +42,45 @@
       "x_mitre_platforms": ["Windows"]
     },
     {
+      "type": "attack-pattern",
+      "id": "attack-pattern--1b7149d8-1c6b-4b1b-b0d0-00000000015952",
+      "name": "Active Scanning: Vulnerability Scanning",
+      "description": "Adversaries may scan victims for vulnerabilities that can be used during targeting.",
+      "external_references": [
+        {"source_name": "mitre-attack", "external_id": "T1595.002"}
+      ],
+      "kill_chain_phases": [
+        {"kill_chain_name": "mitre-attack", "phase_name": "reconnaissance"}
+      ],
+      "x_mitre_platforms": ["PRE"]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--1b7149d8-1c6b-4b1b-b0d0-0000000001098",
+      "name": "Account Manipulation",
+      "description": "Adversaries may manipulate accounts to maintain and/or elevate access.",
+      "external_references": [
+        {"source_name": "mitre-attack", "external_id": "T1098"}
+      ],
+      "kill_chain_phases": [
+        {"kill_chain_name": "mitre-attack", "phase_name": "persistence"}
+      ],
+      "x_mitre_platforms": ["IaaS", "Linux", "Windows"]
+    },
+    {
+      "type": "attack-pattern",
+      "id": "attack-pattern--1b7149d8-1c6b-4b1b-b0d0-000000001078",
+      "name": "Valid Accounts",
+      "description": "Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access.",
+      "external_references": [
+        {"source_name": "mitre-attack", "external_id": "T1078"}
+      ],
+      "kill_chain_phases": [
+        {"kill_chain_name": "mitre-attack", "phase_name": "initial-access"}
+      ],
+      "x_mitre_platforms": ["IaaS", "Linux", "Windows"]
+    },
+    {
       "type": "x-mitre-tactic",
       "id": "x-mitre-tactic--1b7149d8-1c6b-4b1b-b0d0-00000000ta06",
       "name": "Credential Access",
@@ -67,6 +106,33 @@
         {"source_name": "mitre-attack", "external_id": "TA0011"}
       ],
       "x_mitre_shortname": "command-and-control"
+    },
+    {
+      "type": "x-mitre-tactic",
+      "id": "x-mitre-tactic--1b7149d8-1c6b-4b1b-b0d0-00000000ta043",
+      "name": "Reconnaissance",
+      "external_references": [
+        {"source_name": "mitre-attack", "external_id": "TA0043"}
+      ],
+      "x_mitre_shortname": "reconnaissance"
+    },
+    {
+      "type": "x-mitre-tactic",
+      "id": "x-mitre-tactic--1b7149d8-1c6b-4b1b-b0d0-00000000ta03",
+      "name": "Persistence",
+      "external_references": [
+        {"source_name": "mitre-attack", "external_id": "TA0003"}
+      ],
+      "x_mitre_shortname": "persistence"
+    },
+    {
+      "type": "x-mitre-tactic",
+      "id": "x-mitre-tactic--1b7149d8-1c6b-4b1b-b0d0-00000000ta01a",
+      "name": "Initial Access",
+      "external_references": [
+        {"source_name": "mitre-attack", "external_id": "TA0001"}
+      ],
+      "x_mitre_shortname": "initial-access"
     },
     {
       "type": "course-of-action",

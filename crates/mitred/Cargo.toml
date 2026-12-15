@@ -30,3 +30,4 @@ mitred-economics.workspace = true
 mitred-teams.workspace = true
 mitred-report.workspace = true
 mitred-disclosure.workspace = true
+mitred-matchgorithm.workspace = true

@@ -1,0 +1,32 @@
+{
+  "contract": "mitred.findings.v1",
+  "generated_by": "authored fixture — MITRED-ONTOLOGY wave validated use case (2026-12-15); scan runners emit findings v1 after scan/prove stages",
+  "license": "MIT — see docs/MATCHGOITHM.md (open methodology)",
+  "findings": [
+    {
+      "id": "MITRED-2026-001",
+      "title": "Unthrottled login endpoint admits password guessing",
+      "severity": "high",
+      "cwe": "CWE-916",
+      "attack_ids": ["T1110.001"],
+      "evidence": [
+        { "source": "poc:zap-scan:users", "excerpt": "REDACTED — see docs/guardrails.md" }
+      ]
+    },
+    {
+      "id": "MITRED-2026-002",
+      "title": "Agent webhook accepts arbitrary path argument",
+      "severity": "medium",
+      "cwe": "CWE-22",
+      "attack_ids": ["T1098"],
+      "evidence": []
+    }
+  ],
+  "tested_by": [
+    {
+      "test": "poc:zap-scan:messages",
+      "surface": "col:messages",
+      "techniques": ["T1071.001"]
+    }
+  ]
+}

@@ -60,6 +60,9 @@ pub struct Config {
     /// Output paths.
     #[serde(default)]
     pub outputs: OutputsConfig,
+    /// Matchgorithm ontology contracts (MITRED-ONTOLOGY wave).
+    #[serde(default)]
+    pub contracts: ContractsConfig,
 }
 
 fn default_schema_version() -> u32 {
@@ -503,6 +506,165 @@ impl Default for OsintBudget {
     }
 }
 
+/// `[contracts]` — the MITRED-ONTOLOGY wave's machine-checked
+/// contracts. Rows mirror the in-code constants in
+/// `mitred-matchgorithm` (`mitred.heatmap.v1`) and the validator
+/// (`mitred.interchange.v1` / `mitred.findings.v1`); the crate tests
+/// cross-assert config rows against code constants, so a config edit
+/// away from the implementation fails the gate, not silently.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct ContractsConfig {
+    /// `[contracts.heatmap]` — the heatmap-vector formula contract.
+    #[serde(default)]
+    pub heatmap: HeatmapContract,
+    /// `[contracts.interchange]` — the directus-rs hypergraph contract.
+    #[serde(default)]
+    pub interchange: InterchangeContract,
+    /// `[contracts.findings]` — the findings-v1 contract.
+    #[serde(default)]
+    pub findings: FindingsContract,
+}
+
+/// `[contracts.heatmap]` — `mitred.heatmap.v1`.
+#[derive(Debug, Clone, Deserialize)]
+pub struct HeatmapContract {
+    /// Formula id; must match `mitred_matchgorithm::heatmap::HEATMAP_
+    /// CONTRACT`.
+    #[serde(default = "default_heatmap_formula")]
+    pub formula: String,
+    /// Score for a test-covered technique.
+    #[serde(default = "default_heatmap_covered")]
+    pub covered: f64,
+    /// Score for a defense-mitigated, test-uncovered technique.
+    #[serde(default = "default_heatmap_mitigated")]
+    pub mitigated: f64,
+    /// Score for an uncovered technique — recorded, not claimed.
+    #[serde(default = "default_heatmap_uncovered")]
+    pub uncovered: f64,
+}
+
+impl Default for HeatmapContract {
+    fn default() -> Self {
+        Self {
+            formula: default_heatmap_formula(),
+            covered: default_heatmap_covered(),
+            mitigated: default_heatmap_mitigated(),
+            uncovered: default_heatmap_uncovered(),
+        }
+    }
+}
+
+fn default_heatmap_formula() -> String {
+    "mitred.heatmap.v1".to_string()
+}
+fn default_heatmap_covered() -> f64 {
+    1.0
+}
+fn default_heatmap_mitigated() -> f64 {
+    0.5
+}
+fn default_heatmap_uncovered() -> f64 {
+    0.0
+}
+
+/// `[contracts.interchange]` — `mitred.interchange.v1`.
+#[derive(Debug, Clone, Deserialize)]
+pub struct InterchangeContract {
+    /// Schema version (1).
+    #[serde(default = "default_interchange_version")]
+    pub schema_version: u32,
+    /// Accepted node kinds.
+    #[serde(default = "default_interchange_node_kinds")]
+    pub node_kinds: Vec<String>,
+    /// Accepted edge kinds.
+    #[serde(default = "default_interchange_edge_kinds")]
+    pub edge_kinds: Vec<String>,
+    /// The versioned example fixture machine-checked by the tests.
+    #[serde(default = "default_interchange_fixture")]
+    pub fixture: String,
+    /// Fan-in/blast-radius bound handed to the validator.
+    #[serde(default = "default_interchange_max_fan_in")]
+    pub max_fan_in: u32,
+    /// Fan-out/coupling bound handed to the validator.
+    #[serde(default = "default_interchange_max_fan_out")]
+    pub max_fan_out: u32,
+}
+
+impl Default for InterchangeContract {
+    fn default() -> Self {
+        Self {
+            schema_version: default_interchange_version(),
+            node_kinds: default_interchange_node_kinds(),
+            edge_kinds: default_interchange_edge_kinds(),
+            fixture: default_interchange_fixture(),
+            max_fan_in: default_interchange_max_fan_in(),
+            max_fan_out: default_interchange_max_fan_out(),
+        }
+    }
+}
+
+fn default_interchange_version() -> u32 {
+    1
+}
+fn default_interchange_node_kinds() -> Vec<String> {
+    ["collection", "field", "relation", "policy", "permission", "agent"]
+        .iter()
+        .map(|s| s.to_string())
+        .collect()
+}
+fn default_interchange_edge_kinds() -> Vec<String> {
+    ["fan-out", "fan-in", "policy-coverage"]
+        .iter()
+        .map(|s| s.to_string())
+        .collect()
+}
+fn default_interchange_fixture() -> String {
+    "fixtures/interchange/v1.json".to_string()
+}
+fn default_interchange_max_fan_in() -> u32 {
+    12
+}
+fn default_interchange_max_fan_out() -> u32 {
+    10
+}
+
+/// `[contracts.findings]` — `mitred.findings.v1`.
+#[derive(Debug, Clone, Deserialize)]
+pub struct FindingsContract {
+    /// Schema version (1).
+    #[serde(default = "default_findings_version")]
+    pub schema_version: u32,
+    /// Severity ladder (lowercase), in weight order.
+    #[serde(default = "default_findings_severities")]
+    pub severities: Vec<String>,
+    /// The versioned example fixture machine-checked by the tests.
+    #[serde(default = "default_findings_fixture")]
+    pub fixture: String,
+}
+
+impl Default for FindingsContract {
+    fn default() -> Self {
+        Self {
+            schema_version: default_findings_version(),
+            severities: default_findings_severities(),
+            fixture: default_findings_fixture(),
+        }
+    }
+}
+
+fn default_findings_version() -> u32 {
+    1
+}
+fn default_findings_severities() -> Vec<String> {
+    ["critical", "high", "medium", "low", "informational"]
+        .iter()
+        .map(|s| s.to_string())
+        .collect()
+}
+fn default_findings_fixture() -> String {
+    "fixtures/findings/v1.json".to_string()
+}
+
 /// `[outputs]` — where run artifacts land.
 #[derive(Debug, Clone, Default, Deserialize)]
 pub struct OutputsConfig {
@@ -561,6 +723,15 @@ mod tests {
         assert_eq!(config.economics.paths, 100_000_000);
         assert_eq!(config.gates.max_fan_in, 12);
         assert_eq!(config.disclosure.embargo_days, 90);
+        // MITRED-ONTOLOGY contract rows load with the file and default
+        // to the same constants the crates assert.
+        assert_eq!(config.contracts.heatmap.formula, "mitred.heatmap.v1");
+        assert_eq!(config.contracts.heatmap.covered, 1.0);
+        assert_eq!(config.contracts.heatmap.mitigated, 0.5);
+        assert_eq!(config.contracts.heatmap.uncovered, 0.0);
+        assert_eq!(config.contracts.interchange.schema_version, 1);
+        assert_eq!(config.contracts.interchange.node_kinds.len(), 6);
+        assert_eq!(config.contracts.findings.severities.len(), 5);
     }
 
     #[test]

@@ -1262,6 +1262,7 @@ dependencies = [
  "mitred-gates",
  "mitred-graph",
  "mitred-ingest",
+ "mitred-matchgorithm",
  "mitred-osint",
  "mitred-proof",
  "mitred-quantify",
@@ -1379,7 +1380,9 @@ name = "mitred-matchgorithm"
 version = "0.1.0"
 dependencies = [
  "mitred-core",
+ "mitred-ingest",
  "serde",
+ "serde_json",
 ]
 
 [[package]]
