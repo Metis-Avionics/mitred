@@ -162,7 +162,9 @@ fn main() -> ExitCode {
         Err(err) => {
             eprintln!("mitred: {err}");
             if matches!(err, MitredError::Scaffold(_)) {
-                eprintln!("mitred: this subcommand is scaffold-only — designed, not implemented (see docs/architecture.md)");
+                eprintln!(
+                    "mitred: this subcommand is scaffold-only — designed, not implemented (see docs/architecture.md)"
+                );
                 ExitCode::from(2)
             } else {
                 ExitCode::FAILURE
@@ -296,7 +298,6 @@ fn run(cli: &Cli) -> Result<(), MitredError> {
                 Ok(())
             }
         },
-        }
         Commands::Disclose => {
             let disclosure = mitred_disclosure::Disclosure {
                 finding_ids: vec![],
@@ -374,17 +375,17 @@ fn run_attack_surface_report(
     Ok(())
 }
 
-fn run_osint(
-    command: &OsintCommands,
-    config: &mitred_config::Config,
-) -> Result<(), MitredError> {
+fn run_osint(command: &OsintCommands, config: &mitred_config::Config) -> Result<(), MitredError> {
     mitred_osint::config::validate_config(&config.osint)?;
     match command {
         OsintCommands::Enumerate { market, dry_run } => {
             if *dry_run {
                 let _market = mitred_osint::verify_market(market)?;
                 println!("osint enumerate --market {market} --dry-run");
-                println!("providers (in order): {}", config.osint.providers.join(", "));
+                println!(
+                    "providers (in order): {}",
+                    config.osint.providers.join(", ")
+                );
                 println!("dry run: nothing fetched (scaffold — collection not implemented yet)");
                 return Ok(());
             }
@@ -404,7 +405,9 @@ fn run_osint(
             Ok(())
         }
         OsintCommands::Sources => {
-            println!("OSINT providers (verified 2026-12-10, see ~/workspace/metis/osint/sources.md):");
+            println!(
+                "OSINT providers (verified 2026-12-10, see ~/workspace/metis/osint/sources.md):"
+            );
             for info in mitred_osint::sources() {
                 println!(
                     "- {}: {} req / {}s; free tier: {}; key required: {}; {}",

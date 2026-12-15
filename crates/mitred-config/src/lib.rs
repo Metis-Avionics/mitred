@@ -607,10 +607,17 @@ fn default_interchange_version() -> u32 {
     1
 }
 fn default_interchange_node_kinds() -> Vec<String> {
-    ["collection", "field", "relation", "policy", "permission", "agent"]
-        .iter()
-        .map(|s| s.to_string())
-        .collect()
+    [
+        "collection",
+        "field",
+        "relation",
+        "policy",
+        "permission",
+        "agent",
+    ]
+    .iter()
+    .map(|s| s.to_string())
+    .collect()
 }
 fn default_interchange_edge_kinds() -> Vec<String> {
     ["fan-out", "fan-in", "policy-coverage"]
@@ -682,9 +689,8 @@ pub struct OutputsConfig {
 /// with no scope record (empty owner or no targets) is rejected
 /// here, before any runner sees it.
 pub fn load_config(path: &str) -> Result<Config, MitredError> {
-    let text = std::fs::read_to_string(path).map_err(|e| {
-        MitredError::Config(format!("cannot read config {path}: {e}"))
-    })?;
+    let text = std::fs::read_to_string(path)
+        .map_err(|e| MitredError::Config(format!("cannot read config {path}: {e}")))?;
     let config: Config = toml::from_str(&text)
         .map_err(|e| MitredError::Config(format!("cannot parse config {path}: {e}")))?;
     if config.scope.owner.trim().is_empty() {
@@ -707,10 +713,7 @@ mod tests {
     use super::*;
 
     fn repo_config_path() -> String {
-        format!(
-            "{}/../../mitred.toml",
-            env!("CARGO_MANIFEST_DIR")
-        )
+        format!("{}/../../mitred.toml", env!("CARGO_MANIFEST_DIR"))
     }
 
     #[test]
