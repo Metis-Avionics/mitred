@@ -17,6 +17,19 @@
 //! refusals — a schedule that cannot honour its deadline clock is an
 //! `ImpossibleDeadline`, never a quietly rounded plan.
 //!
+//! MATCHGOITHM-AC coupling (2026-12-15): the matchgorithm k-means
+//! risk tier over `[fan_in, fan_out, heat]` ([`crate::coupling`])
+//! supplies a bounded **urgency multiplier** `u ∈ [0.5, 2.0]` that
+//! modulates the schedule SHAPE through the temporary-impact
+//! parameter: η enters the closed form as `η_eff = η / u`, so
+//! `κ = √(λσ²·u/η) = κ_unmodulated·√u` — a Tier-1 surface (u ≥ 1)
+//! front-loads harder, a Tier-3 surface (u < 1) gets a smoother
+//! curve. σ is deliberately untouched (it is the CVSS/LEF exposure
+//! accrual; the tier must not re-price it) and the cost ledger stays
+//! on the true η (the cutover identity `η = cutover/X²` is a cost
+//! fact, not a schedule-shape knob). First-approximation coupling:
+//! risk-driven urgency, not a full causal model.
+//!
 //! Falsifiability note (PR #9 discipline, adopted): the schedule is a
 //! decision aid on contracted assumptions — preregistered baselines
 //! ("mitigate immediately" = front-load all; "mitigate at deadline" =
@@ -100,6 +113,14 @@ pub struct AcInputs {
     /// exposure into one step costs exactly the tenant's cutover
     /// cost, so η = cutover/exposure² (documented construction).
     pub eta: f64,
+    /// The coupling's urgency multiplier u ∈ [0.5, 2.0]
+    /// (`crate::coupling`): the schedule-shape knob only. η enters
+    /// the closed form as η_eff = η/u, so κ = κ_unmodulated·√u — a
+    /// Tier-1 surface front-loads harder, a Tier-3 surface smoother.
+    /// The cost ledger (disruption η(Δx)², the cutover identity,
+    /// the baselines) stays on the TRUE η: a cost fact, not a knob.
+    /// The uncoupled path schedules at u = 1 (the neutral multiplier).
+    pub urgency: f64,
     /// Scheduling horizon, in days (the deadline-bound window).
     pub horizon_days: u32,
     /// The earliest applicable early-warning/notification deadline,
@@ -139,9 +160,29 @@ pub fn ac_inputs_from_tenant(
         lambda,
         sigma_per_day,
         eta,
+        // The uncoupled default: the neutral multiplier, recorded —
+        // never an implied coupling (see `with_urgency`).
+        urgency: crate::coupling::DEFAULT_URGENCY,
         horizon_days,
         front_load_deadline_hours,
     })
+}
+
+/// Attach the coupling's urgency multiplier — the schedule-shape seam
+/// where the matchgorithm k-means tier meets the AC scheduler. Out of
+/// bounds (or non-finite) is a typed refusal: an unbounded u would
+/// silently re-price the schedule shape past the contracted interval.
+pub fn with_urgency(mut inputs: AcInputs, urgency: f64) -> Result<AcInputs, MitredError> {
+    if !crate::coupling::is_bounded_urgency(urgency) {
+        return Err(MitredError::InvalidInput(format!(
+            "surface {}: urgency multiplier {urgency} outside the contracted interval [{}, {}] — the coupling's bounded scaling refuses, it never stretches",
+            inputs.surface_id,
+            crate::coupling::URGENCY_MIN,
+            crate::coupling::URGENCY_MAX
+        )));
+    }
+    inputs.urgency = urgency;
+    Ok(inputs)
 }
 
 /// The exposure remaining after `k` of `n` steps — the AC closed
@@ -201,7 +242,11 @@ fn binding_and_kappa(inputs: &AcInputs) -> Result<(u32, f64), MitredError> {
         )));
     }
     let kappa = if inputs.lambda > 0.0 && inputs.sigma_per_day > 0.0 {
-        (inputs.lambda * inputs.sigma_per_day * inputs.sigma_per_day / inputs.eta).sqrt()
+        // The coupling's shape knob: η_eff = η/u ⇒ κ_eff =
+        // √(λσ²·u/η) = κ_unmodulated·√u (front-load with urgency).
+        // The cost ledger below stays on the true η.
+        (inputs.lambda * inputs.sigma_per_day * inputs.sigma_per_day * inputs.urgency / inputs.eta)
+            .sqrt()
     } else {
         // Documented limit: no risk aversion and/or no volatility →
         // the linear schedule.
@@ -307,6 +352,15 @@ fn validate_inputs(inputs: &AcInputs) -> Result<(), MitredError> {
             inputs.surface_id, inputs.eta
         )));
     }
+    if !crate::coupling::is_bounded_urgency(inputs.urgency) {
+        return Err(MitredError::InvalidInput(format!(
+            "surface {}: urgency multiplier {} must stay inside [{}, {}] (the coupling's bounded scaling)",
+            inputs.surface_id,
+            inputs.urgency,
+            crate::coupling::URGENCY_MIN,
+            crate::coupling::URGENCY_MAX
+        )));
+    }
     if inputs.horizon_days == 0 {
         return Err(MitredError::Economics(format!(
             "surface {}: impossible deadline — the scheduling horizon is zero days",
@@ -327,6 +381,7 @@ mod tests {
             lambda: 2.0,
             sigma_per_day: 800.0,
             eta: 10_000.0 / (100_000.0 * 100_000.0),
+            urgency: crate::coupling::DEFAULT_URGENCY,
             horizon_days: 30,
             front_load_deadline_hours: 24,
         }
@@ -429,6 +484,79 @@ mod tests {
             .expect("tenant inputs");
         assert!((built.eta - 10_000.0 / (120_000.0 * 120_000.0)).abs() < 1e-24);
         assert!(built.eta > 0.0 && built.eta.is_finite());
+        // The uncoupled path carries the neutral multiplier, recorded.
+        assert_eq!(built.urgency, crate::coupling::DEFAULT_URGENCY);
+    }
+
+    #[test]
+    fn the_urgency_multiplier_modulates_kappa_exactly() {
+        // κ_eff = κ·√u for both ends of the contracted interval — a
+        // GRADUAL regime (κT ≈ 1.8), so the shape ordering is
+        // meaningful: the tests' other fixture (η → 0) sits in the
+        // saturated regime where every κ executes everything on day 1.
+        let gradual = AcInputs {
+            lambda: 2.0,
+            sigma_per_day: 0.03,
+            eta: 0.5,
+            ..inputs()
+        };
+        let neutral = optimize_schedule(&gradual).expect("neutral schedule");
+        let front = optimize_schedule(&with_urgency(gradual.clone(), 2.0).expect("tier-1 u"))
+            .expect("front-loaded schedule");
+        let smooth = optimize_schedule(&with_urgency(gradual.clone(), 0.5).expect("tier-3 u"))
+            .expect("smoothed schedule");
+        for schedule in [&neutral, &front, &smooth] {
+            assert!(
+                schedule.steps.iter().all(|s| s.disruption_cost.is_finite()),
+                "the ledger stays finite under modulation"
+            );
+            assert!(
+                (schedule.total_disruption + schedule.total_residual_loss - schedule.total_cost)
+                    .abs()
+                    < 1e-6,
+                "cost decomposition stays exact under modulation"
+            );
+        }
+        assert!((front.kappa - neutral.kappa * 2.0_f64.sqrt()).abs() < 1e-9);
+        assert!((smooth.kappa - neutral.kappa * 0.5_f64.sqrt()).abs() < 1e-9);
+        // Front-loading means MORE execution in step 1; the smoothed
+        // tier schedules LESS than the neutral κ.
+        assert!(front.steps[0].executed > neutral.steps[0].executed);
+        assert!(smooth.steps[0].executed < neutral.steps[0].executed);
+        // The cost facts the tier must NOT re-price: the baselines
+        // stay on the true η (the cutover identity), identical values.
+        assert_eq!(
+            front.baseline_immediate_cost,
+            neutral.baseline_immediate_cost
+        );
+        assert_eq!(
+            smooth.baseline_deadline_cost,
+            neutral.baseline_deadline_cost
+        );
+    }
+
+    #[test]
+    fn out_of_bounds_urgency_is_a_typed_refusal() {
+        for u in [0.4, 2.1, -1.0, f64::NAN, f64::INFINITY] {
+            assert!(
+                matches!(with_urgency(inputs(), u), Err(MitredError::InvalidInput(_))),
+                "u {u} refused at the seam"
+            );
+            // Direct construction is caught by the single-pass
+            // validation too (the boundary stands even when the
+            // builder is bypassed).
+            let direct = AcInputs {
+                urgency: u,
+                ..inputs()
+            };
+            assert!(
+                matches!(
+                    optimize_schedule(&direct),
+                    Err(MitredError::InvalidInput(_))
+                ),
+                "u {u} refused at the validation pass"
+            );
+        }
     }
 
     #[test]
@@ -439,5 +567,78 @@ mod tests {
         assert_eq!(schedule.horizon_days, 30);
         assert_eq!(schedule.steps.last().expect("tail").day, 30);
         assert_eq!(schedule.front_load_deadline_hours, 24);
+    }
+}
+
+/// The urgency multiplier's property contract at the schedule seam:
+/// any u in the contracted interval schedules, κ scales exactly by
+/// √u inside the [κ·√u_min, κ·√u_max] cone, the trajectory clears the
+/// exposure, and the cost ledger stays on the true η. Property tests
+/// at the coupling's trust boundary (the MATCHGOITHM-AC proptest
+/// suite, mirrored in `crate::coupling`).
+#[cfg(test)]
+mod prop_suite {
+    use super::*;
+    use proptest::prelude::*;
+
+    /// The baseline scheduling inputs (the tests' neutral fixture,
+    /// self-contained here: the urgency is the value under test).
+    fn baseline(lambda: f64) -> AcInputs {
+        AcInputs {
+            surface_id: "phr-vault".to_string(),
+            exposure: 100_000.0,
+            lambda,
+            sigma_per_day: 800.0,
+            eta: 10_000.0 / (100_000.0 * 100_000.0),
+            urgency: crate::coupling::DEFAULT_URGENCY,
+            horizon_days: 30,
+            front_load_deadline_hours: 24,
+        }
+    }
+
+    proptest! {
+        #[test]
+        fn urgency_modulates_the_schedule_within_the_contracted_cone(
+            u in crate::coupling::URGENCY_MIN..=crate::coupling::URGENCY_MAX,
+            lambda in 0.01f64..10.0,
+        ) {
+            prop_assume!(u.is_finite());
+            let inputs = with_urgency(baseline(lambda), u)
+                .map_err(|e| TestCaseError::fail(format!("urgency seam refused {u}: {e}")))?;
+            let neutral = optimize_schedule(&baseline(lambda))
+                .map_err(|e| TestCaseError::fail(format!("neutral schedule failed: {e}")))?;
+            let schedule = optimize_schedule(&inputs)
+                .map_err(|e| TestCaseError::fail(format!("schedule failed: {e}")))?;
+            // The κ cone: κ_eff = κ·√u exactly (η_eff = η/u in the
+            // closed form), the front-loaded shape inside the bounds.
+            prop_assert!((schedule.kappa - neutral.kappa * u.sqrt()).abs() < 1e-9,
+                "κ_eff {} = κ·√u (neutral κ {})", schedule.kappa, neutral.kappa);
+            // The trajectory clears the exposure on any tier.
+            let executed: f64 = schedule.steps.iter().map(|s| s.executed).sum();
+            prop_assert!((executed - inputs.exposure).abs() < 1e-6,
+                "the modulated schedule executes the exposure (Σexecuted {executed})");
+            // The ledger stays on the true η: identical baseline
+            // immediates across every u (a cost fact, not a knob).
+            prop_assert_eq!(schedule.baseline_immediate_cost, neutral.baseline_immediate_cost);
+            // Costs finite and exact in decomposition.
+            prop_assert!((schedule.total_disruption + schedule.total_residual_loss
+                - schedule.total_cost).abs() < 1e-6, "cost decomposition exact");
+            prop_assert!(schedule.total_cost.is_finite(), "total cost finite");
+        }
+
+        #[test]
+        fn out_of_bounds_urgency_is_always_refused(
+            under in -10.0f64..crate::coupling::URGENCY_MIN,
+            over in crate::coupling::URGENCY_MAX..10.0f64,
+        ) {
+            prop_assert!(matches!(
+                with_urgency(baseline(2.0), under),
+                Err(MitredError::InvalidInput(_))
+            ));
+            prop_assert!(matches!(
+                with_urgency(baseline(2.0), over),
+                Err(MitredError::InvalidInput(_))
+            ));
+        }
     }
 }

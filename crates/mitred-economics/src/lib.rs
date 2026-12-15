@@ -31,6 +31,12 @@
 //!     → disruption η(Δx)², permanent analog → exposure accrual σ·x;
 //!     hard deadline constraints, typed `impossible deadline`
 //!     refusals, preregistered baselines;
+//!   - `coupling` — the matchgorithm ↔ AC/BSM coupling (the
+//!     MATCHGOITHM-AC wave): k-means risk tiers → bounded urgency
+//!     multiplier u ∈ [0.5, 2.0] modulating the schedule shape
+//!     (η_eff = η/u), GBDT telemetry redistribution → the BSM
+//!     second-opinion premium (divergence > 20% surfaced loudly), all
+//!     deterministic on the shared splitmix64 seed pin;
 //!   - `deadlines` — the regulation registry (the deadline
 //!     authority), market-coverage record gate;
 //!   - `tenant` — the machine-checked GRC tenant fixture;
@@ -60,6 +66,7 @@
 pub mod ac;
 pub mod bsm;
 pub mod controls;
+pub mod coupling;
 pub mod cvss;
 pub mod deadlines;
 pub mod gates;

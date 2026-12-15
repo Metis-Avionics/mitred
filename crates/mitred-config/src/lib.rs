@@ -532,6 +532,68 @@ pub struct ContractsConfig {
     /// pricing assumptions, fixture paths).
     #[serde(default)]
     pub economics: EconomicsContract,
+    /// `[contracts.matchgorithm]` — the MITRED-GRADUATION wave's
+    /// sample-vs-real corpus distinction for the matchgorithm surface:
+    /// the deterministic analysis rows (seed, tier count, blend
+    /// bounds, cross-asserted against the in-code constants) plus the
+    /// two corpus rows the report's header honesty rests on.
+    #[serde(default)]
+    pub matchgorithm: MatchgorithmContract,
+}
+
+/// `[contracts.matchgorithm]` — the matchgorithm analytics constants
+/// and the sample-vs-real corpus distinction rows.
+#[derive(Debug, Clone, Deserialize)]
+pub struct MatchgorithmContract {
+    /// The deterministic analysis seed — machine-checked against
+    /// `mitred_matchgorithm::attack_surface::ANALYSIS_SEED`.
+    #[serde(default = "default_matchgorithm_analysis_seed")]
+    pub analysis_seed: u64,
+    /// The K-means risk-tier count — machine-checked against
+    /// `mitred_matchgorithm::attack_surface::RISK_TIERS`.
+    #[serde(default = "default_matchgorithm_risk_tiers")]
+    pub risk_tiers: u32,
+    /// The λ blend bounds — machine-checked against
+    /// `mitred_matchgorithm::attack_surface::BLEND_BOUNDS`.
+    #[serde(default = "default_matchgorithm_blend_lambda_bounds")]
+    pub blend_lambda_bounds: [f64; 2],
+    /// The sample corpus row: the embedded authored fixtures the
+    /// sample report (and its golden) render from.
+    #[serde(default = "default_matchgorithm_sample_corpus")]
+    pub sample_corpus: String,
+    /// The real corpus row: the full-bundle ATT&CK + D3FEND catalog
+    /// the graduated live report renders from (fetched, never
+    /// committed).
+    #[serde(default = "default_matchgorithm_real_corpus")]
+    pub real_corpus: String,
+}
+
+impl Default for MatchgorithmContract {
+    fn default() -> Self {
+        Self {
+            analysis_seed: default_matchgorithm_analysis_seed(),
+            risk_tiers: default_matchgorithm_risk_tiers(),
+            blend_lambda_bounds: default_matchgorithm_blend_lambda_bounds(),
+            sample_corpus: default_matchgorithm_sample_corpus(),
+            real_corpus: default_matchgorithm_real_corpus(),
+        }
+    }
+}
+
+fn default_matchgorithm_analysis_seed() -> u64 {
+    42
+}
+fn default_matchgorithm_risk_tiers() -> u32 {
+    3
+}
+fn default_matchgorithm_blend_lambda_bounds() -> [f64; 2] {
+    [0.0, 1.0]
+}
+fn default_matchgorithm_sample_corpus() -> String {
+    "embedded authored fixtures (data/samples/, MITRED-ONTOLOGY wave) — the sample report and its golden render from these".to_string()
+}
+fn default_matchgorithm_real_corpus() -> String {
+    "full-bundle ATT&CK enterprise STIX + D3FEND OWL JSON-LD + published counter mappings (fetched into data/, never vendored, never committed) — the graduated live report renders from these".to_string()
 }
 
 /// `[contracts.heatmap]` — `mitred.heatmap.v1`.
@@ -916,6 +978,17 @@ mod tests {
         assert_eq!(config.contracts.economics.horizon, "quarter");
         assert_eq!(config.contracts.economics.tenants.len(), 1);
         assert_eq!(config.contracts.economics.deadline_registries.len(), 1);
+        // MITRED-GRADUATION matchgorithm rows load with the file and
+        // default to the same constants the matchgorithm crate
+        // cross-asserts (see its config-contract test).
+        assert_eq!(config.contracts.matchgorithm.analysis_seed, 42);
+        assert_eq!(config.contracts.matchgorithm.risk_tiers, 3);
+        assert_eq!(
+            config.contracts.matchgorithm.blend_lambda_bounds,
+            [0.0, 1.0]
+        );
+        assert!(!config.contracts.matchgorithm.sample_corpus.is_empty());
+        assert!(!config.contracts.matchgorithm.real_corpus.is_empty());
     }
 
     #[test]

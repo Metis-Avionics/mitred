@@ -14,6 +14,7 @@ path = "src/main.rs"
 [dependencies]
 clap.workspace = true
 chrono.workspace = true
+serde_json.workspace = true
 mitred-core.workspace = true
 mitred-config.workspace = true
 mitred-scope.workspace = true

@@ -1342,6 +1342,7 @@ dependencies = [
  "mitred-scanners",
  "mitred-scope",
  "mitred-teams",
+ "serde_json",
 ]
 
 [[package]]
@@ -1390,6 +1391,7 @@ dependencies = [
  "mitred-config",
  "mitred-core",
  "mitred-ingest",
+ "mitred-matchgorithm",
  "mitred-quantify",
  "proptest",
  "prv-core",
@@ -1462,6 +1464,7 @@ dependencies = [
 name = "mitred-matchgorithm"
 version = "0.1.0"
 dependencies = [
+ "mitred-config",
  "mitred-core",
  "mitred-ingest",
  "proptest",

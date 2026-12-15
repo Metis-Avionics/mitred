@@ -16,6 +16,7 @@
 use crate::ac::{self, AcSchedule};
 use crate::bsm::{self, BsmValuation, PricingAssumptions};
 use crate::controls::{RankedControl, defenses_for_techniques, rank_controls};
+use crate::coupling;
 use crate::cvss::{self, CorrelatedCve, SeverityDistribution};
 use crate::deadlines::DeadlineRegistry;
 use crate::loss::{LossCurve, loss_curve};
@@ -23,7 +24,9 @@ use crate::montecarlo::{LossInputs, McRunConfig, QUARTER_YEARS, run_loss_monte_c
 use crate::tenant::Tenant;
 use mitred_core::MitredError;
 use mitred_ingest::catalog::OntologyCatalog;
+use mitred_matchgorithm::attack_surface::FindingsV1;
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 
 /// Parameters the report needs from the config (the contract rows +
 /// the run knobs), passed in explicitly — nothing is read from the
@@ -87,8 +90,51 @@ pub struct RiskFinancialReport {
     pub surfaces: Vec<SurfaceReport>,
     /// The cents-exact cost totals.
     pub totals: CostTotals,
+    /// The matchgorithm↔economics chain of record (the tiering the
+    /// schedules were modulated by + the corpus the coupling read).
+    pub coupling: MatchgorithmCoupling,
     /// Provenances of record.
     pub provenances: Vec<crate::provenance::Provenance>,
+}
+
+/// The matchgorithm↔economics coupling of record — the machine-check
+/// row that ties the report's schedules and premiums to the tiering
+/// and the second opinions (MATCHGOITHM-AC wave).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MatchgorithmCoupling {
+    /// The k-means tier map (per-surface assignment + rank, the fit
+    /// facts) — the heat ranks the urgency multipliers derive from.
+    pub tier_map: coupling::TierMap,
+    /// The requested tier count (the analytics contract).
+    pub tiers: usize,
+    /// The deterministic analysis seed — the shared splitmix64 pin
+    /// (`ANALYSIS_SEED`) the tiering and the GBDT run on.
+    pub analysis_seed: u64,
+    /// The dual-engine divergence threshold of record.
+    pub divergence_threshold: f64,
+    /// Findings rows the coupling read its labels from.
+    pub findings_rows: usize,
+    /// TESTED_BY edges the coupling read its coverage from.
+    pub tested_by_edges: usize,
+    /// The coupling provenance (open methodology, first-approximation
+    /// rule).
+    pub provenance: crate::provenance::Provenance,
+}
+
+impl MatchgorithmCoupling {
+    /// The header line of record (the coupling summary the report
+    /// prints once, above the surface rows).
+    #[must_use]
+    pub fn header_line(&self) -> String {
+        format!(
+            "matchgorithm↔economics coupling: {} tiers, seed {} (shared splitmix64 pin), second-opinion divergence threshold > {} — {} findings rows / {} TESTED_BY edges",
+            self.tiers,
+            self.analysis_seed,
+            self.divergence_threshold,
+            self.findings_rows,
+            self.tested_by_edges
+        )
+    }
 }
 
 /// One surface's full economics.
@@ -104,6 +150,15 @@ pub struct SurfaceReport {
     pub severity_rows: Vec<SeverityRow>,
     pub loss_curve: LossCurve,
     pub bsm: BsmValuation,
+    /// The coupling's dual-engine verdict over this surface's S (the
+    /// MC ALE vs the GBDT telemetry redistribution) — the
+    /// second-opinion row the BSM section prints both ways.
+    pub cross_model: coupling::CrossModelVerdict,
+    /// The matchgorithm k-means tier the urgency derived from
+    /// (`None` = the typed fallback, the recorded absence).
+    pub tier_assignment: Option<coupling::TierAssignment>,
+    /// The urgency multiplier the schedule was shape-modulated by.
+    pub urgency: coupling::Urgency,
     pub schedule: AcSchedule,
     pub controls: Vec<RankedControl>,
     pub cost: CostBreakdown,
@@ -141,12 +196,18 @@ fn format_cents(cents: i64) -> String {
     format!("{:.2}", cents as f64 / 100.0)
 }
 
-/// Build the full report from the validated pieces.
+/// Build the full report from the validated pieces. The coupling
+/// (MATCHGOITHM-AC wave) reads its labels + coverage from the
+/// findings-v1 document — the same fixture the attack-surface
+/// analytics already parse — and everything downstream (the AC
+/// schedule shape, the BSM second opinion) rides on it, so it is a
+/// parameter of the build, never a world read.
 pub fn build_report(
     tenant: &Tenant,
     catalog: &OntologyCatalog,
     registry: &DeadlineRegistry,
     nvd: &cvss::NvdReport,
+    findings: &FindingsV1,
     params: &ReportParams,
 ) -> Result<RiskFinancialReport, MitredError> {
     registry.assert_market_coverage()?;
@@ -158,13 +219,31 @@ pub fn build_report(
         params.risk_free_rate,
         &params.risk_free_disclosure,
     );
-    let surfaces = build_surfaces(tenant, catalog, &correlated, &assumptions, params, &context)?;
+    let couplings = build_couplings(tenant, catalog, findings, params)?;
+    let surfaces = build_surfaces(
+        tenant,
+        catalog,
+        &correlated,
+        &assumptions,
+        params,
+        &context,
+        &couplings,
+    )?;
     let totals = total_costs(&surfaces)?;
     let calendar = registry
         .calendar(&tenant.operator.regimes)
         .into_iter()
         .cloned()
         .collect();
+    let coupling_row = MatchgorithmCoupling {
+        tier_map: couplings.tier_map.clone(),
+        tiers: mitred_matchgorithm::attack_surface::RISK_TIERS,
+        analysis_seed: mitred_matchgorithm::attack_surface::ANALYSIS_SEED,
+        divergence_threshold: coupling::DIVERGENCE_THRESHOLD,
+        findings_rows: findings.findings.len(),
+        tested_by_edges: findings.tested_by.len(),
+        provenance: couplings.provenance.clone(),
+    };
     Ok(RiskFinancialReport {
         operator_name: tenant.operator.name.clone(),
         nis2_sector: tenant.operator.nis2_sector.clone(),
@@ -189,13 +268,35 @@ pub fn build_report(
         calendar,
         surfaces,
         totals,
+        coupling: coupling_row,
         provenances: vec![
             tenant.provenance(),
             registry.provenance(),
             nvd.provenance.clone(),
             cvss::severity_scale_provenance(),
+            couplings.provenance.clone(),
         ],
     })
+}
+
+/// The coupling chain over one tenant: the loss curves the MC ran
+/// (pass 1 — the calibration scale the GBDT labels need), then the
+/// matchgorithm coupling (tiers → urgencies; GBDT → the dual-engine
+/// verdicts). Deterministic: tenant id order, seeded analytics on the
+/// shared splitmix64 pin.
+fn build_couplings(
+    tenant: &Tenant,
+    catalog: &OntologyCatalog,
+    findings: &FindingsV1,
+    params: &ReportParams,
+) -> Result<coupling::CouplingOutput, MitredError> {
+    let mut curves = BTreeMap::new();
+    for id in tenant.surface_ids() {
+        let curve = surface_loss_curve(&id, &tenant.surfaces[&id], tenant, params)?;
+        curves.insert(id.clone(), curve);
+    }
+    assert_eq!(curves.len(), tenant.surfaces.len(), "one curve per surface");
+    coupling::couple(tenant, catalog, findings, &curves)
 }
 
 /// The scheduling context: the binding deadline window (the tenant's
@@ -245,7 +346,10 @@ fn resolve_schedule_context(
 }
 
 /// Build every surface report in tenant id order (the deterministic
-/// order of record), each with its 1-based risk rank.
+/// order of record), each with its 1-based risk rank. The coupling
+/// outputs (urgencies + verdicts) ride the couplings row keyed by
+/// surface id.
+#[allow(clippy::too_many_arguments)]
 fn build_surfaces(
     tenant: &Tenant,
     catalog: &OntologyCatalog,
@@ -253,6 +357,7 @@ fn build_surfaces(
     assumptions: &PricingAssumptions,
     params: &ReportParams,
     context: &ScheduleContext,
+    couplings: &coupling::CouplingOutput,
 ) -> Result<Vec<SurfaceReport>, MitredError> {
     let ids = tenant.surface_ids();
     let mut surfaces = Vec::with_capacity(ids.len());
@@ -270,6 +375,7 @@ fn build_surfaces(
             assumptions,
             params,
             context,
+            couplings,
         )?);
     }
     assert_eq!(surfaces.len(), ids.len(), "one report per declared surface");
@@ -277,8 +383,10 @@ fn build_surfaces(
 }
 
 /// One surface's economics, end to end (typed errors propagate). The
-/// nine parameters are the nine validated inputs of the pipeline —
-/// each module boundary takes its pieces explicitly (no hidden reads).
+/// validated inputs of the pipeline — each module boundary takes its
+/// pieces explicitly (no hidden reads). The coupling row carries the
+/// surface's urgency (the schedule shape) and its dual-engine
+/// verdict (the BSM second opinion).
 #[allow(clippy::too_many_arguments)]
 fn surface_report(
     surface_id: &str,
@@ -290,12 +398,24 @@ fn surface_report(
     assumptions: &PricingAssumptions,
     params: &ReportParams,
     context: &ScheduleContext,
+    couplings: &coupling::CouplingOutput,
 ) -> Result<SurfaceReport, MitredError> {
     let severity = cvss::surface_severity(correlated, &surface.cwes);
     let severity_rows = severity_rows(correlated, surface);
     let curve = surface_loss_curve(surface_id, surface, tenant, params)?;
     let bsm_val = surface_bsm(surface_id, surface, &curve, assumptions, context)?;
-    let schedule = surface_schedule(surface_id, surface, &curve, tenant, context)?;
+    let tier_assignment = couplings.tier_map.rows.get(surface_id);
+    let urgency = couplings.urgencies.get(surface_id).ok_or_else(|| {
+        MitredError::Economics(format!(
+            "surface {surface_id}: the coupling produced no urgency — the chain of record is one row per surface"
+        ))
+    })?;
+    let schedule = surface_schedule(surface_id, surface, &curve, tenant, context, urgency.value)?;
+    let cross_model = couplings.verdicts.get(surface_id).ok_or_else(|| {
+        MitredError::Economics(format!(
+            "surface {surface_id}: the coupling produced no dual-engine verdict — the chain of record is one row per surface"
+        ))
+    })?;
     let defenses = defenses_for_techniques(catalog, &surface.techniques);
     let ranked = rank_controls(
         catalog,
@@ -315,6 +435,9 @@ fn surface_report(
         severity_rows,
         loss_curve: curve,
         bsm: bsm_val,
+        cross_model: cross_model.clone(),
+        tier_assignment: tier_assignment.cloned(),
+        urgency: urgency.clone(),
         schedule,
         controls: ranked,
         cost,
@@ -368,13 +491,16 @@ fn surface_bsm(
 
 /// The surface's Almgren-Chriss schedule: σ = the daily loss-event
 /// hazard at the median frequency (LEF/365 — the documented
-/// construction), η so full front-loading costs the cutover cost.
+/// construction), η so full front-loading costs the cutover cost,
+/// and the coupling's urgency multiplier modulating the SHAPE
+/// (η_eff = η/u ⇒ κ_eff = κ·√u; the ledger stays on the true η).
 fn surface_schedule(
     surface_id: &str,
     surface: &crate::tenant::Surface,
     curve: &LossCurve,
     tenant: &Tenant,
     context: &ScheduleContext,
+    urgency: f64,
 ) -> Result<AcSchedule, MitredError> {
     let schedule_inputs = ac::ac_inputs_from_tenant(
         surface_id,
@@ -385,7 +511,8 @@ fn surface_schedule(
         context.binding_days,
         context.front_load_hours,
     )?;
-    ac::optimize_schedule(&schedule_inputs)
+    let coupled_inputs = ac::with_urgency(schedule_inputs, urgency)?;
+    ac::optimize_schedule(&coupled_inputs)
 }
 
 /// The report-visible CVSS rows for a surface (ordered by the NVD
@@ -515,9 +642,21 @@ fn push_header(report: &RiskFinancialReport, out: &mut String) {
         report.cvss_unresolved.len()
     ));
     out.push_str(&format!(
-        "- run of record: seed {} (splitmix64) — paths {} × 2 per surface — convergence tolerance {}\n\n",
+        "- run of record: seed {} (splitmix64) — paths {} × 2 per surface — convergence tolerance {}\n",
         report.params.seed, report.params.small_paths, report.params.convergence_rel_tol
     ));
+    out.push_str(&format!("- {}\n", report.coupling.header_line()));
+    // The k-means fit record (the tiering's reproducibility row).
+    match &report.coupling.tier_map.fit {
+        Some(fit) => out.push_str(&format!(
+            "- tiering record (k-means fit): Lloyd iterations {}, converged {}, inertia {:.6} — tier order by mean telemetry exposure {:?}\n",
+            fit.iterations, fit.converged, fit.inertia, report.coupling.tier_map.tier_order
+        )),
+        None => out.push_str(
+            "- tiering record (k-means fit): none — fewer surfaces than tiers, the recorded fallback every surface shares\n",
+        ),
+    }
+    out.push('\n');
     for p in &report.provenances {
         out.push_str(&format!("- {}\n", p.line()));
     }
@@ -643,6 +782,38 @@ fn push_bsm(surface: &SurfaceReport, out: &mut String) {
         },
         bsm.input_volatility
     ));
+    // The dual-engine second opinion (MATCHGOITHM-AC): the GBDT's
+    // telemetry redistribution of the MC loss mass, both engines
+    // printed, the divergence surfaced loudly past the threshold.
+    let cross_model = &surface.cross_model;
+    let verdict_label = cross_model.confidence.label();
+    out.push_str(&format!(
+        "- second opinion (matchgorithm GBDT over telemetry exposure): {}\n",
+        match cross_model.confidence {
+            coupling::CrossModelConfidence::High | coupling::CrossModelConfidence::Divergent => {
+                format!(
+                    "S' {:.2} vs S {:.2} — Δ {:.2} ({:.1}%) — [{}]",
+                    cross_model.gbdt_loss.unwrap_or(f64::NAN),
+                    cross_model.mc_loss,
+                    cross_model.delta.unwrap_or(f64::NAN),
+                    100.0 * cross_model.delta_pct.unwrap_or(f64::NAN),
+                    verdict_label
+                )
+            }
+            coupling::CrossModelConfidence::Unavailable => {
+                format!(
+                    "unavailable (no telemetry to price against the MC ALE {:.2} here) — [{}], the opinion declines rather than pricing an invented floor",
+                    cross_model.mc_loss, verdict_label
+                )
+            }
+        }
+    ));
+    out.push_str(&format!("- {}\n", cross_model.note));
+    if cross_model.confidence == coupling::CrossModelConfidence::Divergent {
+        out.push_str(
+            "- !! DIVERGENT — the two engines disagree beyond the contract threshold; both premiums are printed above and the delta is the falsifiable record — reconcile before relying on either\n",
+        );
+    }
     out.push_str(&format!("- {}\n", bsm.disclosure));
     out.push_str(&format!("- {}\n\n", bsm.provenance.line()));
 }
@@ -653,6 +824,24 @@ fn push_schedule(surface: &SurfaceReport, out: &mut String) {
         "### Almgren-Chriss mitigation schedule (horizon {} days, κ {:.4})\n\n",
         schedule.horizon_days, schedule.kappa
     ));
+    // The coupling's shape record: the urgency multiplier this
+    // schedule ran with and where it came from (tier or fallback).
+    out.push_str(&format!(
+        "- urgency multiplier u = {:.2} ({}): {}\n",
+        surface.urgency.value,
+        if surface.urgency.derived {
+            "derived"
+        } else {
+            "typed fallback"
+        },
+        surface.urgency.note
+    ));
+    if let Some(tier) = &surface.tier_assignment {
+        out.push_str(&format!(
+            "- matchgorithm tier: cluster {} (of {}) — rank {} by mean telemetry exposure\n",
+            tier.tier, tier.tiers, tier.tier_rank
+        ));
+    }
     out.push_str(
         "| day | execute | exposure left | disruption | residual loss |\n|---|---|---|---|---|\n",
     );
@@ -804,7 +993,10 @@ mod tests {
         let registry = load_registry(DEADLINE_REGISTRY).expect("registry");
         let nvd = load_nvd(NVD_SAMPLE).expect("nvd");
         let (catalog, _stats) = mitred_ingest::load_sample_catalog().expect("catalog");
-        build_report(&tenant, &catalog, &registry, &nvd, &params()).expect("report builds")
+        let findings =
+            crate::coupling::load_findings(crate::provenance::FINDINGS_V1).expect("findings");
+        build_report(&tenant, &catalog, &registry, &nvd, &findings, &params())
+            .expect("report builds")
     }
 
     #[test]
@@ -836,6 +1028,79 @@ mod tests {
         assert!(
             report.surfaces.iter().any(|s| !s.controls.is_empty()),
             "some surfaces rank controls to execute next"
+        );
+    }
+
+    #[test]
+    fn the_coupling_chain_rides_every_surface() {
+        // The one report chain (MATCHGOITHM-AC): heat rank → urgency
+        // multiplier → AC schedule → BSM premium by both engines →
+        // controls. Every surface carries its row, every urgency sits
+        // in the proptest-bounded interval, Tier-1 rank 0 runs at the
+        // max multiplier and the last rank at the min.
+        let report = build_healthcare();
+        let row = &report.coupling;
+        assert_eq!(row.tiers, 3);
+        assert_eq!(row.analysis_seed, 42, "the shared splitmix64 pin");
+        assert!((row.divergence_threshold - 0.20).abs() < 1e-12);
+        assert_eq!(row.tier_map.rows.len(), report.surfaces.len());
+        assert!(row.findings_rows > 0 && row.tested_by_edges > 0);
+        for surface in &report.surfaces {
+            assert!(
+                crate::coupling::is_bounded_urgency(surface.urgency.value),
+                "{}: u {} bounded",
+                surface.surface_id,
+                surface.urgency.value
+            );
+            match &surface.tier_assignment {
+                Some(tier) => {
+                    assert!(
+                        surface.urgency.derived,
+                        "{}: tier → derived",
+                        surface.surface_id
+                    );
+                    let expected = crate::coupling::URGENCY_MAX
+                        - (crate::coupling::URGENCY_MAX - crate::coupling::URGENCY_MIN)
+                            * (tier.tier_rank as f64 / (tier.tiers - 1) as f64);
+                    assert!((surface.urgency.value - expected).abs() < 1e-9);
+                }
+                None => {
+                    assert!(!surface.urgency.derived);
+                    assert_eq!(surface.urgency.value, crate::coupling::DEFAULT_URGENCY);
+                }
+            }
+            // The dual-engine row is present with its engines' values
+            // consistent (Δ == |S' − S| when both priced).
+            if let Some(delta) = surface.cross_model.delta {
+                assert!(
+                    (delta
+                        - (surface
+                            .cross_model
+                            .gbdt_loss
+                            .expect("priced when delta exists")
+                            - surface.cross_model.mc_loss)
+                            .abs())
+                    .abs()
+                        < 1e-9
+                );
+            }
+        }
+        // The render carries the chain's pieces end to end.
+        let md = render_markdown(&report);
+        assert!(md.contains("matchgorithm↔economics coupling"));
+        assert!(md.contains("tiering record (k-means fit)"));
+        assert!(md.contains("second opinion (matchgorithm GBDT"));
+        assert!(md.contains("urgency multiplier u = "));
+        assert!(md.contains("matchgorithm tier:"));
+        assert!(md.contains("first-approximation"));
+        assert_eq!(
+            report
+                .surfaces
+                .iter()
+                .filter(|s| s.tier_assignment.is_some())
+                .count(),
+            report.surfaces.len(),
+            "the healthcare corpus tiers every surface"
         );
     }
 

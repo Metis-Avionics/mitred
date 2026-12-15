@@ -5,11 +5,14 @@
 - front-load clock: 24 h (earliest applicable notice) — schedule horizon: 30 days
 - ontology: 6 techniques / 2 weaknesses / 6 defenses / 2 patterns — CVSS correlation: 2 correlated / 2 unresolved
 - run of record: seed 42 (splitmix64) — paths 100000 × 2 per surface — convergence tolerance 0.05
+- matchgorithm↔economics coupling: 3 tiers, seed 42 (shared splitmix64 pin), second-opinion divergence threshold > 0.2 — 2 findings rows / 1 TESTED_BY edges
+- tiering record (k-means fit): Lloyd iterations 1, converged true, inertia 0.000000 — tier order by mean telemetry exposure [0, 1, 2]
 
 - provenance: GRC tenant fixture: Ardmore Regional Health Data Centre (mitred.econ.tenant/v1) — authored fixture — ECONOMIC-GATES wave validated use case (2026-12-15); loss inputs are calibration placeholders
 - provenance: regulation-deadlines.toml (the mitred regulation registry) (mitred.econ.deadlines/v1) — living.toml [[frameworks]] rows (2026-12-15) + docs/economics.md market tables (verified 2026-12-10) — NOT legal advice
 - provenance: authored sample for the ECONOMIC-GATES wave (2026-12-15) — NVD CVE API 2.0 response shape; live-feed retrieval is the documented follow-up (docs/economics.md) (NVD CVE API 2.0 shape) — sample data, MIT; NVD and CVSS are NIST/FIRST work — attribution rules per docs/sources.md
 - provenance: FIRST CVSS specifications (v3.1 + v4.0) — qualitative scales verified against the FIRST rating tables; scores are NVD/CNA published values
+- provenance: mitred-matchgorithm analytics (kmeans/boosting/heatmap) × mitred-economics (AC/BSM) (MATCHGOITHM-AC wave, 2026-12-15) — first-approximation coupling — risk-driven urgency, not a full causal model; the tier feature geometry and severity ladder are the analytics suite's identical code paths
 
 ## Surface: backup-gateway (service, criticality 3) — asset 400000.00 EUR, cutover 25000.00
 
@@ -30,45 +33,50 @@
 
 - S 7374.87 (quarterly expected exposure) | K 25000.00 (cutover) | T 0.0821 y | premium 0.00 (Δ 0.0000, vega 0.0000)
 - Black-76 premium 0.00 — implied vol n/a (premium below the zero-vol floor — honest None) (input 0.5320)
+- second opinion (matchgorithm GBDT over telemetry exposure): S' 1.98 vs S 7374.87 — Δ 7372.90 (100.0%) — [DIVERGENT]
+- the engines disagree by 100.0% (> the 20% contract threshold) — both premiums and the delta are printed; a falsifiable cross-check, not one engine's answer
+- !! DIVERGENT — the two engines disagree beyond the contract threshold; both premiums are printed above and the delta is the falsifiable record — reconcile before relying on either
 - assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process
 - provenance: Black-Scholes-Merton (1973) / Black-76 (1976) pricing analogy (standard formulation) — declared assumptions only — lognormal loss process, quarter horizon, disclosed proxy; a decision lens, never a hedge instrument
 
-### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.0271)
+### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.0383)
 
+- urgency multiplier u = 2.00 (derived): derived from the k-means risk tier (tier 0 of 3, rank 0 by mean telemetry exposure) — bounded scaling [0.5, 2]
+- matchgorithm tier: cluster 0 (of 3) — rank 0 by mean telemetry exposure
 | day | execute | exposure left | disruption | residual loss |
 |---|---|---|---|---|
-| 1 | 295.10 | 7079.77 | 40.03 | 2.91 |
-| 2 | 289.90 | 6789.87 | 38.63 | 2.79 |
-| 3 | 284.91 | 6504.96 | 37.31 | 2.67 |
-| 4 | 280.13 | 6224.84 | 36.07 | 2.56 |
-| 5 | 275.55 | 5949.28 | 34.90 | 2.44 |
-| 6 | 271.18 | 5678.10 | 33.80 | 2.33 |
-| 7 | 267.01 | 5411.09 | 32.77 | 2.22 |
-| 8 | 263.03 | 5148.06 | 31.80 | 2.12 |
-| 9 | 259.25 | 4888.81 | 30.89 | 2.01 |
-| 10 | 255.66 | 4633.15 | 30.04 | 1.90 |
-| 11 | 252.25 | 4380.90 | 29.25 | 1.80 |
-| 12 | 249.03 | 4131.87 | 28.51 | 1.70 |
-| 13 | 246.00 | 3885.88 | 27.82 | 1.60 |
-| 14 | 243.14 | 3642.74 | 27.17 | 1.50 |
-| 15 | 240.46 | 3402.27 | 26.58 | 1.40 |
-| 16 | 237.96 | 3164.31 | 26.03 | 1.30 |
-| 17 | 235.64 | 2928.67 | 25.52 | 1.20 |
-| 18 | 233.48 | 2695.19 | 25.06 | 1.11 |
-| 19 | 231.50 | 2463.68 | 24.63 | 1.01 |
-| 20 | 229.69 | 2233.99 | 24.25 | 0.92 |
-| 21 | 228.05 | 2005.94 | 23.91 | 0.82 |
-| 22 | 226.58 | 1779.36 | 23.60 | 0.73 |
-| 23 | 225.27 | 1554.09 | 23.33 | 0.64 |
-| 24 | 224.13 | 1329.96 | 23.09 | 0.55 |
-| 25 | 223.15 | 1106.81 | 22.89 | 0.45 |
-| 26 | 222.34 | 884.48 | 22.72 | 0.36 |
-| 27 | 221.69 | 662.79 | 22.59 | 0.27 |
-| 28 | 221.20 | 441.59 | 22.49 | 0.18 |
-| 29 | 220.88 | 220.71 | 22.42 | 0.09 |
-| 30 | 220.71 | 0.00 | 22.39 | 0.00 |
+| 1 | 340.39 | 7034.48 | 53.26 | 2.89 |
+| 2 | 330.05 | 6704.44 | 50.07 | 2.76 |
+| 3 | 320.19 | 6384.24 | 47.13 | 2.62 |
+| 4 | 310.81 | 6073.44 | 44.40 | 2.50 |
+| 5 | 301.88 | 5771.55 | 41.89 | 2.37 |
+| 6 | 293.40 | 5478.16 | 39.57 | 2.25 |
+| 7 | 285.35 | 5192.81 | 37.43 | 2.13 |
+| 8 | 277.71 | 4915.10 | 35.45 | 2.02 |
+| 9 | 270.49 | 4644.61 | 33.63 | 1.91 |
+| 10 | 263.66 | 4380.95 | 31.95 | 1.80 |
+| 11 | 257.22 | 4123.72 | 30.41 | 1.69 |
+| 12 | 251.16 | 3872.56 | 29.00 | 1.59 |
+| 13 | 245.47 | 3627.09 | 27.70 | 1.49 |
+| 14 | 240.14 | 3386.96 | 26.51 | 1.39 |
+| 15 | 235.16 | 3151.80 | 25.42 | 1.30 |
+| 16 | 230.53 | 2921.27 | 24.43 | 1.20 |
+| 17 | 226.23 | 2695.04 | 23.53 | 1.11 |
+| 18 | 222.27 | 2472.77 | 22.71 | 1.02 |
+| 19 | 218.64 | 2254.13 | 21.97 | 0.93 |
+| 20 | 215.32 | 2038.81 | 21.31 | 0.84 |
+| 21 | 212.33 | 1826.48 | 20.72 | 0.75 |
+| 22 | 209.64 | 1616.84 | 20.20 | 0.66 |
+| 23 | 207.27 | 1409.58 | 19.75 | 0.58 |
+| 24 | 205.19 | 1204.38 | 19.35 | 0.49 |
+| 25 | 203.42 | 1000.96 | 19.02 | 0.41 |
+| 26 | 201.95 | 799.01 | 18.75 | 0.33 |
+| 27 | 200.78 | 598.23 | 18.53 | 0.25 |
+| 28 | 199.90 | 398.33 | 18.37 | 0.16 |
+| 29 | 199.31 | 199.02 | 18.26 | 0.08 |
+| 30 | 199.02 | 0.00 | 18.21 | 0.00 |
 
-- totals: disruption 840.50 + accrual 41.60 = schedule cost 882.09 — first step inside the 24 h clock: yes
+- totals: disruption 858.90 + accrual 39.52 = schedule cost 898.43 — first step inside the 24 h clock: yes
 - preregistered baselines: immediate 25000.00 (A), deadline 25090.92 (B) — optimized beats both: yes (supported at this λ on these inputs)
 
 - provenance: Almgren-Chriss (2000, 2001) optimal execution, adapted to cyber mitigation (adaptation per docs/economics.md mapping table) — temporary impact → disruption η(Δx)², permanent analog → exposure accrual σ·x; decision aid on contracted assumptions, baselines preregistered with every schedule
@@ -82,10 +90,10 @@
 
 ### cost breakdown (cents-exact)
 
-- mitigation disruption: 840.50
-- exposure accrual (while executing): 41.60
-- surface schedule cost: 882.10 (= disruption + accrual, exact)
-- expected-loss reduction (accrual avoided versus holding to the horizon): 49.32
+- mitigation disruption: 858.90
+- exposure accrual (while executing): 39.52
+- surface schedule cost: 898.42 (= disruption + accrual, exact)
+- expected-loss reduction (accrual avoided versus holding to the horizon): 51.40
 
 ## Surface: dc-fabric (service, criticality 5) — asset 2200000.00 EUR, cutover 90000.00
 
@@ -106,45 +114,49 @@
 
 - S 59871.69 (quarterly expected exposure) | K 90000.00 (cutover) | T 0.0821 y | premium 1096.93 (Δ 0.1313, vega 3654.9222)
 - Black-76 premium 1096.93 — implied vol 1.1055 (input 1.1055)
+- second opinion (matchgorithm GBDT over telemetry exposure): S' 51734.75 vs S 59871.69 — Δ 8136.94 (13.6%) — [HIGH]
+- the engines agree within the 20% contract threshold (Δ 13.6%) — confidence HIGH
 - assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process
 - provenance: Black-Scholes-Merton (1973) / Black-76 (1976) pricing analogy (standard formulation) — declared assumptions only — lognormal loss process, quarter horizon, disclosed proxy; a decision lens, never a hedge instrument
 
-### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.1933)
+### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.2161)
 
+- urgency multiplier u = 1.25 (derived): derived from the k-means risk tier (tier 1 of 3, rank 1 by mean telemetry exposure) — bounded scaling [0.5, 2]
+- matchgorithm tier: cluster 1 (of 3) — rank 1 by mean telemetry exposure
 | day | execute | exposure left | disruption | residual loss |
 |---|---|---|---|---|
-| 1 | 10524.25 | 49347.44 | 2780.88 | 33.80 |
-| 2 | 8674.38 | 40673.06 | 1889.19 | 27.86 |
-| 3 | 7149.68 | 33523.37 | 1283.43 | 22.96 |
-| 4 | 5893.00 | 27630.37 | 871.91 | 18.92 |
-| 5 | 4857.23 | 22773.13 | 592.35 | 15.60 |
-| 6 | 4003.54 | 18769.59 | 402.43 | 12.86 |
-| 7 | 3299.94 | 15469.65 | 273.41 | 10.60 |
-| 8 | 2720.03 | 12749.63 | 185.76 | 8.73 |
-| 9 | 2242.09 | 10507.54 | 126.21 | 7.20 |
-| 10 | 1848.20 | 8659.34 | 85.76 | 5.93 |
-| 11 | 1523.59 | 7135.75 | 58.28 | 4.89 |
-| 12 | 1256.09 | 5879.66 | 39.61 | 4.03 |
-| 13 | 1035.68 | 4843.98 | 26.93 | 3.32 |
-| 14 | 854.10 | 3989.89 | 18.32 | 2.73 |
-| 15 | 704.53 | 3285.36 | 12.46 | 2.25 |
-| 16 | 581.37 | 2703.98 | 8.49 | 1.85 |
-| 17 | 480.01 | 2223.98 | 5.78 | 1.52 |
-| 18 | 396.64 | 1827.34 | 3.95 | 1.25 |
-| 19 | 328.14 | 1499.20 | 2.70 | 1.03 |
-| 20 | 271.94 | 1227.26 | 1.86 | 0.84 |
-| 21 | 225.93 | 1001.33 | 1.28 | 0.69 |
-| 22 | 188.40 | 812.93 | 0.89 | 0.56 |
-| 23 | 157.92 | 655.01 | 0.63 | 0.45 |
-| 24 | 133.37 | 521.64 | 0.45 | 0.36 |
-| 25 | 113.81 | 407.82 | 0.33 | 0.28 |
-| 26 | 98.53 | 309.30 | 0.24 | 0.21 |
-| 27 | 86.93 | 222.36 | 0.19 | 0.15 |
-| 28 | 78.60 | 143.77 | 0.16 | 0.10 |
-| 29 | 73.21 | 70.56 | 0.13 | 0.05 |
-| 30 | 70.56 | 0.00 | 0.13 | 0.00 |
+| 1 | 11637.34 | 48234.34 | 3400.22 | 33.04 |
+| 2 | 9375.40 | 38858.94 | 2206.88 | 26.62 |
+| 3 | 7553.12 | 31305.82 | 1432.36 | 21.44 |
+| 4 | 6085.04 | 25220.78 | 929.66 | 17.27 |
+| 5 | 4902.32 | 20318.46 | 603.40 | 13.92 |
+| 6 | 3949.49 | 16368.98 | 391.63 | 11.21 |
+| 7 | 3181.87 | 13187.11 | 254.19 | 9.03 |
+| 8 | 2563.46 | 10623.65 | 164.99 | 7.28 |
+| 9 | 2065.27 | 8558.38 | 107.09 | 5.86 |
+| 10 | 1663.92 | 6894.46 | 69.51 | 4.72 |
+| 11 | 1340.61 | 5553.85 | 45.12 | 3.80 |
+| 12 | 1080.16 | 4473.69 | 29.29 | 3.06 |
+| 13 | 870.37 | 3603.33 | 19.02 | 2.47 |
+| 14 | 701.39 | 2901.93 | 12.35 | 1.99 |
+| 15 | 565.30 | 2336.63 | 8.02 | 1.60 |
+| 16 | 455.73 | 1880.90 | 5.21 | 1.29 |
+| 17 | 367.52 | 1513.38 | 3.39 | 1.04 |
+| 18 | 296.56 | 1216.82 | 2.21 | 0.83 |
+| 19 | 239.49 | 977.33 | 1.44 | 0.67 |
+| 20 | 193.66 | 783.67 | 0.94 | 0.54 |
+| 21 | 156.91 | 626.76 | 0.62 | 0.43 |
+| 22 | 127.52 | 499.24 | 0.41 | 0.34 |
+| 23 | 104.11 | 395.13 | 0.27 | 0.27 |
+| 24 | 85.58 | 309.55 | 0.18 | 0.21 |
+| 25 | 71.06 | 238.49 | 0.13 | 0.16 |
+| 26 | 59.88 | 178.61 | 0.09 | 0.12 |
+| 27 | 51.50 | 127.11 | 0.07 | 0.09 |
+| 28 | 45.54 | 81.57 | 0.05 | 0.06 |
+| 29 | 41.72 | 39.85 | 0.04 | 0.03 |
+| 30 | 39.85 | 0.00 | 0.04 | 0.00 |
 
-- totals: disruption 8674.14 + accrual 191.00 = schedule cost 8865.14 — first step inside the 24 h clock: yes
+- totals: disruption 9688.85 + accrual 169.39 = schedule cost 9858.24 — first step inside the 24 h clock: yes
 - preregistered baselines: immediate 90000.00 (A), deadline 91230.24 (B) — optimized beats both: yes (supported at this λ on these inputs)
 
 - provenance: Almgren-Chriss (2000, 2001) optimal execution, adapted to cyber mitigation (adaptation per docs/economics.md mapping table) — temporary impact → disruption η(Δx)², permanent analog → exposure accrual σ·x; decision aid on contracted assumptions, baselines preregistered with every schedule
@@ -158,10 +170,10 @@
 
 ### cost breakdown (cents-exact)
 
-- mitigation disruption: 8674.14
-- exposure accrual (while executing): 191.00
-- surface schedule cost: 8865.14 (= disruption + accrual, exact)
-- expected-loss reduction (accrual avoided versus holding to the horizon): 1039.24
+- mitigation disruption: 9688.85
+- exposure accrual (while executing): 169.39
+- surface schedule cost: 9858.24 (= disruption + accrual, exact)
+- expected-loss reduction (accrual avoided versus holding to the horizon): 1060.85
 
 ## Surface: hl7-interface (service, criticality 4) — asset 600000.00 EUR, cutover 45000.00
 
@@ -182,45 +194,50 @@
 
 - S 22392.38 (quarterly expected exposure) | K 45000.00 (cutover) | T 0.0821 y | premium 0.00 (Δ 0.0000, vega 0.0124)
 - Black-76 premium 0.00 — implied vol 0.4838 (input 0.4838)
+- second opinion (matchgorithm GBDT over telemetry exposure): S' 155206.88 vs S 22392.38 — Δ 132814.49 (593.1%) — [DIVERGENT]
+- the engines disagree by 593.1% (> the 20% contract threshold) — both premiums and the delta are printed; a falsifiable cross-check, not one engine's answer
+- !! DIVERGENT — the two engines disagree beyond the contract threshold; both premiums are printed above and the delta is the falsifiable record — reconcile before relying on either
 - assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process
 - provenance: Black-Scholes-Merton (1973) / Black-76 (1976) pricing analogy (standard formulation) — declared assumptions only — lognormal loss process, quarter horizon, disclosed proxy; a decision lens, never a hedge instrument
 
-### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.1227)
+### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.1735)
 
+- urgency multiplier u = 2.00 (derived): derived from the k-means risk tier (tier 0 of 3, rank 0 by mean telemetry exposure) — bounded scaling [0.5, 2]
+- matchgorithm tier: cluster 0 (of 3) — rank 0 by mean telemetry exposure
 | day | execute | exposure left | disruption | residual loss |
 |---|---|---|---|---|
-| 1 | 2589.13 | 19803.25 | 601.62 | 16.28 |
-| 2 | 2290.62 | 17512.63 | 470.89 | 14.39 |
-| 3 | 2026.64 | 15485.98 | 368.61 | 12.73 |
-| 4 | 1793.21 | 13692.77 | 288.59 | 11.25 |
-| 5 | 1586.81 | 12105.96 | 225.98 | 9.95 |
-| 6 | 1404.33 | 10701.63 | 176.99 | 8.80 |
-| 7 | 1243.02 | 9458.61 | 138.66 | 7.77 |
-| 8 | 1100.44 | 8358.17 | 108.68 | 6.87 |
-| 9 | 974.45 | 7383.72 | 85.22 | 6.07 |
-| 10 | 863.15 | 6520.56 | 66.86 | 5.36 |
-| 11 | 764.86 | 5755.70 | 52.50 | 4.73 |
-| 12 | 678.10 | 5077.60 | 41.27 | 4.17 |
-| 13 | 601.57 | 4476.03 | 32.48 | 3.68 |
-| 14 | 534.10 | 3941.93 | 25.60 | 3.24 |
-| 15 | 474.68 | 3467.26 | 20.22 | 2.85 |
-| 16 | 422.41 | 3044.85 | 16.01 | 2.50 |
-| 17 | 376.51 | 2668.33 | 12.72 | 2.19 |
-| 18 | 336.29 | 2332.04 | 10.15 | 1.92 |
-| 19 | 301.14 | 2030.90 | 8.14 | 1.67 |
-| 20 | 270.53 | 1760.37 | 6.57 | 1.45 |
-| 21 | 243.99 | 1516.38 | 5.34 | 1.25 |
-| 22 | 221.14 | 1295.24 | 4.39 | 1.06 |
-| 23 | 201.61 | 1093.63 | 3.65 | 0.90 |
-| 24 | 185.13 | 908.50 | 3.08 | 0.75 |
-| 25 | 171.43 | 737.07 | 2.64 | 0.61 |
-| 26 | 160.32 | 576.75 | 2.31 | 0.47 |
-| 27 | 151.63 | 425.12 | 2.06 | 0.35 |
-| 28 | 145.22 | 279.91 | 1.89 | 0.23 |
-| 29 | 141.00 | 138.91 | 1.78 | 0.11 |
-| 30 | 138.91 | 0.00 | 1.73 | 0.00 |
+| 1 | 3567.36 | 18825.03 | 1142.10 | 15.47 |
+| 2 | 2999.12 | 15825.91 | 807.23 | 13.01 |
+| 3 | 2521.41 | 13304.50 | 570.56 | 10.94 |
+| 4 | 2119.81 | 11184.69 | 403.28 | 9.19 |
+| 5 | 1782.20 | 9402.49 | 285.05 | 7.73 |
+| 6 | 1498.38 | 7904.11 | 201.49 | 6.50 |
+| 7 | 1259.80 | 6644.31 | 142.43 | 5.46 |
+| 8 | 1059.24 | 5585.08 | 100.69 | 4.59 |
+| 9 | 890.65 | 4694.43 | 71.19 | 3.86 |
+| 10 | 748.95 | 3945.48 | 50.34 | 3.24 |
+| 11 | 629.85 | 3315.63 | 35.60 | 2.73 |
+| 12 | 529.77 | 2785.86 | 25.19 | 2.29 |
+| 13 | 445.68 | 2340.19 | 17.83 | 1.92 |
+| 14 | 375.04 | 1965.15 | 12.62 | 1.62 |
+| 15 | 315.72 | 1649.44 | 8.95 | 1.36 |
+| 16 | 265.93 | 1383.51 | 6.35 | 1.14 |
+| 17 | 224.17 | 1159.34 | 4.51 | 0.95 |
+| 18 | 189.17 | 970.16 | 3.21 | 0.80 |
+| 19 | 159.89 | 810.28 | 2.29 | 0.67 |
+| 20 | 135.43 | 674.85 | 1.65 | 0.55 |
+| 21 | 115.06 | 559.79 | 1.19 | 0.46 |
+| 22 | 98.16 | 461.62 | 0.86 | 0.38 |
+| 23 | 84.23 | 377.40 | 0.64 | 0.31 |
+| 24 | 72.84 | 304.56 | 0.48 | 0.25 |
+| 25 | 63.64 | 240.92 | 0.36 | 0.20 |
+| 26 | 56.37 | 184.55 | 0.29 | 0.15 |
+| 27 | 50.80 | 133.75 | 0.23 | 0.11 |
+| 28 | 46.76 | 86.98 | 0.20 | 0.07 |
+| 29 | 44.14 | 42.84 | 0.17 | 0.04 |
+| 30 | 42.84 | 0.00 | 0.16 | 0.00 |
 
-- totals: disruption 2786.63 + accrual 133.60 = schedule cost 2920.23 — first step inside the 24 h clock: yes
+- totals: disruption 3897.15 + accrual 95.97 = schedule cost 3993.12 — first step inside the 24 h clock: yes
 - preregistered baselines: immediate 45000.00 (A), deadline 45552.14 (B) — optimized beats both: yes (supported at this λ on these inputs)
 
 - provenance: Almgren-Chriss (2000, 2001) optimal execution, adapted to cyber mitigation (adaptation per docs/economics.md mapping table) — temporary impact → disruption η(Δx)², permanent analog → exposure accrual σ·x; decision aid on contracted assumptions, baselines preregistered with every schedule
@@ -234,10 +251,10 @@
 
 ### cost breakdown (cents-exact)
 
-- mitigation disruption: 2786.63
-- exposure accrual (while executing): 133.60
-- surface schedule cost: 2920.23 (= disruption + accrual, exact)
-- expected-loss reduction (accrual avoided versus holding to the horizon): 418.54
+- mitigation disruption: 3897.15
+- exposure accrual (while executing): 95.97
+- surface schedule cost: 3993.12 (= disruption + accrual, exact)
+- expected-loss reduction (accrual avoided versus holding to the horizon): 456.17
 
 ## Surface: phr-api (service, criticality 5) — asset 950000.00 EUR, cutover 60000.00
 
@@ -258,25 +275,30 @@
 
 - S 103058.06 (quarterly expected exposure) | K 60000.00 (cutover) | T 0.0821 y | premium 43205.74 (Δ 1.0000, vega 0.6682)
 - Black-76 premium 43205.74 — implied vol 0.4349 (input 0.4349)
+- second opinion (matchgorithm GBDT over telemetry exposure): S' 1.98 vs S 103058.06 — Δ 103056.09 (100.0%) — [DIVERGENT]
+- the engines disagree by 100.0% (> the 20% contract threshold) — both premiums and the delta are printed; a falsifiable cross-check, not one engine's answer
+- !! DIVERGENT — the two engines disagree beyond the contract threshold; both premiums are printed above and the delta is the falsifiable record — reconcile before relying on either
 - assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process
 - provenance: Black-Scholes-Merton (1973) / Black-76 (1976) pricing analogy (standard formulation) — declared assumptions only — lognormal loss process, quarter horizon, disclosed proxy; a decision lens, never a hedge instrument
 
-### Almgren-Chriss mitigation schedule (horizon 30 days, κ 1.9562)
+### Almgren-Chriss mitigation schedule (horizon 30 days, κ 1.3832)
 
+- urgency multiplier u = 0.50 (derived): derived from the k-means risk tier (tier 2 of 3, rank 2 by mean telemetry exposure) — bounded scaling [0.5, 2]
+- matchgorithm tier: cluster 2 (of 3) — rank 2 by mean telemetry exposure
 | day | execute | exposure left | disruption | residual loss |
 |---|---|---|---|---|
-| 1 | 88485.97 | 14572.10 | 44231.95 | 47.91 |
-| 2 | 12511.65 | 2060.45 | 884.33 | 6.77 |
-| 3 | 1769.11 | 291.34 | 17.68 | 0.96 |
-| 4 | 250.15 | 41.19 | 0.35 | 0.14 |
-| 5 | 35.37 | 5.82 | 0.01 | 0.02 |
-| 6 | 5.00 | 0.82 | 0.00 | 0.00 |
-| 7 | 0.71 | 0.12 | 0.00 | 0.00 |
-| 8 | 0.10 | 0.02 | 0.00 | 0.00 |
-| 9 | 0.01 | 0.00 | 0.00 | 0.00 |
-| 10 | 0.00 | 0.00 | 0.00 | 0.00 |
-| 11 | 0.00 | 0.00 | 0.00 | 0.00 |
-| 12 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 1 | 77214.50 | 25843.56 | 33681.01 | 84.97 |
+| 2 | 19362.85 | 6480.71 | 2118.00 | 21.31 |
+| 3 | 4855.56 | 1625.15 | 133.19 | 5.34 |
+| 4 | 1217.62 | 407.53 | 8.38 | 1.34 |
+| 5 | 305.34 | 102.20 | 0.53 | 0.34 |
+| 6 | 76.57 | 25.63 | 0.03 | 0.08 |
+| 7 | 19.20 | 6.43 | 0.00 | 0.02 |
+| 8 | 4.81 | 1.61 | 0.00 | 0.01 |
+| 9 | 1.21 | 0.40 | 0.00 | 0.00 |
+| 10 | 0.30 | 0.10 | 0.00 | 0.00 |
+| 11 | 0.08 | 0.03 | 0.00 | 0.00 |
+| 12 | 0.02 | 0.01 | 0.00 | 0.00 |
 | 13 | 0.00 | 0.00 | 0.00 | 0.00 |
 | 14 | 0.00 | 0.00 | 0.00 | 0.00 |
 | 15 | 0.00 | 0.00 | 0.00 | 0.00 |
@@ -296,7 +318,7 @@
 | 29 | 0.00 | 0.00 | 0.00 | 0.00 |
 | 30 | 0.00 | 0.00 | 0.00 | 0.00 |
 
-- totals: disruption 45134.33 + accrual 55.80 = schedule cost 45190.13 — first step inside the 24 h clock: yes
+- totals: disruption 35941.13 + accrual 113.40 = schedule cost 36054.53 — first step inside the 24 h clock: yes
 - preregistered baselines: immediate 60000.00 (A), deadline 70164.63 (B) — optimized beats both: yes (supported at this λ on these inputs)
 
 - provenance: Almgren-Chriss (2000, 2001) optimal execution, adapted to cyber mitigation (adaptation per docs/economics.md mapping table) — temporary impact → disruption η(Δx)², permanent analog → exposure accrual σ·x; decision aid on contracted assumptions, baselines preregistered with every schedule
@@ -309,10 +331,10 @@
 
 ### cost breakdown (cents-exact)
 
-- mitigation disruption: 45134.33
-- exposure accrual (while executing): 55.80
-- surface schedule cost: 45190.13 (= disruption + accrual, exact)
-- expected-loss reduction (accrual avoided versus holding to the horizon): 10108.83
+- mitigation disruption: 35941.13
+- exposure accrual (while executing): 113.40
+- surface schedule cost: 36054.53 (= disruption + accrual, exact)
+- expected-loss reduction (accrual avoided versus holding to the horizon): 10051.23
 
 ## Surface: phr-vault (asset, criticality 5) — asset 1800000.00 EUR, cutover 140000.00
 
@@ -333,45 +355,50 @@
 
 - S 65983.32 (quarterly expected exposure) | K 140000.00 (cutover) | T 0.0821 y | premium 0.87 (Δ 0.0003, vega 18.3832)
 - Black-76 premium 0.87 — implied vol 0.7320 (input 0.7320)
+- second opinion (matchgorithm GBDT over telemetry exposure): S' 51734.75 vs S 65983.32 — Δ 14248.57 (21.6%) — [DIVERGENT]
+- the engines disagree by 21.6% (> the 20% contract threshold) — both premiums and the delta are printed; a falsifiable cross-check, not one engine's answer
+- !! DIVERGENT — the two engines disagree beyond the contract threshold; both premiums are printed above and the delta is the falsifiable record — reconcile before relying on either
 - assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process
 - provenance: Black-Scholes-Merton (1973) / Black-76 (1976) pricing analogy (standard formulation) — declared assumptions only — lognormal loss process, quarter horizon, disclosed proxy; a decision lens, never a hedge instrument
 
-### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.2733)
+### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.3056)
 
+- urgency multiplier u = 1.25 (derived): derived from the k-means risk tier (tier 1 of 3, rank 1 by mean telemetry exposure) — bounded scaling [0.5, 2]
+- matchgorithm tier: cluster 1 (of 3) — rank 1 by mean telemetry exposure
 | day | execute | exposure left | disruption | residual loss |
 |---|---|---|---|---|
-| 1 | 15779.36 | 50203.96 | 8006.42 | 55.02 |
-| 2 | 12005.86 | 38198.11 | 4634.96 | 41.86 |
-| 3 | 9134.76 | 29063.35 | 2683.21 | 31.85 |
-| 4 | 6950.26 | 22113.09 | 1553.32 | 24.23 |
-| 5 | 5288.17 | 16824.92 | 899.23 | 18.44 |
-| 6 | 4023.55 | 12801.37 | 520.57 | 14.03 |
-| 7 | 3061.35 | 9740.02 | 301.36 | 10.67 |
-| 8 | 2329.26 | 7410.76 | 174.46 | 8.12 |
-| 9 | 1772.24 | 5638.51 | 101.00 | 6.18 |
-| 10 | 1348.43 | 4290.08 | 58.47 | 4.70 |
-| 11 | 1025.98 | 3264.10 | 33.85 | 3.58 |
-| 12 | 780.64 | 2483.46 | 19.60 | 2.72 |
-| 13 | 593.97 | 1889.49 | 11.34 | 2.07 |
-| 14 | 451.95 | 1437.54 | 6.57 | 1.58 |
-| 15 | 343.90 | 1093.64 | 3.80 | 1.20 |
-| 16 | 261.70 | 831.94 | 2.20 | 0.91 |
-| 17 | 199.17 | 632.77 | 1.28 | 0.69 |
-| 18 | 151.61 | 481.16 | 0.74 | 0.53 |
-| 19 | 115.44 | 365.72 | 0.43 | 0.40 |
-| 20 | 87.95 | 277.76 | 0.25 | 0.30 |
-| 21 | 67.08 | 210.68 | 0.14 | 0.23 |
-| 22 | 51.24 | 159.44 | 0.08 | 0.17 |
-| 23 | 39.26 | 120.19 | 0.05 | 0.13 |
-| 24 | 30.22 | 89.96 | 0.03 | 0.10 |
-| 25 | 23.46 | 66.50 | 0.02 | 0.07 |
-| 26 | 18.46 | 48.04 | 0.01 | 0.05 |
-| 27 | 14.85 | 33.19 | 0.01 | 0.04 |
-| 28 | 12.36 | 20.83 | 0.00 | 0.02 |
-| 29 | 10.79 | 10.04 | 0.00 | 0.01 |
-| 30 | 10.04 | 0.00 | 0.00 | 0.00 |
+| 1 | 17373.07 | 48610.25 | 9705.39 | 53.27 |
+| 2 | 12798.83 | 35811.42 | 5267.45 | 39.25 |
+| 3 | 9428.96 | 26382.45 | 2858.83 | 28.91 |
+| 4 | 6946.37 | 19436.09 | 1551.58 | 21.30 |
+| 5 | 5117.42 | 14318.66 | 842.10 | 15.69 |
+| 6 | 3770.03 | 10548.63 | 457.04 | 11.56 |
+| 7 | 2777.40 | 7771.23 | 248.05 | 8.52 |
+| 8 | 2046.13 | 5725.10 | 134.62 | 6.27 |
+| 9 | 1507.39 | 4217.70 | 73.07 | 4.62 |
+| 10 | 1110.51 | 3107.20 | 39.66 | 3.41 |
+| 11 | 818.12 | 2289.08 | 21.52 | 2.51 |
+| 12 | 602.72 | 1686.36 | 11.68 | 1.85 |
+| 13 | 444.03 | 1242.34 | 6.34 | 1.36 |
+| 14 | 327.12 | 915.21 | 3.44 | 1.00 |
+| 15 | 241.00 | 674.21 | 1.87 | 0.74 |
+| 16 | 177.56 | 496.65 | 1.01 | 0.54 |
+| 17 | 130.82 | 365.82 | 0.55 | 0.40 |
+| 18 | 96.40 | 269.42 | 0.30 | 0.30 |
+| 19 | 71.05 | 198.38 | 0.16 | 0.22 |
+| 20 | 52.38 | 146.00 | 0.09 | 0.16 |
+| 21 | 38.64 | 107.36 | 0.05 | 0.12 |
+| 22 | 28.54 | 78.82 | 0.03 | 0.09 |
+| 23 | 21.12 | 57.69 | 0.01 | 0.06 |
+| 24 | 15.69 | 42.00 | 0.01 | 0.05 |
+| 25 | 11.74 | 30.26 | 0.00 | 0.03 |
+| 26 | 8.89 | 21.36 | 0.00 | 0.02 |
+| 27 | 6.88 | 14.48 | 0.00 | 0.02 |
+| 28 | 5.52 | 8.96 | 0.00 | 0.01 |
+| 29 | 4.68 | 4.28 | 0.00 | 0.00 |
+| 30 | 4.28 | 0.00 | 0.00 | 0.00 |
 
-- totals: disruption 19013.40 + accrual 229.92 = schedule cost 19243.32 — first step inside the 24 h clock: yes
+- totals: disruption 21224.85 + accrual 202.28 = schedule cost 21427.12 — first step inside the 24 h clock: yes
 - preregistered baselines: immediate 140000.00 (A), deadline 142169.31 (B) — optimized beats both: yes (supported at this λ on these inputs)
 
 - provenance: Almgren-Chriss (2000, 2001) optimal execution, adapted to cyber mitigation (adaptation per docs/economics.md mapping table) — temporary impact → disruption η(Δx)², permanent analog → exposure accrual σ·x; decision aid on contracted assumptions, baselines preregistered with every schedule
@@ -384,10 +411,10 @@
 
 ### cost breakdown (cents-exact)
 
-- mitigation disruption: 19013.40
-- exposure accrual (while executing): 229.92
-- surface schedule cost: 19243.32 (= disruption + accrual, exact)
-- expected-loss reduction (accrual avoided versus holding to the horizon): 1939.40
+- mitigation disruption: 21224.85
+- exposure accrual (while executing): 202.28
+- surface schedule cost: 21427.13 (= disruption + accrual, exact)
+- expected-loss reduction (accrual avoided versus holding to the horizon): 1967.04
 
 ## Deadline calendar (regulation registry — the deadline authority)
 
@@ -401,10 +428,10 @@
 
 ## Totals (cost decomposition, cents-exact)
 
-- mitigation disruption total: 76449.00
-- exposure accrual total: 651.92
-- schedule cost total: 77100.92 (== disruption + accrual, exact in cents)
-- expected-loss reduction total: 13555.33
+- mitigation disruption total: 71610.88
+- exposure accrual total: 620.56
+- schedule cost total: 72231.44 (== disruption + accrual, exact in cents)
+- expected-loss reduction total: 13586.69
 
 ## Honest limits
 

@@ -25,7 +25,7 @@ use crate::cvss::{self, load_nvd};
 use crate::deadlines::{self, load_registry};
 use crate::loss::loss_curve;
 use crate::montecarlo::{LossInputs, McRunConfig, convergence_gate, run_loss_monte_carlo};
-use crate::provenance::{DEADLINE_REGISTRY, HEALTHCARE_DC_TENANT, NVD_SAMPLE};
+use crate::provenance::{DEADLINE_REGISTRY, FINDINGS_V1, HEALTHCARE_DC_TENANT, NVD_SAMPLE};
 use crate::report::build_report;
 use crate::tenant::load_tenant;
 use mitred_core::MitredError;
@@ -87,6 +87,10 @@ pub struct EconomicGateInputs<'a> {
     pub catalog: &'a OntologyCatalog,
     pub nvd: &'a cvss::NvdReport,
     pub registry: &'a deadlines::DeadlineRegistry,
+    /// The findings-v1 document the matchgorithm↔economics coupling
+    /// reads its labels + coverage from (the gates exercise the same
+    /// coupled report the CLI renders).
+    pub findings: &'a mitred_matchgorithm::attack_surface::FindingsV1,
     pub params: crate::report::ReportParams,
 }
 
@@ -98,6 +102,7 @@ pub fn load_econ_inputs() -> Result<
         OntologyCatalog,
         cvss::NvdReport,
         deadlines::DeadlineRegistry,
+        mitred_matchgorithm::attack_surface::FindingsV1,
     ),
     MitredError,
 > {
@@ -105,8 +110,9 @@ pub fn load_econ_inputs() -> Result<
     let (catalog, stats) = mitred_ingest::load_sample_catalog()?;
     let nvd = load_nvd(NVD_SAMPLE)?;
     let registry = load_registry(DEADLINE_REGISTRY)?;
+    let findings = crate::coupling::load_findings(FINDINGS_V1)?;
     assert_eq!(stats.len(), 4, "one sample dataset per loader");
-    Ok((tenant, catalog, nvd, registry))
+    Ok((tenant, catalog, nvd, registry, findings))
 }
 
 /// The economic gate parameters from the config contract row.
@@ -301,6 +307,7 @@ fn gate_deadline_feasibility(inputs: &EconomicGateInputs) -> EconomicGateResult 
         inputs.catalog,
         inputs.registry,
         inputs.nvd,
+        inputs.findings,
         &inputs.params,
     ) {
         Ok(report) => report,
@@ -381,6 +388,7 @@ fn gate_control_coverage(inputs: &EconomicGateInputs) -> EconomicGateResult {
         inputs.catalog,
         inputs.registry,
         inputs.nvd,
+        inputs.findings,
         &inputs.params,
     ) {
         Ok(report) => report,
@@ -441,6 +449,7 @@ fn gate_cost_sum(inputs: &EconomicGateInputs) -> EconomicGateResult {
         inputs.catalog,
         inputs.registry,
         inputs.nvd,
+        inputs.findings,
         &inputs.params,
     ) {
         Ok(report) => report,
@@ -494,11 +503,13 @@ mod tests {
         let nvd = load_nvd(NVD_SAMPLE).expect("nvd");
         let (catalog, stats) = mitred_ingest::load_sample_catalog().expect("catalog");
         assert_eq!(stats.len(), 4, "one sample dataset per loader");
+        let findings = crate::coupling::load_findings(FINDINGS_V1).expect("findings");
         let inputs = EconomicGateInputs {
             tenant: &tenant,
             catalog: &catalog,
             nvd: &nvd,
             registry: &registry,
+            findings: &findings,
             params: crate::report::ReportParams {
                 seed: 42,
                 small_paths: 100_000,

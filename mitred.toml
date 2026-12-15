@@ -291,6 +291,23 @@ risk_free_proxy = "config [economics] risk_free_rate — placeholder pending tre
 deadline_registries = ["fixtures/econ/regulation-deadlines.toml"]
 tenants = ["fixtures/econ/healthcare-dc.toml"]
 
+# --- Matchgorithm corpus contract (MITRED-GRADUATION wave) ---------------------
+# Machine-checked rows: the analysis constants cross-assert against
+# mitred-matchgorithm's in-code contract constants (ANALYSIS_SEED,
+# RISK_TIERS, BLEND_BOUNDS — its config-contract test reads this file),
+# and the two corpus rows record the sample-vs-real distinction the
+# report surface carries: the sample report (and the committed golden)
+# render from the embedded authored fixtures; the graduated live report
+# renders from the full-bundle ATT&CK + D3FEND catalog snapshot that
+# `mitred ingest --attack … --d3fend … --catalog-out …` emits (fetched
+# data, never vendored, never committed).
+[contracts.matchgorithm]
+analysis_seed = 42     # == mitred_matchgorithm::attack_surface::ANALYSIS_SEED
+risk_tiers = 3         # == mitred_matchgorithm::attack_surface::RISK_TIERS (k-means)
+blend_lambda_bounds = [0.0, 1.0]  # == mitred_matchgorithm::attack_surface::BLEND_BOUNDS
+sample_corpus = "embedded authored fixtures (data/samples/, MITRED-ONTOLOGY wave) — the sample report and its golden render from these"
+real_corpus = "full-bundle ATT&CK enterprise STIX + D3FEND OWL JSON-LD + published counter mappings (fetched into data/, never vendored, never committed) — the graduated live report renders from these"
+
 # --- Outputs -----------------------------------------------------------------
 [outputs]
 graph_json = "graph/graph.json"

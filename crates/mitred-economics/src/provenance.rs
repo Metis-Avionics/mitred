@@ -60,6 +60,11 @@ pub const DEADLINE_REGISTRY: &str =
 /// operator, NIS2 health sector + CER critical entity.
 pub const HEALTHCARE_DC_TENANT: &str = include_str!("../../../fixtures/econ/healthcare-dc.toml");
 
+/// The findings-v1 fixture (MATCHGOITHM-AC wave): the severity
+/// labels + TESTED_BY edges the matchgorithm↔economics coupling
+/// reads — the same fixture the attack-surface report renders from.
+pub const FINDINGS_V1: &str = include_str!("../../../fixtures/findings/v1.json");
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -85,5 +90,7 @@ mod tests {
         assert!(NVD_SAMPLE.contains("vulnerabilities"));
         assert!(DEADLINE_REGISTRY.contains("mitred.econ.deadlines/v1"));
         assert!(HEALTHCARE_DC_TENANT.contains("mitred.econ.tenant/v1"));
+        assert!(FINDINGS_V1.contains("mitred.findings.v1"));
+        assert!(FINDINGS_V1.contains("tested_by"));
     }
 }

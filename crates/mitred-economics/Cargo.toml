@@ -12,6 +12,11 @@ mitred-core.workspace = true
 mitred-config.workspace = true
 mitred-ingest.workspace = true
 mitred-quantify.workspace = true
+# MATCHGOITHM-AC wave: the coupling consumes the matchgorithm analytics
+# (kmeans tiering, GBDT boosting, mitred.heatmap.v1 vectors) so the two
+# halves of the quantitative story pipe into each other (docs/economics.md,
+# the coupling section).
+mitred-matchgorithm.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 toml.workspace = true

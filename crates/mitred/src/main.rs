@@ -184,6 +184,17 @@ enum ReportCommands {
         /// Output report path (markdown, deterministic).
         #[arg(long)]
         out: String,
+        /// Path to a catalog snapshot (mitred ingest --catalog-out);
+        /// when given the report maps the REAL bundles' ontology, not
+        /// the embedded sample fixtures — the sample-vs-real
+        /// distinction recorded in [contracts.matchgorithm].
+        #[arg(long)]
+        catalog: Option<String>,
+        /// Output path for the matchgorithm analytics summary
+        /// (risk tiers per surface, tier ordering, calibrated λ, the
+        /// gap ranking) as deterministic JSON. Omit to skip.
+        #[arg(long)]
+        analytics: Option<String>,
     },
     /// The risk-financial report (ECONOMIC-GATES wave): per surface —
     /// CVSS v3.1/v4 severity correlation → loss-exceedance curve
@@ -199,6 +210,12 @@ enum ReportCommands {
         /// (mitred.econ.tenant/v1 — fixture: fixtures/econ/healthcare-dc.toml).
         #[arg(long)]
         tenant: String,
+        /// Path to a findings-v1 document (mitred.findings.v1 — the
+        /// coupling's label + TESTED_BY coverage source); omit to use
+        /// the committed fixture the golden renders from
+        /// (fixtures/findings/v1.json, embedded).
+        #[arg(long)]
+        findings: Option<String>,
         /// Output report path (markdown, deterministic).
         #[arg(long)]
         out: String,
@@ -364,12 +381,44 @@ fn run(cli: &Cli) -> Result<(), MitredError> {
                 interchange,
                 findings,
                 out,
-            }) => run_attack_surface_report(interchange, findings, out),
+                catalog,
+                analytics,
+            }) => run_attack_surface_report(
+                interchange,
+                findings,
+                out,
+                catalog.as_deref(),
+                analytics.as_deref(),
+            ),
             Some(ReportCommands::RiskFinancial {
                 tenant,
+                findings,
                 out,
                 json_out,
-            }) => run_risk_financial_report(&config, tenant, out, json_out.as_deref()),
+            }) => {
+                let findings_path = findings.as_deref().map_or_else(
+                    || "embedded fixtures/findings/v1.json".to_string(),
+                    str::to_string,
+                );
+                let findings_text = match findings.as_deref() {
+                    Some(path) => std::fs::read_to_string(path).map_err(|e| {
+                        MitredError::Io(std::io::Error::other(format!(
+                            "cannot read findings {path}: {e}"
+                        )))
+                    })?,
+                    // The committed fixture the golden renders from —
+                    // the sample-corpus default, recorded in the summary.
+                    None => mitred_economics::provenance::FINDINGS_V1.to_string(),
+                };
+                run_risk_financial_report(
+                    &config,
+                    tenant,
+                    &mitred_economics::coupling::load_findings(&findings_text)?,
+                    &findings_path,
+                    out,
+                    json_out.as_deref(),
+                )
+            }
             None => {
                 let report = mitred_report::Report {
                     engagement: engagement_name(&config),
@@ -410,13 +459,16 @@ fn run(cli: &Cli) -> Result<(), MitredError> {
 }
 
 /// The validated use case: read the two contract files, render the
-/// deterministic report, write it. The catalog comes from the
-/// embedded sample datasets until the pinned-fetch fetch half lands
-/// (see crates/mitred-ingest docs) — recorded in the report header.
+/// deterministic report, write it — optionally against a catalog
+/// snapshot from the real-bundle ingest (the graduation surface)
+/// instead of the embedded samples, optionally publishing the
+/// matchgorithm analytics summary next to it.
 fn run_attack_surface_report(
     interchange_path: &str,
     findings_path: &str,
     out_path: &str,
+    catalog_path: Option<&str>,
+    analytics_path: Option<&str>,
 ) -> Result<(), MitredError> {
     let interchange_text = std::fs::read_to_string(interchange_path).map_err(|e| {
         MitredError::Io(std::io::Error::other(format!(
@@ -428,32 +480,95 @@ fn run_attack_surface_report(
             "cannot read findings {findings_path}: {e}"
         )))
     })?;
-    let (_catalog, stats) = mitred_ingest::load_sample_catalog()
-        .map_err(|e| MitredError::InvalidInput(format!("sample catalog failed to load: {e}")))?;
-    assert_eq!(stats.len(), 4, "one sample dataset per loader");
+    let catalog_snapshot = match catalog_path {
+        Some(path) => {
+            let text = std::fs::read_to_string(path).map_err(|e| {
+                MitredError::Io(std::io::Error::other(format!(
+                    "cannot read catalog snapshot {path}: {e}"
+                )))
+            })?;
+            let snapshot: mitred_ingest::catalog::OntologyCatalog = serde_json::from_str(&text)
+                .map_err(|e| {
+                    MitredError::InvalidInput(format!(
+                        "catalog snapshot {path} is not an OntologyCatalog: {e}"
+                    ))
+                })?;
+            snapshot
+        }
+        None => load_sample_catalog()?,
+    };
+    let catalog = catalog_snapshot;
     let report = mitred_matchgorithm::attack_surface::render_attack_surface_report(
         &interchange_text,
         &findings_text,
-        &_catalog,
+        &catalog,
     )?;
     // Byte-stability: re-render must equal the first render.
     let again = mitred_matchgorithm::attack_surface::render_attack_surface_report(
         &interchange_text,
         &findings_text,
-        &_catalog,
+        &catalog,
     )?;
     assert_eq!(report, again, "the report is deterministic by contract");
     assert!(!report.is_empty(), "a rendered report is never empty");
+    // The analytics summary is published alongside when asked for —
+    // the same computation the report's gap ranks carry.
+    let mut analytics_summary = None;
+    if let Some(path) = analytics_path {
+        let doc = mitred_matchgorithm::interchange::parse(&interchange_text)?;
+        mitred_matchgorithm::interchange::validate(
+            &doc,
+            &mitred_matchgorithm::interchange::ContractLimits::default(),
+        )?;
+        let findings = mitred_matchgorithm::attack_surface::parse_findings(&findings_text)?;
+        let tested = mitred_matchgorithm::attack_surface::tested_by_map(&findings, &doc)?;
+        let mapped = mitred_matchgorithm::mapping::map_surfaces(&doc, &catalog, &tested);
+        let summary = mitred_matchgorithm::attack_surface::analytics(&doc, &mapped, &findings)?;
+        let json = serde_json::to_string_pretty(&summary).map_err(|e| {
+            MitredError::Io(std::io::Error::other(format!(
+                "analytics serialization: {e}"
+            )))
+        })?;
+        // Determinism: re-compute, byte-equal, then write.
+        let again = mitred_matchgorithm::attack_surface::analytics(&doc, &mapped, &findings)?;
+        let json_again = serde_json::to_string_pretty(&again).map_err(|e| {
+            MitredError::Io(std::io::Error::other(format!(
+                "analytics serialization: {e}"
+            )))
+        })?;
+        assert_eq!(
+            json, json_again,
+            "the analytics summary is deterministic by contract"
+        );
+        std::fs::write(path, &json).map_err(|e| {
+            MitredError::Io(std::io::Error::other(format!(
+                "cannot write analytics {path}: {e}"
+            )))
+        })?;
+        analytics_summary = Some(summary);
+    }
     std::fs::write(out_path, &report).map_err(|e| {
         MitredError::Io(std::io::Error::other(format!(
             "cannot write report {out_path}: {e}"
         )))
     })?;
     let surface_rows = report.matches("## ").count();
+    let analytics_line = analytics_summary
+        .as_ref()
+        .map(|a| {
+            format!(
+                ", calibrated λ {:.6}, {} surfaces tiered",
+                a.lambda, a.surfaces
+            )
+        })
+        .unwrap_or_default();
     println!(
-        "attack-surface report written to {out_path} ({} surface rows, {} bytes, deterministic re-render verified)",
+        "attack-surface report written to {out_path} ({} surface rows, {} bytes, deterministic re-render verified{}, catalog: {} techniques / {} defenses)",
         surface_rows,
-        report.len()
+        report.len(),
+        analytics_line,
+        catalog.techniques.len(),
+        catalog.defenses.len(),
     );
     Ok(())
 }
@@ -464,7 +579,7 @@ fn run_attack_surface_report(
 /// the embedded validated GRC tenant. Fails closed: any gate failure
 /// is a non-zero exit with the failing gate names.
 fn run_gate_economic(config: &mitred_config::Config) -> Result<(), MitredError> {
-    let (tenant, catalog, nvd, registry) = mitred_economics::gates::load_econ_inputs()
+    let (tenant, catalog, nvd, registry, findings) = mitred_economics::gates::load_econ_inputs()
         .map_err(|e| MitredError::InvalidInput(format!("economic inputs failed to load: {e}")))?;
     let params =
         mitred_economics::gates::gate_params(&config.economics, &config.contracts.economics);
@@ -482,6 +597,7 @@ fn run_gate_economic(config: &mitred_config::Config) -> Result<(), MitredError> 
             catalog: &catalog,
             nvd: &nvd,
             registry: &registry,
+            findings: &findings,
             params,
         });
     for result in &gates_report.results {
@@ -520,19 +636,23 @@ fn run_gate_economic(config: &mitred_config::Config) -> Result<(), MitredError> 
 fn run_risk_financial_report(
     config: &mitred_config::Config,
     tenant_path: &str,
+    findings: &mitred_matchgorithm::attack_surface::FindingsV1,
+    findings_path: &str,
     out_path: &str,
     json_out_path: Option<&str>,
 ) -> Result<(), MitredError> {
     let (tenant, catalog, nvd, registry) = load_tenant_inputs(config, tenant_path)?;
     let params =
         mitred_economics::gates::gate_params(&config.economics, &config.contracts.economics);
-    let first =
-        mitred_economics::report::build_report(&tenant, &catalog, &registry, &nvd, &params)?;
+    let first = mitred_economics::report::build_report(
+        &tenant, &catalog, &registry, &nvd, findings, &params,
+    )?;
     let md_first = mitred_economics::report::render_markdown(&first);
     let json_first = mitred_economics::report::render_json(&first)?;
     // Byte-stability: re-render must equal the first render.
-    let second =
-        mitred_economics::report::build_report(&tenant, &catalog, &registry, &nvd, &params)?;
+    let second = mitred_economics::report::build_report(
+        &tenant, &catalog, &registry, &nvd, findings, &params,
+    )?;
     let md_again = mitred_economics::report::render_markdown(&second);
     let json_again = mitred_economics::report::render_json(&second)?;
     assert_eq!(
@@ -556,7 +676,13 @@ fn run_risk_financial_report(
             )))
         })?;
     }
-    print_report_summary(&first, out_path, json_out_path, md_first.len());
+    print_report_summary(
+        &first,
+        findings_path,
+        out_path,
+        json_out_path,
+        md_first.len(),
+    );
     Ok(())
 }
 
@@ -603,19 +729,29 @@ fn load_tenant_inputs(
 /// The one-line completion report.
 fn print_report_summary(
     report: &mitred_economics::report::RiskFinancialReport,
+    findings_path: &str,
     out_path: &str,
     json_out_path: Option<&str>,
     bytes: usize,
 ) {
     let total_cents = report.totals.schedule_cost_cents;
     println!(
-        "risk-financial report written to {out_path}{} ({} surfaces, schedule cost {:.2} {}, {} bytes, deterministic re-render verified)",
+        "risk-financial report written to {out_path}{} ({} surfaces, schedule cost {:.2} {}, {} bytes, coupling: seed {} — findings of record {findings_path}, deterministic re-render verified)",
         json_out_path.map_or(String::new(), |p| format!(" + {p}")),
         report.surfaces.len(),
         total_cents as f64 / 100.0,
         report.currency,
-        bytes
+        bytes,
+        report.coupling.analysis_seed,
     );
+}
+
+/// The embedded sample catalog (the sample-corpus surface).
+fn load_sample_catalog() -> Result<mitred_ingest::catalog::OntologyCatalog, MitredError> {
+    let (catalog, stats) = mitred_ingest::load_sample_catalog()
+        .map_err(|e| MitredError::InvalidInput(format!("sample catalog failed to load: {e}")))?;
+    assert_eq!(stats.len(), 4, "one sample dataset per loader");
+    Ok(catalog)
 }
 
 /// Ingest scanner findings v1: parse (trust boundary), map into the

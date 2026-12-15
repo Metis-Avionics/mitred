@@ -209,6 +209,33 @@ fn feature_row(f: &SurfaceFeatures) -> Vec<f64> {
     values
 }
 
+/// Public constructor for the exposure feature row — the exact vector
+/// [`feature_row`] feeds to the GBDT and the K-means tiering, exposed
+/// so downstream integrations (the economics scheduler coupling)
+/// consume the identical layout instead of re-deriving it. Bounded by
+/// the finiteness assert every consumer relies on.
+#[must_use]
+pub fn exposure_feature_row(
+    fan_in: u32,
+    fan_out: u32,
+    techniques: usize,
+    test_covered: usize,
+    defenses: usize,
+    heat: f64,
+) -> Vec<f64> {
+    feature_row(&SurfaceFeatures {
+        id: String::new(),
+        fan_in,
+        fan_out,
+        techniques,
+        test_covered,
+        defenses,
+        heat,
+        tier: 0,
+        exposure: 0.0,
+    })
+}
+
 /// The tier prior: tier index scaled into a risk score where the
 /// tier with the highest mean exposure ranks highest.
 #[must_use]
@@ -232,6 +259,46 @@ pub fn rank_gap_priority(
     mapped: &mapping::MappedSurfaces,
     findings: &FindingsV1,
 ) -> Result<Vec<(String, f64)>, MitredError> {
+    Ok(analytics(interchange, mapped, findings)?.ranking)
+}
+
+/// The full matchgorithm analytics summary — the ranking plus the
+/// K-means risk tiers, the tier ordering and the calibrated λ blend,
+/// the run's deterministic analysis seed recorded with it. The report
+/// renders the ranking; `mitred report attack-surface --analytics`
+/// publishes the whole summary as JSON evidence.
+#[derive(Debug, Clone, PartialEq, serde::Serialize)]
+pub struct AnalyticsSummary {
+    /// The analytics contract row this summary rides on.
+    pub contract: &'static str,
+    /// The deterministic analysis seed (see [`ANALYSIS_SEED`]).
+    pub analysis_seed: u64,
+    /// Surfaces ranked by gap priority (λ blend, descending).
+    pub ranking: Vec<(String, f64)>,
+    /// K-means risk tier per surface id.
+    pub tiers: BTreeMap<String, usize>,
+    /// Tier indices ordered by mean recorded exposure (best→worst).
+    pub tier_order: Vec<usize>,
+    /// Mean exposure per tier (the ordering's basis).
+    pub tier_mean_exposure: Vec<f64>,
+    /// The gradient-descent-calibrated λ (GBDT weight in the blend).
+    pub lambda: f64,
+    /// Surfaces with a K-means tier assigned (≥ [`RISK_TIERS`]).
+    pub surfaces: usize,
+    /// Techniques the assignment left unmapped (recorded, never
+    /// dropped).
+    pub techniques_unmapped: usize,
+    /// The assignment total cost.
+    pub assignment_cost: f64,
+}
+
+/// Compute the analytics over a mapping: features, K-means tiers, the
+/// GBDT exposure model, λ calibration and the ranked blend.
+pub fn analytics(
+    interchange: &Interchange,
+    mapped: &mapping::MappedSurfaces,
+    findings: &FindingsV1,
+) -> Result<AnalyticsSummary, MitredError> {
     let mut features = build_features(interchange, mapped, findings);
     assign_tiers(&mut features, findings)?;
     // Tier ordering by mean recorded exposure (deterministic tie-break
@@ -252,6 +319,9 @@ pub fn rank_gap_priority(
             .unwrap_or(std::cmp::Ordering::Equal)
             .then(a.cmp(b))
     });
+    let tier_mean_exposure: Vec<f64> = (0..tiers)
+        .map(|t| tier_exposure[t] / tier_count[t].max(1) as f64)
+        .collect();
     // GBDT exposure prediction, trained on this run's features with
     // the recorded exposures as labels (findings v1 is the label
     // source, the graph features are the predictors).
@@ -288,7 +358,21 @@ pub fn rank_gap_priority(
             == ranked.len(),
         "one rank row per surface, ids unique"
     );
-    Ok(ranked)
+    let tier_map: BTreeMap<String, usize> =
+        features.iter().map(|f| (f.id.clone(), f.tier)).collect();
+    assert_eq!(tier_map.len(), features.len(), "one tier row per surface");
+    Ok(AnalyticsSummary {
+        contract: heatmap::HEATMAP_CONTRACT,
+        analysis_seed: ANALYSIS_SEED,
+        ranking: ranked,
+        tiers: tier_map,
+        tier_order,
+        tier_mean_exposure,
+        lambda,
+        surfaces: features.len(),
+        techniques_unmapped: mapped.unmapped_techniques.len(),
+        assignment_cost: mapped.assignment_cost,
+    })
 }
 
 /// Fan counts, mapping/heatmap fields and recorded exposure.
