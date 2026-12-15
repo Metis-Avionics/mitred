@@ -53,15 +53,29 @@ jobs:
             exit 1
           }
 
-      - name: Render the site (two runs, byte-identical)
+      - name: Install uv + the pinned chart dependency set
+        run: |
+          set -euo pipefail
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          "$HOME/.local/bin/uv" --version
+
+      - name: Render charts + site (two runs, byte-identical)
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/src"
-          python3 tools/pages/render.py selftest
-          python3 tools/pages/render.py --out "$RUNNER_TEMP/run-a"
-          python3 tools/pages/render.py --out "$RUNNER_TEMP/run-b"
+          UV_BIN="$HOME/.local/bin/uv"
+          "$UV_BIN" venv "$RUNNER_TEMP/.venv-pages"
+          "$UV_BIN" pip install --python "$RUNNER_TEMP/.venv-pages/bin/python" \
+            -r tools/pages/requirements.txt
+          PY="$RUNNER_TEMP/.venv-pages/bin/python"
+          "$PY" tools/pages/render.py selftest
+          "$PY" tools/pages/charts.py --selftest
+          for d in run-a run-b; do
+            "$PY" tools/pages/charts.py --out "$RUNNER_TEMP/$d"
+            "$PY" tools/pages/render.py --out "$RUNNER_TEMP/$d"
+          done
           diff -r "$RUNNER_TEMP/run-a" "$RUNNER_TEMP/run-b"   # byte-identical proof, fail-closed
-          (cd "$RUNNER_TEMP/run-a" && find . -type f -print0 | sort -z | xargs -0 md5sum)
+          (cd "$RUNNER_TEMP/run-a" && find . -type f -print0 | sort -z | xargs -0 md5sum | head -30)
           rm -rf "$RUNNER_TEMP/run-b"
           mv "$RUNNER_TEMP/run-a" "$RUNNER_TEMP/site"
 

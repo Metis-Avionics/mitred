@@ -63,3 +63,7 @@ permission surface as defense-critical — see
   the Monte Carlo proves the computation, not the economics.
 - A clean scan is reported as "no findings at [tool, version, date,
   target, config]" — never as "provably secure".
+
+## Visuals
+
+The [data charts](charts.html) render deterministically from the committed golden fixture — the AC schedule, the loss percentiles, the dual-engine cross-check, and the tier map. No hand-drawn figures anywhere on this site.
