@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# mitred-serve — the serve seam.
+#
+# STANDALONE NON-MEMBER CRATE. This crate deliberately does NOT join the
+# workspace ([workspace] table below is its own root): the root
+# Cargo.toml/Cargo.lock are live-wave territory and the CI gate owns them.
+# Every build — local and CI — goes through
+#   cargo build --manifest-path crates/mitred-serve/Cargo.toml --locked
+# with the crate's own Cargo.lock resolving exactly this dependency set.
+#
+# WHY IT EXISTS (the recorded blocker, fixtures/scanning/
+# findings-mitred-self.json): the repo had no serveable HTTP target, so the
+# scanner slice was recorded NOT RUN with the RESERVED self-scan address
+# 127.0.0.1:8857 noting "mitred serve mode is an escalation". This crate is
+# that escalation: a tiny deterministic loopback surface the scanning lane
+# exercises. There is NO SQL database anywhere — sqlmap runs against the
+# HTTP parameters and the honest outcome is recorded, never a fake DB bolted
+# on.
+# ─────────────────────────────────────────────────────────────────────────────
+[package]
+name = "mitred-serve"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+# License: MIT — matches the workspace root choice (the GitHub repo carries the
+# MIT LICENSE, Copyright (c) 2026 Rayan Aliane).
+license = "MIT"
+repository = "https://github.com/RAliane-REBORN/mitred"
+description = "The mitred serve seam — the deterministic loopback HTTP target (127.0.0.1:8857) the security-scanning lane exercises"
+
+# Own workspace root — see the header comment.
+[workspace]
+
+[dependencies]
+# Exact pins, per the project rule ("the wrapper's semantics follow the pinned
+# upstream, not a range"). Verified 2026-12-15 against the local registry cache
+# and the workspace Cargo.lock (tokio 1.54.1 — the same tokio build the battery
+# resolves).
+axum = "=0.8.9"
+tokio = { version = "=1.54.1", features = ["rt-multi-thread", "net", "macros", "signal", "io-util"] }
+serde_json = "=1.0.157"

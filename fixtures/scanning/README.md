@@ -35,3 +35,18 @@ fix upstream and re-copy instead.
   field). The schema emitter wave regenerates interchange documents
   from live engine surfaces; this fixture stands in for the surfaces
   that exist today.
+
+## The serve-seam local proof (MITRED-SECURE wave, 2026-12-15)
+
+- `findings-mitred-serve-*.json` — the LOCAL PROOF of the serve seam
+  (`crates/mitred-serve` on `http://127.0.0.1:8857` — the serveable
+  HTTP target this wave adds, closing the escalation recorded in
+  `findings-mitred-self.json`). Each ledger is real normalized
+  scanner output (nuclei 3.11.1 with `templates/nuclei`, sqlmap vs
+  the parameterized surface, ZAP baseline) validated against the
+  schema; `findings-mitred-serve-all.json` is the aggregate. The
+  honest rows ride inside: sqlmap carries a CLEAN empty observation
+  set (no database exists on the target — the probes ran, every
+  parameter was recorded not injectable, nothing was fabricated);
+  `local-proof-mitred-serve.md` is the run record (commands, real
+  outputs, determinism sha256s, the uv-directive note).

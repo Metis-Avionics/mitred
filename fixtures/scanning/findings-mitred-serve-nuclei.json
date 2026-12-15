@@ -1,0 +1,36 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-15T21:48:51Z",
+  "tool": "nuclei",
+  "scan_kind": "active",
+  "target_ref": "http://127.0.0.1:8857",
+  "scan_meta": {
+    "nuclei_version": "3.11.1",
+    "templates_dir": "templates/nuclei (curated pin, 9 files)",
+    "excluded_tags": "dos,fuzz",
+    "posture": "local-serve-seam-proof",
+    "uv_note": "no python dependency work needed for nuclei (single static binary)"
+  },
+  "observations": [
+    {
+      "id": "nuclei-mitred-serve-contract",
+      "title": "mitred-serve health contract",
+      "tool_id": "mitred-serve-contract",
+      "severity": "info",
+      "confidence": "high",
+      "attack_ids": [],
+      "template_id": "mitred-serve-contract",
+      "request_excerpt": "matched-at: http://127.0.0.1:8857/healthz curl: curl -X 'GET' -d '' -H 'Accept: */*' -H 'Accept-Language: en' -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1' 'http://127.0.0.1:8857/healthz'"
+    },
+    {
+      "id": "nuclei-mitred-serve-heat-surface",
+      "title": "mitred-serve deterministic heat surface",
+      "tool_id": "mitred-serve-heat-surface",
+      "severity": "info",
+      "confidence": "high",
+      "attack_ids": [],
+      "template_id": "mitred-serve-heat-surface",
+      "request_excerpt": "matched-at: http://127.0.0.1:8857/heat/scan-probe curl: curl -X 'GET' -d '' -H 'Accept: */*' -H 'Accept-Language: en' -H 'User-Agent: Mozilla/5.0 (X11; Linux i686) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36' 'http://127.0.0.1:8857/heat/scan-probe'"
+    }
+  ]
+}

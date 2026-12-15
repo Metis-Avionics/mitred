@@ -1,0 +1,12 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-15T00:00:00Z",
+  "tool": "zap",
+  "scan_kind": "active",
+  "target_ref": "http://127.0.0.1:8857",
+  "scan_meta": {
+    "note": "the accepted noise floor for the weekly strict ZAP gate (mitred serve seam)",
+    "policy": "extend by reviewed commit only: every fingerprint here was triaged as accepted (documented posture decisions of .zap/baseline-rules.conf or a triaged class alert). Never delete silently. Baseline starts EMPTY by design — the first strict run surfaces what ZAP considers the noise floor of this build's posture; triage moves entries here with a reviewed commit."
+  },
+  "observations": []
+}

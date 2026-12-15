@@ -1,0 +1,672 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Security scanning — the continuous DAST wave for mitred.
+# (the directus-rs posture lineage: .github/workflows/security.yml at
+# directus-rs@31c4031 is the proven template this file mirrors; the plumbing
+# — ZAP actions + pins, findings-v1 normalization, the strict weekly gate,
+# the findings aggregation — is that template's, byte-faithful where it can
+# be. The TARGET and the TRIGGERS are the two adaptations.)
+#
+# WHAT RUNS WHEN:
+#   * push → main              → ZAP BASELINE (passive; warnings-not-failures
+#                                + artifacts — the directus-rs PR posture,
+#                                riding per-push because mitred has NO PRs)
+#   * weekly cron (Mon 04:10)  → ZAP FULL (active, strict vs the committed
+#                                .zap/baseline-full.json baseline), NUCLEI
+#                                (the curated template set templates/nuclei,
+#                                pinned), SQLMAP (git-pinned, uv-bootstrapped,
+#                                10-minute budget) — all ACTIVE, all weekly-only
+#   * workflow_dispatch        → the weekly posture, on demand
+#   * after the full lane      → the INGEST-AND-REPORT job: the emitted
+#                                findings-v1 ledgers are validated, merged
+#                                into the aggregate, fed to the workspace
+#                                CLI (`mitred ingest-findings` built from the
+#                                landed workspace pin, materialized exactly
+#                                like ci.yml), and
+#                                `mitred report attack-surface` renders the
+#                                rolling readout; committed to main
+#                                fast-forward-only, [skip ci] (mirroring
+#                                0c9d2ed's self-dogfood roll mechanism).
+#
+# TARGET CONTRACT — READ BEFORE EDITING:
+#   Every scan targets ONLY the serve seam booted by THIS workflow:
+#   `mitred-serve` — a STANDALONE non-member crate (crates/mitred-serve;
+#   NOT in the workspace; built with --manifest-path) bound to
+#   http://127.0.0.1:8857, loopback-only by construction, NO DATABASE
+#   anywhere. sqlmap runs against the HTTP parameters and the honest
+#   outcome (no injection possible; the bounded-grammar rejections
+#   recorded) is evidence — a fake DB is never bolted on. The scanner
+#   wave closes the recorded escalation of
+#   fixtures/scanning/findings-mitred-self.json ("no serveable HTTP
+#   target"; 8857 was the RESERVED self-scan address of record).
+#
+# RUNNER-LOCALITY (why every job boots its own target: GitHub Actions jobs
+#   do not share a loopback): each scan job builds the SAME committed
+#   serve-seam checkout and boots it on ITS OWN runner — deterministic
+#   routes + deterministic renders mean scanning N of them is scanning the
+#   same posture N times, not a weaker guarantee. Each job asserts the
+#   two-run determinism gate before scanning (two runs of a rendered route
+#   must be byte-identical — the crate's own tests assert it too).
+#
+# AUTH (the honest path, recorded in .zap/README.md): the serve seam has NO
+#   auth surface — no login route, no cookies, no tokens. Unauthenticated
+#   scanning of an unauthenticated loopback fixture; inventing a token
+#   would fabricate a credential.
+#
+# PINS (exact; bumping a pin is a reviewed change, not a drive-by):
+#   nuclei 3.11.1
+#     (binary sha256 ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6),
+#   curated template set @ templates/nuclei (each file pinned to
+#     nuclei-templates @ c57c4bb23c52adb11b48acdd986c830d02aca771 — see
+#     templates/nuclei/README.md for the per-file source table),
+#   ZAP image ghcr.io/zaproxy/zaproxy:stable @
+#     sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c,
+#   zaproxy/action-baseline v0.15.0, zaproxy/action-full-scan v0.13.0,
+#   sqlmap tag 1.10.12 (ssh-signed; resolves to commit
+#     0e3c13741aecc42dce4536d8a11d832c074d0fb5 — asserted at bootstrap),
+#   toolchain 1.99.0 (rust-toolchain.toml is authoritative).
+#
+# THE UV DIRECTIVE (user-issued, 2026-12-15): every Python dependency op in
+#   this lane runs through uv (astral.sh) — uv installed via the astral
+#   script, venvs via `uv venv`, packages via `uv pip install` against a
+#   pinned requirements set. THERE IS NO requirements LOCK here by design:
+#   the lane's Python (scripts/security/*) is stdlib-ONLY, and sqlmap ships
+#   ZERO third-party Python deps (verified; it runs via the uv venv's
+#   python). Inventing a dependency lock would be a fake dependency — the
+#   honest-degradation posture of this lane forbids that. NO bare
+#   `pip install` runs anywhere below. sqlmap itself is bootstrapped by
+#   GIT at the pinned tag (its canonical install — not a maintained PyPI
+#   package), executed by the uv-vendored venv python.
+#
+# FINDINGS (always): every scanner output is normalized into
+#   mitred.findings/v1 (the schema + normalizers are the byte-faithful
+#   copies of the directus-rs producer's committed selftest fixtures at
+#   .scanning/ + scripts/security/). A tool ABSENT on the runner is not a
+#   quiet pass: the aggregate ledger lists it in scan_meta.missing_tools
+#   (aggregate_findings.py's documented MISSING row) — the honest
+#   degradation posture of record. Absence of EVERY artifact is a loud
+#   failure.
+# ─────────────────────────────────────────────────────────────────────────────
+
+name: Security scanning
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "reports/**" # the rolling readout commits never re-trigger a scan ([skip ci] backs this up)
+  schedule:
+    - cron: "10 4 * * 1" # weekly (GH schedules fire on the default branch only)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  SCAN_TARGET_URL: http://127.0.0.1:8857
+  # The sibling pins (the path-dep triangle; one commit per bump, like the
+  # [watching].mitred pin) — the landed values ci.yml resolves --locked.
+  DAF_SIBLING_COMMIT: "e7dba701a9c847940e601a089eff44fdee02d43f"
+  SIX_SIBLING_COMMIT: "7279d6226dbde1a9664dc5e855c1d507b78a3fb3"
+  # Pinned tool versions (see the header note). Bumps are reviewed changes.
+  NUCLEI_VERSION: 3.11.1
+  NUCLEI_SHA256: ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6
+  NUCLEI_EXCLUDE_TAGS: dos,fuzz # destructive classes stay out of CI regardless of what a curated template carries
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+  SQLMAP_VERSION: "1.10.12"
+  SQLMAP_TAG_COMMIT: "0e3c13741aecc42dce4536d8a11d832c074d0fb5"
+  UV_PYTHON: "3.12" # the venv interpreter the astral script's uv resolves
+
+jobs:
+  # ─────────────────────────────────────────────────────────────────────────
+  # ZAP PASSIVE — the cheap per-push lane (push→main + weekly, as the
+  # mission of record says). Boot proof + two-run determinism assert +
+  # the baseline scan WARRING on alerts (fail_action false — artifacts and
+  # normalized findings always land; exit 3 from the action, a dead
+  # target, still fails the job: a dead target is a pipeline defect).
+  # ─────────────────────────────────────────────────────────────────────────
+  zap-passive:
+    name: zap-passive — baseline scan on the serve seam (push/weekly)
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned toolchain (1.99.0)
+        uses: dtolnay/rust-toolchain@1.99.0
+
+      - name: Cache cargo state
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build the serve seam (standalone crate — NOT a workspace member)
+        run: cargo build --manifest-path crates/mitred-serve/Cargo.toml --locked
+
+      - name: Boot mitred-serve on the reserved loopback target (one per runner)
+        run: |
+          mkdir -p "$RUNNER_TEMP"
+          nohup ./crates/mitred-serve/target/debug/mitred-serve > "$RUNNER_TEMP/serve-boot.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/serve.pid"
+
+      - name: Wait for /healthz + the two-run determinism gate (loud boot proof)
+        run: |
+          ok=""
+          for i in $(seq 1 150); do
+            if curl -fsS --max-time 2 "$SCAN_TARGET_URL/healthz" | grep -q '"status":"ok"'; then ok=1; break; fi
+            sleep 2
+          done
+          if [ -z "$ok" ]; then
+            echo "mitred-serve did not answer /healthz — boot log tail:" >&2
+            tail -40 "$RUNNER_TEMP/serve-boot.log" >&2 || true
+            exit 1
+          fi
+          # The determinism gate: two runs of every rendered route render the
+          # same bytes (no clock, no randomness reaches a response).
+          a=$(curl -fsS --max-time 2 "$SCAN_TARGET_URL/interchange/summary")
+          b=$(curl -fsS --max-time 2 "$SCAN_TARGET_URL/interchange/summary")
+          if [ "$a" != "$b" ]; then echo "DETERMINISM GATE FAILED on /interchange/summary" >&2; exit 1; fi
+          printf '%s' "$a" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["contract"] == "mitred.interchange.v1"'
+          a=$(curl -fsS --max-time 2 "$SCAN_TARGET_URL/heat/mitred")
+          b=$(curl -fsS --max-time 2 "$SCAN_TARGET_URL/heat/mitred")
+          if [ "$a" != "$b" ]; then echo "DETERMINISM GATE FAILED on /heat/mitred" >&2; exit 1; fi
+          echo "boot proof: /healthz ok · interchange contract ok · two-run render byte-identical"
+
+      - name: ZAP baseline scan (passive; push posture = warnings not failures)
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: ${{ env.SCAN_TARGET_URL }}
+          docker_name: ${{ env.ZAP_IMAGE }}
+          rules_file_name: .zap/baseline-rules.conf
+          # -T bounds ZAP's startup + passive window (minutes).
+          cmd_options: "-T 6"
+          fail_action: false
+          allow_issue_writing: false
+          artifact_name: zap-baseline-mitred
+
+      - name: Normalize the ZAP report into mitred.findings/v1 (passive)
+        if: always()
+        run: |
+          test -f report_json.json
+          mkdir -p "$RUNNER_TEMP/findings"
+          python3 scripts/security/normalize_findings.py \
+            --tool zap --input report_json.json \
+            --output "$RUNNER_TEMP/findings/findings-zap.json" --scan-kind passive \
+            --target "$SCAN_TARGET_URL" \
+            --scan-meta '{"zap_image":"'"$ZAP_IMAGE"'","rules_file":".zap/baseline-rules.conf","posture":"push-passive-warn"}'
+          python3 scripts/security/validate_findings.py --schema .scanning/findings-schema.json "$RUNNER_TEMP/findings/findings-zap.json"
+
+      - name: Upload the normalized findings + raw report (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: findings-zap-passive
+          path: |
+            ${{ runner.temp }}/findings/**
+            report_json.json
+          if-no-files-found: error
+
+      - name: The serve seam never outlives its job (orphan discipline)
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/serve.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/serve.pid")" 2>/dev/null || true
+            echo "serve seam stopped"
+          fi
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # SCHEDULED FULL — weekly + dispatch ONLY (never on push: everything here
+  # actively attacks the target). One runner carries all three scanners
+  # (cost discipline: the heavy lane is ONE weekly runner, not three), and
+  # each scanner's absence is recorded, not feigned.
+  # ─────────────────────────────────────────────────────────────────────────
+  scheduled-full:
+    name: scheduled-full — zap-full strict · nuclei (curated set) · sqlmap (uv, git-pinned)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned toolchain (1.99.0)
+        uses: dtolnay/rust-toolchain@1.99.0
+
+      - name: Cache cargo state
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build the serve seam (standalone crate — NOT a workspace member)
+        run: cargo build --manifest-path crates/mitred-serve/Cargo.toml --locked
+
+      - name: Boot mitred-serve on the reserved loopback target (one per runner)
+        run: |
+          mkdir -p "$RUNNER_TEMP"
+          nohup ./crates/mitred-serve/target/debug/mitred-serve > "$RUNNER_TEMP/serve-boot.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/serve.pid"
+
+      - name: Wait for /healthz + the two-run determinism gate (loud boot proof)
+        run: |
+          ok=""
+          for i in $(seq 1 150); do
+            if curl -fsS --max-time 2 "$SCAN_TARGET_URL/healthz" | grep -q '"status":"ok"'; then ok=1; break; fi
+            sleep 2
+          done
+          if [ -z "$ok" ]; then
+            echo "mitred-serve did not answer /healthz — boot log tail:" >&2
+            tail -40 "$RUNNER_TEMP/serve-boot.log" >&2 || true
+            exit 1
+          fi
+          a=$(curl -fsS --max-time 2 "$SCAN_TARGET_URL/interchange/summary")
+          b=$(curl -fsS --max-time 2 "$SCAN_TARGET_URL/interchange/summary")
+          if [ "$a" != "$b" ]; then echo "DETERMINISM GATE FAILED on /interchange/summary" >&2; exit 1; fi
+          printf '%s' "$a" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["contract"] == "mitred.interchange.v1"'
+          a=$(curl -fsS --max-time 2 "$SCAN_TARGET_URL/heat/mitred")
+          b=$(curl -fsS --max-time 2 "$SCAN_TARGET_URL/heat/mitred")
+          if [ "$a" != "$b" ]; then echo "DETERMINISM GATE FAILED on /heat/mitred" >&2; exit 1; fi
+          echo "boot proof: /healthz ok · interchange contract ok · two-run render byte-identical"
+
+      # ── nuclei (pinned binary, sha256-verified; curated pinned set) ─────
+      - name: Install pinned nuclei binary (sha256-verified)
+        run: |
+          curl -sSL -o "$RUNNER_TEMP/nuclei.zip" \
+            "https://github.com/projectdiscovery/nuclei/releases/download/v${NUCLEI_VERSION}/nuclei_${NUCLEI_VERSION}_linux_amd64.zip"
+          echo "${NUCLEI_SHA256}  $RUNNER_TEMP/nuclei.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/nuclei.zip" -d "$RUNNER_TEMP/nuclei-bin"
+          chmod +x "$RUNNER_TEMP/nuclei-bin/nuclei"
+          echo "$RUNNER_TEMP/nuclei-bin" >> "$GITHUB_PATH"
+
+      - name: Nuclei install marker (absence, never silence)
+        run: echo "nuclei $NUCLEI_VERSION installed" | tee "$RUNNER_TEMP/scanner-installed-nuclei"
+
+      - name: Template set sanity (curated set is exactly the committed pin)
+        run: |
+          nuclei -t templates/nuclei -validate
+          count="$(ls templates/nuclei/*.yaml | wc -l)"
+          echo "committed curated template set: $count files (the pin — one file is one reviewed change)"
+          [ "$count" -eq 9 ]
+
+      - name: Nuclei scan (the curated set — 50 rps + bounds; destructive tags excluded)
+        run: |
+          nuclei -t templates/nuclei -u "$SCAN_TARGET_URL" \
+            -exclude-tags "$NUCLEI_EXCLUDE_TAGS" \
+            -rl 50 -rld 1s -timeout 10 -retries 1 \
+            -j -o nuclei-findings.jsonl -silent -stats
+
+      # ── ZAP FULL (active; strict baseline diff decides, the blanket does
+      #    not — the same policy structure as the directus-rs weekly gate) ─
+      - name: ZAP full scan (active — attacks the booted serve seam)
+        uses: zaproxy/action-full-scan@v0.13.0
+        with:
+          target: ${{ env.SCAN_TARGET_URL }}
+          docker_name: ${{ env.ZAP_IMAGE }}
+          rules_file_name: .zap/baseline-rules.conf
+          # -m 15 caps the spider at 15min; -T 6 bounds the startup window.
+          cmd_options: "-m 15 -T 6"
+          fail_action: false
+          allow_issue_writing: false
+          artifact_name: zap-full-mitred
+
+      # ── sqlmap (uv directive: NO pip; git bootstrap at the pinned tag;
+      #    executed through the uv venv python) ────────────────────────────
+      - name: Install uv (astral) — the lane's python dependency runner
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/uv" --version
+
+      - name: Bootstrap sqlmap (git @ pinned tag; uv venv python; zero pip)
+        run: |
+          set -euo pipefail
+          git clone -q --depth 1 --branch "$SQLMAP_VERSION" \
+            "https://github.com/sqlmapproject/sqlmap" "$RUNNER_TEMP/sqlmap-src"
+          resolved="$(git -C "$RUNNER_TEMP/sqlmap-src" rev-parse HEAD)"
+          if [ "$resolved" != "$SQLMAP_TAG_COMMIT" ]; then
+            echo "::error::sqlmap pin mismatch: tag $SQLMAP_VERSION resolves to $resolved, expected $SQLMAP_TAG_COMMIT — bump SQLMAP_TAG_COMMIT in the same change as SQLMAP_VERSION" >&2
+            exit 1
+          fi
+          echo "sqlmap $SQLMAP_VERSION @ $resolved (ssh-signed tag verified by the pin)"
+          # The uv venv for the scanner runtime. sqlmap needs ZERO
+          # third-party python deps (stdlib-only, verified) — there is no
+          # requirements lock by design: inventing one would be a fake
+          # dependency. NO bare pip runs anywhere in this lane.
+          uv venv --python "$UV_PYTHON" "$RUNNER_TEMP/.venv-scanners"
+          # A `sqlmap` shim on PATH: the copied run_sqlmap.sh driver invokes
+          # the `sqlmap` command; the shim runs the pinned clone through the
+          # uv venv's python (from the clone dir, so its packaged data
+          # resolves). No bytecode writes into the pin.
+          mkdir -p "$RUNNER_TEMP/bin"
+          printf '#!/bin/sh\ncd "%s" && exec "%s/.venv-scanners/bin/python" -B sqlmap.py "$@"\n' \
+            "$RUNNER_TEMP/sqlmap-src" "$RUNNER_TEMP" > "$RUNNER_TEMP/bin/sqlmap"
+          chmod +x "$RUNNER_TEMP/bin/sqlmap"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/sqlmap" --version
+
+      - name: sqlmap install marker (absence, never silence)
+        run: echo "sqlmap $SQLMAP_VERSION installed (git + uv venv)" | tee "$RUNNER_TEMP/scanner-installed-sqlmap"
+
+      - name: Derive the sqlmap target list (the serve seam's parameterized surface)
+        run: |
+          set -euo pipefail
+          {
+            echo "$SCAN_TARGET_URL/heat/scan-probe*"
+            echo "$SCAN_TARGET_URL/healthz"
+            echo "$SCAN_TARGET_URL/findings"
+          } > sqlmap-urls.txt
+          # The POST probe body is a valid findings/v1 artifact (the honest
+          # input the endpoint's grammar accepts at level 0); sqlmap parses
+          # the JSON parameters and probes the typed fields.
+          python3 - <<'PY'
+          import json
+          body = {
+              "schema": "mitred.findings/v1",
+              "generated_at": "2026-01-01T00:00:00Z",
+              "tool": "zap",
+              "scan_kind": "passive",
+              "target_ref": "http://127.0.0.1:8857",
+              "scan_meta": {"note": "sqlmap probe artifact"},
+              "observations": [
+                  {"id": "zap-0", "title": "sqlmap-probe-title", "tool_id": "0",
+                   "severity": "low", "confidence": "low"}
+              ],
+          }
+          with open("sqlmap-posts.tsv", "w", encoding="utf-8") as handle:
+              handle.write("ledger-ingest\thttp://127.0.0.1:8857/ingest/findings\t%s\n" % json.dumps(body))
+          PY
+
+      # LOUD NOTE — scanning scope: what follows sends crafted
+      # (potentially write-shaped) requests at the in-memory serve seam
+      # booted above. It holds NO database and NO shared state: the
+      # ledger is per-boot RAM, destroyed when the job ends. Honest
+      # expectation recorded in advance: the typed-grammar rejections
+      # (400s) and "not injectable" are the EVIDENCE — never a pass/fail
+      # on injection against a DB that does not exist.
+      - name: sqlmap (batch, budget-capped at 10 minutes)
+        run: |
+          if [ ! -f "$RUNNER_TEMP/scanner-installed-sqlmap" ]; then
+            echo "sqlmap: ABSENT on the runner — SKIPPED LOUDLY (the aggregate ledger records the missing_tools row)" | tee sqlmap-skipped.txt
+            exit 0
+          fi
+          bash scripts/security/run_sqlmap.sh \
+            "$SCAN_TARGET_URL" sqlmap-urls.txt sqlmap-posts.tsv \
+            "" "$RUNNER_TEMP/sqlmap-out" sqlmap-log.txt 600 \
+            || rc=$?
+          echo "sqlmap driver rc=${rc:-0}"
+          exit "${rc:-0}"
+
+      # ── normalize + the strict gates (each tool's absence is honest) ────
+      - name: Normalize nuclei (active; strict floor at high)
+        if: always()
+        run: |
+          if [ ! -f "$RUNNER_TEMP/scanner-installed-nuclei" ]; then
+            echo "nuclei ABSENT — no row emitted here; the aggregate ledger lists it under missing_tools"; exit 0
+          fi
+          if [ ! -f nuclei-findings.jsonl ]; then
+            echo "nuclei wrote no jsonl with exit 0 — zero matches IS the honest output; recording the empty ledger"
+            : > nuclei-findings.jsonl
+          fi
+          mkdir -p "$RUNNER_TEMP/findings"
+          python3 scripts/security/normalize_findings.py \
+            --tool nuclei --input nuclei-findings.jsonl \
+            --output "$RUNNER_TEMP/findings/findings-nuclei.json" --scan-kind active \
+            --target "$SCAN_TARGET_URL" \
+            --scan-meta '{"nuclei_version":"'"$NUCLEI_VERSION"'","templates_dir":"templates/nuclei (curated pin)","excluded_tags":"'"$NUCLEI_EXCLUDE_TAGS"'","posture":"weekly-full-strict"}' \
+            --fail-on high
+
+      - name: Normalize ZAP full (active) + the STRICT baseline gate
+        if: always()
+        run: |
+          if [ ! -f report_json.json ]; then
+            echo "ZAP full left no report — if the action failed before the scan, this is that failure surfaced; skipping the zap row (the aggregate records it MISSING)"; exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/findings"
+          python3 scripts/security/normalize_findings.py \
+            --tool zap --input report_json.json \
+            --output "$RUNNER_TEMP/findings/findings-zap.json" --scan-kind active \
+            --target "$SCAN_TARGET_URL" \
+            --scan-meta '{"zap_image":"'"$ZAP_IMAGE"'","rules_file":".zap/baseline-rules.conf","posture":"full-weekly-strict"}'
+          python3 scripts/security/validate_findings.py --schema .scanning/findings-schema.json "$RUNNER_TEMP/findings/findings-zap.json"
+          # THE strict weekly gate: any high-risk alert NOT in the committed
+          # baseline fails the job (exit 2). Triaged noise joins
+          # .zap/baseline-full.json by reviewed commit only.
+          python3 scripts/security/baseline_diff.py --baseline .zap/baseline-full.json \
+            --findings "$RUNNER_TEMP/findings/findings-zap.json" --min-severity high
+
+      - name: Normalize sqlmap (active; confirmed injections floor at high)
+        if: always()
+        run: |
+          if [ ! -f "$RUNNER_TEMP/scanner-installed-sqlmap" ]; then
+            echo "sqlmap ABSENT — no row emitted here; the aggregate ledger lists it under missing_tools"; exit 0
+          fi
+          test -f sqlmap-log.txt
+          mkdir -p "$RUNNER_TEMP/findings"
+          python3 scripts/security/normalize_findings.py \
+            --tool sqlmap --input sqlmap-log.txt \
+            --output "$RUNNER_TEMP/findings/findings-sqlmap.json" --scan-kind active \
+            --target "$SCAN_TARGET_URL" \
+            --scan-meta '{"sqlmap_version":"'"$SQLMAP_VERSION"'","bootstrap":"git tag + uv venv (no pip)","level":"2","risk":"2","budget_secs":"600","note":"no database exists on the target — probes and their outcomes are evidence, confirmed injections floor at high"}' \
+            --fail-on high
+
+      - name: Validate every normalized findings file (machine-checked conformance)
+        if: always()
+        run: |
+          shopt -s nullglob
+          found=0
+          for ledger in "$RUNNER_TEMP/findings"/findings-*.json; do
+            python3 scripts/security/validate_findings.py --schema .scanning/findings-schema.json "$ledger"
+            found=1
+          done
+          echo "validated ledgers found: $found (0 = every scanner recorded absent — the aggregate below says so LOUDLY)"
+
+      - name: Aggregate + the job summary table
+        if: always()
+        run: |
+          python3 scripts/security/aggregate_findings.py \
+            --schema .scanning/findings-schema.json \
+            --findings-dir "$RUNNER_TEMP/findings" \
+            --output "$RUNNER_TEMP/findings/findings-all.json" --step-summary
+          python3 scripts/security/validate_findings.py --schema .scanning/findings-schema.json "$RUNNER_TEMP/findings/findings-all.json"
+
+      - name: Upload the lane's findings + raw scanner evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: findings-scan-all
+          path: |
+            ${{ runner.temp }}/findings/**
+            nuclei-findings.jsonl
+            sqlmap-log.txt
+            sqlmap-skipped.txt
+          if-no-files-found: warn # a per-tool file may legitimately be absent (recorded absence) — the aggregate's row is the ledger either way
+
+      - name: The serve seam never outlives its job (orphan discipline)
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/serve.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/serve.pid")" 2>/dev/null || true
+            echo "serve seam stopped"
+          fi
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # INGEST-AND-REPORT — the loop-closing job (weekly lane): the emitted
+  # findings-v1 ledgers are downloaded, re-aggregated into
+  # reports/scans/findings-all.json (the ledger of record), passed through
+  # the WORKSPACE CLI built from the landed workspace pin (materialized
+  # exactly like ci.yml, verbatim), and the attack-surface report rolls to
+  # main fast-forward-only with [skip ci] — the 0c9d2ed self-dogfood
+  # mechanism.
+  # ─────────────────────────────────────────────────────────────────────────
+  ingest-and-report:
+    name: ingest-and-report — findings → the workspace CLI → attack-surface roll
+    needs: [scheduled-full]
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write # the rolling readout commits to main (fast-forward-only)
+    steps:
+      - name: Materialize the workspace (sha256 object-format repo — raw git; the ci.yml pattern, verbatim)
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$GITHUB_SHA" | grep -Eq '^[0-9a-f]{64}$'; then
+            echo "::error::GITHUB_SHA must be a 64-hex sha256 commit id (the mitred repo is a sha256 object-format repo); got: '$GITHUB_SHA'" >&2
+            exit 1
+          fi
+          git -C "$GITHUB_WORKSPACE" init -q --object-format=sha256
+          git -C "$GITHUB_WORKSPACE" remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -C "$GITHUB_WORKSPACE" fetch -q origin "+refs/heads/*:refs/remotes/origin/*" "+${{ github.ref }}:refs/remotes/event"
+          git -C "$GITHUB_WORKSPACE" checkout -q --detach "$GITHUB_SHA"
+          resolved="$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
+          if [ "$resolved" != "$GITHUB_SHA" ]; then
+            echo "::error::self materialization mismatch: resolved $resolved != event sha $GITHUB_SHA" >&2
+            exit 1
+          fi
+
+      - name: Materialize the sibling pins (theDAF + theSix path-dep triangle; the ci.yml pattern, verbatim)
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$DAF_SIBLING_COMMIT" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::error::DAF_SIBLING_COMMIT must be a 40-hex sha1 commit id; got: '$DAF_SIBLING_COMMIT'" >&2
+            exit 1
+          fi
+          if ! printf '%s' "$SIX_SIBLING_COMMIT" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::error::SIX_SIBLING_COMMIT must be a 40-hex sha1 commit id; got: '$SIX_SIBLING_COMMIT'" >&2
+            exit 1
+          fi
+          # theDAF @ 0.3.2 as the relative sibling of the repo root
+          # (crates/mitred-graph's `[dependencies.daf-six] path = "../../DAF/crates/daf-six"`).
+          mkdir -p "$GITHUB_WORKSPACE/../theDAF"
+          git -C "$GITHUB_WORKSPACE/../theDAF" init -q
+          git -C "$GITHUB_WORKSPACE/../theDAF" remote add origin "https://github.com/Metis-Avionics/theDAF.git"
+          git -C "$GITHUB_WORKSPACE/../theDAF" fetch -q origin "+refs/heads/*:refs/remotes/origin/*"
+          git -C "$GITHUB_WORKSPACE/../theDAF" checkout -q --detach "$DAF_SIBLING_COMMIT"
+          if [ "$(git -C "$GITHUB_WORKSPACE/../theDAF" rev-parse HEAD)" != "$DAF_SIBLING_COMMIT" ]; then
+            echo "::error::theDAF pin mismatch — bump the sibling pins in one commit" >&2
+            exit 1
+          fi
+          sudo mkdir -p /home/mint
+          sudo chown -R "$(id -u):$(id -g)" /home/mint
+          mkdir -p /home/mint/theSix
+          git -C /home/mint/theSix init -q
+          git -C /home/mint/theSix remote add origin "https://github.com/Metis-Avionics/theSix.git"
+          git -C /home/mint/theSix fetch -q origin "+refs/heads/*:refs/remotes/origin/*"
+          git -C /home/mint/theSix checkout -q --detach "$SIX_SIBLING_COMMIT"
+          if [ "$(git -C /home/mint/theSix rev-parse HEAD)" != "$SIX_SIBLING_COMMIT" ]; then
+            echo "::error::theSix pin mismatch — bump the sibling pins in one commit" >&2
+            exit 1
+          fi
+
+      - name: Install pinned toolchain (1.99.0)
+        uses: dtolnay/rust-toolchain@1.99.0
+
+      - name: Cache cargo state
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build the mitred CLI (release, locked) — the landed workspace pin
+        run: cargo build --release --locked -p mitred
+
+      - name: Download the scheduled-full lane's findings artifact (only that lane — the push lane's passive rows never masquerade as the weekly evidence)
+        uses: actions/download-artifact@v4
+        with:
+          pattern: findings-scan-all
+          merge-multiple: true
+          path: ${{ runner.temp }}/findings-downloaded/
+        continue-on-error: true # zero artifacts is decided below, loudly
+
+      - name: The lane must have produced at least one findings artifact (loud check)
+        run: |
+          if ! ls "$RUNNER_TEMP/findings-downloaded"/findings-*.json >/dev/null 2>&1; then
+            echo "INGEST job: NO findings artifacts ingested — the scan lane failed to publish. This is a loud pipeline failure, not a pass." >&2
+            exit 1
+          fi
+          ls -la "$RUNNER_TEMP/findings-downloaded/"
+
+      - name: Re-aggregate into reports/scans/findings-all.json (the ledger of record)
+        run: |
+          set -euo pipefail
+          mkdir -p reports/scans reports/attack-surface
+          python3 scripts/security/aggregate_findings.py \
+            --schema .scanning/findings-schema.json \
+            --findings-dir "$RUNNER_TEMP/findings-downloaded" \
+            --output reports/scans/findings-all.json --step-summary
+          python3 scripts/security/validate_findings.py --schema .scanning/findings-schema.json reports/scans/findings-all.json
+
+      - name: Ingest the scan ledger with the workspace CLI (the loop closes)
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/security
+          ./target/release/mitred ingest-findings \
+            --findings reports/scans/findings-all.json \
+            --interchange fixtures/interchange/mitred-self.json \
+            --graph-out artifacts/security/scan-graph.json \
+            --out artifacts/security/scan-consumer.json
+
+      - name: Report mitred's own attack surface (interchange + scan ledger → deterministic readout)
+        run: |
+          set -euo pipefail
+          ./target/release/mitred report attack-surface \
+            --interchange fixtures/interchange/mitred-self.json \
+            --findings artifacts/security/scan-consumer.json \
+            --out reports/attack-surface/mitred-scan.md
+          test -s reports/attack-surface/mitred-scan.md
+
+      - name: Assemble reports/latest-scan.md + the job summary
+        run: |
+          set -euo pipefail
+          {
+            printf '# mitred — security-scanning readout (%s)\n\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+            printf -- '- event: %s @ %s (the serve-seam scan lane: zap/nuclei/sqlmap → findings v1 → the workspace CLI → this report)\n' "$GITHUB_EVENT_NAME" "$GITHUB_SHA"
+            printf -- '\n---\n\n'
+            cat reports/attack-surface/mitred-scan.md
+          } > reports/latest-scan.md
+          cat reports/latest-scan.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the ingest artifacts (a red scanner never eats the readout)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingest-security-roll
+          path: |
+            reports/scans/findings-all.json
+            reports/attack-surface/mitred-scan.md
+            artifacts/security/scan-consumer.json
+            artifacts/security/scan-graph.json
+          if-no-files-found: warn
+
+      # The rolling readout lands on main fast-forward-only, no force, no
+      # history rewrite (the 0c9d2ed mechanism, verbatim); [skip ci] keeps
+      # the readout commit from re-triggering the workflows.
+      - name: Commit the rolling readout to main (fast-forward-only; no force; [skip ci])
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic ${auth}"
+          git add reports/scans/findings-all.json reports/attack-surface/mitred-scan.md reports/latest-scan.md
+          if git diff --cached --quiet; then
+            echo "the readout is byte-stable against main — nothing to commit"
+            exit 0
+          fi
+          git commit -m "[skip ci] security(roll): the serve-seam scanner readout @ ${GITHUB_SHA}"
+          pushed=0
+          for attempt in 1 2 3; do
+            git fetch -q origin "+refs/heads/main:refs/remotes/origin/main"
+            if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+              echo "::warning::main moved past the event sha — rebasing the readout commit onto origin/main (attempt ${attempt}); no force, no history rewrite"
+              git rebase -q origin/main || true
+            fi
+            if git push -q origin HEAD:main; then
+              pushed=1
+              break
+            fi
+            sleep $((attempt * 5))
+          done
+          if [ "$pushed" -ne 1 ]; then
+            echo "::error::the rolling readout failed its fast-forward-only push after 3 attempts — no force push happened; the readout stays on the artifacts instead" >&2
+            exit 1
+          fi

@@ -1,0 +1,22 @@
+[*] starting @ 21:48:23 /2026-12-15/
+[21:48:25] [WARNING] URI parameter '#1*' does not seem to be injectable
+[21:48:25] [ERROR] all tested parameters do not appear to be injectable. Try to increase values for '--level'/'--risk' options if you wish to perform more tests. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent', skipping to the next target
+[21:48:25] [WARNING] HTTP error codes detected during run:
+400 (Bad Request) - 579 times
+[*] ending @ 21:48:25 /2026-12-15/
+[*] starting @ 21:48:26 /2026-12-15/
+[21:48:29] [WARNING] (custom) POST parameter 'JSON schema' does not seem to be injectable
+[21:48:30] [WARNING] (custom) POST parameter 'JSON generated_at' does not seem to be injectable
+[21:48:32] [WARNING] (custom) POST parameter 'JSON tool' does not seem to be injectable
+[21:48:33] [WARNING] (custom) POST parameter 'JSON scan_kind' does not seem to be injectable
+[21:48:35] [WARNING] (custom) POST parameter 'JSON target_ref' does not seem to be injectable
+[21:48:36] [WARNING] (custom) POST parameter 'JSON note' does not seem to be injectable
+[21:48:37] [WARNING] (custom) POST parameter 'JSON id' does not seem to be injectable
+[21:48:38] [WARNING] (custom) POST parameter 'JSON title' does not seem to be injectable
+[21:48:39] [WARNING] (custom) POST parameter 'JSON tool_id' does not seem to be injectable
+[21:48:40] [WARNING] (custom) POST parameter 'JSON severity' does not seem to be injectable
+[21:48:41] [WARNING] (custom) POST parameter 'JSON confidence' does not seem to be injectable
+[21:48:41] [CRITICAL] all tested parameters do not appear to be injectable. Try to increase values for '--level'/'--risk' options if you wish to perform more tests. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent'
+[21:48:41] [WARNING] HTTP error codes detected during run:
+400 (Bad Request) - 4053 times
+[*] ending @ 21:48:41 /2026-12-15/

@@ -1,0 +1,31 @@
+id: mitred-serve-heat-surface
+
+info:
+  name: mitred-serve deterministic heat surface
+  author: mitred
+  severity: info
+  description: |
+    The serve seam's parameterized /heat/{surface} render: a valid token yields the
+    deterministic derivation header ("derivation":"fnv1a-32 mod 101") plus a heat band.
+    Match == the parameterized surface is live and rendering; injection-shaped tokens
+    are rejected by the server with 400 surface-shape (the honest behavior the lane
+    records, never a fabricated vulnerability). Authored for this repo.
+  reference:
+    - https://github.com/RAliane-REBORN/mitred
+  tags: mitred,contract,heat
+  metadata:
+    max-request: 1
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/heat/scan-probe"
+
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words:
+          - '"derivation":"fnv1a-32 mod 101"'
+          - '"band":'
+        condition: and
