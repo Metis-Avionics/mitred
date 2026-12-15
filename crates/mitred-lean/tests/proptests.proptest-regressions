@@ -8,3 +8,4 @@ cc 0ea41813a8721b4c7ca46dbe1890de325d5ca33065f6c6d8de44fb17943e30b0 # shrinks to
 cc 149d1c9af6d3722881b56d61d9e9848cdf86cbc16c7075f8a543b11863beb821 # shrinks to mu = 0.0, scale = 0.1, seed = 314
 cc a0d050c993eaa60144447aa3fd01b92de1fb0b550801bb46480b6309058fa1bb # shrinks to mu = 97.0, sigma = 0.5, seed = 459
 cc aba02d76a53ff718434789e2572d637d0c00963c01b2246ea46dde6103d3021f # shrinks to mu = 0.0, scale = 0.1, seed = 470
+cc b519ddf45184364dd4e6c475fa8759a14d64814a1884c0fbdcbf8fefc88a6fa0 # shrinks to mu = 0.0, scale = 0.1, seed = 407
