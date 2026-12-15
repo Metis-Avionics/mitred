@@ -17,9 +17,9 @@ version, and do not bump without recording why.
 
 | Crate | Status | What unblocks it | How mitred copes today |
 |---|---|---|---|
-| `daf-six` | Exists locally, unpublished | theDAF coordinator publishes it (branch `feat/native-thesix-hierarchy`, now `feat/daf-security-hardening`) | Optional path dep `../../../theDAF/crates/daf-six` v0.3.2 behind the `daf-six` feature (default off) in `mitred-graph`; plain `cargo check` never touches it |
-| `daf-crypto` | Does not exist yet | theDAF coordinator builds it (ML-KEM/ML-DSA, encrypted tiers) | Stub traits; encrypted-tier work waits on it |
-| `daf-agents` | Does not exist yet | theDAF coordinator builds it (Rig, tools over DataAccess only) | Stub traits; agentic work waits on it |
+| `daf-six` | Exists locally, path dep active, v0.3.2 (coordinator branch `feat/platform-w0-recovery`, synced into `~/Downloads/theDAF` `feat/w0-recovery-sync` 2026-12-15) | theDAF coordinator publishes it to crates.io | Optional path dep `../../../theDAF/crates/daf-six` v0.3.2 behind the `daf-six` feature (default off) in `mitred-graph`; plain `cargo check` never touches it. With the feature on, cargo resolves the dual-version graph (see warts) and the gate is green |
+| `daf-crypto` | Created 2026-12-15, v0.3.2 (path-local alongside daf-six; the ML-KEM/ML-DSA sealed-envelope authority that owns `sealed_canonical_bytes`/keyring/envelope surfaces) | Publish alongside daf-core 0.3.2 (daf-core depends on it) | No mitred use yet; encrypted-tier work lands on it once daf-core 0.3.2 reaches the registry |
+| `daf-agents` | Created 2026-12-15, v0.1.0 (rig `=0.48.0-rc.2`, tools over DataAccess only) | Publish last (top of the coordinator graph) | Stub traits; agentic work waits on it |
 | `prv-*` (`prv-core`, `prv-filter`, `prv-monte-carlo`, `prv-policy`, `prv-evaluation`, `prv-optimizer`) | Published (`=0.2.1`, `prv-evaluation =0.2.2`) | Nothing — but the convergence harness mitred needs lives on economic-prv PR #9 (OPEN, not merged) | Optional `prv-engine` feature (default off) in `mitred-economics`; the PR-branch work is documented, not depended on, until merged |
 | BetterAuth.rs / `even_better_auth` | Optional daf-http integrations, in progress | Coordinator lands them | Not a mitred dependency; mitred consumes theDAF's auth, it does not implement its own |
 
@@ -27,11 +27,18 @@ version, and do not bump without recording why.
 
 - **Dual daf-core versions:** `mitred-graph`'s optional `daf-six`
   path dep pulls daf-core 0.3.2 (local) alongside the registry
-  0.3.1. Only when the `daf-six` feature is enabled.
+  0.3.1. Only when the `daf-six` feature is enabled. Gate-verified
+  2026-12-15: cargo resolves it (daf-crypto 0.3.2 and daf-six 0.3.2
+  build from the mirror path; `cargo check -p mitred-graph --features
+  daf-six` and `cargo test -p mitred-graph` green).
 - **prv-* pulls thesix 0.2** alongside thesix 0.5.0 (the prv
   workspace pins the old version). Only when the `prv-engine`
   feature is enabled. The integration must verify/pin that
-  dependency before relying on it.
+  dependency before relying on it. The same shape applies to the
+  `daf-six` feature: it pulls theSix 0.6.0 (path, from the
+  coordinator's mirror workspace) alongside the registry 0.5.0 —
+  cargo resolves it, but anything calling into `daf_six` must not
+  mix thesix types across both.
 - **No `[patch.crates-io]`:** deliberately rejected — it would make
   mitred's plain `cargo check` depend on the coordinator's dirty
   in-progress code.
