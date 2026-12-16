@@ -45,13 +45,21 @@ thiserror = "2"
 proptest = "1"
 chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
 
-# --- Foundation: theDAF framework + theSix (crates.io, versions verified
-# 2026-12-10 — see docs/dependencies.md). Exact pins, per the project rule
+# --- Foundation: theDAF framework + theSix, resolved from crates.io —
+# registry versions only (2026-12-16 flip: the path-dep sibling triangle is
+# dead; `daf-six` ships from the index). Exact pins, per the project rule
 # for crypto/framework versions: the wrapper's semantics follow the pinned
 # upstream, not a range.
-thesix = "=0.5.0"
-daf-core = "=0.3.1"
-daf-application = "=0.3.1"
+# Version pairing is enforced by the publish-time daf rows: daf-core 0.3.5
+# (the first band whose index manifest pins `thesix =0.6.2`; the 0.3.4
+# index rows pin `=0.6.1`) + daf-six 0.3.4. daf-application rides the same
+# tail band (=0.3.4: dropped the daf-cache pull whose 0.3.1 line was
+# API-dead against the 0.3.x rename — the =0.3.1 row could not compile
+# beside a 0.3.5 core). daf-agents rides its own pending publish tick —
+# added here the moment the index carries it.
+thesix = "=0.6.2"
+daf-core = "=0.3.5"
+daf-application = "=0.3.4"
 
 # --- Internal crates.
 mitred-core = { path = "crates/mitred-core", version = "0.1.0" }

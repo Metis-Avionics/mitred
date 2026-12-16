@@ -108,10 +108,8 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   SCAN_TARGET_URL: http://127.0.0.1:8857
-  # The sibling pins (the path-dep triangle; one commit per bump, like the
-  # [watching].mitred pin) — the landed values ci.yml resolves --locked.
-  DAF_SIBLING_COMMIT: "e7dba701a9c847940e601a089eff44fdee02d43f"
-  SIX_SIBLING_COMMIT: "7279d6226dbde1a9664dc5e855c1d507b78a3fb3"
+  # (The former SIX_SIBLING_COMMIT died with the sibling-path
+  # materialization — the foundation is registry-pinned everywhere.)
   # Pinned tool versions (see the header note). Bumps are reviewed changes.
   NUCLEI_VERSION: 3.11.1
   NUCLEI_SHA256: ea63d4ae232808cd7c6bc00d0142428e231fab59dae01042246097d195835ab6
@@ -553,40 +551,9 @@ jobs:
             exit 1
           fi
 
-      - name: Materialize the sibling pins (theDAF + theSix path-dep triangle; the ci.yml pattern, verbatim)
-        run: |
-          set -euo pipefail
-          if ! printf '%s' "$DAF_SIBLING_COMMIT" | grep -Eq '^[0-9a-f]{40}$'; then
-            echo "::error::DAF_SIBLING_COMMIT must be a 40-hex sha1 commit id; got: '$DAF_SIBLING_COMMIT'" >&2
-            exit 1
-          fi
-          if ! printf '%s' "$SIX_SIBLING_COMMIT" | grep -Eq '^[0-9a-f]{40}$'; then
-            echo "::error::SIX_SIBLING_COMMIT must be a 40-hex sha1 commit id; got: '$SIX_SIBLING_COMMIT'" >&2
-            exit 1
-          fi
-          # theDAF @ 0.3.2 as the relative sibling of the repo root
-          # (crates/mitred-graph's `[dependencies.daf-six] path = "../../DAF/crates/daf-six"`).
-          mkdir -p "$GITHUB_WORKSPACE/../theDAF"
-          git -C "$GITHUB_WORKSPACE/../theDAF" init -q
-          git -C "$GITHUB_WORKSPACE/../theDAF" remote add origin "https://github.com/Metis-Avionics/theDAF.git"
-          git -C "$GITHUB_WORKSPACE/../theDAF" fetch -q origin "+refs/heads/*:refs/remotes/origin/*"
-          git -C "$GITHUB_WORKSPACE/../theDAF" checkout -q --detach "$DAF_SIBLING_COMMIT"
-          if [ "$(git -C "$GITHUB_WORKSPACE/../theDAF" rev-parse HEAD)" != "$DAF_SIBLING_COMMIT" ]; then
-            echo "::error::theDAF pin mismatch — bump the sibling pins in one commit" >&2
-            exit 1
-          fi
-          sudo mkdir -p /home/mint
-          sudo chown -R "$(id -u):$(id -g)" /home/mint
-          mkdir -p /home/mint/theSix
-          git -C /home/mint/theSix init -q
-          git -C /home/mint/theSix remote add origin "https://github.com/Metis-Avionics/theSix.git"
-          git -C /home/mint/theSix fetch -q origin "+refs/heads/*:refs/remotes/origin/*"
-          git -C /home/mint/theSix checkout -q --detach "$SIX_SIBLING_COMMIT"
-          if [ "$(git -C /home/mint/theSix rev-parse HEAD)" != "$SIX_SIBLING_COMMIT" ]; then
-            echo "::error::theSix pin mismatch — bump the sibling pins in one commit" >&2
-            exit 1
-          fi
-
+      # Registry-resolved foundation (the 2026-12-16 pins flip in
+      # fix/pins-native-agentic-pqc): the ci.yml sibling materialization
+      # is obsolete here for the same reason — resolution is index-only.
       - name: Install pinned toolchain (1.99.0)
         uses: dtolnay/rust-toolchain@1.99.0
 

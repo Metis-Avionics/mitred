@@ -16,13 +16,16 @@ daf-core.workspace = true
 daf-application.workspace = true
 serde.workspace = true
 
-# PENDING — daf-six is not published yet (see docs/dependencies.md).
-# Path dependency for development against the local theDAF clone;
-# crates.io once daf-six publishes. Off by default so a plain
-# `cargo check` never touches the coordinator's in-progress branch.
+# daf-six — the theSix-facing cache façade — resolves from crates.io as a
+# plain optional row: the manifest's intent is unchanged (the `daf-six`
+# feature still toggles it), the SOURCE is the registry now. The 0.3.4
+# index row is daf-core 0.3.5-compatible (`daf-core ^0.3.4`) and carries no
+# normal thesix row (its thesix half is dev-only), so it resolves beside
+# the workspace's `=0.6.2` pin without a dual-version graph. This was the
+# last surviving path-dep sibling (E1): `../../../theDAF/crates/daf-six`
+# is history.
 [dependencies.daf-six]
-path = "../../../theDAF/crates/daf-six"
-version = "0.3.2"
+version = "=0.3.4"
 optional = true
 
 [features]
