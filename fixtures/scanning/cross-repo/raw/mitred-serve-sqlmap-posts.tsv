@@ -1,0 +1,1 @@
+ledger-ingest	http://127.0.0.1:8857/ingest/findings	{"schema": "mitred.findings/v1", "generated_at": "2026-01-01T00:00:00Z", "tool": "zap", "scan_kind": "passive", "target_ref": "http://127.0.0.1:8857", "scan_meta": {"note": "sqlmap probe artifact"}, "observations": [{"id": "zap-0", "title": "sqlmap-probe-title", "tool_id": "0", "severity": "low", "confidence": "low"}]}

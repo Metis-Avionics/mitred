@@ -1,0 +1,44 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-16T00:37:48Z",
+  "tool": "aggregate",
+  "scan_kind": "active",
+  "target_ref": "http://127.0.0.1:8857",
+  "scan_meta": {
+    "contributing_files": "findings-nuclei.json, findings-sqlmap.json, findings-zap.json",
+    "missing_tools": "none"
+  },
+  "observations": [
+    {
+      "id": "nuclei-mitred-serve-heat-surface",
+      "title": "mitred-serve deterministic heat surface",
+      "tool_id": "mitred-serve-heat-surface",
+      "severity": "info",
+      "confidence": "high",
+      "attack_ids": [],
+      "template_id": "mitred-serve-heat-surface",
+      "request_excerpt": "matched-at: http://127.0.0.1:8857/heat/scan-probe curl: curl -X 'GET' -d '' -H 'Accept: */*' -H 'Accept-Language: en' -H 'User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/113.0' 'http://127.0.0.1:8857/heat/scan-probe'"
+    },
+    {
+      "id": "nuclei-mitred-serve-contract",
+      "title": "mitred-serve health contract",
+      "tool_id": "mitred-serve-contract",
+      "severity": "info",
+      "confidence": "high",
+      "attack_ids": [],
+      "template_id": "mitred-serve-contract",
+      "request_excerpt": "matched-at: http://127.0.0.1:8857/healthz curl: curl -X 'GET' -d '' -H 'Accept: */*' -H 'Accept-Language: en' -H 'User-Agent: Mozilla/5.0 (X11; Linux i686) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36' 'http://127.0.0.1:8857/healthz'"
+    },
+    {
+      "id": "zap-10049",
+      "title": "Storable and Cacheable Content",
+      "tool_id": "10049",
+      "severity": "info",
+      "confidence": "medium",
+      "cwe_id": "CWE-524",
+      "attack_ids": [],
+      "request_excerpt": "http://127.0.0.1:8857 GET",
+      "remediation_ref": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content b"
+    }
+  ]
+}

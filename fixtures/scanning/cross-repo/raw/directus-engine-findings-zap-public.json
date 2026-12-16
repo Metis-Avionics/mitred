@@ -1,0 +1,27 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-16T00:29:12Z",
+  "tool": "zap",
+  "scan_kind": "active",
+  "target_ref": "http://127.0.0.1:8057",
+  "scan_meta": {
+    "zap_image": "ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+    "zap_version": "2.17.0",
+    "rules_file": ".zap/baseline-rules.conf (mitred committed copy)",
+    "posture": "full-active (public surface; the token-mounted rerun is the directus-rs-pattern row)",
+    "podman": "4.9.3 rootless --network=host"
+  },
+  "observations": [
+    {
+      "id": "zap-10049",
+      "title": "Storable and Cacheable Content",
+      "tool_id": "10049",
+      "severity": "info",
+      "confidence": "medium",
+      "cwe_id": "CWE-524",
+      "attack_ids": [],
+      "request_excerpt": "http://127.0.0.1:8057 GET",
+      "remediation_ref": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content b"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-16T00:43:57Z",
+  "tool": "aggregate",
+  "scan_kind": "active",
+  "target_ref": "http://127.0.0.1:8057",
+  "scan_meta": {
+    "contributing_files": "findings-nuclei.json, findings-sqlmap.json, findings-zap.json",
+    "missing_tools": "none"
+  },
+  "observations": [
+    {
+      "id": "zap-10049",
+      "title": "Storable and Cacheable Content",
+      "tool_id": "10049",
+      "severity": "info",
+      "confidence": "medium",
+      "cwe_id": "CWE-524",
+      "attack_ids": [],
+      "request_excerpt": "http://127.0.0.1:8057 GET",
+      "remediation_ref": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content b"
+    },
+    {
+      "id": "zap-10049",
+      "title": "Non-Storable Content",
+      "tool_id": "10049",
+      "severity": "info",
+      "confidence": "medium",
+      "cwe_id": "CWE-524",
+      "attack_ids": [],
+      "request_excerpt": "http://127.0.0.1:8057/ GET evidence: authorization:",
+      "remediation_ref": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\""
+    }
+  ]
+}

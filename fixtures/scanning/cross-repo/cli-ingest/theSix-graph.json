@@ -1,0 +1,34 @@
+{
+  "generated_by": "mitred-scanners findings ingest — mitred.findings/v1 (tool=aggregate, posture=passive, at=2026-12-15T23:58:55Z, target=http://127.0.0.1:8057); TESTED_BY=scan-ran edges (surface→test), EXPLOITS=confirmed anchors (test→weakness)",
+  "nodes": [
+    {
+      "id": "urn:mitred:surface:127-0-0-1:8057",
+      "kind": "Surface",
+      "label": "scan target http://127.0.0.1:8057 (loopback test instance)",
+      "fan_in": null,
+      "fan_out": null,
+      "hub": false,
+      "on_attack_path": false,
+      "rls_mapped": false,
+      "covered_by_test": false
+    },
+    {
+      "id": "urn:mitred:test:findings-all-passive-20261215t235855z",
+      "kind": "Test",
+      "label": "findings-all passive scan at 2026-12-15T23:58:55Z on http://127.0.0.1:8057 (0 observation(s); provenance: contributing_files=none; ingest_sentinel_correction=port 0 rejected by the workspace CLI (port 0 is out of range); regenerated on the aggregator fallback sentinel and re-validated; lane_disposition=threat surface = code/dependency class → ontology lane (recorded, not scanned); missing_target=no bootable HTTP surface of record: /home/mint/theSix @3ac83cb (thesix 0.6.2, the coordinator sibling of record the mitred workspace pins) and /home/mint/Downlo…; missing_tools=nuclei, zap, sqlmap; orchestrator=SCAN-ORCHESTRATOR ses_d83dfabb4ffeVHYmUO69zhy7B5 (cross-repo threat-mapping swarm, SCAN lane; runs committed in mitred fixtures/scanning/cross-repo); repo_of_record=/home/mint/theSix @3ac83cb3 (0.6.2) · mirror /home/mint/Downloads/theSix @9437315c (0.5.0); scan_executed=false; scan_kind_note=passive = the weakest claim; NO scan ran against this target — every tool class is recorded missing under missing_tools + missing_target; schema_source=mitred .scanning/findings-schema.json (directus-rs producer's byte-faithful copy); surface_of_record=library + coordinator crates; no HTTP listeners, no route table; target_ref_note=sentinel = aggregate_findings.py's own documented fallback target for a target-less aggregate (the reserved 8057 directus-rs scan-target slot of record, .scanni…)",
+      "fan_in": null,
+      "fan_out": null,
+      "hub": false,
+      "on_attack_path": false,
+      "rls_mapped": false,
+      "covered_by_test": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "urn:mitred:surface:127-0-0-1:8057",
+      "to": "urn:mitred:test:findings-all-passive-20261215t235855z",
+      "relation": "Tests"
+    }
+  ]
+}

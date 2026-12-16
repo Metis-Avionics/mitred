@@ -1,0 +1,4 @@
+baseline_diff: STRICT GATE FAILED — 2 new high-risk observation(s) not in the committed baseline (triage them, then extend .zap/baseline-full.json by PR if they are accepted noise):
+  - [high] NoSQL Injection - MongoDB (tool_id=40033) :: http://127.0.0.1:8056/admin POST query
+  - [high] NoSQL Injection - MongoDB (tool_id=40033) :: http://127.0.0.1:8056/sitemap.xml POST FullType.enumValues.includeDeprecated
+baseline_diff: 14 current observations vs 0 baseline-fingerprinted; threshold >= high

@@ -1,0 +1,7 @@
+{
+  "contract": "mitred.findings.v1",
+  "generated_by": "mitred-scanners findings ingest — mitred.findings/v1 (tool=aggregate, posture=passive, at=2026-12-15T23:58:55Z, target=http://127.0.0.1:8057); observations=0, labelled=0, unlabelled-severity=0, exploit-qualified=0, anchors=0, tested-by kept/dropped=0/1",
+  "license": "MIT — see docs/MATCHGOITHM.md (open methodology)",
+  "findings": [],
+  "tested_by": []
+}

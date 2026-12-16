@@ -1,0 +1,503 @@
+{
+  "contract": "mitred.interchange.v1",
+  "generated_by": "authored fixture — cross-repo surface-emitter wave (2026-12-16): /tmp/opencode/econ-surface (Metis-Avionics/economic-prv, cloned via gh) threat surface of record: the 13 prv-* workspace crates + xtask as collections, the Spec-and-Go CLI, the schema/HelixDB tooling surface (helix.toml + SCHEMA.md + check_schema.sh/helix-smoke.sh + specs/helixdb.toml), the publish lane (publish-pending.sh / publish-next-crate.sh, 10 publishable crates of record) and the evidence tooling lane. The db/ query directory that helix.toml's `queries = \"db\"` names is NOT of record in the tree — recorded as absence, no node invented. The real `mitred enumerate` walker regenerates this file from the live tree; until then this is the hand-rated, provisional surface map — tactics/cwes are claims of record with cited bases, not measurements.",
+  "license": "MIT — see docs/MATCHGOITHM.md (open methodology)",
+  "contract_notes": "mitred.interchange.v1 + surface-emitter extensions, all serde-ignored by the parser (the contract structs carry no deny_unknown_fields): node.basis (object keyed by tactic or CWE id, value = the citation string for that mapping — REQUIRED wherever tactics/cwes are non-empty), node.source (repo-relative path(s) the row was read from, ';'-separated), and this top-level contract_notes/sourcing pair. No new node kinds, edge kinds or core fields; only collection|field|relation|policy|permission|agent and fan-out|fan-in|policy-coverage. CROSS-REPO join anchors of record: published upstream crates appear as `ext:` collection nodes (ext:thesix, ext:daf-core) — they are NOT owned by this repo; the cross-repo merge keys them to the owning repos' fixtures by convention (ext:thesix → theSix fixture's crate:thesix; ext:daf-core → theDAF fixture's crate:daf-core), never re-defined here.",
+  "sourcing": "surface rows: crates/cli/src/main.rs (spec start/validate/plan · living update · session handover · experiment validate-manifest/report · status), crates/data/src/loader.rs (File::open of operator paths), scripts/check_schema.sh + SCHEMA.md + examples/helix-query.json + specs/helixdb.toml + helix.toml (the HelixDB contract/gate of record; db/ absent), scripts/{publish-pending.sh,publish-next-crate.sh} (the publish rails + the 10-crate order), scripts/{ingest-ireland-sources.ps1,ireland_evidence.py,run_ireland_evidence.py,analyze_falsifiability.py,make_falsifiability_fixtures.py}, crates/{osint_db,pipeline,cache}/src (the cross-repo pin surfaces); dependency truth: each crate's [dependencies] section (dev-deps excluded) + Cargo.toml workspace.dependencies pins: thesix 0.2 (redis+sled) used by cache/cli/data, thesix-latest (= thesix 0.5.0) used by pipeline, daf-core 0.3.1 used by osint_db",
+  "nodes": [
+    {
+      "id": "crate:prv-core",
+      "kind": "collection",
+      "label": "prv-core — core domain types: State, Regime, Observation, TimeSeries, PressureReleaseValve",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/core/src"
+    },
+    {
+      "id": "crate:prv-filter",
+      "kind": "collection",
+      "label": "prv-filter — Extended Kalman Filter (EKF) with configurable transition and observation models",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:prv-monte-carlo",
+      "kind": "collection",
+      "label": "prv-monte-carlo — Monte Carlo shock simulation via Cholesky decomposition with eigenvalue fallback",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:prv-policy",
+      "kind": "collection",
+      "label": "prv-policy — stochastic policy engine producing PolicyDistribution outputs",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:prv-geometry",
+      "kind": "collection",
+      "label": "prv-geometry — quaternion-based state geometry and baseline comparison",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:prv-data",
+      "kind": "collection",
+      "label": "prv-data — CSV/JSON ingestion, DataFrame abstraction, preprocessing, observation conversion",
+      "tactics": [],
+      "cwes": ["CWE-22", "CWE-20"],
+      "source": "crates/data/src/loader.rs",
+      "basis": {
+        "CWE-22": "the loader opens operator-supplied paths directly (File::open(path) in loader.rs) — path building from external input is the CWE-22-class pattern the loader owns",
+        "CWE-20": "operator-controlled file/format arguments flow into the parse path unvalidated beyond format errors — the input-validation class of the ingest seam"
+      }
+    },
+    {
+      "id": "crate:prv-evaluation",
+      "kind": "collection",
+      "label": "prv-evaluation — backtesting, metrics (RMSE, MAE, Brier, log-loss), baseline comparison",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:prv-cli",
+      "kind": "collection",
+      "label": "prv-cli — the Spec-and-Go CLI: spec (start/validate/plan) · living (update) · session (handover) · experiment (validate-manifest/report) · status",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "fld:ep-cli.spec-living",
+      "kind": "field",
+      "label": "spec start/validate/plan + living update + session handover — the methodology-enforcing half of the CLI (parses spec.toml/manifests via toml_edit)",
+      "parent": "crate:prv-cli",
+      "tactics": [],
+      "cwes": ["CWE-20"],
+      "source": "crates/cli/src/main.rs",
+      "basis": {
+        "CWE-20": "operator-supplied spec/manifest toml is parsed and enforced upon — permissive manifest handling is the CWE-20-class load the validate/plan gates govern"
+      }
+    },
+    {
+      "id": "fld:ep-cli.experiment-status",
+      "kind": "field",
+      "label": "experiment validate-manifest <file> / report + status — the manifest-validation and readout commands",
+      "parent": "crate:prv-cli",
+      "tactics": [],
+      "cwes": ["CWE-20"],
+      "source": "crates/cli/src/main.rs",
+      "basis": {
+        "CWE-20": "the validate-manifest command admits an arbitrary operator path argument and parses it — the manifest-acceptance class of record"
+      }
+    },
+    {
+      "id": "crate:prv-cache",
+      "kind": "collection",
+      "label": "prv-cache — PRV six-tier cache wiring over thesix (NsCache delegates routing to the thesix policy engine + Cachelito control plane; DashMap read-heavy sharded companions; the thesix 0.2 pin — CROSS-REPO ext:thesix of record)",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/cache/src"
+    },
+    {
+      "id": "crate:prv-optimizer",
+      "kind": "collection",
+      "label": "prv-optimizer — deterministic, constrained trajectory optimization (domain-neutral optimizer shape)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:prv-osint-db",
+      "kind": "collection",
+      "label": "prv-osint-db — provenance-first, monomorphic records for public-source economic evidence (Ireland/EU jurisdictions; the daf-core 0.3.1 pin — CROSS-REPO ext:daf-core of record)",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/osint_db/src/lib.rs;crates/osint_db/Cargo.toml"
+    },
+    {
+      "id": "crate:prv-pipeline",
+      "kind": "collection",
+      "label": "prv-pipeline — monomorphic pipeline contracts: fixed Irish policy variables and testable wave hypotheses (thesix-latest = thesix 0.5.0 pin — CROSS-REPO ext:thesix of record)",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/pipeline/src;Cargo.toml"
+    },
+    {
+      "id": "crate:prv-assurance",
+      "kind": "collection",
+      "label": "prv-assurance — deterministic coordination and durable checkpoints for PRV simulations (SHA-256 digests over checkpoint state)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:ep-xtask",
+      "kind": "collection",
+      "label": "xtask — the workspace dev binary of record (spec.toml-driven workspace chores)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "fld:ep-data.loader",
+      "kind": "field",
+      "label": "the loader — CSV historical ingestion + to_observations conversion; File::open(path) on operator-supplied paths (loader.rs:65), preprocessing + snapshot.rs alongside",
+      "parent": "crate:prv-data",
+      "tactics": [],
+      "cwes": ["CWE-22", "CWE-20"],
+      "source": "crates/data/src/loader.rs;crates/data/src/snapshot.rs",
+      "basis": {
+        "CWE-22": "operator-supplied file paths are opened directly (loader.rs:65) — the path-building-from-external-input pattern of record",
+        "CWE-20": "operator-controlled format/argument values flow into the parse path validated only by format errors — the input-validation class of the ingest seam"
+      }
+    },
+    {
+      "id": "agent:eph-helix",
+      "kind": "agent",
+      "label": "the schema/HelixDB tooling surface — the PRV graph projection contract: helix.toml ([project] queries db dir [dangling], container_runtime=docker, local instance prv@:6969) · SCHEMA.md · scripts/check_schema.sh · scripts/helix-smoke.sh · specs/helixdb.toml",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "fld:eph.helix-gate",
+      "kind": "field",
+      "label": "check_schema.sh — the checked-in contract gate: SCHEMA.md must carry the 6 required labels (SimulationCase · StateVector · ShockSpec · MonteCarloPath · PolicyDecision · EvaluationResult) + the 5 required edges (HAS_STATE · SHOCKED_WITH · SIMULATED · POLICY_APPLIED · EVALUATED_AS), and examples/helix-query.json must carry the SimulationCase read; helix-smoke.sh is the local runtime smoke",
+      "parent": "agent:eph-helix",
+      "tactics": [],
+      "cwes": [],
+      "source": "scripts/check_schema.sh;scripts/helix-smoke.sh"
+    },
+    {
+      "id": "fld:eph.helix-dangling",
+      "kind": "field",
+      "label": "the recorded gap of record — helix.toml names queries in a `db` directory but NO db/ directory exists in the tree; the graph-projection query set is absent while the schema gate still enforces the label/edge contract",
+      "parent": "agent:eph-helix",
+      "tactics": [],
+      "cwes": [],
+      "source": "helix.toml;ls-tree of record 2026-12-16"
+    },
+    {
+      "id": "agent:eph-publish",
+      "kind": "agent",
+      "label": "the publish lane — scripts/publish-pending.sh (systemd-timer-driven, crates.io publish) + scripts/publish-next-crate.sh; 10 publishable crates of record in order: prv-core · prv-cache · prv-filter · prv-geometry · prv-monte-carlo · prv-policy · prv-data · prv-evaluation · prv-optimizer · prv-cli (workspace version 0.2.3)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "fld:eph.publish-rails",
+      "kind": "field",
+      "label": "the publish rails of record — (1) clean tree on the default branch only, (2) manifest-version-only publishing (never bumps/tags/invents), (3) idempotent skip of registry-known versions, (4) 429 yields to the next tick; publishing is human-merge-only",
+      "parent": "agent:eph-publish",
+      "tactics": [],
+      "cwes": [],
+      "source": "scripts/publish-pending.sh"
+    },
+    {
+      "id": "agent:eph-evidence",
+      "kind": "agent",
+      "label": "the OSINT/evidence tooling lane — scripts/ingest-ireland-sources.ps1 + ireland_evidence.py + run_ireland_evidence.py (the Irish public-source ingest) + analyze_falsifiability.py + make_falsifiability_fixtures.py + their py tests",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "ext:thesix",
+      "kind": "collection",
+      "label": "EXTERNAL — thesix (crates.io, Metis-Avionics/theSix; owned by /home/mint/theSix, joined by convention to the theSix fixture's crate:thesix): this repo pins it TWICE — thesix 0.2 (features redis+sled; used by prv-cache, prv-cli, prv-data) and thesix-latest (= thesix 0.5.0, used by prv-pipeline); the local theSix tree of record is 0.6.2",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "ext:daf-core",
+      "kind": "collection",
+      "label": "EXTERNAL — daf-core (crates.io 0.3.1, Metis-Avionics/theDAF; owned by /home/mint/theDAF, joined by convention to the theDAF fixture's crate:daf-core): pinned and re-exported by prv-osint_db (`pub use daf_core as daf`)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "pol:eph-spec-and-go",
+      "kind": "policy",
+      "label": "the Spec-and-Go methodology enforcement surface of record — spec.toml + specs/*.toml + tetanus.toml (TETANUS.md) + spec.toml living.toml: the CLI's spec validate / living update / session handover apply it to every workspace change",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:cli-core",
+      "kind": "relation",
+      "label": "prv-cli depends on prv-core",
+      "parent": "crate:prv-cli",
+      "target": "crate:prv-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:cli-filter",
+      "kind": "relation",
+      "label": "prv-cli depends on prv-filter",
+      "parent": "crate:prv-cli",
+      "target": "crate:prv-filter",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:cli-montecarlo",
+      "kind": "relation",
+      "label": "prv-cli depends on prv-monte-carlo",
+      "parent": "crate:prv-cli",
+      "target": "crate:prv-monte-carlo",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:cli-policy",
+      "kind": "relation",
+      "label": "prv-cli depends on prv-policy",
+      "parent": "crate:prv-cli",
+      "target": "crate:prv-policy",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:cli-data",
+      "kind": "relation",
+      "label": "prv-cli depends on prv-data",
+      "parent": "crate:prv-cli",
+      "target": "crate:prv-data",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:cli-evaluation",
+      "kind": "relation",
+      "label": "prv-cli depends on prv-evaluation",
+      "parent": "crate:prv-cli",
+      "target": "crate:prv-evaluation",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:cli-pipeline",
+      "kind": "relation",
+      "label": "prv-cli depends on prv-pipeline",
+      "parent": "crate:prv-cli",
+      "target": "crate:prv-pipeline",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:cli-thesix",
+      "kind": "relation",
+      "label": "prv-cli depends on thesix (workspace pin — CROSS-REPO)",
+      "parent": "crate:prv-cli",
+      "target": "ext:thesix",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:data-cache",
+      "kind": "relation",
+      "label": "prv-data depends on prv-cache",
+      "parent": "crate:prv-data",
+      "target": "crate:prv-cache",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:data-core",
+      "kind": "relation",
+      "label": "prv-data depends on prv-core",
+      "parent": "crate:prv-data",
+      "target": "crate:prv-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:data-thesix",
+      "kind": "relation",
+      "label": "prv-data depends on thesix (workspace pin — CROSS-REPO)",
+      "parent": "crate:prv-data",
+      "target": "ext:thesix",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:cache-thesix",
+      "kind": "relation",
+      "label": "prv-cache depends on thesix (workspace pin — CROSS-REPO)",
+      "parent": "crate:prv-cache",
+      "target": "ext:thesix",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:pipeline-montecarlo",
+      "kind": "relation",
+      "label": "prv-pipeline depends on prv-monte-carlo",
+      "parent": "crate:prv-pipeline",
+      "target": "crate:prv-monte-carlo",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:pipeline-osintdb",
+      "kind": "relation",
+      "label": "prv-pipeline depends on prv-osint-db",
+      "parent": "crate:prv-pipeline",
+      "target": "crate:prv-osint-db",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:pipeline-thesix",
+      "kind": "relation",
+      "label": "prv-pipeline depends on thesix-latest (= thesix 0.5.0 — CROSS-REPO)",
+      "parent": "crate:prv-pipeline",
+      "target": "ext:thesix",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:osintdb-dafcore",
+      "kind": "relation",
+      "label": "prv-osint-db depends on daf-core 0.3.1 (CROSS-REPO)",
+      "parent": "crate:prv-osint-db",
+      "target": "ext:daf-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:evaluation-core",
+      "kind": "relation",
+      "label": "prv-evaluation depends on prv-core",
+      "parent": "crate:prv-evaluation",
+      "target": "crate:prv-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:evaluation-data",
+      "kind": "relation",
+      "label": "prv-evaluation depends on prv-data",
+      "parent": "crate:prv-evaluation",
+      "target": "crate:prv-data",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:evaluation-montecarlo",
+      "kind": "relation",
+      "label": "prv-evaluation depends on prv-monte-carlo",
+      "parent": "crate:prv-evaluation",
+      "target": "crate:prv-monte-carlo",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:evaluation-policy",
+      "kind": "relation",
+      "label": "prv-evaluation depends on prv-policy",
+      "parent": "crate:prv-evaluation",
+      "target": "crate:prv-policy",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:filter-core",
+      "kind": "relation",
+      "label": "prv-filter depends on prv-core",
+      "parent": "crate:prv-filter",
+      "target": "crate:prv-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:geometry-core",
+      "kind": "relation",
+      "label": "prv-geometry depends on prv-core",
+      "parent": "crate:prv-geometry",
+      "target": "crate:prv-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:geometry-montecarlo",
+      "kind": "relation",
+      "label": "prv-geometry depends on prv-monte-carlo",
+      "parent": "crate:prv-geometry",
+      "target": "crate:prv-monte-carlo",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:montecarlo-core",
+      "kind": "relation",
+      "label": "prv-monte-carlo depends on prv-core",
+      "parent": "crate:prv-monte-carlo",
+      "target": "crate:prv-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:montecarlo-filter",
+      "kind": "relation",
+      "label": "prv-monte-carlo depends on prv-filter",
+      "parent": "crate:prv-monte-carlo",
+      "target": "crate:prv-filter",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:policy-core",
+      "kind": "relation",
+      "label": "prv-policy depends on prv-core",
+      "parent": "crate:prv-policy",
+      "target": "crate:prv-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:policy-montecarlo",
+      "kind": "relation",
+      "label": "prv-policy depends on prv-monte-carlo",
+      "parent": "crate:prv-policy",
+      "target": "crate:prv-monte-carlo",
+      "tactics": [],
+      "cwes": []
+    }
+  ],
+  "edges": [
+    { "from": "crate:prv-cli", "to": "fld:ep-cli.spec-living", "kind": "fan-out" },
+    { "from": "crate:prv-cli", "to": "fld:ep-cli.experiment-status", "kind": "fan-out" },
+    { "from": "crate:prv-data", "to": "fld:ep-data.loader", "kind": "fan-out" },
+    { "from": "agent:eph-helix", "to": "fld:eph.helix-gate", "kind": "fan-out" },
+    { "from": "agent:eph-helix", "to": "fld:eph.helix-dangling", "kind": "fan-out" },
+    { "from": "agent:eph-publish", "to": "fld:eph.publish-rails", "kind": "fan-out" },
+    { "from": "rel:cli-core", "to": "crate:prv-core", "kind": "fan-in" },
+    { "from": "rel:cli-filter", "to": "crate:prv-filter", "kind": "fan-in" },
+    { "from": "rel:cli-montecarlo", "to": "crate:prv-monte-carlo", "kind": "fan-in" },
+    { "from": "rel:cli-policy", "to": "crate:prv-policy", "kind": "fan-in" },
+    { "from": "rel:cli-data", "to": "crate:prv-data", "kind": "fan-in" },
+    { "from": "rel:cli-evaluation", "to": "crate:prv-evaluation", "kind": "fan-in" },
+    { "from": "rel:cli-pipeline", "to": "crate:prv-pipeline", "kind": "fan-in" },
+    { "from": "rel:cli-thesix", "to": "ext:thesix", "kind": "fan-in" },
+    { "from": "rel:data-cache", "to": "crate:prv-cache", "kind": "fan-in" },
+    { "from": "rel:data-core", "to": "crate:prv-core", "kind": "fan-in" },
+    { "from": "rel:data-thesix", "to": "ext:thesix", "kind": "fan-in" },
+    { "from": "rel:cache-thesix", "to": "ext:thesix", "kind": "fan-in" },
+    { "from": "rel:pipeline-montecarlo", "to": "crate:prv-monte-carlo", "kind": "fan-in" },
+    { "from": "rel:pipeline-osintdb", "to": "crate:prv-osint-db", "kind": "fan-in" },
+    { "from": "rel:pipeline-thesix", "to": "ext:thesix", "kind": "fan-in" },
+    { "from": "rel:osintdb-dafcore", "to": "ext:daf-core", "kind": "fan-in" },
+    { "from": "rel:evaluation-core", "to": "crate:prv-core", "kind": "fan-in" },
+    { "from": "rel:evaluation-data", "to": "crate:prv-data", "kind": "fan-in" },
+    { "from": "rel:evaluation-montecarlo", "to": "crate:prv-monte-carlo", "kind": "fan-in" },
+    { "from": "rel:evaluation-policy", "to": "crate:prv-policy", "kind": "fan-in" },
+    { "from": "rel:filter-core", "to": "crate:prv-core", "kind": "fan-in" },
+    { "from": "rel:geometry-core", "to": "crate:prv-core", "kind": "fan-in" },
+    { "from": "rel:geometry-montecarlo", "to": "crate:prv-monte-carlo", "kind": "fan-in" },
+    { "from": "rel:montecarlo-core", "to": "crate:prv-core", "kind": "fan-in" },
+    { "from": "rel:montecarlo-filter", "to": "crate:prv-filter", "kind": "fan-in" },
+    { "from": "rel:policy-core", "to": "crate:prv-core", "kind": "fan-in" },
+    { "from": "rel:policy-montecarlo", "to": "crate:prv-monte-carlo", "kind": "fan-in" },
+    { "from": "pol:eph-spec-and-go", "to": "fld:ep-cli.spec-living", "kind": "policy-coverage" },
+    { "from": "pol:eph-spec-and-go", "to": "fld:ep-cli.experiment-status", "kind": "policy-coverage" },
+    { "from": "pol:eph-spec-and-go", "to": "agent:eph-publish", "kind": "policy-coverage" }
+  ]
+}

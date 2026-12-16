@@ -1,0 +1,15 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-16T00:30:03Z",
+  "tool": "nuclei",
+  "scan_kind": "active",
+  "target_ref": "http://127.0.0.1:8056",
+  "scan_meta": {
+    "nuclei_version": "3.11.1",
+    "templates_dir": "templates/nuclei (7 public curated templates; the 2 mitred-serve-authored contract probes excluded - they assert the mitred-serve health/heat shapes)",
+    "excluded_tags": "dos,fuzz",
+    "auth": "Authorization: Bearer <pinned admin token rides every request>",
+    "posture": "full-active-strict"
+  },
+  "observations": []
+}

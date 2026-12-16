@@ -1,0 +1,1088 @@
+{
+  "contract": "mitred.interchange.v1",
+  "generated_by": "authored fixture — cross-repo surface-emitter wave (2026-12-16): /home/mint/directus-rs threat surface of record, enumerated from the mounted router (crates/api/src/server.rs), the flows op registry (crates/flows/src/ops/mod.rs), the mcp lane (crates/mcp/src/inventory.rs + router.rs), the ext-host capability seam (crates/ext-host/src/scope.rs), the /console nest (crates/web/src/router.rs) and the workspace Cargo.toml dependency truth. The deploy adapters (directus-deploy: netlify/vercel) are recorded from branch feat/deploy-port — not yet merged into main. The license-layer seam is NOT landed in any reachable branch of record and therefore carries no node here. The real `mitred enumerate` walker regenerates this file from the live tree; until then this is the hand-rated, provisional surface map — tactics/cwes are claims of record with cited bases, not measurements.",
+  "license": "MIT — see docs/MATCHGOITHM.md (open methodology)",
+  "contract_notes": "mitred.interchange.v1 + surface-emitter extensions, all serde-ignored by the parser (the contract structs carry no deny_unknown_fields): node.basis (object keyed by tactic or CWE id, value = the citation string for that mapping — REQUIRED wherever tactics/cwes are non-empty), node.source (repo-relative path(s) the row was read from, ';'-separated; a branch:path entry names a non-main branch of record), and this top-level contract_notes/sourcing pair. No new node kinds, edge kinds or core fields; only collection|field|relation|policy|permission|agent and fan-out|fan-in|policy-coverage. Ids name real crates verbatim (crate:directus-*); the branch-mounted deploy crate carries the deploy:/fld:dro-* prefixes. HTTP routes are field nodes (method+path in the label); the scanning lane's `col:<collection>` surface vocabulary joins via the /items/{collection} route of record.",
+  "sourcing": "surface rows: crates/api/src/server.rs (route table + middleware order + console/mcp merges), crates/api/src/ladder.rs (valve → 503), crates/flows/src/ops/mod.rs (17 op ids: 10 ported + 7 valve ids), crates/mcp/src/{inventory.rs,router.rs,rate_limit.rs} (12 catalog tools + 2 registry root tools + /mcp mount gate), crates/ext-host/src/scope.rs (capability gates + fork-deny messages), crates/web/src/router.rs + crates/web/src/api.rs (/console nest via console_scope_prefix), crates/query/src (qs), branch feat/deploy-port:crates/deploy/src/lib.rs + {driver.rs,env.rs,netlify/,vercel.rs,webhooks.rs}; dependency truth: each workspace crate's [dependencies] section (dev-deps excluded — directus-core's directus-testkit is a dev-dep and carries no edge), directus-deploy's from feat/deploy-port:crates/deploy/Cargo.toml",
+  "nodes": [
+    {
+      "id": "crate:directus-core",
+      "kind": "collection",
+      "label": "crates/core — DirectusError taxonomy + error envelope (the rung-ladder NotImplemented valve home)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:directus-schema",
+      "kind": "collection",
+      "label": "crates/schema — the schema model + system data (the DDL write seams ride /collections + /relations)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:directus-db",
+      "kind": "collection",
+      "label": "crates/db — the database pool + row access seam",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:directus-auth",
+      "kind": "collection",
+      "label": "crates/auth — token verification seam (db/session-backed resolve against the config secret)",
+      "tactics": [],
+      "cwes": ["CWE-287"],
+      "source": "crates/auth/src",
+      "basis": {
+        "CWE-287": "the crate IS the authentication seam — verify_token() token resolution rides every request (server.rs auth_layer); a mishandled token/secret/expiry check is CWE-287-class by construction"
+      }
+    },
+    {
+      "id": "crate:directus-permissions",
+      "kind": "collection",
+      "label": "crates/permissions — Accountability model (user/role/roles/admin/app/session + ip) — the request-scope decisions POST /permissions and /policies write",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:directus-query",
+      "kind": "collection",
+      "label": "crates/query — qs query-string parser + query translation (the untrusted HTTP query surface)",
+      "tactics": [],
+      "cwes": ["CWE-20"],
+      "source": "crates/query/src/qs.rs",
+      "basis": {
+        "CWE-20": "parse_qs decomposes attacker-controlled query strings into filter/sort structures consumed by item reads; permissive parsing is the CWE-20-class load the routes pass through"
+      }
+    },
+    {
+      "id": "crate:directus-cache",
+      "kind": "collection",
+      "label": "crates/cache — the six-tier cache stack (intended platform seam: the daf-six backing — CROSS-REPO lineage of record, not yet a manifest dep)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:directus-store",
+      "kind": "collection",
+      "label": "crates/store — the single data-access seam (repository + DataAccess traits modeled on daf-repository semantics — CROSS-REPO lineage of record)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:directus-agents",
+      "kind": "collection",
+      "label": "crates/agents — agent runtime seam (invariant: tools reach data ONLY via directus-store behind the permission gate)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:directus-ext-host",
+      "kind": "collection",
+      "label": "crates/ext-host — the extension host capability surface (the W2 seam): sandbox scope, capability gates, url→options→request-gate parity order",
+      "tactics": ["TA0002"],
+      "cwes": ["CWE-918"],
+      "source": "crates/ext-host/src/scope.rs;crates/ext-host/src/parity.rs",
+      "basis": {
+        "TA0002": "T1059-family: the extension host executes fork-extension code (the `exec` op's owner) — running extension logic is the execution surface of record",
+        "CWE-918": "the request capability controls extension-initiated outbound HTTP (url+method validated behind the whole-capability gate before any socket); the gate's completeness is the CWE-918-class risk this seam holds"
+      }
+    },
+    {
+      "id": "crate:directus-router",
+      "kind": "collection",
+      "label": "crates/router — the Governor + rung ladder (native → proxy → Node rungs, tried top-down; NotImplemented valve = fall through)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:directus-api",
+      "kind": "collection",
+      "label": "crates/api — the mounted axum router: server/items/auth/schema-apply domains + middleware order + console merge + mcp merge",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/api/src/server.rs",
+      "basis": {
+        "TA0001": "T1190 (Exploit Public-Facing Application) — the crate owns the only network-listening surface of record (the mounted axum router + ROUTE_NOT_FOUND fallback)"
+      }
+    },
+    {
+      "id": "crate:directus-flows",
+      "kind": "collection",
+      "label": "crates/flows — the fork op registry (17 ids: 10 natively ported, 7 on the NotImplemented valve) + chain engine + audit",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:directus-mcp",
+      "kind": "collection",
+      "label": "crates/mcp — the /mcp parity lane (rmcp streamable-HTTP, stateless, JSON): 12-tool legacy catalog + 2 registry root tools behind MCP_ENABLED",
+      "tactics": ["TA0001"],
+      "cwes": ["CWE-770"],
+      "source": "crates/mcp/src/router.rs;crates/mcp/src/inventory.rs;crates/mcp/src/rate_limit.rs",
+      "basis": {
+        "TA0001": "T1190 — the lane hosts the second network-facing protocol surface (/mcp service nested on the listener) with its own auth + limiter middleware wiring",
+        "CWE-770": "the lane assembles a rate limiter (McpRateLimiterConfig) and refuses to route without it — allocation controls are the failure class this seam must not lose (CWE-770-class gap)"
+      }
+    },
+    {
+      "id": "crate:directus-web",
+      "kind": "collection",
+      "label": "crates/web — the console (Track C): a direct api consumer carrying its own tokens; serves SSR under the [console].scope_prefix nest",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:directus-xtest",
+      "kind": "collection",
+      "label": "crates/xtest — the uniform loom/testkit test harness crate (no internal deps; loadgen/differential-fuzz dispatchers)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:directus-xtask",
+      "kind": "collection",
+      "label": "xtask — the repo's gate/audit binary (lint-rayon gate, contract checks, toolchain pin)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "fld:dr-routes",
+      "kind": "field",
+      "label": "the api route table — fork app.ts parity order (extract-token → authenticate → schema → sanitize-query → routes → notFound → errorHandler); mounted domain groups: server · items · auth · schema-apply",
+      "parent": "crate:directus-api",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/api/src/server.rs",
+      "basis": {
+        "TA0001": "T1190 (Exploit Public-Facing Application) — the group is the route table the listener serves; every mounted path is an initial-access route in the fork-parity order"
+      }
+    },
+    {
+      "id": "fld:dr-rtd.server",
+      "kind": "field",
+      "label": "the /server/* domain + 404 fallback — ping · info · health · ROUTE_NOT_FOUND",
+      "parent": "fld:dr-routes",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/api/src/server.rs"
+    },
+    {
+      "id": "fld:dr-rte.server-ping",
+      "kind": "field",
+      "label": "GET /server/ping — byte-identical `pong` (text/html); no genuine technique map on this row",
+      "parent": "fld:dr-rtd.server",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/api/src/server.rs"
+    },
+    {
+      "id": "fld:dr-rte.server-info",
+      "kind": "field",
+      "label": "GET /server/info — M0-shape static settings payload; no genuine technique map on this row",
+      "parent": "fld:dr-rtd.server",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/api/src/server.rs"
+    },
+    {
+      "id": "fld:dr-rte.server-health",
+      "kind": "field",
+      "label": "GET /server/health — fork quirk 1: gated behind permissions (anonymous → ForbiddenError bytes; accountability from the auth layer)",
+      "parent": "fld:dr-rtd.server",
+      "tactics": [],
+      "cwes": ["CWE-285"],
+      "source": "crates/api/src/server.rs",
+      "basis": {
+        "CWE-285": "the handler hand-rolls the authorization decision (accountability.user.is_none() + admin check) instead of riding a permission check — authorization-by-hand is the CWE-285-class pattern"
+      }
+    },
+    {
+      "id": "fld:dr-rte.fallback-404",
+      "kind": "field",
+      "label": "the ROUTE_NOT_FOUND fallback — the fork's 404 error envelope for every unmatched path/pair (the removed POST /items/:collection/query parity target rides here)",
+      "parent": "fld:dr-rtd.server",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/api/src/server.rs"
+    },
+    {
+      "id": "fld:dr-rtd.items",
+      "kind": "field",
+      "label": "the /items/* domain — the items read/write slice the directus-rs scanning lane actively probes",
+      "parent": "fld:dr-routes",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/api/src/server.rs",
+      "basis": {
+        "TA0001": "T1190 — mounted items CRUD reachable through the token gate; the primary probe surface"
+      }
+    },
+    {
+      "id": "fld:dr-rte.items",
+      "kind": "field",
+      "label": "GET+POST /items/{collection} — items read/write (POST /items/:collection/query removed by the fork → ROUTE_NOT_FOUND bytes); POST bodies are Json<Value> parsed by the handler",
+      "parent": "fld:dr-rtd.items",
+      "tactics": ["TA0001"],
+      "cwes": ["CWE-502"],
+      "source": "crates/api/src/server.rs;crates/api/src/items.rs",
+      "basis": {
+        "TA0001": "T1190 — first-line item CRUD on a collection-name path param; the surface the committed scan fixtures exercise via the /items/ route join",
+        "CWE-502": "the POST handler deserializes an untrusted JSON body into Value and walks it as item input — unchecked-structured-deserialization class on the write path"
+      }
+    },
+    {
+      "id": "fld:dr-rte.items-id",
+      "kind": "field",
+      "label": "GET /items/{collection}/{id} — single-item read; POST on the two-segment path falls through to the fork's not-found handler",
+      "parent": "fld:dr-rtd.items",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/api/src/server.rs",
+      "basis": {
+        "TA0001": "T1190 — read path keyed by two attacker path parameters, riding the mounted router"
+      }
+    },
+    {
+      "id": "fld:dr-rtd.auth",
+      "kind": "field",
+      "label": "the /auth/* domain — the M4 auth routes (fork `app.use('/auth', authRouter)` + local provider always registered)",
+      "parent": "fld:dr-routes",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/api/src/server.rs",
+      "basis": {
+        "TA0001": "T1078 (Valid Accounts) — the domain trades submitted credentials / refresh material for tokens; the valid-accounts attempt surface"
+      }
+    },
+    {
+      "id": "fld:dr-rte.auth-login",
+      "kind": "field",
+      "label": "POST /auth/login — credential → access/refresh token issue",
+      "parent": "fld:dr-rtd.auth",
+      "tactics": ["TA0001"],
+      "cwes": ["CWE-307"],
+      "source": "crates/api/src/server.rs;crates/auth/src",
+      "basis": {
+        "TA0001": "T1078 — the route trades submitted credentials for tokens; the valid-accounts attempt surface",
+        "CWE-307": "brute-force resistance is the exact class an issue-tokens endpoint must hold; the mounted handler is the seam of record for that control"
+      }
+    },
+    {
+      "id": "fld:dr-rte.auth-refresh",
+      "kind": "field",
+      "label": "POST /auth/refresh — refresh-token rotation (verify + reissue)",
+      "parent": "fld:dr-rtd.auth",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/api/src/server.rs",
+      "basis": {
+        "TA0001": "T1078 — the refresh path admits bearer material; token-replay/rotation rides the valid-accounts family"
+      }
+    },
+    {
+      "id": "fld:dr-rte.auth-logout",
+      "kind": "field",
+      "label": "POST /auth/logout — session/token termination",
+      "parent": "fld:dr-rtd.auth",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/api/src/server.rs",
+      "basis": {
+        "TA0001": "T1078 — terminates the account-session artifacts; same valid-accounts family as login/refresh"
+      }
+    },
+    {
+      "id": "fld:dr-rtd.schema-apply",
+      "kind": "field",
+      "label": "the schema-apply rung (POST-only application path; GETs → ROUTE_NOT_FOUND) — real DDL + meta writes in the fork's single-request transaction scopes",
+      "parent": "fld:dr-routes",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/api/src/server.rs",
+      "basis": {
+        "TA0001": "T1190 — the application path writes schema and access-control meta from request bodies riding the mounted listener"
+      }
+    },
+    {
+      "id": "fld:dr-rte.ddl-collections",
+      "kind": "field",
+      "label": "POST /collections — schema-apply collection create (real DDL)",
+      "parent": "fld:dr-rtd.schema-apply",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/api/src/server.rs;crates/api/src/collections.rs",
+      "basis": {
+        "TA0001": "T1190 — collection creation is attacker-writable through the mounted route"
+      }
+    },
+    {
+      "id": "fld:dr-rte.ddl-relations",
+      "kind": "field",
+      "label": "POST /relations — schema-apply relation create (DDL)",
+      "parent": "fld:dr-rtd.schema-apply",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/api/src/server.rs;crates/api/src/relations.rs",
+      "basis": {
+        "TA0001": "T1190 — relation topology is attacker-writable through the mounted route"
+      }
+    },
+    {
+      "id": "fld:dr-rte.ddl-permissions",
+      "kind": "field",
+      "label": "POST /permissions — schema-apply permission rule create",
+      "parent": "fld:dr-rtd.schema-apply",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/api/src/server.rs;crates/api/src/permissions.rs",
+      "basis": {
+        "TA0001": "T1190 — permission-authoring writes ride the application path; the access-control model itself is request-writable"
+      }
+    },
+    {
+      "id": "fld:dr-rte.ddl-policies",
+      "kind": "field",
+      "label": "POST /policies — schema-apply policy create (permissions::create_policy)",
+      "parent": "fld:dr-rtd.schema-apply",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/api/src/server.rs",
+      "basis": {
+        "TA0001": "T1190 — policy authoring rides the same application path as /permissions"
+      }
+    },
+    {
+      "id": "fld:dr-mw",
+      "kind": "field",
+      "label": "the middleware stack of record (fork-effective order) — token extraction, authentication, schema injection, per-route sanitize-query",
+      "parent": "crate:directus-api",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/api/src/server.rs"
+    },
+    {
+      "id": "fld:dr-mw.token-extract",
+      "kind": "field",
+      "label": "extract-token — access_token querystring OR Authorization header OR session cookie (cookie fills the slot only when no query/header token; excluded from the RFC6750 multi-method rule)",
+      "parent": "fld:dr-mw",
+      "tactics": ["TA0001"],
+      "cwes": ["CWE-20"],
+      "source": "crates/api/src/server.rs;crates/api/src/auth.rs",
+      "basis": {
+        "TA0001": "T1552-class carrier handling — the middleware gathers bearer material from three carrier channels on every request; the carrier-precedence decision is the access-adjacent seam the scanners probe",
+        "CWE-20": "the three-carrier precedence rule is hand-validated input-combination logic — a precedence/syntax mismatch is the CWE-20-class load"
+      }
+    },
+    {
+      "id": "fld:dr-mw.token-verify",
+      "kind": "field",
+      "label": "authenticate — verify_token(db, token, config.secret, now, ip) → identity → Accountability::from_identity; failures render the taxonomy (401/403)",
+      "parent": "fld:dr-mw",
+      "tactics": [],
+      "cwes": ["CWE-798"],
+      "source": "crates/api/src/server.rs;crates/api/src/state.rs",
+      "basis": {
+        "CWE-798": "the verification key is the operator-configured shared secret (state.config.secret) flowed into verify_token — the secrets-handling seam the CWE-798 class governs (config-sourced, never embedded)"
+      }
+    },
+    {
+      "id": "fld:dr-mw.valve-503",
+      "kind": "field",
+      "label": "rung-ladder valve (ladder.rs resolve_valve) — NotImplemented degrades LOUDLY to 503 SERVICE_UNAVAILABLE, never serialized to clients as a real result",
+      "parent": "fld:dr-mw",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/api/src/ladder.rs"
+    },
+    {
+      "id": "fld:dr-ops",
+      "kind": "field",
+      "label": "flows op registry — FORK_OPERATION_TYPES (17 ids), split: the 10 natively-ported ops + the 7 valve ids + the unknown-refusal boundary",
+      "parent": "crate:directus-flows",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/flows/src/ops/mod.rs"
+    },
+    {
+      "id": "fld:dr-ops.ported",
+      "kind": "field",
+      "label": "the 10 natively-ported ops (doctrine Q7=B for exec): log · sleep · transform · throw-error · condition · exec · request · mail · trigger · notification",
+      "parent": "fld:dr-ops",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/flows/src/ops/mod.rs"
+    },
+    {
+      "id": "fld:dr-op.exec",
+      "kind": "field",
+      "label": "exec op — the fork's ONLY JS op, embedded on rquickjs with ExecLimits + LogSink (flow-authored script execution)",
+      "parent": "fld:dr-ops.ported",
+      "tactics": ["TA0002"],
+      "cwes": ["CWE-94"],
+      "source": "crates/flows/src/exec.rs",
+      "basis": {
+        "TA0002": "T1059 — script interpreter of record: the engine executes flow-authored JavaScript through the embedded runtime; execution by design",
+        "CWE-94": "flow-authored script text is evaluated by the embedded interpreter; the sandbox boundary (ExecLimits/LogSink, options/payload flows) is the code-integration class this op must hold"
+      }
+    },
+    {
+      "id": "fld:dr-op.request",
+      "kind": "field",
+      "label": "request op — HTTP through the transport seam (transport-agnostic; the api rung mounts the real client, optionally with the node's daf-crypto mTLS identity — CROSS-REPO lineage of record)",
+      "parent": "fld:dr-ops.ported",
+      "tactics": [],
+      "cwes": ["CWE-918"],
+      "source": "crates/flows/src/ops/request.rs",
+      "basis": {
+        "CWE-918": "flow-controlled outbound URL+method — the capability gate + transport seam is the server-side-request-forgery class this op is built to hold"
+      }
+    },
+    {
+      "id": "fld:dr-op.condition",
+      "kind": "field",
+      "label": "condition op — parseFilter branching + the validatePayload port ({{ path }} templating rides the engine)",
+      "parent": "fld:dr-ops.ported",
+      "tactics": [],
+      "cwes": ["CWE-20"],
+      "source": "crates/flows/src/ops/condition.rs;crates/flows/src/ops/parse_filter.rs",
+      "basis": {
+        "CWE-20": "the op parses untrusted filter/payload text into typed decisions (parseFilter grammar) and resolves {{ path }} templates — permissive grammar acceptance is the CWE-20-class load"
+      }
+    },
+    {
+      "id": "fld:dr-op.lanes",
+      "kind": "field",
+      "label": "the sealed-envelope lane ops — mail.send + flow.<name> trigger lanes (daf-messaging worker taxonomy — CROSS-REPO lineage of record) + the notifications DataAccess insert",
+      "parent": "fld:dr-ops.ported",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/flows/src/ops/mail.rs;crates/flows/src/ops/trigger.rs;crates/flows/src/ops/notification.rs"
+    },
+    {
+      "id": "fld:dr-op.basic",
+      "kind": "field",
+      "label": "the shaping ops — log · sleep · transform · throw-error (pure shaping/throwing/timer; no external capability reached)",
+      "parent": "fld:dr-ops.ported",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/flows/src/ops/basic.rs"
+    },
+    {
+      "id": "fld:dr-op.valves",
+      "kind": "field",
+      "label": "the 7 VALVED op ids (raise DirectusError::NotImplemented loudly, never fake outcomes): ai-image · ai-text · item-create · item-delete · item-read · item-update · json-web-token",
+      "parent": "fld:dr-ops",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/flows/src/ops/mod.rs"
+    },
+    {
+      "id": "fld:dr-op.unknown-refusal",
+      "kind": "field",
+      "label": "registry-boundary rule — op ids absent from the fork registry get NO valve: the engine reports the fork's `unknown` outcome (flows.ts:567-571 parity)",
+      "parent": "fld:dr-ops",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/flows/src/ops/mod.rs;crates/flows/src/engine.rs"
+    },
+    {
+      "id": "fld:dr-mcp.lane",
+      "kind": "field",
+      "label": "/mcp — rmcp streamable-HTTP tower service (stateless: no sessions, JSON responses), merged exactly once under MCP_ENABLED (off → no route; fork app.ts parity) + limiter + auth gate middleware",
+      "parent": "crate:directus-mcp",
+      "tactics": ["TA0001"],
+      "cwes": ["CWE-770"],
+      "source": "crates/mcp/src/router.rs",
+      "basis": {
+        "TA0001": "T1190 — the /mcp path is the lane's protocol surface (streamable-HTTP POSTs) whenever the mount gate is set in the process env",
+        "CWE-770": "the lane pins the fork's limiter policy validation (no route without an assembled runtime/limiter) — allocation control is the CWE-770-class gap the seam refuses by construction"
+      }
+    },
+    {
+      "id": "fld:dr-mcp.catalog-content",
+      "kind": "field",
+      "label": "the ALL_TOOLS legacy catalog (content slice): items · files · folders · assets · flows · trigger-flow — ReadRule/action gates + admin-gated rows of record",
+      "parent": "crate:directus-mcp",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/mcp/src/inventory.rs",
+      "basis": {
+        "TA0001": "T1190-adjacent: catalog tools proxy api capabilities (items/files CRUD) through the lane; exposure inherits the lane's gate posture"
+      }
+    },
+    {
+      "id": "fld:dr-mcp.catalog-schema",
+      "kind": "field",
+      "label": "the ALL_TOOLS legacy catalog (schema/meta slice): operations · schema · collections · fields · relations · system-prompt",
+      "parent": "crate:directus-mcp",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/mcp/src/inventory.rs"
+    },
+    {
+      "id": "fld:dr-mcp.registry-roots",
+      "kind": "field",
+      "label": "registry-mode root tools (?tool_mode=registry): search · execute — the execute root refuses root-tool names by documented rule",
+      "parent": "crate:directus-mcp",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/mcp/src/inventory.rs"
+    },
+    {
+      "id": "fld:dr-ext.caps",
+      "kind": "field",
+      "label": "the ext-host capability seam (W2) — request: whole-capability grant gate (None ⇒ every request rejects with the fork's exact capability-deny message), url→options→request-capability→url parity order",
+      "parent": "crate:directus-ext-host",
+      "tactics": [],
+      "cwes": ["CWE-918"],
+      "source": "crates/ext-host/src/scope.rs;crates/ext-host/src/parity.rs",
+      "basis": {
+        "CWE-918": "the cap node exists to hold SSRF-class risk: extension-requested URLs/methods pass the grant gate before any transport call — the gate's completeness is the class of record"
+      }
+    },
+    {
+      "id": "fld:dr-ext.log-sleep",
+      "kind": "field",
+      "label": "the ambient capability caps — log · sleep — scope-deny enforcement with exact fork deny messages, never silently granted",
+      "parent": "crate:directus-ext-host",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/ext-host/src/scope.rs"
+    },
+    {
+      "id": "fld:dr-ext.scope",
+      "kind": "field",
+      "label": "sandbox scope (ScopeRequest) — the capability set an extension requested, granted/denied per fork semantics",
+      "parent": "crate:directus-ext-host",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/ext-host/src/scope.rs"
+    },
+    {
+      "id": "fld:dr-web.console",
+      "kind": "field",
+      "label": "the /console nest — directus_web::router() merged AFTER the api's auth layer closes: the console is a direct api consumer carrying its own tokens (deliberate: NOT riding the authed router; feature `console` default ON; API-only builds compile the merge out)",
+      "parent": "crate:directus-web",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/web/src/router.rs;crates/api/src/server.rs",
+      "basis": {
+        "TA0001": "T1190 — the nest is an unauthenticated-to-api-middleware static+SSR surface on the same listener (the fork's express shape: authed router + unauth app host in one process)"
+      }
+    },
+    {
+      "id": "fld:dr-auth.verify-token",
+      "kind": "field",
+      "label": "verify_token — db/session-backed token resolution returning identity (user/role/roles/admin/app/session/ip) against the config secret",
+      "parent": "crate:directus-auth",
+      "tactics": [],
+      "cwes": ["CWE-287"],
+      "source": "crates/auth/src",
+      "basis": {
+        "CWE-287": "the token-verification function of record (the signature auth_layer relies on); improper verification is the CWE-287-class failure this function owns"
+      }
+    },
+    {
+      "id": "fld:dr-permissions.accountability",
+      "kind": "field",
+      "label": "Accountability::from_identity — the request-scope decision object the handlers authorize from (user/role/roles/admin/app/session/ip)",
+      "parent": "crate:directus-permissions",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/permissions/src"
+    },
+    {
+      "id": "fld:dr-query.qs-parser",
+      "kind": "field",
+      "label": "parse_qs — the untrusted query-string surface the items routes feed filters/sorts from",
+      "parent": "crate:directus-query",
+      "tactics": [],
+      "cwes": ["CWE-20"],
+      "source": "crates/query/src/qs.rs",
+      "basis": {
+        "CWE-20": "attacker-controlled query text decomposed into structured query state; permissive parse handling is the CWE-20-class load"
+      }
+    },
+    {
+      "id": "fld:dr-schema.system-ddl",
+      "kind": "field",
+      "label": "system-data/DDL write seams — the schema writes /collections + /relations drive (single-request transaction scopes)",
+      "parent": "crate:directus-schema",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/schema/src/system_data.rs"
+    },
+    {
+      "id": "fld:dr-store.repositories",
+      "kind": "field",
+      "label": "repository + DataAccess traits — the single data-access seam every tool/agent/flow must ride (daf-repository semantics parity — CROSS-REPO lineage of record)",
+      "parent": "crate:directus-store",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/store/src"
+    },
+    {
+      "id": "fld:dr-core.error-taxonomy",
+      "kind": "field",
+      "label": "DirectusError + NotImplemented rung valve (error.rs:226-233) + the fork's ErrorEnvelope — the error shapes every response renders (incl. the ROUTE_NOT_FOUND bytes path)",
+      "parent": "crate:directus-core",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/core/src/error.rs;crates/core/src/envelope.rs"
+    },
+    {
+      "id": "fld:dr-router.rungs",
+      "kind": "field",
+      "label": "the rung ladder — native → proxy (M3) → Node rungs tried top-down; the standalone binary ships the native rung only; valve exhaustion = loud 503",
+      "parent": "crate:directus-router",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/router/src/lib.rs;crates/api/src/ladder.rs"
+    },
+    {
+      "id": "pol:dr-auth-gate",
+      "kind": "policy",
+      "label": "the api gate topology of record: the extract-token → authenticate middleware covers the whole route table; /console is the DOCUMENTED exception (direct consumer, own tokens); /mcp carries its own gate — the three-way topology this fixture pins",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/api/src/server.rs;crates/web/src/router.rs;crates/mcp/src/router.rs"
+    },
+    {
+      "id": "deploy:dr-deploy",
+      "kind": "collection",
+      "label": "directus-deploy (branch feat/deploy-port, NOT merged) — the Node fork's deployment subsystem mirrored: provider Git-integration remote control (Netlify sites / Vercel projects): enumerate projects, trigger builds, read status/logs, cancel, (un)register status webhooks; NO site material pushes, NO provider env/redirect/CDN config",
+      "tactics": [],
+      "cwes": ["CWE-798"],
+      "source": "branch feat/deploy-port:crates/deploy/src/lib.rs",
+      "basis": {
+        "CWE-798": "provider credentials ride env-only DEPLOY_* names by the documented auth contract (env.rs: no secrets in code) — the secrets-handling seam the CWE-798 class governs, with embedding explicitly PROHIBITED by design"
+      }
+    },
+    {
+      "id": "fld:dro-deploy.driver",
+      "kind": "field",
+      "label": "DeployDriver — the fork's 13 abstract methods verbatim + plan/execute/receipt seams (plan pure, zero transport; execute dry-run by default; only webhook registrations reversible; rollback refuses anything else loudly)",
+      "parent": "deploy:dr-deploy",
+      "tactics": [],
+      "cwes": [],
+      "source": "branch feat/deploy-port:crates/deploy/src/driver.rs"
+    },
+    {
+      "id": "fld:dro-deploy.adapters",
+      "kind": "field",
+      "label": "the two adapters — netlify (client/driver/logs) + vercel — behavior-parity where the fork's vitest batteries pin behavior (golden JSON under tests/golden/); the live-socket log reader is the one deliberately-not-stubbed seam",
+      "parent": "deploy:dr-deploy",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "branch feat/deploy-port:crates/deploy/src/netlify/;crates/deploy/src/vercel.rs;crates/deploy/src/webhooks.rs",
+      "basis": {
+        "TA0001": "T1198-adjacent (deployment-pipeline control): the adapters drive the LIVE provider API from operator/flow input — control of the deployment pipeline is the exposed surface of record"
+      }
+    },
+    {
+      "id": "rel:d-agents-core",
+      "kind": "relation",
+      "label": "directus-agents depends on directus-core",
+      "parent": "crate:directus-agents",
+      "target": "crate:directus-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-api-core",
+      "kind": "relation",
+      "label": "directus_api depends on directus-core",
+      "parent": "crate:directus-api",
+      "target": "crate:directus-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-api-auth",
+      "kind": "relation",
+      "label": "directus_api depends on directus-auth",
+      "parent": "crate:directus-api",
+      "target": "crate:directus-auth",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-api-db",
+      "kind": "relation",
+      "label": "directus_api depends on directus-db",
+      "parent": "crate:directus-api",
+      "target": "crate:directus-db",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-api-permissions",
+      "kind": "relation",
+      "label": "directus_api depends on directus-permissions",
+      "parent": "crate:directus-api",
+      "target": "crate:directus-permissions",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-api-query",
+      "kind": "relation",
+      "label": "directus_api depends on directus-query",
+      "parent": "crate:directus-api",
+      "target": "crate:directus-query",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-api-schema",
+      "kind": "relation",
+      "label": "directus_api depends on directus-schema",
+      "parent": "crate:directus-api",
+      "target": "crate:directus-schema",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-api-web",
+      "kind": "relation",
+      "label": "directus_api depends on directus-web (feature `console`, default ON)",
+      "parent": "crate:directus-api",
+      "target": "crate:directus-web",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-api-mcp",
+      "kind": "relation",
+      "label": "directus_api depends on directus-mcp (feature `mcp`, default ON)",
+      "parent": "crate:directus-api",
+      "target": "crate:directus-mcp",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-auth-core",
+      "kind": "relation",
+      "label": "directus-auth depends on directus-core",
+      "parent": "crate:directus-auth",
+      "target": "crate:directus-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-auth-db",
+      "kind": "relation",
+      "label": "directus-auth depends on directus-db",
+      "parent": "crate:directus-auth",
+      "target": "crate:directus-db",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-exthost-core",
+      "kind": "relation",
+      "label": "directus-ext-host depends on directus-core",
+      "parent": "crate:directus-ext-host",
+      "target": "crate:directus-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-exthost-agents",
+      "kind": "relation",
+      "label": "directus-ext-host depends on directus-agents",
+      "parent": "crate:directus-ext-host",
+      "target": "crate:directus-agents",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-exthost-store",
+      "kind": "relation",
+      "label": "directus-ext-host depends on directus-store",
+      "parent": "crate:directus-ext-host",
+      "target": "crate:directus-store",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-flows-core",
+      "kind": "relation",
+      "label": "directus-flows depends on directus-core",
+      "parent": "crate:directus-flows",
+      "target": "crate:directus-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-flows-store",
+      "kind": "relation",
+      "label": "directus-flows depends on directus-store",
+      "parent": "crate:directus-flows",
+      "target": "crate:directus-store",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-mcp-auth",
+      "kind": "relation",
+      "label": "directus-mcp depends on directus-auth",
+      "parent": "crate:directus-mcp",
+      "target": "crate:directus-auth",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-mcp-core",
+      "kind": "relation",
+      "label": "directus-mcp depends on directus-core",
+      "parent": "crate:directus-mcp",
+      "target": "crate:directus-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-mcp-db",
+      "kind": "relation",
+      "label": "directus-mcp depends on directus-db",
+      "parent": "crate:directus-mcp",
+      "target": "crate:directus-db",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-mcp-permissions",
+      "kind": "relation",
+      "label": "directus-mcp depends on directus-permissions",
+      "parent": "crate:directus-mcp",
+      "target": "crate:directus-permissions",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-mcp-store",
+      "kind": "relation",
+      "label": "directus-mcp depends on directus-store",
+      "parent": "crate:directus-mcp",
+      "target": "crate:directus-store",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-permissions-core",
+      "kind": "relation",
+      "label": "directus-permissions depends on directus-core",
+      "parent": "crate:directus-permissions",
+      "target": "crate:directus-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-permissions-db",
+      "kind": "relation",
+      "label": "directus-permissions depends on directus-db",
+      "parent": "crate:directus-permissions",
+      "target": "crate:directus-db",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-query-core",
+      "kind": "relation",
+      "label": "directus-query depends on directus-core",
+      "parent": "crate:directus-query",
+      "target": "crate:directus-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-query-db",
+      "kind": "relation",
+      "label": "directus-query depends on directus-db",
+      "parent": "crate:directus-query",
+      "target": "crate:directus-db",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-query-permissions",
+      "kind": "relation",
+      "label": "directus-query depends on directus-permissions",
+      "parent": "crate:directus-query",
+      "target": "crate:directus-permissions",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-query-schema",
+      "kind": "relation",
+      "label": "directus-query depends on directus-schema",
+      "parent": "crate:directus-query",
+      "target": "crate:directus-schema",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-schema-cache",
+      "kind": "relation",
+      "label": "directus-schema depends on directus-cache",
+      "parent": "crate:directus-schema",
+      "target": "crate:directus-cache",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-schema-db",
+      "kind": "relation",
+      "label": "directus-schema depends on directus-db",
+      "parent": "crate:directus-schema",
+      "target": "crate:directus-db",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-store-core",
+      "kind": "relation",
+      "label": "directus-store depends on directus-core",
+      "parent": "crate:directus-store",
+      "target": "crate:directus-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-router-core",
+      "kind": "relation",
+      "label": "directus-router depends on directus-core",
+      "parent": "crate:directus-router",
+      "target": "crate:directus-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-web-core",
+      "kind": "relation",
+      "label": "directus-web depends on directus-core",
+      "parent": "crate:directus-web",
+      "target": "crate:directus-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-xtask-auth",
+      "kind": "relation",
+      "label": "directus-xtask depends on directus-auth",
+      "parent": "crate:directus-xtask",
+      "target": "crate:directus-auth",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-xtask-db",
+      "kind": "relation",
+      "label": "directus-xtask depends on directus-db",
+      "parent": "crate:directus-xtask",
+      "target": "crate:directus-db",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:d-xtask-schema",
+      "kind": "relation",
+      "label": "directus-xtask depends on directus-schema",
+      "parent": "crate:directus-xtask",
+      "target": "crate:directus-schema",
+      "tactics": [],
+      "cwes": []
+    }
+  ],
+  "edges": [
+    { "from": "crate:directus-api", "to": "fld:dr-routes", "kind": "fan-out" },
+    { "from": "crate:directus-api", "to": "fld:dr-mw", "kind": "fan-out" },
+    { "from": "fld:dr-routes", "to": "fld:dr-rtd.server", "kind": "fan-out" },
+    { "from": "fld:dr-routes", "to": "fld:dr-rtd.items", "kind": "fan-out" },
+    { "from": "fld:dr-routes", "to": "fld:dr-rtd.auth", "kind": "fan-out" },
+    { "from": "fld:dr-routes", "to": "fld:dr-rtd.schema-apply", "kind": "fan-out" },
+    { "from": "fld:dr-rtd.server", "to": "fld:dr-rte.server-ping", "kind": "fan-out" },
+    { "from": "fld:dr-rtd.server", "to": "fld:dr-rte.server-info", "kind": "fan-out" },
+    { "from": "fld:dr-rtd.server", "to": "fld:dr-rte.server-health", "kind": "fan-out" },
+    { "from": "fld:dr-rtd.server", "to": "fld:dr-rte.fallback-404", "kind": "fan-out" },
+    { "from": "fld:dr-rtd.items", "to": "fld:dr-rte.items", "kind": "fan-out" },
+    { "from": "fld:dr-rtd.items", "to": "fld:dr-rte.items-id", "kind": "fan-out" },
+    { "from": "fld:dr-rtd.auth", "to": "fld:dr-rte.auth-login", "kind": "fan-out" },
+    { "from": "fld:dr-rtd.auth", "to": "fld:dr-rte.auth-refresh", "kind": "fan-out" },
+    { "from": "fld:dr-rtd.auth", "to": "fld:dr-rte.auth-logout", "kind": "fan-out" },
+    { "from": "fld:dr-rtd.schema-apply", "to": "fld:dr-rte.ddl-collections", "kind": "fan-out" },
+    { "from": "fld:dr-rtd.schema-apply", "to": "fld:dr-rte.ddl-relations", "kind": "fan-out" },
+    { "from": "fld:dr-rtd.schema-apply", "to": "fld:dr-rte.ddl-permissions", "kind": "fan-out" },
+    { "from": "fld:dr-rtd.schema-apply", "to": "fld:dr-rte.ddl-policies", "kind": "fan-out" },
+    { "from": "fld:dr-mw", "to": "fld:dr-mw.token-extract", "kind": "fan-out" },
+    { "from": "fld:dr-mw", "to": "fld:dr-mw.token-verify", "kind": "fan-out" },
+    { "from": "fld:dr-mw", "to": "fld:dr-mw.valve-503", "kind": "fan-out" },
+    { "from": "crate:directus-flows", "to": "fld:dr-ops", "kind": "fan-out" },
+    { "from": "fld:dr-ops", "to": "fld:dr-ops.ported", "kind": "fan-out" },
+    { "from": "fld:dr-ops", "to": "fld:dr-op.valves", "kind": "fan-out" },
+    { "from": "fld:dr-ops", "to": "fld:dr-op.unknown-refusal", "kind": "fan-out" },
+    { "from": "fld:dr-ops.ported", "to": "fld:dr-op.exec", "kind": "fan-out" },
+    { "from": "fld:dr-ops.ported", "to": "fld:dr-op.request", "kind": "fan-out" },
+    { "from": "fld:dr-ops.ported", "to": "fld:dr-op.condition", "kind": "fan-out" },
+    { "from": "fld:dr-ops.ported", "to": "fld:dr-op.lanes", "kind": "fan-out" },
+    { "from": "fld:dr-ops.ported", "to": "fld:dr-op.basic", "kind": "fan-out" },
+    { "from": "crate:directus-mcp", "to": "fld:dr-mcp.lane", "kind": "fan-out" },
+    { "from": "crate:directus-mcp", "to": "fld:dr-mcp.catalog-content", "kind": "fan-out" },
+    { "from": "crate:directus-mcp", "to": "fld:dr-mcp.catalog-schema", "kind": "fan-out" },
+    { "from": "crate:directus-mcp", "to": "fld:dr-mcp.registry-roots", "kind": "fan-out" },
+    { "from": "crate:directus-ext-host", "to": "fld:dr-ext.caps", "kind": "fan-out" },
+    { "from": "crate:directus-ext-host", "to": "fld:dr-ext.log-sleep", "kind": "fan-out" },
+    { "from": "crate:directus-ext-host", "to": "fld:dr-ext.scope", "kind": "fan-out" },
+    { "from": "crate:directus-web", "to": "fld:dr-web.console", "kind": "fan-out" },
+    { "from": "crate:directus-auth", "to": "fld:dr-auth.verify-token", "kind": "fan-out" },
+    { "from": "crate:directus-permissions", "to": "fld:dr-permissions.accountability", "kind": "fan-out" },
+    { "from": "crate:directus-query", "to": "fld:dr-query.qs-parser", "kind": "fan-out" },
+    { "from": "crate:directus-schema", "to": "fld:dr-schema.system-ddl", "kind": "fan-out" },
+    { "from": "crate:directus-store", "to": "fld:dr-store.repositories", "kind": "fan-out" },
+    { "from": "crate:directus-core", "to": "fld:dr-core.error-taxonomy", "kind": "fan-out" },
+    { "from": "crate:directus-router", "to": "fld:dr-router.rungs", "kind": "fan-out" },
+    { "from": "deploy:dr-deploy", "to": "fld:dro-deploy.driver", "kind": "fan-out" },
+    { "from": "deploy:dr-deploy", "to": "fld:dro-deploy.adapters", "kind": "fan-out" },
+    { "from": "rel:d-agents-core", "to": "crate:directus-core", "kind": "fan-in" },
+    { "from": "rel:d-api-core", "to": "crate:directus-core", "kind": "fan-in" },
+    { "from": "rel:d-api-auth", "to": "crate:directus-auth", "kind": "fan-in" },
+    { "from": "rel:d-api-db", "to": "crate:directus-db", "kind": "fan-in" },
+    { "from": "rel:d-api-permissions", "to": "crate:directus-permissions", "kind": "fan-in" },
+    { "from": "rel:d-api-query", "to": "crate:directus-query", "kind": "fan-in" },
+    { "from": "rel:d-api-schema", "to": "crate:directus-schema", "kind": "fan-in" },
+    { "from": "rel:d-api-web", "to": "crate:directus-web", "kind": "fan-in" },
+    { "from": "rel:d-api-mcp", "to": "crate:directus-mcp", "kind": "fan-in" },
+    { "from": "rel:d-auth-core", "to": "crate:directus-core", "kind": "fan-in" },
+    { "from": "rel:d-auth-db", "to": "crate:directus-db", "kind": "fan-in" },
+    { "from": "rel:d-exthost-core", "to": "crate:directus-core", "kind": "fan-in" },
+    { "from": "rel:d-exthost-agents", "to": "crate:directus-agents", "kind": "fan-in" },
+    { "from": "rel:d-exthost-store", "to": "crate:directus-store", "kind": "fan-in" },
+    { "from": "rel:d-flows-core", "to": "crate:directus-core", "kind": "fan-in" },
+    { "from": "rel:d-flows-store", "to": "crate:directus-store", "kind": "fan-in" },
+    { "from": "rel:d-mcp-auth", "to": "crate:directus-auth", "kind": "fan-in" },
+    { "from": "rel:d-mcp-core", "to": "crate:directus-core", "kind": "fan-in" },
+    { "from": "rel:d-mcp-db", "to": "crate:directus-db", "kind": "fan-in" },
+    { "from": "rel:d-mcp-permissions", "to": "crate:directus-permissions", "kind": "fan-in" },
+    { "from": "rel:d-mcp-store", "to": "crate:directus-store", "kind": "fan-in" },
+    { "from": "rel:d-permissions-core", "to": "crate:directus-core", "kind": "fan-in" },
+    { "from": "rel:d-permissions-db", "to": "crate:directus-db", "kind": "fan-in" },
+    { "from": "rel:d-query-core", "to": "crate:directus-core", "kind": "fan-in" },
+    { "from": "rel:d-query-db", "to": "crate:directus-db", "kind": "fan-in" },
+    { "from": "rel:d-query-permissions", "to": "crate:directus-permissions", "kind": "fan-in" },
+    { "from": "rel:d-query-schema", "to": "crate:directus-schema", "kind": "fan-in" },
+    { "from": "rel:d-schema-cache", "to": "crate:directus-cache", "kind": "fan-in" },
+    { "from": "rel:d-schema-db", "to": "crate:directus-db", "kind": "fan-in" },
+    { "from": "rel:d-store-core", "to": "crate:directus-core", "kind": "fan-in" },
+    { "from": "rel:d-router-core", "to": "crate:directus-core", "kind": "fan-in" },
+    { "from": "rel:d-web-core", "to": "crate:directus-core", "kind": "fan-in" },
+    { "from": "rel:d-xtask-auth", "to": "crate:directus-auth", "kind": "fan-in" },
+    { "from": "rel:d-xtask-db", "to": "crate:directus-db", "kind": "fan-in" },
+    { "from": "rel:d-xtask-schema", "to": "crate:directus-schema", "kind": "fan-in" },
+    { "from": "pol:dr-auth-gate", "to": "crate:directus-api", "kind": "policy-coverage" },
+    { "from": "pol:dr-auth-gate", "to": "crate:directus-mcp", "kind": "policy-coverage" },
+    { "from": "pol:dr-auth-gate", "to": "crate:directus-ext-host", "kind": "policy-coverage" },
+    { "from": "pol:dr-auth-gate", "to": "crate:directus-flows", "kind": "policy-coverage" }
+  ]
+}

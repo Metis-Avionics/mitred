@@ -1,0 +1,103 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-16T00:29:01Z",
+  "tool": "zap",
+  "scan_kind": "active",
+  "target_ref": "http://127.0.0.1:8056",
+  "scan_meta": {
+    "zap_image": "ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+    "zap_version": "2.17.0",
+    "rules_file": ".zap/baseline-rules.conf (mitred committed copy)",
+    "posture": "full-active (public surface; the token-mounted rerun is the directus-rs-pattern row)",
+    "podman": "4.9.3 rootless --network=host"
+  },
+  "observations": [
+    {
+      "id": "zap-40033",
+      "title": "NoSQL Injection - MongoDB",
+      "tool_id": "40033",
+      "severity": "high",
+      "confidence": "high",
+      "cwe_id": "CWE-943",
+      "attack_ids": [],
+      "request_excerpt": "http://127.0.0.1:8056/admin POST query",
+      "remediation_ref": "<p>Do not trust client side input and escape all data on the server side.</p><p>Avoid to use the query input directly into the where and group clauses and upgrade all drivers at the latest available v"
+    },
+    {
+      "id": "zap-40025",
+      "title": "Proxy Disclosure",
+      "tool_id": "40025",
+      "severity": "medium",
+      "confidence": "medium",
+      "cwe_id": "CWE-204",
+      "attack_ids": [],
+      "request_excerpt": "http://127.0.0.1:8056 GET",
+      "remediation_ref": "<p>Disable the 'TRACE' method on the proxy servers, as well as the origin web/application server.</p><p>Disable the 'OPTIONS' method on the proxy servers, as well as the origin web/application server,"
+    },
+    {
+      "id": "zap-90004",
+      "title": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+      "tool_id": "90004",
+      "severity": "low",
+      "confidence": "medium",
+      "cwe_id": "CWE-693",
+      "attack_ids": [],
+      "request_excerpt": "http://127.0.0.1:8056/robots.txt GET Cross-Origin-Resource-Policy",
+      "remediation_ref": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p"
+    },
+    {
+      "id": "zap-10037",
+      "title": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+      "tool_id": "10037",
+      "severity": "low",
+      "confidence": "medium",
+      "cwe_id": "CWE-497",
+      "attack_ids": [],
+      "request_excerpt": "http://127.0.0.1:8056 GET evidence: X-Powered-By: Directus",
+      "remediation_ref": "<p>Ensure that your web server, application server, load balancer, etc. is configured to suppress \"X-Powered-By\" headers.</p>"
+    },
+    {
+      "id": "zap-10021",
+      "title": "X-Content-Type-Options Header Missing",
+      "tool_id": "10021",
+      "severity": "low",
+      "confidence": "medium",
+      "cwe_id": "CWE-693",
+      "attack_ids": [],
+      "request_excerpt": "http://127.0.0.1:8056/robots.txt GET x-content-type-options",
+      "remediation_ref": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that "
+    },
+    {
+      "id": "zap-10049",
+      "title": "Non-Storable Content",
+      "tool_id": "10049",
+      "severity": "info",
+      "confidence": "medium",
+      "cwe_id": "CWE-524",
+      "attack_ids": [],
+      "request_excerpt": "http://127.0.0.1:8056 GET evidence: 302",
+      "remediation_ref": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\""
+    },
+    {
+      "id": "zap-10049",
+      "title": "Storable and Cacheable Content",
+      "tool_id": "10049",
+      "severity": "info",
+      "confidence": "medium",
+      "cwe_id": "CWE-524",
+      "attack_ids": [],
+      "request_excerpt": "http://127.0.0.1:8056/admin GET",
+      "remediation_ref": "<p>Validate that the response does not contain sensitive, personal or user-specific information. If it does, consider the use of the following HTTP response headers, to limit, or prevent the content b"
+    },
+    {
+      "id": "zap-10104",
+      "title": "User Agent Fuzzer",
+      "tool_id": "10104",
+      "severity": "info",
+      "confidence": "medium",
+      "cwe_id": "CWE-0",
+      "attack_ids": [],
+      "request_excerpt": "http://127.0.0.1:8056 GET Header User-Agent"
+    }
+  ]
+}

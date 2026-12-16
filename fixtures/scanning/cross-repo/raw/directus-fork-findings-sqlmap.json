@@ -1,0 +1,19 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-16T00:29:59Z",
+  "tool": "sqlmap",
+  "scan_kind": "active",
+  "target_ref": "http://127.0.0.1:8056",
+  "scan_meta": {
+    "sqlmap_version": "1.10.12#stable (git tag 1.10.12 @ 0e3c13741aecc42dce4536d8a11d832c074d0fb5, pin-asserted)",
+    "bootstrap": "git tag + uv venv (uv 0.13.15, no pip)",
+    "level": "2",
+    "risk": "2",
+    "budget_secs": "600",
+    "auth": "Authorization: Bearer <pinned admin token rides every probe>",
+    "honest_expectation": "throwaway seeded pg DB (directus_dev_scan on :5100, dropped at teardown) \u2014 probes and outcomes are the evidence",
+    "census_note": "URI /items/blog_posts/1* 403 x580 - permission gate solid; GET limit/sort 400 x970 + 403 x191; POST auth email/password candidate-flagged then verification-round rejected (false positive confirmed unexploitable); POST items title/views/published all not injectable; fork typed gates: 400 x590 + 500 x580 on create probes",
+    "note": "no confirmed injection anywhere on the fork surface"
+  },
+  "observations": []
+}

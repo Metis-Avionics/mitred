@@ -1,0 +1,526 @@
+        ___
+       __H__
+ ___ ___[)]_____ ___ ___  {1.10.12#stable}
+|_ -| . [)]     | .'| . |
+|___|_  ["]_|_|_|__,|  _|
+      |_|V...       |_|   https://sqlmap.org
+
+[!] legal disclaimer: Usage of sqlmap for attacking targets without prior mutual consent is illegal. It is the end user's responsibility to obey all applicable local, state and federal laws. Developers assume no liability and are not responsible for any misuse or damage caused by this program
+
+[*] starting @ 00:11:40 /2026-12-16/
+
+[?1049h[22;0;0t[1;24r(B[m[4l[?7h[24;1H[?1049l[23;0;0t[?1l>[00:11:40] [WARNING] using '/tmp/opencode/scan-orchestrator/raw/directus-rs/sqlmap-fork-out3' as the output directory
+[00:11:40] [INFO] parsing multiple targets list from '/tmp/opencode/scan-orchestrator/raw/directus-rs/sqlmap-urls-fork.txt'
+[00:11:40] [INFO] found a total of 2 targets
+[1/2] URL:
+GET http://127.0.0.1:8056/items/blog_posts/1*
+do you want to test this URL? [Y/n/q]
+> Y
+[00:11:40] [INFO] testing URL 'http://127.0.0.1:8056/items/blog_posts/1*'
+custom injection marker ('*') found in option '-u'. Do you want to process it? [Y/n/q] Y
+[00:11:40] [INFO] using '/tmp/opencode/scan-orchestrator/raw/directus-rs/sqlmap-fork-out3/results-12162026_1211am.csv' as the CSV results file in multiple targets mode
+[00:11:40] [INFO] testing connection to the target URL
+[00:11:40] [INFO] checking if the target is protected by some kind of WAF/IPS
+[00:11:40] [INFO] heuristic (JWT) test shows that the request carries a JSON Web Token (rerun with switch '--jwt')
+[00:11:40] [INFO] testing if the target URL content is stable
+[00:11:40] [INFO] target URL content is stable
+[00:11:40] [INFO] testing if URI parameter '#1*' is dynamic
+[00:11:41] [WARNING] URI parameter '#1*' does not appear to be dynamic
+[00:11:41] [WARNING] heuristic (basic) test shows that URI parameter '#1*' might not be SQL injectable
+[00:11:41] [INFO] testing for SQL injection on URI parameter '#1*'
+[00:11:41] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause'
+[00:11:41] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (subquery - comment)'
+[00:11:41] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (comment)'
+[00:11:41] [INFO] testing 'MySQL RLIKE boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause'
+[00:11:41] [INFO] testing 'PostgreSQL AND boolean-based blind - WHERE or HAVING clause (CAST)'
+[00:11:42] [INFO] testing 'Oracle AND boolean-based blind - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)'
+[00:11:42] [INFO] testing 'SQLite AND boolean-based blind - WHERE or HAVING clause (JSON)'
+[00:11:42] [INFO] testing 'Boolean-based blind - Parameter replace (original value)'
+[00:11:42] [INFO] testing 'Boolean-based blind - Parameter replace (DUAL)'
+[00:11:42] [INFO] testing 'Boolean-based blind - Parameter replace (CASE)'
+[00:11:42] [INFO] testing 'MySQL >= 5.0 boolean-based blind - ORDER BY, GROUP BY clause'
+[00:11:42] [INFO] testing 'PostgreSQL boolean-based blind - ORDER BY, GROUP BY clause'
+[00:11:42] [INFO] testing 'MySQL >= 5.6 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (GTID_SUBSET)'
+[00:11:42] [INFO] testing 'MySQL >= 5.1 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)'
+[00:11:42] [INFO] testing 'PostgreSQL AND error-based - WHERE or HAVING clause'
+[00:11:42] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (IN)'
+[00:11:42] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONVERT)'
+[00:11:42] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONCAT)'
+[00:11:42] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (XMLType)'
+[00:11:42] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (DBMS_UTILITY.SQLID_TO_SQLHASH)'
+[00:11:42] [INFO] testing 'H2 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (CAST)'
+[00:11:42] [INFO] testing 'SQLite >= 3.9 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (JSON path)'
+[00:11:42] [INFO] testing 'MySQL >= 5.1 error-based - Parameter replace (EXTRACTVALUE)'
+[00:11:42] [INFO] testing 'PostgreSQL error-based - Parameter replace'
+[00:11:42] [INFO] testing 'Microsoft SQL Server error-based - Stacking (RAISERROR)'
+[00:11:43] [INFO] testing 'Microsoft SQL Server/Sybase error-based - Stacking (EXEC)'
+[00:11:43] [INFO] testing 'Generic inline queries'
+[00:11:43] [INFO] testing 'MySQL inline queries'
+[00:11:43] [INFO] testing 'PostgreSQL inline queries'
+[00:11:43] [INFO] testing 'Microsoft SQL Server/Sybase inline queries'
+[00:11:43] [INFO] testing 'Oracle inline queries'
+[00:11:43] [INFO] testing 'MySQL >= 5.0.12 stacked queries (comment)'
+[00:11:43] [INFO] testing 'PostgreSQL > 8.1 stacked queries (comment)'
+[00:11:43] [INFO] testing 'PostgreSQL stacked queries (heavy query - comment)'
+[00:11:43] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (comment)'
+[00:11:43] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (DECLARE - comment)'
+[00:11:43] [INFO] testing 'Oracle stacked queries (DBMS_PIPE.RECEIVE_MESSAGE - comment)'
+[00:11:43] [INFO] testing 'Oracle stacked queries (heavy query - comment)'
+[00:11:43] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (query SLEEP)'
+[00:11:43] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (SLEEP)'
+[00:11:43] [INFO] testing 'MySQL < 5.0.12 AND time-based blind (BENCHMARK)'
+[00:11:43] [INFO] testing 'MySQL >= 5.0.12 RLIKE time-based blind'
+[00:11:43] [INFO] testing 'PostgreSQL > 8.1 AND time-based blind'
+[00:11:43] [INFO] testing 'PostgreSQL AND time-based blind (heavy query)'
+[00:11:43] [INFO] testing 'Microsoft SQL Server/Sybase time-based blind (IF)'
+[00:11:43] [INFO] testing 'Microsoft SQL Server/Sybase AND time-based blind (heavy query)'
+[00:11:43] [INFO] testing 'Oracle AND time-based blind'
+[00:11:43] [INFO] testing 'Oracle AND time-based blind (heavy query)'
+[00:11:43] [INFO] testing 'CUBRID AND time-based blind (SLEEP)'
+[00:11:44] [INFO] testing 'CUBRID OR time-based blind (SLEEP)'
+[00:11:44] [INFO] testing 'Informix AND time-based blind (heavy query)'
+[00:11:44] [INFO] testing 'MySQL >= 5.0.12 time-based blind - Parameter replace'
+it is recommended to perform only basic UNION tests if there is not at least one other (potential) technique found. Do you want to reduce the number of requests? [Y/n] Y
+[00:11:44] [INFO] testing 'Generic UNION query (NULL) - 1 to 10 columns'
+[00:11:44] [INFO] testing 'MySQL UNION query (NULL) - 1 to 10 columns'
+[00:11:44] [WARNING] URI parameter '#1*' does not seem to be injectable
+[00:11:44] [ERROR] all tested parameters do not appear to be injectable. Try to increase values for '--level'/'--risk' options if you wish to perform more tests. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent', skipping to the next target
+[00:11:44] [WARNING] HTTP error codes detected during run:
+403 (Forbidden) - 580 times
+[2/2] URL:
+GET http://127.0.0.1:8056/items/blog_posts?limit=2&sort=-id
+do you want to test this URL? [Y/n/q]
+> Y
+[00:11:44] [INFO] testing URL 'http://127.0.0.1:8056/items/blog_posts?limit=2&sort=-id'
+[00:11:44] [INFO] flushing session file
+[00:11:44] [INFO] testing connection to the target URL
+[00:11:44] [INFO] checking if the target is protected by some kind of WAF/IPS
+[00:11:45] [INFO] heuristic (JWT) test shows that the request carries a JSON Web Token (rerun with switch '--jwt')
+[00:11:45] [INFO] testing if the target URL content is stable
+[00:11:45] [INFO] target URL content is stable
+[00:11:45] [INFO] testing if GET parameter 'limit' is dynamic
+[00:11:47] [INFO] GET parameter 'limit' appears to be dynamic
+[00:11:48] [WARNING] heuristic (basic) test shows that GET parameter 'limit' might not be SQL injectable
+[00:11:48] [INFO] testing for SQL injection on GET parameter 'limit'
+[00:11:48] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause'
+[00:11:48] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (subquery - comment)'
+[00:11:48] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (comment)'
+[00:11:48] [INFO] testing 'MySQL RLIKE boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause'
+[00:11:48] [INFO] testing 'PostgreSQL AND boolean-based blind - WHERE or HAVING clause (CAST)'
+[00:11:48] [INFO] testing 'Oracle AND boolean-based blind - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)'
+[00:11:48] [INFO] testing 'SQLite AND boolean-based blind - WHERE or HAVING clause (JSON)'
+[00:11:48] [INFO] testing 'Boolean-based blind - Parameter replace (original value)'
+[00:11:48] [INFO] testing 'Boolean-based blind - Parameter replace (DUAL)'
+[00:11:48] [INFO] testing 'Boolean-based blind - Parameter replace (CASE)'
+[00:11:48] [INFO] testing 'MySQL >= 5.0 boolean-based blind - ORDER BY, GROUP BY clause'
+[00:11:48] [INFO] testing 'PostgreSQL boolean-based blind - ORDER BY, GROUP BY clause'
+[00:11:48] [INFO] testing 'MySQL >= 5.6 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (GTID_SUBSET)'
+[00:11:48] [INFO] testing 'MySQL >= 5.1 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)'
+[00:11:49] [INFO] testing 'PostgreSQL AND error-based - WHERE or HAVING clause'
+[00:11:49] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (IN)'
+[00:11:49] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONVERT)'
+[00:11:49] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONCAT)'
+[00:11:49] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (XMLType)'
+[00:11:49] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (DBMS_UTILITY.SQLID_TO_SQLHASH)'
+[00:11:49] [INFO] testing 'H2 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (CAST)'
+[00:11:49] [INFO] testing 'SQLite >= 3.9 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (JSON path)'
+[00:11:49] [INFO] testing 'MySQL >= 5.1 error-based - Parameter replace (EXTRACTVALUE)'
+[00:11:49] [INFO] testing 'PostgreSQL error-based - Parameter replace'
+[00:11:49] [INFO] testing 'Microsoft SQL Server error-based - Stacking (RAISERROR)'
+[00:11:49] [INFO] testing 'Microsoft SQL Server/Sybase error-based - Stacking (EXEC)'
+[00:11:49] [INFO] testing 'Generic inline queries'
+[00:11:49] [INFO] testing 'MySQL inline queries'
+[00:11:49] [INFO] testing 'PostgreSQL inline queries'
+[00:11:49] [INFO] testing 'Microsoft SQL Server/Sybase inline queries'
+[00:11:49] [INFO] testing 'Oracle inline queries'
+[00:11:49] [INFO] testing 'MySQL >= 5.0.12 stacked queries (comment)'
+[00:11:49] [INFO] testing 'PostgreSQL > 8.1 stacked queries (comment)'
+[00:11:49] [INFO] testing 'PostgreSQL stacked queries (heavy query - comment)'
+[00:11:49] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (comment)'
+[00:11:49] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (DECLARE - comment)'
+[00:11:49] [INFO] testing 'Oracle stacked queries (DBMS_PIPE.RECEIVE_MESSAGE - comment)'
+[00:11:50] [INFO] testing 'Oracle stacked queries (heavy query - comment)'
+[00:11:50] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (query SLEEP)'
+[00:11:50] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (SLEEP)'
+[00:11:50] [INFO] testing 'MySQL < 5.0.12 AND time-based blind (BENCHMARK)'
+[00:11:50] [INFO] testing 'MySQL >= 5.0.12 RLIKE time-based blind'
+[00:11:50] [INFO] testing 'PostgreSQL > 8.1 AND time-based blind'
+[00:11:50] [INFO] testing 'PostgreSQL AND time-based blind (heavy query)'
+[00:11:50] [INFO] testing 'Microsoft SQL Server/Sybase time-based blind (IF)'
+[00:11:50] [INFO] testing 'Microsoft SQL Server/Sybase AND time-based blind (heavy query)'
+[00:11:51] [INFO] testing 'Oracle AND time-based blind'
+[00:11:51] [INFO] testing 'Oracle AND time-based blind (heavy query)'
+[00:11:51] [INFO] testing 'CUBRID AND time-based blind (SLEEP)'
+[00:11:51] [INFO] testing 'CUBRID OR time-based blind (SLEEP)'
+[00:11:51] [INFO] testing 'Informix AND time-based blind (heavy query)'
+[00:11:51] [INFO] testing 'MySQL >= 5.0.12 time-based blind - Parameter replace'
+it is recommended to perform only basic UNION tests if there is not at least one other (potential) technique found. Do you want to reduce the number of requests? [Y/n] Y
+[00:11:51] [INFO] testing 'Generic UNION query (NULL) - 1 to 10 columns'
+[00:11:51] [INFO] testing 'MySQL UNION query (NULL) - 1 to 10 columns'
+[00:11:52] [WARNING] GET parameter 'limit' does not seem to be injectable
+[00:11:52] [INFO] testing if GET parameter 'sort' is dynamic
+[00:11:52] [WARNING] GET parameter 'sort' does not appear to be dynamic
+[00:11:52] [WARNING] heuristic (basic) test shows that GET parameter 'sort' might not be SQL injectable
+[00:11:52] [INFO] testing for SQL injection on GET parameter 'sort'
+[00:11:52] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause'
+[00:11:52] [WARNING] reflective value(s) found and filtering out
+[00:11:52] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (subquery - comment)'
+[00:11:52] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (comment)'
+[00:11:53] [INFO] testing 'MySQL RLIKE boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause'
+[00:11:53] [INFO] testing 'PostgreSQL AND boolean-based blind - WHERE or HAVING clause (CAST)'
+[00:11:53] [INFO] testing 'Oracle AND boolean-based blind - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)'
+[00:11:53] [INFO] testing 'SQLite AND boolean-based blind - WHERE or HAVING clause (JSON)'
+[00:11:54] [INFO] testing 'Boolean-based blind - Parameter replace (original value)'
+[00:11:54] [INFO] testing 'Boolean-based blind - Parameter replace (DUAL)'
+[00:11:54] [INFO] testing 'Boolean-based blind - Parameter replace (CASE)'
+[00:11:54] [INFO] testing 'MySQL >= 5.0 boolean-based blind - ORDER BY, GROUP BY clause'
+[00:11:54] [INFO] testing 'PostgreSQL boolean-based blind - ORDER BY, GROUP BY clause'
+[00:11:54] [INFO] testing 'MySQL >= 5.6 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (GTID_SUBSET)'
+[00:11:54] [INFO] testing 'MySQL >= 5.1 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)'
+[00:11:55] [INFO] testing 'PostgreSQL AND error-based - WHERE or HAVING clause'
+[00:11:55] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (IN)'
+[00:11:55] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONVERT)'
+[00:11:55] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONCAT)'
+[00:11:55] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (XMLType)'
+[00:11:56] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (DBMS_UTILITY.SQLID_TO_SQLHASH)'
+[00:11:56] [INFO] testing 'H2 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (CAST)'
+[00:11:56] [INFO] testing 'SQLite >= 3.9 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (JSON path)'
+[00:11:56] [INFO] testing 'MySQL >= 5.1 error-based - Parameter replace (EXTRACTVALUE)'
+[00:11:56] [INFO] testing 'PostgreSQL error-based - Parameter replace'
+[00:11:56] [INFO] testing 'Microsoft SQL Server error-based - Stacking (RAISERROR)'
+[00:11:56] [INFO] testing 'Microsoft SQL Server/Sybase error-based - Stacking (EXEC)'
+[00:11:56] [INFO] testing 'Generic inline queries'
+[00:11:56] [INFO] testing 'MySQL inline queries'
+[00:11:56] [INFO] testing 'PostgreSQL inline queries'
+[00:11:56] [INFO] testing 'Microsoft SQL Server/Sybase inline queries'
+[00:11:56] [INFO] testing 'Oracle inline queries'
+[00:11:56] [INFO] testing 'MySQL >= 5.0.12 stacked queries (comment)'
+[00:11:56] [INFO] testing 'PostgreSQL > 8.1 stacked queries (comment)'
+[00:11:57] [INFO] testing 'PostgreSQL stacked queries (heavy query - comment)'
+[00:11:57] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (comment)'
+[00:11:57] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (DECLARE - comment)'
+[00:11:57] [INFO] testing 'Oracle stacked queries (DBMS_PIPE.RECEIVE_MESSAGE - comment)'
+[00:11:57] [INFO] testing 'Oracle stacked queries (heavy query - comment)'
+[00:11:57] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (query SLEEP)'
+[00:11:57] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (SLEEP)'
+[00:11:57] [INFO] testing 'MySQL < 5.0.12 AND time-based blind (BENCHMARK)'
+[00:11:57] [INFO] testing 'MySQL >= 5.0.12 RLIKE time-based blind'
+[00:11:58] [INFO] testing 'PostgreSQL > 8.1 AND time-based blind'
+[00:11:58] [INFO] testing 'PostgreSQL AND time-based blind (heavy query)'
+[00:11:58] [INFO] testing 'Microsoft SQL Server/Sybase time-based blind (IF)'
+[00:11:58] [INFO] testing 'Microsoft SQL Server/Sybase AND time-based blind (heavy query)'
+[00:11:58] [INFO] testing 'Oracle AND time-based blind'
+[00:11:58] [INFO] testing 'Oracle AND time-based blind (heavy query)'
+[00:11:58] [INFO] testing 'CUBRID AND time-based blind (SLEEP)'
+[00:11:58] [INFO] testing 'CUBRID OR time-based blind (SLEEP)'
+[00:11:58] [INFO] testing 'Informix AND time-based blind (heavy query)'
+[00:11:58] [INFO] testing 'MySQL >= 5.0.12 time-based blind - Parameter replace'
+[00:11:58] [INFO] testing 'Generic UNION query (NULL) - 1 to 10 columns'
+[00:11:59] [INFO] testing 'MySQL UNION query (NULL) - 1 to 10 columns'
+[00:11:59] [WARNING] GET parameter 'sort' does not seem to be injectable
+[00:11:59] [ERROR] all tested parameters do not appear to be injectable. Try to increase values for '--level'/'--risk' options if you wish to perform more tests. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent', skipping to the next target
+[00:11:59] [WARNING] HTTP error codes detected during run:
+400 (Bad Request) - 970 times, 403 (Forbidden) - 191 times
+[00:11:59] [INFO] you can find results of scanning in multiple targets mode inside the CSV file '/tmp/opencode/scan-orchestrator/raw/directus-rs/sqlmap-fork-out3/results-12162026_1211am.csv'
+
+[*] ending @ 00:11:59 /2026-12-16/
+
+== sqlmap POST probe: auth-login http://127.0.0.1:8056/auth/login ==
+        ___
+       __H__
+ ___ ___[,]_____ ___ ___  {1.10.12#stable}
+|_ -| . [,]     | .'| . |
+|___|_  [,]_|_|_|__,|  _|
+      |_|V...       |_|   https://sqlmap.org
+
+[!] legal disclaimer: Usage of sqlmap for attacking targets without prior mutual consent is illegal. It is the end user's responsibility to obey all applicable local, state and federal laws. Developers assume no liability and are not responsible for any misuse or damage caused by this program
+
+[*] starting @ 00:12:05 /2026-12-16/
+
+[?1049h[22;0;0t[1;24r(B[m[4l[?7h[24;1H[?1049l[23;0;0t[?1l>[00:12:05] [WARNING] using '/tmp/opencode/scan-orchestrator/raw/directus-rs/sqlmap-fork-out3' as the output directory
+JSON data found in POST body. Do you want to process it? [Y/n/q] Y
+[00:12:09] [INFO] flushing session file
+[00:12:09] [INFO] testing connection to the target URL
+[00:12:10] [INFO] checking if the target is protected by some kind of WAF/IPS
+[00:12:11] [INFO] heuristic (JWT) test shows that the request carries a JSON Web Token (rerun with switch '--jwt')
+[00:12:11] [INFO] testing if the target URL content is stable
+[00:12:11] [WARNING] target URL content is not stable (i.e. content differs). sqlmap will base the page comparison on a sequence matcher. If no dynamic nor injectable parameters are detected, or in case of junk results, refer to user's manual paragraph 'Page comparison'
+how do you want to proceed? [(C)ontinue/(s)tring/(r)egex/(q)uit] C
+[00:12:11] [INFO] searching for dynamic content
+[00:12:11] [INFO] dynamic content marked for removal (1 region)
+[00:12:12] [CRITICAL] target URL content appears to be heavily dynamic. sqlmap is going to retry the request(s)
+[00:12:12] [INFO] dynamic content marked for removal (3 regions)
+[00:12:15] [WARNING] target URL content appears to be too dynamic. Switching to '--text-only' 
+[00:12:15] [INFO] testing if (custom) POST parameter 'JSON email' is dynamic
+[00:12:18] [WARNING] (custom) POST parameter 'JSON email' does not appear to be dynamic
+[00:12:18] [INFO] testing for SQL injection on (custom) POST parameter 'JSON email'
+[00:12:18] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause'
+[00:12:30] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (subquery - comment)'
+[00:12:40] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (comment)'
+[00:12:48] [INFO] testing 'MySQL RLIKE boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause'
+[00:13:00] [INFO] testing 'PostgreSQL AND boolean-based blind - WHERE or HAVING clause (CAST)'
+[00:13:12] [INFO] testing 'Oracle AND boolean-based blind - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)'
+[00:13:25] [INFO] testing 'SQLite AND boolean-based blind - WHERE or HAVING clause (JSON)'
+[00:13:37] [INFO] testing 'Boolean-based blind - Parameter replace (original value)'
+[00:13:38] [INFO] testing 'Boolean-based blind - Parameter replace (DUAL)'
+[00:13:39] [INFO] testing 'Boolean-based blind - Parameter replace (CASE)'
+[00:13:40] [INFO] testing 'MySQL >= 5.0 boolean-based blind - ORDER BY, GROUP BY clause'
+[00:13:42] [INFO] testing 'PostgreSQL boolean-based blind - ORDER BY, GROUP BY clause'
+[00:13:43] [INFO] testing 'MySQL >= 5.6 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (GTID_SUBSET)'
+[00:13:49] [INFO] testing 'MySQL >= 5.1 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)'
+[00:13:55] [INFO] testing 'PostgreSQL AND error-based - WHERE or HAVING clause'
+[00:14:01] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (IN)'
+[00:14:07] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONVERT)'
+[00:14:14] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONCAT)'
+[00:14:20] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (XMLType)'
+[00:14:26] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (DBMS_UTILITY.SQLID_TO_SQLHASH)'
+[00:14:32] [INFO] testing 'H2 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (CAST)'
+[00:14:38] [INFO] testing 'SQLite >= 3.9 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (JSON path)'
+[00:14:44] [INFO] testing 'MySQL >= 5.1 error-based - Parameter replace (EXTRACTVALUE)'
+[00:14:45] [INFO] testing 'PostgreSQL error-based - Parameter replace'
+[00:14:45] [INFO] testing 'Microsoft SQL Server error-based - Stacking (RAISERROR)'
+[00:14:50] [INFO] testing 'Microsoft SQL Server/Sybase error-based - Stacking (EXEC)'
+[00:14:55] [INFO] testing 'Generic inline queries'
+[00:14:55] [INFO] testing 'MySQL inline queries'
+[00:14:56] [INFO] testing 'PostgreSQL inline queries'
+[00:14:56] [INFO] testing 'Microsoft SQL Server/Sybase inline queries'
+[00:14:57] [INFO] testing 'Oracle inline queries'
+[00:14:57] [INFO] testing 'MySQL >= 5.0.12 stacked queries (comment)'
+[00:15:03] [INFO] testing 'PostgreSQL > 8.1 stacked queries (comment)'
+[00:15:09] [INFO] testing 'PostgreSQL stacked queries (heavy query - comment)'
+[00:15:15] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (comment)'
+[00:15:21] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (DECLARE - comment)'
+[00:15:25] [INFO] testing 'Oracle stacked queries (DBMS_PIPE.RECEIVE_MESSAGE - comment)'
+[00:15:30] [INFO] testing 'Oracle stacked queries (heavy query - comment)'
+[00:15:35] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (query SLEEP)'
+[00:15:41] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (SLEEP)'
+[00:15:49] [INFO] testing 'MySQL < 5.0.12 AND time-based blind (BENCHMARK)'
+[00:15:55] [INFO] testing 'MySQL >= 5.0.12 RLIKE time-based blind'
+[00:16:01] [INFO] testing 'PostgreSQL > 8.1 AND time-based blind'
+[00:16:07] [INFO] testing 'PostgreSQL AND time-based blind (heavy query)'
+[00:16:13] [INFO] testing 'Microsoft SQL Server/Sybase time-based blind (IF)'
+[00:16:22] [INFO] testing 'Microsoft SQL Server/Sybase AND time-based blind (heavy query)'
+[00:16:28] [INFO] (custom) POST parameter 'JSON email' appears to be 'Microsoft SQL Server/Sybase AND time-based blind (heavy query)' injectable 
+it looks like the back-end DBMS is 'Microsoft SQL Server/Sybase'. Do you want to skip test payloads specific for other DBMSes? [Y/n] Y
+for the remaining tests, do you want to include all tests for 'Microsoft SQL Server/Sybase' extending provided level (2) and risk (2) values? [Y/n] Y
+[00:16:28] [INFO] testing 'Generic UNION query (NULL) - 1 to 20 columns'
+[00:16:28] [INFO] automatically extending ranges for UNION query injection technique tests as there is at least one other (potential) technique found
+[00:16:39] [INFO] testing 'Generic UNION query (NULL) - 21 to 40 columns'
+[00:16:49] [INFO] checking if the injection point on (custom) POST parameter 'JSON email' is a false positive
+[00:16:50] [WARNING] false positive or unexploitable injection point detected
+[00:16:50] [WARNING] (custom) POST parameter 'JSON email' does not seem to be injectable
+[00:16:50] [INFO] testing if (custom) POST parameter 'JSON password' is dynamic
+[00:16:50] [WARNING] (custom) POST parameter 'JSON password' does not appear to be dynamic
+[00:16:51] [CRITICAL] not authorized, try to provide right HTTP authentication type and valid credentials (401). If this is intended, try to rerun by providing a valid value for option '--ignore-code'
+[00:16:51] [WARNING] HTTP error codes detected during run:
+400 (Bad Request) - 527 times, 401 (Unauthorized) - 2 times
+
+[*] ending @ 00:16:51 /2026-12-16/
+
+== sqlmap POST probe: items-create http://127.0.0.1:8056/items/blog_posts ==
+        ___
+       __H__
+ ___ ___[(]_____ ___ ___  {1.10.12#stable}
+|_ -| . [)]     | .'| . |
+|___|_  [,]_|_|_|__,|  _|
+      |_|V...       |_|   https://sqlmap.org
+
+[!] legal disclaimer: Usage of sqlmap for attacking targets without prior mutual consent is illegal. It is the end user's responsibility to obey all applicable local, state and federal laws. Developers assume no liability and are not responsible for any misuse or damage caused by this program
+
+[*] starting @ 00:16:58 /2026-12-16/
+
+[?1049h[22;0;0t[1;24r(B[m[4l[?7h[24;1H[?1049l[23;0;0t[?1l>[00:16:59] [WARNING] using '/tmp/opencode/scan-orchestrator/raw/directus-rs/sqlmap-fork-out3' as the output directory
+JSON data found in POST body. Do you want to process it? [Y/n/q] Y
+[00:17:04] [INFO] flushing session file
+[00:17:04] [INFO] testing connection to the target URL
+[00:17:04] [INFO] checking if the target is protected by some kind of WAF/IPS
+[00:17:04] [INFO] heuristic (JWT) test shows that the request carries a JSON Web Token (rerun with switch '--jwt')
+[00:17:04] [INFO] testing if the target URL content is stable
+[00:17:04] [WARNING] target URL content is not stable (i.e. content differs). sqlmap will base the page comparison on a sequence matcher. If no dynamic nor injectable parameters are detected, or in case of junk results, refer to user's manual paragraph 'Page comparison'
+how do you want to proceed? [(C)ontinue/(s)tring/(r)egex/(q)uit] C
+[00:17:04] [INFO] searching for dynamic content
+[00:17:04] [INFO] dynamic content marked for removal (1 region)
+[00:17:05] [CRITICAL] target URL content appears to be heavily dynamic. sqlmap is going to retry the request(s)
+[00:17:06] [WARNING] target URL content appears to be too dynamic. Switching to '--text-only' 
+[00:17:06] [INFO] testing if (custom) POST parameter 'JSON title' is dynamic
+[00:17:09] [INFO] (custom) POST parameter 'JSON title' appears to be dynamic
+[00:17:10] [INFO] testing for SQL injection on (custom) POST parameter 'JSON title'
+[00:17:10] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause'
+[00:17:10] [WARNING] reflective value(s) found and filtering out
+[00:17:12] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (subquery - comment)'
+[00:17:14] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (comment)'
+[00:17:15] [INFO] testing 'MySQL RLIKE boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause'
+[00:17:17] [INFO] testing 'PostgreSQL AND boolean-based blind - WHERE or HAVING clause (CAST)'
+[00:17:31] [INFO] testing 'Oracle AND boolean-based blind - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)'
+[00:17:37] [INFO] testing 'SQLite AND boolean-based blind - WHERE or HAVING clause (JSON)'
+[00:17:42] [INFO] testing 'Boolean-based blind - Parameter replace (original value)'
+[00:17:42] [INFO] testing 'Boolean-based blind - Parameter replace (DUAL)'
+[00:17:43] [INFO] testing 'Boolean-based blind - Parameter replace (CASE)'
+[00:17:43] [INFO] testing 'MySQL >= 5.0 boolean-based blind - ORDER BY, GROUP BY clause'
+[00:17:44] [INFO] testing 'PostgreSQL boolean-based blind - ORDER BY, GROUP BY clause'
+[00:17:44] [INFO] testing 'MySQL >= 5.6 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (GTID_SUBSET)'
+[00:17:47] [INFO] testing 'MySQL >= 5.1 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)'
+[00:17:49] [INFO] testing 'PostgreSQL AND error-based - WHERE or HAVING clause'
+[00:17:50] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (IN)'
+[00:17:51] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONVERT)'
+[00:17:52] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONCAT)'
+[00:17:53] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (XMLType)'
+[00:17:54] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (DBMS_UTILITY.SQLID_TO_SQLHASH)'
+[00:17:54] [INFO] testing 'H2 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (CAST)'
+[00:17:55] [INFO] testing 'SQLite >= 3.9 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (JSON path)'
+[00:17:56] [INFO] testing 'MySQL >= 5.1 error-based - Parameter replace (EXTRACTVALUE)'
+[00:17:56] [INFO] testing 'PostgreSQL error-based - Parameter replace'
+[00:17:56] [INFO] testing 'Microsoft SQL Server error-based - Stacking (RAISERROR)'
+[00:17:56] [INFO] testing 'Microsoft SQL Server/Sybase error-based - Stacking (EXEC)'
+[00:17:57] [INFO] testing 'Generic inline queries'
+[00:17:57] [INFO] testing 'MySQL inline queries'
+[00:17:57] [INFO] testing 'PostgreSQL inline queries'
+[00:17:57] [INFO] testing 'Microsoft SQL Server/Sybase inline queries'
+[00:17:57] [INFO] testing 'Oracle inline queries'
+[00:17:57] [INFO] testing 'MySQL >= 5.0.12 stacked queries (comment)'
+[00:17:57] [INFO] testing 'PostgreSQL > 8.1 stacked queries (comment)'
+[00:17:58] [INFO] testing 'PostgreSQL stacked queries (heavy query - comment)'
+[00:17:58] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (comment)'
+[00:17:58] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (DECLARE - comment)'
+[00:17:59] [INFO] testing 'Oracle stacked queries (DBMS_PIPE.RECEIVE_MESSAGE - comment)'
+[00:17:59] [INFO] testing 'Oracle stacked queries (heavy query - comment)'
+[00:18:00] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (query SLEEP)'
+[00:18:01] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (SLEEP)'
+[00:18:02] [INFO] testing 'MySQL < 5.0.12 AND time-based blind (BENCHMARK)'
+[00:18:03] [INFO] testing 'MySQL >= 5.0.12 RLIKE time-based blind'
+[00:18:04] [INFO] testing 'PostgreSQL > 8.1 AND time-based blind'
+[00:18:07] [INFO] testing 'PostgreSQL AND time-based blind (heavy query)'
+[00:18:08] [INFO] testing 'Microsoft SQL Server/Sybase time-based blind (IF)'
+[00:18:09] [INFO] testing 'Microsoft SQL Server/Sybase AND time-based blind (heavy query)'
+[00:18:09] [INFO] testing 'Oracle AND time-based blind'
+[00:18:10] [INFO] testing 'Oracle AND time-based blind (heavy query)'
+[00:18:10] [INFO] testing 'CUBRID AND time-based blind (SLEEP)'
+[00:18:11] [INFO] testing 'CUBRID OR time-based blind (SLEEP)'
+[00:18:11] [INFO] testing 'Informix AND time-based blind (heavy query)'
+[00:18:12] [INFO] testing 'MySQL >= 5.0.12 time-based blind - Parameter replace'
+it is recommended to perform only basic UNION tests if there is not at least one other (potential) technique found. Do you want to reduce the number of requests? [Y/n] Y
+[00:18:12] [INFO] testing 'Generic UNION query (NULL) - 1 to 10 columns'
+[00:18:13] [INFO] testing 'MySQL UNION query (NULL) - 1 to 10 columns'
+[00:18:14] [WARNING] (custom) POST parameter 'JSON title' does not seem to be injectable
+[00:18:14] [INFO] testing if (custom) POST parameter 'JSON views' is dynamic
+[00:18:14] [INFO] (custom) POST parameter 'JSON views' appears to be dynamic
+[00:18:14] [INFO] testing for SQL injection on (custom) POST parameter 'JSON views'
+[00:18:14] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause'
+[00:18:15] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (subquery - comment)'
+[00:18:15] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (comment)'
+[00:18:15] [INFO] testing 'MySQL RLIKE boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause'
+[00:18:15] [INFO] testing 'PostgreSQL AND boolean-based blind - WHERE or HAVING clause (CAST)'
+[00:18:15] [INFO] testing 'Oracle AND boolean-based blind - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)'
+[00:18:16] [INFO] testing 'SQLite AND boolean-based blind - WHERE or HAVING clause (JSON)'
+[00:18:16] [INFO] testing 'Boolean-based blind - Parameter replace (original value)'
+[00:18:16] [INFO] testing 'Boolean-based blind - Parameter replace (DUAL)'
+[00:18:16] [INFO] testing 'Boolean-based blind - Parameter replace (CASE)'
+[00:18:16] [INFO] testing 'MySQL >= 5.0 boolean-based blind - ORDER BY, GROUP BY clause'
+[00:18:16] [INFO] testing 'PostgreSQL boolean-based blind - ORDER BY, GROUP BY clause'
+[00:18:16] [INFO] testing 'MySQL >= 5.6 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (GTID_SUBSET)'
+[00:18:16] [INFO] testing 'MySQL >= 5.1 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)'
+[00:18:16] [INFO] testing 'PostgreSQL AND error-based - WHERE or HAVING clause'
+[00:18:16] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (IN)'
+[00:18:17] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONVERT)'
+[00:18:17] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONCAT)'
+[00:18:17] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (XMLType)'
+[00:18:17] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (DBMS_UTILITY.SQLID_TO_SQLHASH)'
+[00:18:17] [INFO] testing 'H2 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (CAST)'
+[00:18:17] [INFO] testing 'SQLite >= 3.9 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (JSON path)'
+[00:18:17] [INFO] testing 'MySQL >= 5.1 error-based - Parameter replace (EXTRACTVALUE)'
+[00:18:17] [INFO] testing 'PostgreSQL error-based - Parameter replace'
+[00:18:17] [INFO] testing 'Microsoft SQL Server error-based - Stacking (RAISERROR)'
+[00:18:17] [INFO] testing 'Microsoft SQL Server/Sybase error-based - Stacking (EXEC)'
+[00:18:18] [INFO] testing 'Generic inline queries'
+[00:18:18] [INFO] testing 'MySQL inline queries'
+[00:18:18] [INFO] testing 'PostgreSQL inline queries'
+[00:18:18] [INFO] testing 'Microsoft SQL Server/Sybase inline queries'
+[00:18:18] [INFO] testing 'Oracle inline queries'
+[00:18:18] [INFO] testing 'MySQL >= 5.0.12 stacked queries (comment)'
+[00:18:18] [INFO] testing 'PostgreSQL > 8.1 stacked queries (comment)'
+[00:18:18] [INFO] testing 'PostgreSQL stacked queries (heavy query - comment)'
+[00:18:18] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (comment)'
+[00:18:18] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (DECLARE - comment)'
+[00:18:18] [INFO] testing 'Oracle stacked queries (DBMS_PIPE.RECEIVE_MESSAGE - comment)'
+[00:18:18] [INFO] testing 'Oracle stacked queries (heavy query - comment)'
+[00:18:18] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (query SLEEP)'
+[00:18:18] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (SLEEP)'
+[00:18:18] [INFO] testing 'MySQL < 5.0.12 AND time-based blind (BENCHMARK)'
+[00:18:19] [INFO] testing 'MySQL >= 5.0.12 RLIKE time-based blind'
+[00:18:19] [INFO] testing 'PostgreSQL > 8.1 AND time-based blind'
+[00:18:19] [INFO] testing 'PostgreSQL AND time-based blind (heavy query)'
+[00:18:20] [INFO] testing 'Microsoft SQL Server/Sybase time-based blind (IF)'
+[00:18:20] [INFO] testing 'Microsoft SQL Server/Sybase AND time-based blind (heavy query)'
+[00:18:21] [INFO] testing 'Oracle AND time-based blind'
+[00:18:21] [INFO] testing 'Oracle AND time-based blind (heavy query)'
+[00:18:21] [INFO] testing 'CUBRID AND time-based blind (SLEEP)'
+[00:18:22] [INFO] testing 'CUBRID OR time-based blind (SLEEP)'
+[00:18:22] [INFO] testing 'Informix AND time-based blind (heavy query)'
+[00:18:23] [INFO] testing 'MySQL >= 5.0.12 time-based blind - Parameter replace'
+[00:18:23] [INFO] testing 'Generic UNION query (NULL) - 1 to 10 columns'
+[00:18:24] [INFO] testing 'MySQL UNION query (NULL) - 1 to 10 columns'
+[00:18:24] [WARNING] (custom) POST parameter 'JSON views' does not seem to be injectable
+[00:18:24] [INFO] testing if (custom) POST parameter 'JSON published' is dynamic
+[00:18:24] [WARNING] (custom) POST parameter 'JSON published' does not appear to be dynamic
+[00:18:24] [INFO] testing for SQL injection on (custom) POST parameter 'JSON published'
+[00:18:24] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause'
+[00:18:25] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (subquery - comment)'
+[00:18:25] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (comment)'
+[00:18:25] [INFO] testing 'MySQL RLIKE boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause'
+[00:18:25] [INFO] testing 'PostgreSQL AND boolean-based blind - WHERE or HAVING clause (CAST)'
+[00:18:25] [INFO] testing 'Oracle AND boolean-based blind - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)'
+[00:18:25] [INFO] testing 'SQLite AND boolean-based blind - WHERE or HAVING clause (JSON)'
+[00:18:25] [INFO] testing 'Boolean-based blind - Parameter replace (original value)'
+[00:18:25] [INFO] testing 'Boolean-based blind - Parameter replace (DUAL)'
+[00:18:25] [INFO] testing 'Boolean-based blind - Parameter replace (CASE)'
+[00:18:25] [INFO] testing 'MySQL >= 5.0 boolean-based blind - ORDER BY, GROUP BY clause'
+[00:18:25] [INFO] testing 'PostgreSQL boolean-based blind - ORDER BY, GROUP BY clause'
+[00:18:25] [INFO] testing 'MySQL >= 5.6 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (GTID_SUBSET)'
+[00:18:25] [INFO] testing 'MySQL >= 5.1 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)'
+[00:18:25] [INFO] testing 'PostgreSQL AND error-based - WHERE or HAVING clause'
+[00:18:25] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (IN)'
+[00:18:25] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONVERT)'
+[00:18:25] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (CONCAT)'
+[00:18:25] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (XMLType)'
+[00:18:25] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (DBMS_UTILITY.SQLID_TO_SQLHASH)'
+[00:18:25] [INFO] testing 'H2 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (CAST)'
+[00:18:25] [INFO] testing 'SQLite >= 3.9 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (JSON path)'
+[00:18:25] [INFO] testing 'MySQL >= 5.1 error-based - Parameter replace (EXTRACTVALUE)'
+[00:18:25] [INFO] testing 'PostgreSQL error-based - Parameter replace'
+[00:18:25] [INFO] testing 'Microsoft SQL Server error-based - Stacking (RAISERROR)'
+[00:18:25] [INFO] testing 'Microsoft SQL Server/Sybase error-based - Stacking (EXEC)'
+[00:18:26] [INFO] testing 'Generic inline queries'
+[00:18:26] [INFO] testing 'MySQL inline queries'
+[00:18:26] [INFO] testing 'PostgreSQL inline queries'
+[00:18:26] [INFO] testing 'Microsoft SQL Server/Sybase inline queries'
+[00:18:26] [INFO] testing 'Oracle inline queries'
+[00:18:26] [INFO] testing 'MySQL >= 5.0.12 stacked queries (comment)'
+[00:18:26] [INFO] testing 'PostgreSQL > 8.1 stacked queries (comment)'
+[00:18:26] [INFO] testing 'PostgreSQL stacked queries (heavy query - comment)'
+[00:18:26] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (comment)'
+[00:18:26] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (DECLARE - comment)'
+[00:18:26] [INFO] testing 'Oracle stacked queries (DBMS_PIPE.RECEIVE_MESSAGE - comment)'
+[00:18:26] [INFO] testing 'Oracle stacked queries (heavy query - comment)'
+[00:18:26] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (query SLEEP)'
+[00:18:26] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (SLEEP)'
+[00:18:26] [INFO] testing 'MySQL < 5.0.12 AND time-based blind (BENCHMARK)'
+[00:18:26] [INFO] testing 'MySQL >= 5.0.12 RLIKE time-based blind'
+[00:18:26] [INFO] testing 'PostgreSQL > 8.1 AND time-based blind'
+[00:18:26] [INFO] testing 'PostgreSQL AND time-based blind (heavy query)'
+[00:18:26] [INFO] testing 'Microsoft SQL Server/Sybase time-based blind (IF)'
+[00:18:26] [INFO] testing 'Microsoft SQL Server/Sybase AND time-based blind (heavy query)'
+[00:18:26] [INFO] testing 'Oracle AND time-based blind'
+[00:18:26] [INFO] testing 'Oracle AND time-based blind (heavy query)'
+[00:18:26] [INFO] testing 'CUBRID AND time-based blind (SLEEP)'
+[00:18:26] [INFO] testing 'CUBRID OR time-based blind (SLEEP)'
+[00:18:26] [INFO] testing 'Informix AND time-based blind (heavy query)'
+[00:18:26] [INFO] testing 'MySQL >= 5.0.12 time-based blind - Parameter replace'
+[00:18:26] [INFO] testing 'Generic UNION query (NULL) - 1 to 10 columns'
+[00:18:26] [INFO] testing 'MySQL UNION query (NULL) - 1 to 10 columns'
+[00:18:26] [WARNING] (custom) POST parameter 'JSON published' does not seem to be injectable
+[00:18:26] [CRITICAL] all tested parameters do not appear to be injectable. Try to increase values for '--level'/'--risk' options if you wish to perform more tests. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent'
+[00:18:26] [WARNING] HTTP error codes detected during run:
+400 (Bad Request) - 590 times, 500 (Internal Server Error) - 580 times
+
+[*] ending @ 00:18:26 /2026-12-16/
+

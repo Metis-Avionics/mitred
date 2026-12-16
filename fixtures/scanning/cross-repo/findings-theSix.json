@@ -1,0 +1,22 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-15T23:58:55Z",
+  "tool": "aggregate",
+  "scan_kind": "passive",
+  "target_ref": "http://127.0.0.1:8057",
+  "scan_meta": {
+    "contributing_files": "none",
+    "missing_tools": "nuclei, zap, sqlmap",
+    "missing_target": "no bootable HTTP surface of record: /home/mint/theSix @3ac83cb (thesix 0.6.2, the coordinator sibling of record the mitred workspace pins) and /home/mint/Downloads/theSix @9437315 (the 0.5.0 mirror) both expose a Rust library + binary crate corpus with zero HTTP server dependencies \u2014 grep over src/benches/examples/Cargo.toml(ies) for hyper|axum|actix|tiny_http|warp|TcpListener finds no match; no route of record exists in any crate. Its threat surface is the code/dependency class, owned by the ONTOLOGY-GATES lane (GATES-HOOKS-AUDITOR), not a DAST lane: scanners cannot apply and none was pointed at it.",
+    "scan_executed": "false",
+    "scan_kind_note": "passive = the weakest claim; NO scan ran against this target \u2014 every tool class is recorded missing under missing_tools + missing_target",
+    "target_ref_note": "sentinel = aggregate_findings.py's own documented fallback target for a target-less aggregate (the reserved 8057 directus-rs scan-target slot of record, .scanning/findings-schema.json scan-time default) \u2014 it names NO live listener of the scanned repo and NOTHING was pointed at it; the missing_target reason field is the evidence of record. NOTE: port 0 was tried first as the no-listener sentinel and was machine-REJECTED by the of-record ingest CLI (target_ref parse: 'port 0 is out of range') \u2014 the CLI's stricter semantic check outranks the schema regex; this sentinel satisfies both.",
+    "repo_of_record": "/home/mint/theSix @3ac83cb3 (0.6.2) \u00b7 mirror /home/mint/Downloads/theSix @9437315c (0.5.0)",
+    "surface_of_record": "library + coordinator crates; no HTTP listeners, no route table",
+    "lane_disposition": "threat surface = code/dependency class \u2192 ontology lane (recorded, not scanned)",
+    "orchestrator": "SCAN-ORCHESTRATOR ses_d83dfabb4ffeVHYmUO69zhy7B5 (cross-repo threat-mapping swarm, SCAN lane; runs committed in mitred fixtures/scanning/cross-repo)",
+    "schema_source": "mitred .scanning/findings-schema.json (directus-rs producer's byte-faithful copy)",
+    "ingest_sentinel_correction": "port 0 rejected by the workspace CLI (port 0 is out of range); regenerated on the aggregator fallback sentinel and re-validated"
+  },
+  "observations": []
+}

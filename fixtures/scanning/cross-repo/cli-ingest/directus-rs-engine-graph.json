@@ -1,0 +1,45 @@
+{
+  "generated_by": "mitred-scanners findings ingest — mitred.findings/v1 (tool=aggregate, posture=active, at=2026-12-16T00:43:57Z, target=http://127.0.0.1:8057); TESTED_BY=scan-ran edges (surface→test), EXPLOITS=confirmed anchors (test→weakness)",
+  "nodes": [
+    {
+      "id": "urn:mitred:cwe:CWE-524",
+      "kind": "Cwe",
+      "label": "CWE-524 — unresolved cross-reference (not in loaded catalog)",
+      "fan_in": null,
+      "fan_out": null,
+      "hub": false,
+      "on_attack_path": false,
+      "rls_mapped": false,
+      "covered_by_test": false
+    },
+    {
+      "id": "urn:mitred:surface:127-0-0-1:8057",
+      "kind": "Surface",
+      "label": "scan target http://127.0.0.1:8057 (loopback test instance)",
+      "fan_in": null,
+      "fan_out": null,
+      "hub": false,
+      "on_attack_path": false,
+      "rls_mapped": false,
+      "covered_by_test": false
+    },
+    {
+      "id": "urn:mitred:test:zap-active-20261216t004357z",
+      "kind": "Test",
+      "label": "zap active scan at 2026-12-16T00:43:57Z on http://127.0.0.1:8057 (2 observation(s); provenance: contributing_files=findings-nuclei.json, findings-sqlmap.json, findings-zap.json; missing_tools=none)",
+      "fan_in": null,
+      "fan_out": null,
+      "hub": false,
+      "on_attack_path": false,
+      "rls_mapped": false,
+      "covered_by_test": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "urn:mitred:surface:127-0-0-1:8057",
+      "to": "urn:mitred:test:zap-active-20261216t004357z",
+      "relation": "Tests"
+    }
+  ]
+}

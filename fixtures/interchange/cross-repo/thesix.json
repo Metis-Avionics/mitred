@@ -1,0 +1,86 @@
+{
+  "contract": "mitred.interchange.v1",
+  "generated_by": "authored fixture — cross-repo surface-emitter wave (2026-12-16): /home/mint/theSix threat surface of record. Small surface, honest rows: ONE published crate (thesix 0.6.x, its public module face as of src/lib.rs), the xtask contract/gates CLI, the xtask↔thesix path dependency, the docs/doctest CI lane, the theSix.toml contract-of-record and the wasm posture (a wasm lane is NOT of record in the tree — recorded as absence, no node invented). The real `mitred enumerate` walker regenerates this file from the live tree; until then this is the hand-rated, provisional surface map — tactics/cwes are claims of record with cited bases, not measurements.",
+  "license": "MIT — see docs/MATCHGOITHM.md (open methodology)",
+  "contract_notes": "mitred.interchange.v1 + surface-emitter extensions, all serde-ignored by the parser (the contract structs carry no deny_unknown_fields): node.basis (object keyed by tactic or CWE id, value = the citation string for that mapping — REQUIRED wherever tactics/cwes are non-empty), node.source (repo-relative path(s) the row was read from, ';'-separated), and this top-level contract_notes/sourcing pair. No new node kinds, edge kinds or core fields; only collection|field|relation|policy|permission|agent and fan-out|fan-in|policy-coverage. The published crate is modeled as one collection; its Public API module groups are fields (the 17 pub modules of record are grouped 6/5/6 to hold the fan-out bound without inventing subgroup objects not in the tree).",
+  "sourcing": "surface rows: src/lib.rs (the 17 pub modules), src/manager.rs (CacheManager public face), src/crypto.rs (FIPS-203/FIPS-204 surface, RustCrypto ml-kem+ml-dsa backend), xtask/src/main.rs (the contract/gates CLI commands), CI .github/workflows/ci.yml (doc + doctest lanes, RUSTDOCFLAGS -D warnings), theSix.toml (the shipped contract of record), xtask/Cargo.toml + testkit/ (workspace members and the testkit→thesix path dep); the wasm posture: no wasm target, build or lane of record in the tree — absence recorded here and in the README, never a node",
+  "nodes": [
+    {
+      "id": "crate:thesix",
+      "kind": "collection",
+      "label": "thesix — the published six-tier cache orchestration crate (0.6.x; MIT; policy-driven with an explicit HPA data-continuity contract; native PQ surface in crypto, pqc-on by default)",
+      "tactics": [],
+      "cwes": [],
+      "source": "src/lib.rs;Cargo.toml"
+    },
+    {
+      "id": "fld:thesix.data-plane",
+      "kind": "field",
+      "label": "the data-plane module group (6 of the 17 pub modules of record): manager (the CacheManager public face: authentication enforced, rung choice delegated to policy, coordination through control, storage delegated to tiers, every operation records telemetry, no backend types exposed) · pool · tier (incl. tier/backends) · entry · governor (bootstrap/census/task) · control (cachelito + mod)",
+      "parent": "crate:thesix",
+      "tactics": [],
+      "cwes": [],
+      "source": "src/lib.rs;src/manager.rs;src/pool.rs;src/entry.rs"
+    },
+    {
+      "id": "fld:thesix.secure-plane",
+      "kind": "field",
+      "label": "the secure-module group (5 of the 17): crypto (FIPS-203 ML-KEM + FIPS-204 ML-DSA, RustCrypto ml-kem+ml-dsa backend, forbid(unsafe), zeroize, no secret Debug, no panic) · key · seal · identity · integrity",
+      "parent": "crate:thesix",
+      "tactics": [],
+      "cwes": ["CWE-798"],
+      "source": "src/lib.rs;src/crypto.rs",
+      "basis": {
+        "CWE-798": "the module group is the crate's secrets-handling surface of record (key material + seal/identity plumbing) — the CWE-798 class governs it; the backend's zeroize/no-Debug posture is the design's standing prohibition of embedded or leaked keys"
+      }
+    },
+    {
+      "id": "fld:thesix.contract-plane",
+      "kind": "field",
+      "label": "the contract plane group (6 of the 17): policy (CachePolicy the manager delegates rung choice to) · capability · continuity (the HPA data-continuity contract) · fault · error · telemetry (OperationRecord of every public operation)",
+      "parent": "crate:thesix",
+      "tactics": [],
+      "cwes": [],
+      "source": "src/lib.rs;src/policy.rs;src/continuity.rs;src/telemetry.rs"
+    },
+    {
+      "id": "agent:thesix-xtask",
+      "kind": "agent",
+      "label": "cargo xtask — the repo's contract/gates CLI of record (default `gates`): contract → toolchain → list → deferred → layers → show <gate> → run <gate> → gates",
+      "tactics": ["TA0002"],
+      "cwes": [],
+      "source": "xtask/src/main.rs",
+      "basis": {
+        "TA0002": "T1059-family — the xtask binary executes repo build/gate/toolchain commands with argument control (a dev-toolrunner of record, not an exposed service)"
+      }
+    },
+    {
+      "id": "fld:thesix.contract-toml",
+      "kind": "field",
+      "label": "theSix.toml — the shipped contract of record (machine-checked by tests/contract via include_str!); the gate runner rewrites declared paths and asserts the loaded contract follows them",
+      "parent": "agent:thesix-xtask",
+      "tactics": [],
+      "cwes": ["CWE-20"],
+      "source": "theSix.toml;xtask/src/main.rs;tests/contract",
+      "basis": {
+        "CWE-20": "the gate runner loads and rewrites operator-controlled contract manifests — permissive manifest acceptance is the CWE-20-class load; the include_str!-machine-check is the control of record"
+      }
+    },
+    {
+      "id": "rel:xtask-thesix",
+      "kind": "relation",
+      "label": "thesix-xtask depends on thesix (path dep with features = faults; acyclic by the documented testkit→thesix note)",
+      "parent": "agent:thesix-xtask",
+      "target": "crate:thesix",
+      "tactics": [],
+      "cwes": []
+    }
+  ],
+  "edges": [
+    { "from": "crate:thesix", "to": "fld:thesix.data-plane", "kind": "fan-out" },
+    { "from": "crate:thesix", "to": "fld:thesix.secure-plane", "kind": "fan-out" },
+    { "from": "crate:thesix", "to": "fld:thesix.contract-plane", "kind": "fan-out" },
+    { "from": "agent:thesix-xtask", "to": "fld:thesix.contract-toml", "kind": "fan-out" },
+    { "from": "rel:xtask-thesix", "to": "crate:thesix", "kind": "fan-in" }
+  ]
+}

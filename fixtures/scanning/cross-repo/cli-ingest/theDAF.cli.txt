@@ -1,0 +1,7 @@
+findings ingest: mitred.findings/v1 — aggregate at 2026-12-15T23:58:55Z on http://127.0.0.1:8057
+- 0 observation(s) across 1 scan run(s) (), posture passive
+- TESTED_BY: 1 graph edge(s) (surface → scan run); consumer rows kept/dropped 0/1
+- EXPLOITS: 0 qualified observation(s), 0 anchor edge(s) — the gate is active + severity >= high + confidence high + request evidence
+- cross-references: 0 known / 0 unknown (of 0)
+- consumer document: 0 finding(s), 0 tested-by row(s); 0 unlabelled-unknown observation(s) recorded, not labelled
+wrote /home/mint/Downloads/mitred/fixtures/scanning/cross-repo/cli-ingest/theDAF-graph.json (2 nodes, 1 edges) and /home/mint/Downloads/mitred/fixtures/scanning/cross-repo/cli-ingest/theDAF-consumer.json (0 findings, 0 tested-by rows)

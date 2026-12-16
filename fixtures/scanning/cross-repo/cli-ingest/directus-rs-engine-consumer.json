@@ -1,0 +1,22 @@
+{
+  "contract": "mitred.findings.v1",
+  "generated_by": "mitred-scanners findings ingest — mitred.findings/v1 (tool=aggregate, posture=active, at=2026-12-16T00:43:57Z, target=http://127.0.0.1:8057); observations=2, labelled=2, unlabelled-severity=0, exploit-qualified=0, anchors=0, tested-by kept/dropped=0/1",
+  "license": "MIT — see docs/MATCHGOITHM.md (open methodology)",
+  "findings": [
+    {
+      "id": "zap-10049",
+      "title": "Storable and Cacheable Content",
+      "severity": "informational",
+      "cwe": "CWE-524",
+      "attack_ids": []
+    },
+    {
+      "id": "zap-10049",
+      "title": "Non-Storable Content",
+      "severity": "informational",
+      "cwe": "CWE-524",
+      "attack_ids": []
+    }
+  ],
+  "tested_by": []
+}

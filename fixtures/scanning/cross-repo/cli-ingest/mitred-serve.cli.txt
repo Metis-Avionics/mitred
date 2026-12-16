@@ -1,0 +1,9 @@
+findings ingest: mitred.findings/v1 — aggregate at 2026-12-16T00:22:48Z on http://127.0.0.1:8857
+- 3 observation(s) across 2 scan run(s) (nuclei:2, zap:1), posture active
+- TESTED_BY: 2 graph edge(s) (surface → scan run); consumer rows kept/dropped 0/2
+- EXPLOITS: 0 qualified observation(s), 0 anchor edge(s) — the gate is active + severity >= high + confidence high + request evidence
+- cross-references: 0 known / 1 unknown (of 1)
+  unknown (recorded, never invented): CWE-524
+- consumer document: 3 finding(s), 0 tested-by row(s); 0 unlabelled-unknown observation(s) recorded, not labelled
+- observed paths: /healthz, /heat/scan-probe
+wrote /tmp/opencode/scan-orchestrator/ingest-mitred-serve-graph.json (4 nodes, 2 edges) and /tmp/opencode/scan-orchestrator/ingest-mitred-serve-consumer.json (3 findings, 0 tested-by rows)

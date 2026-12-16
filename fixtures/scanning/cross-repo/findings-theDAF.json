@@ -1,0 +1,22 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-15T23:58:55Z",
+  "tool": "aggregate",
+  "scan_kind": "passive",
+  "target_ref": "http://127.0.0.1:8057",
+  "scan_meta": {
+    "contributing_files": "none",
+    "missing_tools": "nuclei, zap, sqlmap",
+    "missing_target": "the daf-http TLS edge is not bootable as a standalone scan target on any tree this session has: the checked-out theDAF trees \u2014 /home/mint/Downloads/theDAF @e7dba70 (feat/w0-recovery-sync), /home/mint/theDAF @7b7254d \u2014 carry crates/daf-http as an axum Router LIBRARY (src/lib.rs only: /query/:resource_id, /data GET/POST/PUT/DELETE handlers; no server main(), no listener, no tests dir). The TLS-PQ edge of record (TLS 1.3-only, hybrid X25519MLKEM768 + TLS13_AES_256_GCM_SHA384, mTLS BOTH directions with ML-DSA-65 server AND client certs required \u2014 client_without_a_certificate_fails_loudly / foreign_ca_client_fails_loudly, ALPN daf-http/1, HSTS pinned) exists ONLY as in-process test harness (crates/daf-http/tests/tls.rs via tokio-rustls duplex + fixture identities) on theDAF @9703a81 (branch feat/platform-w0-recovery) and is machine-checked there; that object is not present in these clones and the certificate/identity provisioning for a STANDALONE externally-scannable boot is the named FUTURE recipe of record (metis-program living.toml [tls] gate rows + evidence/tls-pq-wave-daf.md). Booting it as plain HTTP would falsify the hybrid-PQ surface (a fake), and inventing one-off certs would fake the named recipe \u2014 so no scanner was pointed at theDAF and the missing-target row is the evidence.",
+    "scan_executed": "false",
+    "scan_kind_note": "passive = the weakest claim; NO scan ran against this target \u2014 every tool class is recorded missing under missing_tools + missing_target",
+    "target_ref_note": "sentinel = aggregate_findings.py's own documented fallback target for a target-less aggregate (the reserved 8057 directus-rs scan-target slot of record, .scanning/findings-schema.json scan-time default) \u2014 it names NO live listener of the scanned repo and NOTHING was pointed at it; the missing_target reason field is the evidence of record. NOTE: port 0 was tried first as the no-listener sentinel and was machine-REJECTED by the of-record ingest CLI (target_ref parse: 'port 0 is out of range') \u2014 the CLI's stricter semantic check outranks the schema regex; this sentinel satisfies both.",
+    "repo_of_record": "/home/mint/Downloads/theDAF @e7dba701a (feat/w0-recovery-sync) \u00b7 /home/mint/theDAF @7b7254da1 \u00b7 TLS wave: metis-program evidence/tls-pq-wave-daf.md @9703a81",
+    "surface_of_record": "daf-http axum router library (no server binary on any checked-out tree); TLS-PQ mTLS edge = in-process test harness only on the tls wave branch",
+    "lane_disposition": "missing-target by cert-provisioning infeasibility (future recipe named; NOT faked) \u2014 scanners not pointed",
+    "orchestrator": "SCAN-ORCHESTRATOR ses_d83dfabb4ffeVHYmUO69zhy7B5 (cross-repo threat-mapping swarm, SCAN lane; runs committed in mitred fixtures/scanning/cross-repo)",
+    "schema_source": "mitred .scanning/findings-schema.json (directus-rs producer's byte-faithful copy)",
+    "ingest_sentinel_correction": "port 0 rejected by the workspace CLI (port 0 is out of range); regenerated on the aggregator fallback sentinel and re-validated"
+  },
+  "observations": []
+}

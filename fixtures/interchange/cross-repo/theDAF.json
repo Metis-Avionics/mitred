@@ -1,0 +1,731 @@
+{
+  "contract": "mitred.interchange.v1",
+  "generated_by": "authored fixture — cross-repo surface-emitter wave (2026-12-16): /home/mint/theDAF (Data Access Factory, Metis-Avionics) threat surface of record, enumerated from the 12 workspace members' manifests, the daf-http facade router + TLS edge (crates/daf-http/src/{lib.rs,tls.rs}), the daf-ffi C-ABI exports (crates/daf-ffi/src/{lib.rs,pqc.rs}) and the daf-messaging worker substrate (crates/daf-messaging/src/worker/). The 17 C-ABI bindings of record are modeled verbatim. The real `mitred enumerate` walker regenerates this file from the live tree; until then this is the hand-rated, provisional surface map — tactics/cwes are claims of record with cited bases, not measurements.",
+  "license": "MIT — see docs/MATCHGOITHM.md (open methodology)",
+  "contract_notes": "mitred.interchange.v1 + surface-emitter extensions, all serde-ignored by the parser (the contract structs carry no deny_unknown_fields): node.basis (object keyed by tactic or CWE id, value = the citation string for that mapping — REQUIRED wherever tactics/cwes are non-empty), node.source (repo-relative path(s) the row was read from, ';'-separated), and this top-level contract_notes/sourcing pair. No new node kinds, edge kinds or core fields; only collection|field|relation|policy|permission|agent and fan-out|fan-in|policy-coverage. Ids name real crates verbatim (crate:daf-*); the 17 FFI bindings of record are the C-ABI lane of record (the mission's 'worker lanes (17 bindings of record)' row = crates/daf-ffi exports; the worker-lane TOPIC domains are their own daf-messaging leaves).",
+  "sourcing": "surface rows: crates/daf-http/src/lib.rs (facade router: GET /query/{resource_id}, POST /data, PUT+DELETE /data/{resource_id}; identity via get_current_user per request), crates/daf-http/src/tls.rs (TLS13-only version pin, pq-first kx groups, WebPkiClientVerifier mTLS, MtlsConnector fabric seam), crates/daf-ffi/src/{lib.rs,pqc.rs} (17 `extern \"C\"` exports), crates/daf-messaging/src/worker/topic.rs (JobTopic domains schedule|flow|mail|export|worker.dead-letter), crates/daf-messaging/src/worker/{registry.rs,pool.rs,runner.rs} (registry/pool/runner, sealed-envelope claims), the workspace Cargo.toml (12 members + the pinned thesix 0.6 external authority); dependency truth: each crate's [dependencies] section (dev-deps excluded); crates/daf-parity exists on disk but is NOT a workspace member and carries no edge",
+  "nodes": [
+    {
+      "id": "crate:daf-core",
+      "kind": "collection",
+      "label": "daf-core — ids, the Generation cache counter (wrapping thesix's present-only counter, pinned thesix authority — CROSS-REPO lineage of record), the DataAccessError taxonomy, the legacy request/result info shapes, the repository abstractions",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:daf-crypto",
+      "kind": "collection",
+      "label": "daf-crypto — the ML-KEM (FIPS-203) / ML-DSA (FIPS-204) sealed-envelope authority; routes thesix::crypto (the single published-crate routing — CROSS-REPO lineage of record)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:daf-http",
+      "kind": "collection",
+      "label": "daf-http — the facade HTTP edge: query + CRUD router (held for mounting by a consumer) + the rustls TLS edge seam (no HTTP-serving loop here by design)",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/daf-http/src/lib.rs;crates/daf-http/src/tls.rs",
+      "basis": {
+        "TA0001": "T1190 (Exploit Public-Facing Application) — the crate owns the HTTP routes of record (DataAccessRouter: query/CRUD); exposure applies once a consumer mounts it (the TLS edge is the designated mount path)"
+      }
+    },
+    {
+      "id": "crate:daf-messaging",
+      "kind": "collection",
+      "label": "daf-messaging — secure messaging via daf_crypto envelopes + the worker substrate (registry/pool/runner + the JobTopic domain taxonomy)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:daf-runtime",
+      "kind": "collection",
+      "label": "daf-runtime — ONE tokio runtime for the whole process + the Handle/Runtime surface that keeps spawn/block-on from racing an uninitialized runtime",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:daf-application",
+      "kind": "collection",
+      "label": "daf-application — the application facade: DataAccess (query/CRUD with generation-checked caching) + the authorizer",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:daf-ffi",
+      "kind": "collection",
+      "label": "daf-ffi — the C ABI surface over the facade: 17 bindings of record (data-access lifecycle + 4 ops + last-error thread + keyring/ML-DSA/ML-KEM + bytes_free); every crossing catch_unwind-guarded",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-ffi/src/lib.rs;crates/daf-ffi/src/pqc.rs"
+    },
+    {
+      "id": "crate:daf-agents",
+      "kind": "collection",
+      "label": "daf-agents — the agentic layer over DAF's data-access contract (on rig)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:daf-algorithms",
+      "kind": "collection",
+      "label": "daf-algorithms — the compute algorithms the facade can dispatch (legacy 0.2 adapters; FibonacciDP rides the C ABI)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:daf-resilience",
+      "kind": "collection",
+      "label": "daf-resilience — the resilience primitives authority (bucket/retry/breaker; publish-order leaf; the typed BucketError::BucketOverflow is the ONE owned deviation of record)",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:daf-repository",
+      "kind": "collection",
+      "label": "daf-repository — repository implementations: the in-memory one + storage-backed ones higher in the dependency graph",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "crate:daf-six",
+      "kind": "collection",
+      "label": "daf-six — the thesix-facing cache façade, the plan-of-record import name consumers use instead of reaching into daf-core's lib root",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "fld:dafh-routes",
+      "kind": "field",
+      "label": "the facade's HTTP router (DataAccessRouter) — built per consumer with a get_current_user resolver; identity resolved per request",
+      "parent": "crate:daf-http",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/daf-http/src/lib.rs",
+      "basis": {
+        "TA0001": "T1190 — the router is the mounted HTTP surface of record (query + CRUD); the group carries the family claim, the leaves the per-route shape"
+      }
+    },
+    {
+      "id": "fld:daf-route.query",
+      "kind": "field",
+      "label": "GET /query/{resource_id} — resource query; the resource_id path param keys the DataAccess query (filters/algorithm default None in the handler)",
+      "parent": "fld:dafh-routes",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/daf-http/src/lib.rs",
+      "basis": {
+        "TA0001": "T1190 — attacker-supplied path param selects the queried resource through the mounted router"
+      }
+    },
+    {
+      "id": "fld:daf-route.data-post",
+      "kind": "field",
+      "label": "POST /data — create path; the body is the serde-JSON create payload the handler deserializes",
+      "parent": "fld:dafh-routes",
+      "tactics": ["TA0001"],
+      "cwes": ["CWE-502"],
+      "source": "crates/daf-http/src/lib.rs",
+      "basis": {
+        "TA0001": "T1190 — unauthenticated(-to-resolver) create on the mounted router",
+        "CWE-502": "the POST body deserialization of untrusted structured input is the unchecked-deserialization class of record on the write path"
+      }
+    },
+    {
+      "id": "fld:daf-route.data-put-delete",
+      "kind": "field",
+      "label": "PUT + DELETE /data/{resource_id} — replace/delete keyed by the path param; resource_ids are grammar-typed (ResourceId::new) in the handlers",
+      "parent": "fld:dafh-routes",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/daf-http/src/lib.rs",
+      "basis": {
+        "TA0001": "T1190 — attacker-supplied path params drive replace/delete through the mounted router"
+      }
+    },
+    {
+      "id": "fld:dafh-tls",
+      "kind": "field",
+      "label": "the rustls TLS edge seam — server + client configs for consumers; no HTTP loop lives here (consumers wire tokio-rustls/axum themselves)",
+      "parent": "crate:daf-http",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-http/src/tls.rs"
+    },
+    {
+      "id": "fld:daf-tls.server",
+      "kind": "field",
+      "label": "server_config — TLS13-ONLY (the rustls tls12 feature is not even enabled; a 1.2 ClientHello rejects loudly) + pq-first kx groups over the aws_lc_rs provider + WebPkiClientVerifier mTLS (client-cert chains)",
+      "parent": "fld:dafh-tls",
+      "tactics": [],
+      "cwes": ["CWE-295", "CWE-326"],
+      "source": "crates/daf-http/src/tls.rs",
+      "basis": {
+        "CWE-295": "the seam OWNS certificate validation (WebPkiClientVerifier builder with roots + provider); a mis-built verifier is the improper-cert-validation class this seam holds",
+        "CWE-326": "the seam pins the key-exchange strength of record (pq-first groups over aws_lc_rs, TLS13-only) — inadequate crypto sizing is the class the config governs"
+      }
+    },
+    {
+      "id": "fld:daf-tls.client",
+      "kind": "field",
+      "label": "MtlsConnector — the client-side fabric seam (rustls client config implementing the fabric-side connector)",
+      "parent": "fld:dafh-tls",
+      "tactics": [],
+      "cwes": ["CWE-295"],
+      "source": "crates/daf-http/src/tls.rs",
+      "basis": {
+        "CWE-295": "the fabric client connector validates peer chains — improper-cert-validation is the class of record for this seam's failure mode"
+      }
+    },
+    {
+      "id": "fld:daff-data",
+      "kind": "field",
+      "label": "the C ABI data lane (8 of the 17 bindings of record): daf_data_access_new · daf_data_access_free · daf_query · daf_post · daf_put · daf_delete · daf_last_error_message · daf_bytes_free",
+      "parent": "crate:daf-ffi",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-ffi/src/lib.rs"
+    },
+    {
+      "id": "fld:daff.binding.new-free",
+      "kind": "field",
+      "label": "daf_data_access_new / daf_data_access_free — opaque DataAccess handle lifecycle; LIVE_HANDLES registry asserts the free/alloc invariant",
+      "parent": "fld:daff-data",
+      "tactics": [],
+      "cwes": ["CWE-415", "CWE-476"],
+      "source": "crates/daf-ffi/src/lib.rs",
+      "basis": {
+        "CWE-415": "the free() export hands an opaque *mut DataAccess across the ABI — double-free is the typed class the handle-registry crossing must reject",
+        "CWE-476": "C callers pass raw pointers unchecked at the boundary; the crossing's null/dangling-check posture is the CWE-476-class load"
+      }
+    },
+    {
+      "id": "fld:daff.binding.ops",
+      "kind": "field",
+      "label": "daf_query / daf_post / daf_put / daf_delete — the four operations; raw *const u8 + len buffers and *const c_char JSON cross in, catch_unwind-guarded",
+      "parent": "fld:daff-data",
+      "tactics": [],
+      "cwes": ["CWE-125", "CWE-476"],
+      "source": "crates/daf-ffi/src/lib.rs",
+      "basis": {
+        "CWE-125": "the ops read (ptr, len) byte buffers straight from C — out-of-bounds/out-of-bounds-consent reading is the typed class of the raw (ptr,len) ABI",
+        "CWE-476": "unchecked pointer arguments at the C boundary are the CWE-476-class load every crossing guards against"
+      }
+    },
+    {
+      "id": "fld:daff.binding.errbytes",
+      "kind": "field",
+      "label": "daf_last_error_message / daf_bytes_free — the thread-local last-error thread (stable codes) + the owned-buffer release; every failure sets a code the message call describes",
+      "parent": "fld:daff-data",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-ffi/src/lib.rs"
+    },
+    {
+      "id": "fld:daff-pqc",
+      "kind": "field",
+      "label": "the C ABI PQC lane (9 of the 17 bindings of record) — re-exports daf_crypto::crypto (the single thesix::crypto routing): daf_keyring_generate · daf_keyring_free · daf_keyring_key_id · daf_ml_dsa_sign · daf_ml_dsa_verify · daf_ml_dsa_verifying_key · daf_ml_kem_encapsulation_key · daf_ml_kem_seal_self · daf_ml_kem_open_self",
+      "parent": "crate:daf-ffi",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-ffi/src/pqc.rs"
+    },
+    {
+      "id": "fld:daff.pqc.keyring",
+      "kind": "field",
+      "label": "daf_keyring_generate / daf_keyring_free / daf_keyring_key_id — keyring lifecycle over DafKeyring (key material flows only through the opaque handle; no embedded keys by construction)",
+      "parent": "fld:daff-pqc",
+      "tactics": [],
+      "cwes": ["CWE-798"],
+      "source": "crates/daf-ffi/src/pqc.rs",
+      "basis": {
+        "CWE-798": "the keyring seam is the secrets-handling surface of record — the class CWE-798 governs (the design routes key material through generated handles instead of embedded constants)"
+      }
+    },
+    {
+      "id": "fld:daff.pqc.dsa",
+      "kind": "field",
+      "label": "daf_ml_dsa_sign / daf_ml_dsa_verify / daf_ml_dsa_verifying_key — ML-DSA (FIPS-204) sign/verify/verification-key extraction over the keyring",
+      "parent": "fld:daff-pqc",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-ffi/src/pqc.rs"
+    },
+    {
+      "id": "fld:daff.pqc.kem",
+      "kind": "field",
+      "label": "daf_ml_kem_encapsulation_key / daf_ml_kem_seal_self / daf_ml_kem_open_self — ML-KEM (FIPS-203) encapsulation/seal/open over the keyring envelopes",
+      "parent": "fld:daff-pqc",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-ffi/src/pqc.rs"
+    },
+    {
+      "id": "fld:dafm-topics",
+      "kind": "field",
+      "label": "the JobTopic lane taxonomy — the wire/queue string is always the canonical typed form (Display/parse exact inverses)",
+      "parent": "crate:daf-messaging",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-messaging/src/worker/topic.rs"
+    },
+    {
+      "id": "fld:dafm.topic.schedule",
+      "kind": "field",
+      "label": "schedule.<name> — cron-scheduled work (Node api/src/schedules lineage)",
+      "parent": "fld:dafm-topics",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-messaging/src/worker/topic.rs"
+    },
+    {
+      "id": "fld:dafm.topic.flow",
+      "kind": "field",
+      "label": "flow.<operation> — async flow operations (Node api/src/flows lineage; the directus-rs flows `trigger` lane lands here — CROSS-REPO lineage of record)",
+      "parent": "fld:dafm-topics",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-messaging/src/worker/topic.rs"
+    },
+    {
+      "id": "fld:dafm.topic.mail",
+      "kind": "field",
+      "label": "mail.send — the mailer queue domain (exact-shape domain)",
+      "parent": "fld:dafm-topics",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-messaging/src/worker/topic.rs"
+    },
+    {
+      "id": "fld:dafm.topic.export",
+      "kind": "field",
+      "label": "export.<shard> — export/bulk fan-out shards (typed ShardId)",
+      "parent": "fld:dafm-topics",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-messaging/src/worker/topic.rs"
+    },
+    {
+      "id": "fld:dafm.topic.deadletter",
+      "kind": "field",
+      "label": "worker.dead-letter — the RESERVED dead-letter lane: producers may name it (routing tables do), dispatch rejects it (typed)",
+      "parent": "fld:dafm-topics",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-messaging/src/worker/topic.rs"
+    },
+    {
+      "id": "fld:dafm-registry",
+      "kind": "field",
+      "label": "the worker substrate of record — registry (loud misconfiguration boundary: duplicate names/topics + reserved topics are typed rejects at registration) · pool (config-sized policy) · runner (sealed-envelope claims: body reachable ONLY via SealedJob::open with the node keyring)",
+      "parent": "crate:daf-messaging",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-messaging/src/worker/{registry.rs,pool.rs,runner.rs}"
+    },
+    {
+      "id": "fld:dafm.envelopes",
+      "kind": "field",
+      "label": "sealed job envelopes — JobEnvelope/SealedEntry through daf_crypto (canonicalized thesix::crypto envelope — CROSS-REPO lineage of record); deadline + attempts + dedupe key carried in verified routing meta",
+      "parent": "crate:daf-messaging",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-messaging/src/worker/envelope.rs;crates/daf-messaging/src/worker/job.rs"
+    },
+    {
+      "id": "fld:daf-core.generation",
+      "kind": "field",
+      "label": "Generation — the cache-generation counter authority, wrapping thesix's present-only counter instead of declaring a second authority (exact thesix pin — CROSS-REPO lineage of record)",
+      "parent": "crate:daf-core",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-core/src (Generation wrapping the thesix counter authority)"
+    },
+    {
+      "id": "fld:daf-core.shapes",
+      "kind": "field",
+      "label": "DataAccessError + the legacy request/result info shapes (QueryInfo/PostInfo/PutInfo/DeleteInfo, JsonValue, ResourceId, UserId, ValidationError)",
+      "parent": "crate:daf-core",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-core/src"
+    },
+    {
+      "id": "fld:daf-runtime.handle",
+      "kind": "field",
+      "label": "Handle/Runtime — the single-runtime discipline surface (spawn/block-on refuse to race an uninitialized runtime)",
+      "parent": "crate:daf-runtime",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-runtime/src/lib.rs"
+    },
+    {
+      "id": "fld:daf-application.dataaccess",
+      "kind": "field",
+      "label": "DataAccess — query/CRUD with generation-checked caching + the authorizer (repository/cache/algorithms behind one facade)",
+      "parent": "crate:daf-application",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-application/src/lib.rs"
+    },
+    {
+      "id": "fld:daf-repository.memory",
+      "kind": "field",
+      "label": "the in-memory repository (+ storage-backed implementations higher in the graph); the seat the daf-ffi export exposes (MemoryRepository behind the C ABI)",
+      "parent": "crate:daf-repository",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-repository/src"
+    },
+    {
+      "id": "fld:daf-agents.rig",
+      "kind": "field",
+      "label": "the rig-based agentic layer — tools over the DataAccess contract",
+      "parent": "crate:daf-agents",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-agents/src/lib.rs"
+    },
+    {
+      "id": "fld:daf-algorithms.compute",
+      "kind": "field",
+      "label": "the dispatchable compute (FibonacciDP et al. — the adapter set the facade + the C ABI reach)",
+      "parent": "crate:daf-algorithms",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-algorithms/src/lib.rs"
+    },
+    {
+      "id": "fld:daf-resilience.bucket",
+      "kind": "field",
+      "label": "bucket/retry/breaker authority — ONE owned deviation of record: the typed BucketError::BucketOverflow (loud-typed where the fork records-and-rejects — the directus lanes only ever consume 1)",
+      "parent": "crate:daf-resilience",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-resilience"
+    },
+    {
+      "id": "fld:daf-six.facade",
+      "kind": "field",
+      "label": "the thesix-facing cache façade — the plan-of-record import name over daf-core's seam (the backing tier stack directus-cache names as its intended platform — CROSS-REPO lineage of record)",
+      "parent": "crate:daf-six",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-six/src/lib.rs"
+    },
+    {
+      "id": "pol:daf-one-authority",
+      "kind": "policy",
+      "label": "the ONE-authority-per-concept doctrine of record (the workspace's user directive, verbatim cited in daf-resilience's lib docs): exactly one owner per authority — buckets/resilience, sealed envelopes/crypto, generations/thesix, workers/messaging",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/daf-resilience/src/lib.rs;theDAF Cargo.toml (thesix pin comment)"
+    },
+    {
+      "id": "ext:thesix",
+      "kind": "collection",
+      "label": "EXTERNAL — thesix (crates.io, Metis-Avionics/theSix; owned by /home/mint/theSix, joined by convention to the theSix fixture's crate:thesix): pinned as a real [dependencies] entry by FIVE of record here (daf-application · daf-core · daf-crypto · daf-messaging · daf-six); the exact-pin comment states the wrapper's semantics follow the pinned upstream — 0.6.0 added the native post-quantum surface (thesix::crypto, pqc default-on); the local theSix tree of record is 0.6.2",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:core-thesix",
+      "kind": "relation",
+      "label": "daf-core depends on thesix (the Generation wrapper rides the pinned counter authority — CROSS-REPO)",
+      "parent": "crate:daf-core",
+      "target": "ext:thesix",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:crypto-thesix",
+      "kind": "relation",
+      "label": "daf-crypto depends on thesix (the single thesix::crypto routing — CROSS-REPO)",
+      "parent": "crate:daf-crypto",
+      "target": "ext:thesix",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:app-thesix",
+      "kind": "relation",
+      "label": "daf-application depends on thesix (CROSS-REPO)",
+      "parent": "crate:daf-application",
+      "target": "ext:thesix",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:messaging-thesix",
+      "kind": "relation",
+      "label": "daf-messaging depends on thesix (CROSS-REPO)",
+      "parent": "crate:daf-messaging",
+      "target": "ext:thesix",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:six-thesix",
+      "kind": "relation",
+      "label": "daf-six depends on thesix (the façade's upstream — CROSS-REPO)",
+      "parent": "crate:daf-six",
+      "target": "ext:thesix",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:core-crypto",
+      "kind": "relation",
+      "label": "daf-core depends on daf-crypto",
+      "parent": "crate:daf-core",
+      "target": "crate:daf-crypto",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:algorithms-core",
+      "kind": "relation",
+      "label": "daf-algorithms depends on daf-core",
+      "parent": "crate:daf-algorithms",
+      "target": "crate:daf-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:repository-core",
+      "kind": "relation",
+      "label": "daf-repository depends on daf-core",
+      "parent": "crate:daf-repository",
+      "target": "crate:daf-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:six-core",
+      "kind": "relation",
+      "label": "daf-six depends on daf-core",
+      "parent": "crate:daf-six",
+      "target": "crate:daf-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:application-core",
+      "kind": "relation",
+      "label": "daf-application depends on daf-core",
+      "parent": "crate:daf-application",
+      "target": "crate:daf-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:application-crypto",
+      "kind": "relation",
+      "label": "daf-application depends on daf-crypto",
+      "parent": "crate:daf-application",
+      "target": "crate:daf-crypto",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:application-repository",
+      "kind": "relation",
+      "label": "daf-application depends on daf-repository",
+      "parent": "crate:daf-application",
+      "target": "crate:daf-repository",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:messaging-crypto",
+      "kind": "relation",
+      "label": "daf-messaging depends on daf-crypto",
+      "parent": "crate:daf-messaging",
+      "target": "crate:daf-crypto",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:messaging-resilience",
+      "kind": "relation",
+      "label": "daf-messaging depends on daf-resilience",
+      "parent": "crate:daf-messaging",
+      "target": "crate:daf-resilience",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:http-application",
+      "kind": "relation",
+      "label": "daf-http depends on daf-application",
+      "parent": "crate:daf-http",
+      "target": "crate:daf-application",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:http-core",
+      "kind": "relation",
+      "label": "daf-http depends on daf-core",
+      "parent": "crate:daf-http",
+      "target": "crate:daf-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:http-crypto",
+      "kind": "relation",
+      "label": "daf-http depends on daf-crypto",
+      "parent": "crate:daf-http",
+      "target": "crate:daf-crypto",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:http-messaging",
+      "kind": "relation",
+      "label": "daf-http depends on daf-messaging",
+      "parent": "crate:daf-http",
+      "target": "crate:daf-messaging",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:ffi-algorithms",
+      "kind": "relation",
+      "label": "daf-ffi depends on daf-algorithms",
+      "parent": "crate:daf-ffi",
+      "target": "crate:daf-algorithms",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:ffi-application",
+      "kind": "relation",
+      "label": "daf-ffi depends on daf-application",
+      "parent": "crate:daf-ffi",
+      "target": "crate:daf-application",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:ffi-core",
+      "kind": "relation",
+      "label": "daf-ffi depends on daf-core",
+      "parent": "crate:daf-ffi",
+      "target": "crate:daf-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:ffi-crypto",
+      "kind": "relation",
+      "label": "daf-ffi depends on daf-crypto",
+      "parent": "crate:daf-ffi",
+      "target": "crate:daf-crypto",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:ffi-repository",
+      "kind": "relation",
+      "label": "daf-ffi depends on daf-repository",
+      "parent": "crate:daf-ffi",
+      "target": "crate:daf-repository",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:agents-application",
+      "kind": "relation",
+      "label": "daf-agents depends on daf-application",
+      "parent": "crate:daf-agents",
+      "target": "crate:daf-application",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:agents-core",
+      "kind": "relation",
+      "label": "daf-agents depends on daf-core",
+      "parent": "crate:daf-agents",
+      "target": "crate:daf-core",
+      "tactics": [],
+      "cwes": []
+    },
+    {
+      "id": "rel:agents-repository",
+      "kind": "relation",
+      "label": "daf-agents depends on daf-repository",
+      "parent": "crate:daf-agents",
+      "target": "crate:daf-repository",
+      "tactics": [],
+      "cwes": []
+    }
+  ],
+  "edges": [
+    { "from": "crate:daf-http", "to": "fld:dafh-routes", "kind": "fan-out" },
+    { "from": "crate:daf-http", "to": "fld:dafh-tls", "kind": "fan-out" },
+    { "from": "fld:dafh-routes", "to": "fld:daf-route.query", "kind": "fan-out" },
+    { "from": "fld:dafh-routes", "to": "fld:daf-route.data-post", "kind": "fan-out" },
+    { "from": "fld:dafh-routes", "to": "fld:daf-route.data-put-delete", "kind": "fan-out" },
+    { "from": "fld:dafh-tls", "to": "fld:daf-tls.server", "kind": "fan-out" },
+    { "from": "fld:dafh-tls", "to": "fld:daf-tls.client", "kind": "fan-out" },
+    { "from": "crate:daf-ffi", "to": "fld:daff-data", "kind": "fan-out" },
+    { "from": "crate:daf-ffi", "to": "fld:daff-pqc", "kind": "fan-out" },
+    { "from": "fld:daff-data", "to": "fld:daff.binding.new-free", "kind": "fan-out" },
+    { "from": "fld:daff-data", "to": "fld:daff.binding.ops", "kind": "fan-out" },
+    { "from": "fld:daff-data", "to": "fld:daff.binding.errbytes", "kind": "fan-out" },
+    { "from": "fld:daff-pqc", "to": "fld:daff.pqc.keyring", "kind": "fan-out" },
+    { "from": "fld:daff-pqc", "to": "fld:daff.pqc.dsa", "kind": "fan-out" },
+    { "from": "fld:daff-pqc", "to": "fld:daff.pqc.kem", "kind": "fan-out" },
+    { "from": "crate:daf-messaging", "to": "fld:dafm-topics", "kind": "fan-out" },
+    { "from": "crate:daf-messaging", "to": "fld:dafm-registry", "kind": "fan-out" },
+    { "from": "crate:daf-messaging", "to": "fld:dafm.envelopes", "kind": "fan-out" },
+    { "from": "fld:dafm-topics", "to": "fld:dafm.topic.schedule", "kind": "fan-out" },
+    { "from": "fld:dafm-topics", "to": "fld:dafm.topic.flow", "kind": "fan-out" },
+    { "from": "fld:dafm-topics", "to": "fld:dafm.topic.mail", "kind": "fan-out" },
+    { "from": "fld:dafm-topics", "to": "fld:dafm.topic.export", "kind": "fan-out" },
+    { "from": "fld:dafm-topics", "to": "fld:dafm.topic.deadletter", "kind": "fan-out" },
+    { "from": "crate:daf-core", "to": "fld:daf-core.generation", "kind": "fan-out" },
+    { "from": "crate:daf-core", "to": "fld:daf-core.shapes", "kind": "fan-out" },
+    { "from": "crate:daf-runtime", "to": "fld:daf-runtime.handle", "kind": "fan-out" },
+    { "from": "crate:daf-application", "to": "fld:daf-application.dataaccess", "kind": "fan-out" },
+    { "from": "crate:daf-repository", "to": "fld:daf-repository.memory", "kind": "fan-out" },
+    { "from": "crate:daf-agents", "to": "fld:daf-agents.rig", "kind": "fan-out" },
+    { "from": "crate:daf-algorithms", "to": "fld:daf-algorithms.compute", "kind": "fan-out" },
+    { "from": "crate:daf-resilience", "to": "fld:daf-resilience.bucket", "kind": "fan-out" },
+    { "from": "crate:daf-six", "to": "fld:daf-six.facade", "kind": "fan-out" },
+    { "from": "rel:core-crypto", "to": "crate:daf-crypto", "kind": "fan-in" },
+    { "from": "rel:algorithms-core", "to": "crate:daf-core", "kind": "fan-in" },
+    { "from": "rel:repository-core", "to": "crate:daf-core", "kind": "fan-in" },
+    { "from": "rel:six-core", "to": "crate:daf-core", "kind": "fan-in" },
+    { "from": "rel:application-core", "to": "crate:daf-core", "kind": "fan-in" },
+    { "from": "rel:application-crypto", "to": "crate:daf-crypto", "kind": "fan-in" },
+    { "from": "rel:application-repository", "to": "crate:daf-repository", "kind": "fan-in" },
+    { "from": "rel:messaging-crypto", "to": "crate:daf-crypto", "kind": "fan-in" },
+    { "from": "rel:messaging-resilience", "to": "crate:daf-resilience", "kind": "fan-in" },
+    { "from": "rel:http-application", "to": "crate:daf-application", "kind": "fan-in" },
+    { "from": "rel:http-core", "to": "crate:daf-core", "kind": "fan-in" },
+    { "from": "rel:http-crypto", "to": "crate:daf-crypto", "kind": "fan-in" },
+    { "from": "rel:http-messaging", "to": "crate:daf-messaging", "kind": "fan-in" },
+    { "from": "rel:ffi-algorithms", "to": "crate:daf-algorithms", "kind": "fan-in" },
+    { "from": "rel:ffi-application", "to": "crate:daf-application", "kind": "fan-in" },
+    { "from": "rel:ffi-core", "to": "crate:daf-core", "kind": "fan-in" },
+    { "from": "rel:ffi-crypto", "to": "crate:daf-crypto", "kind": "fan-in" },
+    { "from": "rel:ffi-repository", "to": "crate:daf-repository", "kind": "fan-in" },
+    { "from": "rel:agents-application", "to": "crate:daf-application", "kind": "fan-in" },
+    { "from": "rel:agents-core", "to": "crate:daf-core", "kind": "fan-in" },
+    { "from": "rel:agents-repository", "to": "crate:daf-repository", "kind": "fan-in" },
+    { "from": "rel:core-thesix", "to": "ext:thesix", "kind": "fan-in" },
+    { "from": "rel:crypto-thesix", "to": "ext:thesix", "kind": "fan-in" },
+    { "from": "rel:app-thesix", "to": "ext:thesix", "kind": "fan-in" },
+    { "from": "rel:messaging-thesix", "to": "ext:thesix", "kind": "fan-in" },
+    { "from": "rel:six-thesix", "to": "ext:thesix", "kind": "fan-in" },
+    { "from": "pol:daf-one-authority", "to": "crate:daf-resilience", "kind": "policy-coverage" },
+    { "from": "pol:daf-one-authority", "to": "crate:daf-crypto", "kind": "policy-coverage" },
+    { "from": "pol:daf-one-authority", "to": "crate:daf-core", "kind": "policy-coverage" },
+    { "from": "pol:daf-one-authority", "to": "crate:daf-messaging", "kind": "policy-coverage" },
+    { "from": "pol:daf-one-authority", "to": "crate:daf-six", "kind": "policy-coverage" }
+  ]
+}
