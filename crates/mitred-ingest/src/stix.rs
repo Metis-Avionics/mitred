@@ -7,9 +7,10 @@
 //! anything malformed is a typed [`MitredError::InvalidInput`] — never
 //! a panic, never an invented object.
 //!
-//! Samples for the working loaders live in `data/samples/`; full
-//! bundles are fetched on demand by `mitred ingest` (never committed —
-//! see data/README.md) and run through the same reader.
+//! Samples for the working loaders live in `data/samples/`; the full
+//! ATT&CK enterprise bundle is committed in `data/` (the graduation
+//! data commit, 2026-12-16 — see data/README.md) and runs through the
+//! same reader; CAPEC/CWE stay fetch-on-demand.
 
 use mitred_core::MitredError;
 use serde::{Deserialize, Serialize};

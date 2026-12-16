@@ -30,14 +30,15 @@ fn the_matchgorithm_contract_rows_agree_with_the_code_constants() {
         mitred_matchgorithm::attack_surface::BLEND_BOUNDS.1
     );
     // The corpus distinction is recorded, never implied: both rows are
-    // present and name their sources.
+    // present and name their sources. Since the graduation data commit
+    // (2026-12-16) the full-corpus inputs are committed in data/.
     assert!(
         rows.sample_corpus.contains("data/samples/"),
         "{}",
         rows.sample_corpus
     );
     assert!(
-        rows.real_corpus.contains("data/") && rows.real_corpus.contains("never committed"),
+        rows.real_corpus.contains("data/") && rows.real_corpus.contains("committed"),
         "{}",
         rows.real_corpus
     );
