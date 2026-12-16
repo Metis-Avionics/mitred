@@ -1,0 +1,320 @@
+# CONTRACT.toml — the mitred contract inventory of record.
+#
+# The governance matrix section is rendered from the typed data of record
+# (crates/mitred-gates/src/governance_matrix.rs) — regenerate both files with
+# MITRED_RENDER_GOVMATRIX=1 cargo test -p mitred-gates governance_matrix::
+# and commit the outputs together.
+
+[governance.matrix]
+schema = "mitred.governance.matrix.v1"
+record = "GOV-MATRIX per-collection failure matrix (Q2=C) — extension-host doctrine point 5 (Q2=C, metis-program evidence/extension-host-doctrine.md @ 62cdfc9): filter-phase failure = per-collection admin matrix — each collection's hook-failure rung (fail-closed 5xx | fail-open skip + header) governed by policy rows; the matrix itself is GRC-governed surface"
+interchange_of_record = "fixtures/interchange/cross-repo/directus-rs.json"
+interchange_collection_count = 18
+control_test_file = "crates/mitred-gates/src/governance_matrix.rs"
+rendered_doc = "docs/governance-matrix.md"
+ledger_dir = "fixtures/scanning/cross-repo"
+registry_of_record = "metis-program @ 62cdfc9 living.toml [frameworks.NIST-800-53]"
+controls_tested_here = "AC-3, AC-6, IA-2, SC-10, SA-11 (the rows of record; the gaps ride none-of-record rows)"
+enforcement_branch = "governance/per-collection-matrix"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-core"
+label = "DirectusError taxonomy + error envelope + the NotImplemented valve home"
+classes = ["policy-binding", "extension-exec"]
+rung = "fail-closed-5xx"
+rung_note = ""
+control = "AC-3"
+control_map = "AuthZ (RBAC/ABAC)"
+test_id = "ctl_ac3_core_error_envelope_valve"
+route = "the gate envelopes — every denial renders the DirectusError taxonomy"
+finding_state = "proved"
+
+[[governance.matrix.rows.cites]]
+observation = "anon /items/blog_posts 403 — the fork-quirk error envelope rendered on the engine"
+cwe = ""
+ledger = "fixtures/scanning/cross-repo/run-directus-rs.md"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-schema"
+label = "the schema model + system data (the DDL write seams)"
+classes = ["collection-creation", "relational-write"]
+rung = "fail-closed-5xx"
+rung_note = ""
+control = "SC-10"
+control_map = "SAGA transaction boundaries"
+test_id = "ctl_sc10_schema_single_tx_seams"
+route = "POST /collections + POST /relations (the DDL seams)"
+finding_state = "proved"
+
+[[governance.matrix.rows.cites]]
+observation = "auditor create rendered 200 instead of a 403 — the create-gate read-throughpass, fixed and byte-asserted"
+cwe = "CWE-916"
+ledger = "docs/program-evidence/create-gate-bug.md"
+
+[[governance.matrix.rows.cites]]
+observation = "parity-seed OK — authors/posts/junction rows written through the live schema-apply API"
+cwe = ""
+ledger = "fixtures/scanning/cross-repo/run-directus-rs.md"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-db"
+label = "the database pool + row access seam"
+classes = ["relational-write"]
+rung = "fail-closed-5xx"
+rung_note = ""
+control = "SC-10"
+control_map = "SAGA transaction boundaries"
+test_id = "ctl_sc10_db_write_boundary"
+route = "POST /items/{collection} (the /items write domain)"
+finding_state = "proved"
+
+[[governance.matrix.rows.cites]]
+observation = "sqlmap create-payload on /items/blog_posts — all three parameters not injectable"
+cwe = ""
+ledger = "fixtures/scanning/cross-repo/run-directus-rs.md"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-auth"
+label = "token verification seam (db/session-backed resolve)"
+classes = ["policy-binding"]
+rung = "fail-closed-5xx"
+rung_note = ""
+control = "IA-2"
+control_map = "AuthN sessions/tokens"
+test_id = "ctl_ia2_auth_token_seam"
+route = "POST /auth/{login,refresh,logout} + the extract-token/authenticate middleware"
+finding_state = "proved"
+
+[[governance.matrix.rows.cites]]
+observation = "the engine auth/login seam returned 503 — recorded verbatim, not simulated past"
+cwe = ""
+ledger = "fixtures/scanning/cross-repo/run-directus-rs.md"
+
+[[governance.matrix.rows.cites]]
+observation = "fork-minted token rode the engine — item read 200 and single-item read 200 (cross-boot identity verified live)"
+cwe = ""
+ledger = "fixtures/scanning/cross-repo/run-directus-rs.md"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-permissions"
+label = "Accountability model + the request-scope permission writes"
+classes = ["policy-binding"]
+rung = "fail-closed-5xx"
+rung_note = ""
+control = "AC-6"
+control_map = "AuthZ least-privilege"
+test_id = "ctl_ac6_permissions_accountability_matrix"
+route = "POST /permissions + POST /policies"
+finding_state = "proved"
+
+[[governance.matrix.rows.cites]]
+observation = "the create-gate fix asserted live — 3-persona × 7-collection matrix, 47 permission rows byte-asserted"
+cwe = ""
+ledger = "docs/program-evidence/create-gate-bug.md"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-query"
+label = "qs query-string parser + query translation (the untrusted query surface)"
+classes = ["relational-write"]
+rung = "fail-closed-5xx"
+rung_note = ""
+control = "AC-3"
+control_map = "AuthZ (RBAC/ABAC)"
+test_id = "ctl_ac3_query_qs_surface"
+route = "GET /items/{collection}?limit&sort&filter"
+finding_state = "proved"
+
+[[governance.matrix.rows.cites]]
+observation = "zap-40033 NoSQL Injection — MongoDB (the only high rows of record; 404 guess-routes; empirical re-probe NO delay — rows stand in the ledger verbatim)"
+cwe = "CWE-943"
+ledger = "fixtures/scanning/cross-repo/findings-directus-rs.json"
+
+[[governance.matrix.rows.cites]]
+observation = "sqlmap limit/sort parameters not injectable"
+cwe = ""
+ledger = "fixtures/scanning/cross-repo/run-directus-rs.md"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-cache"
+label = "the six-tier cache stack (platform seam, CROSS-REPO lineage of record)"
+classes = ["relational-write"]
+rung = "no-hook-of-record"
+rung_note = "not yet a manifest dep (CROSS-REPO lineage of record) — no hook seat exists today; the classification posture rides every consuming route"
+control = "none-of-record"
+control_map = "the registry of record carries no cache-classification control row — the CWE-524 posture is ledger-visible, not control-mapped; the gap is recorded, not feigned"
+test_id = "ctl_none_cache_classification_posture"
+route = "no route of record — the posture rides every consuming route"
+finding_state = "proved"
+
+[[governance.matrix.rows.cites]]
+observation = "zap-10049 Storable/Non-Storable Content — the cache-classification posture, info-class, stands verbatim"
+cwe = "CWE-524"
+ledger = "fixtures/scanning/cross-repo/findings-directus-rs-engine.json"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-store"
+label = "the single data-access seam (repository + DataAccess traits)"
+classes = ["relational-write"]
+rung = "fail-closed-5xx"
+rung_note = ""
+control = "SC-10"
+control_map = "SAGA transaction boundaries"
+test_id = "ctl_sc10_store_dataaccess_seam"
+route = "the DataAccess seam every tool/agent/flow must ride (no direct route)"
+finding_state = "admits-none"
+finding_basis = "no ledger observation names the seam — its control is structural: exec-side collections reach data only through the store"
+finding_corroborated_by = "the fixture's rel:d-exthost-store + rel:d-flows-store + rel:d-mcp-store fan-in closure"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-agents"
+label = "agent runtime seam (tools reach data only via the store)"
+classes = ["policy-binding"]
+rung = "fail-closed-5xx"
+rung_note = ""
+control = "AC-3"
+control_map = "AuthZ (RBAC/ABAC)"
+test_id = "ctl_ac3_agents_dataaccess_invariant"
+route = "the agent runtime (no HTTP seat of record)"
+finding_state = "admits-none"
+finding_basis = "no scan surface of record — the invariant is structural: tools reach data only via the permission-gated store"
+finding_corroborated_by = "the crate's only in-edge is rel:d-exthost-agents (no direct api/flows/mcp agent path exists in the interchange)"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-ext-host"
+label = "the extension host capability surface (the W2 seam)"
+classes = ["extension-exec"]
+rung = "fail-closed-5xx"
+rung_note = ""
+control = "AC-6"
+control_map = "AuthZ least-privilege"
+test_id = "ctl_ac6_exthost_capability_gates"
+route = "the /extensions capability seam (W2) — sandbox scope + capability gates"
+finding_state = "admits-none"
+finding_basis = "no ledger observation probes the capability seam — the fixture's own basis carries the CWE-918/TA0002 classes with the url→options→request-gate order"
+finding_corroborated_by = "the run log's nuclei posture — 7 public templates, 0 matches on both targets"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-router"
+label = "the Governor + rung ladder (native → proxy → Node)"
+classes = ["extension-exec"]
+rung = "fail-closed-5xx"
+rung_note = ""
+control = "none-of-record"
+control_map = "the registry of record carries no rung-ladder control row — the W2 re-host program owns closing it; the valve posture is the interchange's own field of record"
+test_id = "ctl_none_router_rung_ladder"
+route = "the rung ladder (no HTTP seat of record)"
+finding_state = "admits-none"
+finding_basis = "no ledger observation reaches the rung ladder — the valve semantics are the interchange's own field of record"
+finding_corroborated_by = "fld:dr-mw.valve-503 — NotImplemented degrades LOUDLY to 503 SERVICE_UNAVAILABLE, never serialized to clients"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-api"
+label = "the mounted axum router (routes + middleware order + schema-apply domains)"
+classes = ["policy-binding", "collection-creation", "relational-write"]
+rung = "fail-closed-5xx"
+rung_note = ""
+control = "AC-3"
+control_map = "AuthZ (RBAC/ABAC)"
+test_id = "ctl_ac3_api_gate_topology"
+route = "the whole route table (the middleware order of record)"
+finding_state = "proved"
+
+[[governance.matrix.rows.cites]]
+observation = "zap-10037 Server Leaks Information via X-Powered-By — X-Powered-By: Directus is a real info-disclosure hygiene row"
+cwe = "CWE-497"
+ledger = "fixtures/scanning/cross-repo/findings-directus-rs.json"
+
+[[governance.matrix.rows.cites]]
+observation = "zap-40025 Proxy Disclosure"
+cwe = "CWE-204"
+ledger = "fixtures/scanning/cross-repo/findings-directus-rs.json"
+
+[[governance.matrix.rows.cites]]
+observation = "zap-10021 + zap-90004 — X-Content-Type-Options / Cross-Origin-Resource-Policy headers missing"
+cwe = "CWE-693"
+ledger = "fixtures/scanning/cross-repo/findings-directus-rs.json"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-flows"
+label = "the fork op registry (17 ids: 10 ported + 7 valve ids) + chain engine + audit"
+classes = ["extension-exec"]
+rung = "fail-closed-5xx"
+rung_note = ""
+control = "AC-6"
+control_map = "AuthZ least-privilege"
+test_id = "ctl_ac6_flows_op_registry_boundary"
+route = "the flows op registry (FORK_OPERATION_TYPES)"
+finding_state = "admits-none"
+finding_basis = "no scan row reaches the op registry — the control is the registry boundary of record: ported ops execute; valve ids raise NotImplemented loudly; unknown ids report the fork's unknown outcome"
+finding_corroborated_by = "fld:dr-ops + fld:dr-op.valves + fld:dr-op.unknown-refusal in the interchange"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-mcp"
+label = "the /mcp parity lane (12-tool legacy catalog + 2 registry root tools)"
+classes = ["policy-binding", "extension-exec"]
+rung = "fail-closed-5xx"
+rung_note = ""
+control = "AC-6"
+control_map = "AuthZ least-privilege"
+test_id = "ctl_ac6_mcp_tool_gates"
+route = "/mcp (the MCP_ENABLED mount gate + its own rate limiter)"
+finding_state = "admits-none"
+finding_basis = "the lane is behind MCP_ENABLED — off means not mounted — so the scanned boot posture carried no /mcp rows (admission of none)"
+finding_corroborated_by = "the fixture's CWE-770 basis (the limiter refuses to route without it) + fld:dr-mcp.registry-roots (the execute root refuses root-tool names)"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-web"
+label = "the console (Track C) — a direct api consumer carrying its own tokens"
+classes = ["policy-binding"]
+rung = "fail-closed-5xx"
+rung_note = ""
+control = "AC-3"
+control_map = "AuthZ (RBAC/ABAC)"
+test_id = "ctl_ac3_web_console_documented_exception"
+route = "the /console nest (merged AFTER the api auth layer closes)"
+finding_state = "admits-none"
+finding_basis = "the console is the DOCUMENTED policy exception — a direct api consumer carrying its own tokens; no ledger observation probes it"
+finding_corroborated_by = "the pol:dr-auth-gate label (the documented exception) + fld:dr-web.console in the interchange"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-xtest"
+label = "the uniform loom/testkit harness (loadgen + differential-fuzz dispatchers)"
+classes = ["collection-creation"]
+rung = "no-hook-of-record"
+rung_note = "test-harness crate: no HTTP seat, no hook seat — the battery's fixture-creation lane only"
+control = "none-of-record"
+control_map = "a harness carries no served surface — no 800-53 row of record applies; the gap is the class of record, not an oversight"
+test_id = "ctl_none_xtest_harness_scope"
+route = "the loom/testkit battery (no HTTP seat)"
+finding_state = "admits-none"
+finding_basis = "a harness creates fixtures inside the battery only — no network seat, no scan surface"
+finding_corroborated_by = "the node carries no edges at all in the interchange + the run log's nuclei-clean posture (0 matches on both targets)"
+
+[[governance.matrix.rows]]
+collection = "crate:directus-xtask"
+label = "the repo gate/audit binary (lint-rayon gate, contract checks, toolchain pin)"
+classes = ["policy-binding"]
+rung = "no-hook-of-record"
+rung_note = "the gate binary: not a served surface — its rung is the gate register itself (pre-push/CI)"
+control = "SA-11"
+control_map = "Policy engine CI gates"
+test_id = "ctl_sa11_xtask_gate_runner"
+route = "the pre-push/CI gate runner (no HTTP seat)"
+finding_state = "admits-none"
+finding_basis = "the policy runner's enforcement is the gate register itself — nothing served to scan, so no ledger observation applies"
+finding_corroborated_by = "the node label in the interchange (the gate/audit binary of record)"
+
+[[governance.matrix.rows]]
+collection = "deploy:dr-deploy"
+label = "directus-deploy — the deployment subsystem mirrored on branch feat/deploy-port"
+classes = ["extension-exec"]
+rung = "no-hook-of-record"
+rung_note = "branch feat/deploy-port, NOT merged: no boot of record carries it — the rung of record is the branch's own dry-run default (plan pure, zero transport)"
+control = "none-of-record"
+control_map = "the branch is not a reachable surface of record — the 800-53 mapping lands with the merge train; the secrets posture (CWE-798, env-only, embedding prohibited) is the basis of record today"
+test_id = "ctl_none_deploy_branch_isolation"
+route = "branch feat/deploy-port — NOT merged (no route on main)"
+finding_state = "admits-none"
+finding_basis = "no boot of record mounts it (the branch is NOT merged); provider credentials ride env-only DEPLOY_* names — embedding prohibited by design"
+finding_corroborated_by = "the node label (NOT merged) + the CWE-798 basis in the interchange"
+
