@@ -1,17 +1,17 @@
-# mitred — self-dogfood readout (2026-12-15T22:10:46Z)
+# mitred — self-dogfood readout (2026-12-16T02:39:04Z)
 
-- event: push @ 28eb519433cdf748b1c2811213a623344bd8f113fe99255bc280dd52fe60267f (mitred analyzes mitred — the interchange is the nine battery crates, the findings ledger is the honest empty row)
+- event: push @ 37642ba211fbd3a9d2cf68b106a171f6ee4743fbeac7ab07b77e034e2704a875 (mitred analyzes mitred — the interchange is the nine battery crates, the findings ledger is the honest empty row)
 
 ---
 
 # MITRE attack-surface report — matchgorithm validated use case
 
-- interchange: mitred.interchange.v1 (30 nodes, 21 edges) — authored fixture — MITRED-CI+LEAN wave self-dogfood (2026-12-15): mitred's own nine battery crates (core, config, scanners, ingest, graph, matchgorithm, gates, economics, report) as surface nodes; the relation rows are the committed dependency truth of Cargo.toml at the fixture's commit; only relations inside the nine-crate slice are modeled (teams/quantify/enumerate/osint ride the later enumerate-walker wave). The real `mitred enumerate` walker regenerates this file from the live tree; until then this is the hand-rated, provisional surface map — tactics/cwes are claims of record, not measurements.
+- interchange: mitred.interchange.v1 (39 nodes, 30 edges) — authored fixture — MITRED-CI+LEAN wave self-dogfood (2026-12-15): mitred's own nine battery crates (core, config, scanners, ingest, graph, matchgorithm, gates, economics, report) as surface nodes; the relation rows are the committed dependency truth of Cargo.toml at the fixture's commit; only relations inside the nine-crate slice are modeled (teams/quantify/enumerate/osint ride the later enumerate-walker wave). The real `mitred enumerate` walker regenerates this file from the live tree; until then this is the hand-rated, provisional surface map — tactics/cwes are claims of record, not measurements.
 - findings: mitred.findings.v1 (0 findings, 0 tested-by edges) — mitred-scanners findings ingest — mitred.findings/v1 (tool=aggregate, posture=passive, at=2026-12-15T12:00:00Z, target=http://127.0.0.1:8857); observations=0, labelled=0, unlabelled-severity=0, exploit-qualified=0, anchors=0, tested-by kept/dropped=0/1
 - catalog: 6 techniques / 6 tactics / 2 mitigations / 2 patterns / 2 weaknesses / 6 defenses
-- mapping: assignment cost 10.0000, 0 technique(s) unmapped — matchgorithm mapping (seed 42, stamp 13679457532755275413)
+- mapping: assignment cost 8.0000, 0 technique(s) unmapped — matchgorithm mapping (seed 42, stamp 13679457532755275413)
 
-## agent:mitred-cli (heat 0.50, gap rank 2)
+## agent:mitred-cli (heat 0.50, gap rank 1)
 - technique: T1059.001 — heatmap 0.50
 - capec: none mapped
 - cwe: none declared
@@ -19,15 +19,15 @@
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - T1059.001: mitigated, no TESTED_BY evidence
 
-## crate:mitred-config (heat 0.50, gap rank 1)
-- technique: T1078 — heatmap 0.50
+## crate:mitred-config (heat 0.50, gap rank 2)
+- technique: T1098 — heatmap 0.50
 - capec: none mapped
 - cwe: none declared
 - defense: d3f:MultiFactorAuthentication
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
-  - T1078: mitigated, no TESTED_BY evidence
+  - T1098: mitigated, no TESTED_BY evidence
 
-## crate:mitred-core (heat 0.50, gap rank 30)
+## crate:mitred-core (heat 0.50, gap rank 3)
 - technique: T1071.001 — heatmap 0.50
 - capec: none mapped
 - cwe: none declared
@@ -35,21 +35,28 @@
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - T1071.001: mitigated, no TESTED_BY evidence
 
-## crate:mitred-economics (heat 0.00, gap rank 3)
+## crate:mitred-economics (heat 0.00, gap rank 4)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## crate:mitred-gates (heat 0.00, gap rank 4)
+## crate:mitred-gates (heat 0.00, gap rank 5)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## crate:mitred-graph (heat 0.50, gap rank 5)
+## crate:mitred-graph (heat 0.00, gap rank 6)
+- capec: none mapped
+- cwe: none declared
+- defenses: none — outstanding defense gap
+- outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
+  - none: every mapped technique is test-covered
+
+## crate:mitred-ingest (heat 0.50, gap rank 7)
 - technique: T1595.002 — heatmap 0.50
 - capec: none mapped
 - cwe: none declared
@@ -57,7 +64,21 @@
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - T1595.002: mitigated, no TESTED_BY evidence
 
-## crate:mitred-ingest (heat 0.50, gap rank 6)
+## crate:mitred-matchgorithm (heat 0.00, gap rank 8)
+- capec: none mapped
+- cwe: none declared
+- defenses: none — outstanding defense gap
+- outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
+  - none: every mapped technique is test-covered
+
+## crate:mitred-report (heat 0.00, gap rank 9)
+- capec: none mapped
+- cwe: none declared
+- defenses: none — outstanding defense gap
+- outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
+  - none: every mapped technique is test-covered
+
+## crate:mitred-scanners (heat 0.50, gap rank 10)
 - technique: T1110.001 — heatmap 0.50
 - capec: none mapped
 - cwe: none declared
@@ -66,162 +87,204 @@
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - T1110.001: mitigated, no TESTED_BY evidence
 
-## crate:mitred-matchgorithm (heat 0.00, gap rank 7)
-- capec: none mapped
-- cwe: none declared
-- defenses: none — outstanding defense gap
-- outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
-  - none: every mapped technique is test-covered
-
-## crate:mitred-report (heat 0.00, gap rank 8)
-- capec: none mapped
-- cwe: none declared
-- defenses: none — outstanding defense gap
-- outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
-  - none: every mapped technique is test-covered
-
-## crate:mitred-scanners (heat 0.50, gap rank 9)
-- technique: T1098 — heatmap 0.50
+## crate:mitred-serve (heat 0.50, gap rank 11)
+- technique: T1078 — heatmap 0.50
 - capec: none mapped
 - cwe: none declared
 - defense: d3f:MultiFactorAuthentication
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
-  - T1098: mitigated, no TESTED_BY evidence
+  - T1078: mitigated, no TESTED_BY evidence
 
-## fld:mitred-config.toml-loader (heat 0.00, gap rank 10)
+## fld:mitred-cli.ingest-options (heat 0.00, gap rank 12)
+- capec: none mapped
+- cwe: none declared
+- defenses: none — outstanding defense gap
+- outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
+  - none: every mapped technique is test-covered
+
+## fld:mitred-cli.report-options (heat 0.00, gap rank 13)
+- capec: none mapped
+- cwe: none declared
+- defenses: none — outstanding defense gap
+- outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
+  - none: every mapped technique is test-covered
+
+## fld:mitred-config.toml-loader (heat 0.00, gap rank 14)
 - capec: none mapped
 - cwe: CWE-20
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## fld:mitred-ingest.stix-parser (heat 0.00, gap rank 11)
+## fld:mitred-ingest.stix-parser (heat 0.00, gap rank 15)
 - capec: none mapped
 - cwe: CWE-502
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## fld:mitred-matchgorithm.rng-assignment (heat 0.00, gap rank 12)
+## fld:mitred-matchgorithm.rng-assignment (heat 0.00, gap rank 16)
 - capec: none mapped
 - cwe: CWE-338
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## fld:mitred-scanners.runner-shell (heat 0.00, gap rank 13)
+## fld:mitred-scanners.runner-shell (heat 0.00, gap rank 17)
 - capec: none mapped
 - cwe: CWE-78
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## pol:self-scan-guardrails (heat 0.00, gap rank 14)
+## fld:mitred-serve.fallback (heat 0.00, gap rank 18)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## rel:config-core (heat 0.00, gap rank 15)
+## fld:mitred-serve.findings (heat 0.00, gap rank 19)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## rel:economics-config (heat 0.00, gap rank 16)
+## fld:mitred-serve.healthz (heat 0.00, gap rank 20)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## rel:economics-core (heat 0.00, gap rank 17)
+## fld:mitred-serve.heat (heat 0.00, gap rank 21)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## rel:gates-config (heat 0.00, gap rank 18)
+## fld:mitred-serve.ingest-findings (heat 0.00, gap rank 22)
+- capec: none mapped
+- cwe: CWE-502
+- defenses: none — outstanding defense gap
+- outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
+  - none: every mapped technique is test-covered
+
+## fld:mitred-serve.interchange-summary (heat 0.00, gap rank 23)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## rel:gates-core (heat 0.00, gap rank 19)
+## pol:self-scan-guardrails (heat 0.00, gap rank 24)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## rel:graph-config (heat 0.00, gap rank 20)
+## rel:config-core (heat 0.00, gap rank 25)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## rel:graph-core (heat 0.00, gap rank 21)
+## rel:economics-config (heat 0.00, gap rank 26)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## rel:ingest-config (heat 0.00, gap rank 22)
+## rel:economics-core (heat 0.00, gap rank 27)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## rel:ingest-core (heat 0.00, gap rank 23)
+## rel:gates-config (heat 0.00, gap rank 28)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## rel:matchgorithm-core (heat 0.00, gap rank 24)
+## rel:gates-core (heat 0.00, gap rank 29)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## rel:matchgorithm-ingest (heat 0.00, gap rank 25)
+## rel:graph-config (heat 0.00, gap rank 30)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## rel:report-core (heat 0.00, gap rank 26)
+## rel:graph-core (heat 0.00, gap rank 31)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## rel:report-economics (heat 0.00, gap rank 27)
+## rel:ingest-config (heat 0.00, gap rank 32)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## rel:scanners-config (heat 0.00, gap rank 28)
+## rel:ingest-core (heat 0.00, gap rank 33)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
 - outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
   - none: every mapped technique is test-covered
 
-## rel:scanners-core (heat 0.00, gap rank 29)
+## rel:matchgorithm-core (heat 0.00, gap rank 34)
+- capec: none mapped
+- cwe: none declared
+- defenses: none — outstanding defense gap
+- outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
+  - none: every mapped technique is test-covered
+
+## rel:matchgorithm-ingest (heat 0.00, gap rank 35)
+- capec: none mapped
+- cwe: none declared
+- defenses: none — outstanding defense gap
+- outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
+  - none: every mapped technique is test-covered
+
+## rel:report-core (heat 0.00, gap rank 36)
+- capec: none mapped
+- cwe: none declared
+- defenses: none — outstanding defense gap
+- outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
+  - none: every mapped technique is test-covered
+
+## rel:report-economics (heat 0.00, gap rank 37)
+- capec: none mapped
+- cwe: none declared
+- defenses: none — outstanding defense gap
+- outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
+  - none: every mapped technique is test-covered
+
+## rel:scanners-config (heat 0.00, gap rank 38)
+- capec: none mapped
+- cwe: none declared
+- defenses: none — outstanding defense gap
+- outstanding-defense gaps (ranked by matchgorithm analytics: k-means risk tier + GBDT exposure blend):
+  - none: every mapped technique is test-covered
+
+## rel:scanners-core (heat 0.00, gap rank 39)
 - capec: none mapped
 - cwe: none declared
 - defenses: none — outstanding defense gap
@@ -245,11 +308,14 @@
 - front-load clock: 24 h (earliest applicable notice) — schedule horizon: 30 days
 - ontology: 6 techniques / 2 weaknesses / 6 defenses / 2 patterns — CVSS correlation: 2 correlated / 2 unresolved
 - run of record: seed 42 (splitmix64) — paths 100000 × 2 per surface — convergence tolerance 0.05
+- matchgorithm↔economics coupling: 3 tiers, seed 42 (shared splitmix64 pin), second-opinion divergence threshold > 0.2 — 2 findings rows / 1 TESTED_BY edges
+- tiering record (k-means fit): Lloyd iterations 1, converged true, inertia 0.000000 — tier order by mean telemetry exposure [0, 1, 2]
 
 - provenance: GRC tenant fixture: Metis-Avionics mitred — the instrument's own workspace (mitred.econ.tenant/v1) — authored fixture — MITRED-CI+LEAN wave self-dogfood (2026-12-15); the mitred workspace priced as its own tenant; loss inputs are calibration placeholders
 - provenance: regulation-deadlines.toml (the mitred regulation registry) (mitred.econ.deadlines/v1) — living.toml [[frameworks]] rows (2026-12-15) + docs/economics.md market tables (verified 2026-12-10) — NOT legal advice
 - provenance: authored sample for the ECONOMIC-GATES wave (2026-12-15) — NVD CVE API 2.0 response shape; live-feed retrieval is the documented follow-up (docs/economics.md) (NVD CVE API 2.0 shape) — sample data, MIT; NVD and CVSS are NIST/FIRST work — attribution rules per docs/sources.md
 - provenance: FIRST CVSS specifications (v3.1 + v4.0) — qualitative scales verified against the FIRST rating tables; scores are NVD/CNA published values
+- provenance: mitred-matchgorithm analytics (kmeans/boosting/heatmap) × mitred-economics (AC/BSM) (MATCHGOITHM-AC wave, 2026-12-15) — first-approximation coupling — risk-driven urgency, not a full causal model; the tier feature geometry and severity ladder are the analytics suite's identical code paths
 
 ## Surface: ci-pipeline (service, criticality 3) — asset 30000.00 EUR, cutover 5000.00
 
@@ -270,45 +336,49 @@
 
 - S 1570.41 (quarterly expected exposure) | K 5000.00 (cutover) | T 0.0821 y | premium 0.00 (Δ 0.0000, vega 0.0000)
 - Black-76 premium 0.00 — implied vol n/a (premium below the zero-vol floor — honest None) (input 0.2691)
+- second opinion (matchgorithm GBDT over telemetry exposure): unavailable (no telemetry to price against the MC ALE 1570.41 here) — [UNAVAILABLE], the opinion declines rather than pricing an invented floor
+- second opinion n/a — the GBDT telemetry assigns no positive loss here; the opinion declines honestly rather than pricing an invented floor
 - assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process
 - provenance: Black-Scholes-Merton (1973) / Black-76 (1976) pricing analogy (standard formulation) — declared assumptions only — lognormal loss process, quarter horizon, disclosed proxy; a decision lens, never a hedge instrument
 
-### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.0447)
+### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.0632)
 
+- urgency multiplier u = 2.00 (derived): derived from the k-means risk tier (tier 0 of 3, rank 0 by mean telemetry exposure) — bounded scaling [0.5, 2]
+- matchgorithm tier: cluster 0 (of 3) — rank 0 by mean telemetry exposure
 | day | execute | exposure left | disruption | residual loss |
 |---|---|---|---|---|
-| 1 | 78.98 | 1491.43 | 12.65 | 2.45 |
-| 2 | 76.00 | 1415.43 | 11.71 | 2.33 |
-| 3 | 73.17 | 1342.26 | 10.85 | 2.21 |
-| 4 | 70.48 | 1271.78 | 10.07 | 2.09 |
-| 5 | 67.94 | 1203.84 | 9.36 | 1.98 |
-| 6 | 65.53 | 1138.30 | 8.71 | 1.87 |
-| 7 | 63.26 | 1075.04 | 8.11 | 1.77 |
-| 8 | 61.11 | 1013.93 | 7.57 | 1.67 |
-| 9 | 59.08 | 954.85 | 7.08 | 1.57 |
-| 10 | 57.17 | 897.68 | 6.63 | 1.48 |
-| 11 | 55.38 | 842.30 | 6.22 | 1.38 |
-| 12 | 53.69 | 788.61 | 5.84 | 1.30 |
-| 13 | 52.12 | 736.50 | 5.51 | 1.21 |
-| 14 | 50.64 | 685.85 | 5.20 | 1.13 |
-| 15 | 49.27 | 636.58 | 4.92 | 1.05 |
-| 16 | 48.00 | 588.58 | 4.67 | 0.97 |
-| 17 | 46.82 | 541.76 | 4.44 | 0.89 |
-| 18 | 45.74 | 496.02 | 4.24 | 0.82 |
-| 19 | 44.75 | 451.27 | 4.06 | 0.74 |
-| 20 | 43.84 | 407.43 | 3.90 | 0.67 |
-| 21 | 43.03 | 364.40 | 3.75 | 0.60 |
-| 22 | 42.30 | 322.10 | 3.63 | 0.53 |
-| 23 | 41.66 | 280.44 | 3.52 | 0.46 |
-| 24 | 41.10 | 239.35 | 3.42 | 0.39 |
-| 25 | 40.62 | 198.73 | 3.34 | 0.33 |
-| 26 | 40.22 | 158.51 | 3.28 | 0.26 |
-| 27 | 39.90 | 118.60 | 3.23 | 0.19 |
-| 28 | 39.67 | 78.94 | 3.19 | 0.13 |
-| 29 | 39.51 | 39.43 | 3.16 | 0.06 |
-| 30 | 39.43 | 0.00 | 3.15 | 0.00 |
+| 1 | 100.80 | 1469.61 | 20.60 | 2.42 |
+| 2 | 94.93 | 1374.68 | 18.27 | 2.26 |
+| 3 | 89.43 | 1285.25 | 16.21 | 2.11 |
+| 4 | 84.29 | 1200.97 | 14.40 | 1.97 |
+| 5 | 79.48 | 1121.49 | 12.81 | 1.84 |
+| 6 | 75.00 | 1046.49 | 11.40 | 1.72 |
+| 7 | 70.81 | 975.68 | 10.17 | 1.60 |
+| 8 | 66.91 | 908.77 | 9.08 | 1.49 |
+| 9 | 63.27 | 845.50 | 8.12 | 1.39 |
+| 10 | 59.89 | 785.60 | 7.27 | 1.29 |
+| 11 | 56.75 | 728.85 | 6.53 | 1.20 |
+| 12 | 53.83 | 675.02 | 5.88 | 1.11 |
+| 13 | 51.13 | 623.88 | 5.30 | 1.03 |
+| 14 | 48.64 | 575.25 | 4.80 | 0.95 |
+| 15 | 46.34 | 528.91 | 4.35 | 0.87 |
+| 16 | 44.22 | 484.68 | 3.96 | 0.80 |
+| 17 | 42.28 | 442.40 | 3.62 | 0.73 |
+| 18 | 40.51 | 401.89 | 3.33 | 0.66 |
+| 19 | 38.91 | 362.98 | 3.07 | 0.60 |
+| 20 | 37.46 | 325.52 | 2.84 | 0.54 |
+| 21 | 36.15 | 289.37 | 2.65 | 0.48 |
+| 22 | 35.00 | 254.38 | 2.48 | 0.42 |
+| 23 | 33.98 | 220.40 | 2.34 | 0.36 |
+| 24 | 33.10 | 187.30 | 2.22 | 0.31 |
+| 25 | 32.35 | 154.95 | 2.12 | 0.25 |
+| 26 | 31.73 | 123.22 | 2.04 | 0.20 |
+| 27 | 31.23 | 91.99 | 1.98 | 0.15 |
+| 28 | 30.87 | 61.12 | 1.93 | 0.10 |
+| 29 | 30.62 | 30.50 | 1.90 | 0.05 |
+| 30 | 30.50 | 0.00 | 1.89 | 0.00 |
 
-- totals: disruption 175.43 + accrual 32.52 = schedule cost 207.94 — first step inside the 24 h clock: yes
+- totals: disruption 193.57 + accrual 28.89 = schedule cost 222.46 — first step inside the 24 h clock: yes
 - preregistered baselines: immediate 5000.00 (A), deadline 5077.44 (B) — optimized beats both: yes (supported at this λ on these inputs)
 
 - provenance: Almgren-Chriss (2000, 2001) optimal execution, adapted to cyber mitigation (adaptation per docs/economics.md mapping table) — temporary impact → disruption η(Δx)², permanent analog → exposure accrual σ·x; decision aid on contracted assumptions, baselines preregistered with every schedule
@@ -319,10 +389,10 @@
 
 ### cost breakdown (cents-exact)
 
-- mitigation disruption: 175.43
-- exposure accrual (while executing): 32.52
-- surface schedule cost: 207.95 (= disruption + accrual, exact)
-- expected-loss reduction (accrual avoided versus holding to the horizon): 44.93
+- mitigation disruption: 193.57
+- exposure accrual (while executing): 28.89
+- surface schedule cost: 222.46 (= disruption + accrual, exact)
+- expected-loss reduction (accrual avoided versus holding to the horizon): 48.55
 
 ## Surface: ontology-corpus (service, criticality 3) — asset 15000.00 EUR, cutover 2000.00
 
@@ -343,45 +413,49 @@
 
 - S 829.88 (quarterly expected exposure) | K 2000.00 (cutover) | T 0.0821 y | premium 0.00 (Δ 0.0000, vega 0.0000)
 - Black-76 premium 0.00 — implied vol n/a (premium below the zero-vol floor — honest None) (input 0.4211)
+- second opinion (matchgorithm GBDT over telemetry exposure): unavailable (no telemetry to price against the MC ALE 829.88 here) — [UNAVAILABLE], the opinion declines rather than pricing an invented floor
+- second opinion n/a — the GBDT telemetry assigns no positive loss here; the opinion declines honestly rather than pricing an invented floor
 - assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process
 - provenance: Black-Scholes-Merton (1973) / Black-76 (1976) pricing analogy (standard formulation) — declared assumptions only — lognormal loss process, quarter horizon, disclosed proxy; a decision lens, never a hedge instrument
 
-### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.0374)
+### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.0264)
 
+- urgency multiplier u = 0.50 (derived): derived from the k-means risk tier (tier 2 of 3, rank 2 by mean telemetry exposure) — bounded scaling [0.5, 2]
+- matchgorithm tier: cluster 2 (of 3) — rank 2 by mean telemetry exposure
 | day | execute | exposure left | disruption | residual loss |
 |---|---|---|---|---|
-| 1 | 37.81 | 792.07 | 4.15 | 1.30 |
-| 2 | 36.70 | 755.37 | 3.91 | 1.24 |
-| 3 | 35.65 | 719.72 | 3.69 | 1.18 |
-| 4 | 34.64 | 685.08 | 3.49 | 1.13 |
-| 5 | 33.69 | 651.39 | 3.30 | 1.07 |
-| 6 | 32.78 | 618.61 | 3.12 | 1.02 |
-| 7 | 31.91 | 586.70 | 2.96 | 0.96 |
-| 8 | 31.10 | 555.60 | 2.81 | 0.91 |
-| 9 | 30.32 | 525.28 | 2.67 | 0.86 |
-| 10 | 29.59 | 495.69 | 2.54 | 0.81 |
-| 11 | 28.90 | 466.80 | 2.42 | 0.77 |
-| 12 | 28.24 | 438.56 | 2.32 | 0.72 |
-| 13 | 27.63 | 410.93 | 2.22 | 0.68 |
-| 14 | 27.06 | 383.87 | 2.13 | 0.63 |
-| 15 | 26.52 | 357.35 | 2.04 | 0.59 |
-| 16 | 26.02 | 331.32 | 1.97 | 0.54 |
-| 17 | 25.56 | 305.76 | 1.90 | 0.50 |
-| 18 | 25.13 | 280.63 | 1.83 | 0.46 |
-| 19 | 24.74 | 255.89 | 1.78 | 0.42 |
-| 20 | 24.38 | 231.50 | 1.73 | 0.38 |
-| 21 | 24.06 | 207.44 | 1.68 | 0.34 |
-| 22 | 23.77 | 183.67 | 1.64 | 0.30 |
-| 23 | 23.52 | 160.15 | 1.61 | 0.26 |
-| 24 | 23.29 | 136.86 | 1.58 | 0.22 |
-| 25 | 23.10 | 113.76 | 1.55 | 0.19 |
-| 26 | 22.94 | 90.82 | 1.53 | 0.15 |
-| 27 | 22.82 | 68.00 | 1.51 | 0.11 |
-| 28 | 22.72 | 45.28 | 1.50 | 0.07 |
-| 29 | 22.66 | 22.63 | 1.49 | 0.04 |
-| 30 | 22.63 | 0.00 | 1.49 | 0.00 |
+| 1 | 32.94 | 796.94 | 3.15 | 1.31 |
+| 2 | 32.38 | 764.56 | 3.05 | 1.26 |
+| 3 | 31.85 | 732.71 | 2.95 | 1.20 |
+| 4 | 31.34 | 701.37 | 2.85 | 1.15 |
+| 5 | 30.85 | 670.52 | 2.76 | 1.10 |
+| 6 | 30.38 | 640.14 | 2.68 | 1.05 |
+| 7 | 29.93 | 610.21 | 2.60 | 1.00 |
+| 8 | 29.51 | 580.70 | 2.53 | 0.95 |
+| 9 | 29.10 | 551.59 | 2.46 | 0.91 |
+| 10 | 28.72 | 522.88 | 2.40 | 0.86 |
+| 11 | 28.35 | 494.52 | 2.33 | 0.81 |
+| 12 | 28.01 | 466.51 | 2.28 | 0.77 |
+| 13 | 27.68 | 438.83 | 2.23 | 0.72 |
+| 14 | 27.38 | 411.46 | 2.18 | 0.68 |
+| 15 | 27.09 | 384.37 | 2.13 | 0.63 |
+| 16 | 26.82 | 357.55 | 2.09 | 0.59 |
+| 17 | 26.57 | 330.97 | 2.05 | 0.54 |
+| 18 | 26.34 | 304.63 | 2.01 | 0.50 |
+| 19 | 26.13 | 278.51 | 1.98 | 0.46 |
+| 20 | 25.93 | 252.57 | 1.95 | 0.42 |
+| 21 | 25.76 | 226.82 | 1.93 | 0.37 |
+| 22 | 25.60 | 201.22 | 1.90 | 0.33 |
+| 23 | 25.46 | 175.76 | 1.88 | 0.29 |
+| 24 | 25.34 | 150.42 | 1.86 | 0.25 |
+| 25 | 25.23 | 125.19 | 1.85 | 0.21 |
+| 26 | 25.14 | 100.05 | 1.84 | 0.16 |
+| 27 | 25.07 | 74.98 | 1.83 | 0.12 |
+| 28 | 25.02 | 49.96 | 1.82 | 0.08 |
+| 29 | 24.99 | 24.97 | 1.81 | 0.04 |
+| 30 | 24.97 | 0.00 | 1.81 | 0.00 |
 
-- totals: disruption 68.53 + accrual 17.88 = schedule cost 86.41 — first step inside the 24 h clock: yes
+- totals: disruption 67.19 + accrual 18.77 = schedule cost 85.96 — first step inside the 24 h clock: yes
 - preregistered baselines: immediate 2000.00 (A), deadline 2040.93 (B) — optimized beats both: yes (supported at this λ on these inputs)
 
 - provenance: Almgren-Chriss (2000, 2001) optimal execution, adapted to cyber mitigation (adaptation per docs/economics.md mapping table) — temporary impact → disruption η(Δx)², permanent analog → exposure accrual σ·x; decision aid on contracted assumptions, baselines preregistered with every schedule
@@ -392,10 +466,10 @@
 
 ### cost breakdown (cents-exact)
 
-- mitigation disruption: 68.53
-- exposure accrual (while executing): 17.88
-- surface schedule cost: 86.41 (= disruption + accrual, exact)
-- expected-loss reduction (accrual avoided versus holding to the horizon): 23.05
+- mitigation disruption: 67.19
+- exposure accrual (while executing): 18.77
+- surface schedule cost: 85.96 (= disruption + accrual, exact)
+- expected-loss reduction (accrual avoided versus holding to the horizon): 22.15
 
 ## Surface: reports-page (service, criticality 2) — asset 8000.00 EUR, cutover 1200.00
 
@@ -416,45 +490,49 @@
 
 - S 733.02 (quarterly expected exposure) | K 1200.00 (cutover) | T 0.0821 y | premium 0.00 (Δ 0.0000, vega 0.0000)
 - Black-76 premium 0.00 — implied vol 0.2997 (input 0.2997)
+- second opinion (matchgorithm GBDT over telemetry exposure): unavailable (no telemetry to price against the MC ALE 733.02 here) — [UNAVAILABLE], the opinion declines rather than pricing an invented floor
+- second opinion n/a — the GBDT telemetry assigns no positive loss here; the opinion declines honestly rather than pricing an invented floor
 - assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process
 - provenance: Black-Scholes-Merton (1973) / Black-76 (1976) pricing analogy (standard formulation) — declared assumptions only — lognormal loss process, quarter horizon, disclosed proxy; a decision lens, never a hedge instrument
 
-### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.0710)
+### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.0502)
 
+- urgency multiplier u = 0.50 (derived): derived from the k-means risk tier (tier 2 of 3, rank 2 by mean telemetry exposure) — bounded scaling [0.5, 2]
+- matchgorithm tier: cluster 2 (of 3) — rank 2 by mean telemetry exposure
 | day | execute | exposure left | disruption | residual loss |
 |---|---|---|---|---|
-| 1 | 51.73 | 681.29 | 5.98 | 1.87 |
-| 2 | 48.30 | 632.99 | 5.21 | 1.73 |
-| 3 | 45.11 | 587.89 | 4.54 | 1.61 |
-| 4 | 42.14 | 545.74 | 3.97 | 1.50 |
-| 5 | 39.39 | 506.36 | 3.46 | 1.39 |
-| 6 | 36.83 | 469.52 | 3.03 | 1.29 |
-| 7 | 34.47 | 435.06 | 2.65 | 1.19 |
-| 8 | 32.27 | 402.78 | 2.33 | 1.10 |
-| 9 | 30.24 | 372.54 | 2.04 | 1.02 |
-| 10 | 28.36 | 344.18 | 1.80 | 0.94 |
-| 11 | 26.63 | 317.56 | 1.58 | 0.87 |
-| 12 | 25.02 | 292.53 | 1.40 | 0.80 |
-| 13 | 23.55 | 268.98 | 1.24 | 0.74 |
-| 14 | 22.19 | 246.79 | 1.10 | 0.68 |
-| 15 | 20.95 | 225.84 | 0.98 | 0.62 |
-| 16 | 19.81 | 206.04 | 0.88 | 0.56 |
-| 17 | 18.77 | 187.27 | 0.79 | 0.51 |
-| 18 | 17.82 | 169.44 | 0.71 | 0.46 |
-| 19 | 16.97 | 152.47 | 0.64 | 0.42 |
-| 20 | 16.20 | 136.27 | 0.59 | 0.37 |
-| 21 | 15.51 | 120.76 | 0.54 | 0.33 |
-| 22 | 14.90 | 105.85 | 0.50 | 0.29 |
-| 23 | 14.37 | 91.48 | 0.46 | 0.25 |
-| 24 | 13.91 | 77.57 | 0.43 | 0.21 |
-| 25 | 13.52 | 64.06 | 0.41 | 0.18 |
-| 26 | 13.19 | 50.86 | 0.39 | 0.14 |
-| 27 | 12.94 | 37.92 | 0.37 | 0.10 |
-| 28 | 12.75 | 25.18 | 0.36 | 0.07 |
-| 29 | 12.62 | 12.56 | 0.36 | 0.03 |
-| 30 | 12.56 | 0.00 | 0.35 | 0.00 |
+| 1 | 39.70 | 693.32 | 3.52 | 1.90 |
+| 2 | 37.95 | 655.37 | 3.22 | 1.80 |
+| 3 | 36.30 | 619.07 | 2.94 | 1.70 |
+| 4 | 34.74 | 584.32 | 2.70 | 1.60 |
+| 5 | 33.27 | 551.06 | 2.47 | 1.51 |
+| 6 | 31.88 | 519.18 | 2.27 | 1.42 |
+| 7 | 30.57 | 488.61 | 2.09 | 1.34 |
+| 8 | 29.34 | 459.27 | 1.92 | 1.26 |
+| 9 | 28.18 | 431.09 | 1.77 | 1.18 |
+| 10 | 27.09 | 404.00 | 1.64 | 1.11 |
+| 11 | 26.07 | 377.92 | 1.52 | 1.04 |
+| 12 | 25.12 | 352.80 | 1.41 | 0.97 |
+| 13 | 24.23 | 328.57 | 1.31 | 0.90 |
+| 14 | 23.40 | 305.17 | 1.22 | 0.84 |
+| 15 | 22.63 | 282.53 | 1.14 | 0.77 |
+| 16 | 21.92 | 260.61 | 1.07 | 0.71 |
+| 17 | 21.26 | 239.34 | 1.01 | 0.66 |
+| 18 | 20.66 | 218.68 | 0.95 | 0.60 |
+| 19 | 20.11 | 198.57 | 0.90 | 0.54 |
+| 20 | 19.61 | 178.96 | 0.86 | 0.49 |
+| 21 | 19.16 | 159.81 | 0.82 | 0.44 |
+| 22 | 18.76 | 141.05 | 0.79 | 0.39 |
+| 23 | 18.40 | 122.65 | 0.76 | 0.34 |
+| 24 | 18.09 | 104.56 | 0.73 | 0.29 |
+| 25 | 17.83 | 86.73 | 0.71 | 0.24 |
+| 26 | 17.61 | 69.13 | 0.69 | 0.19 |
+| 27 | 17.43 | 51.69 | 0.68 | 0.14 |
+| 28 | 17.30 | 34.39 | 0.67 | 0.09 |
+| 29 | 17.22 | 17.17 | 0.66 | 0.05 |
+| 30 | 17.17 | 0.00 | 0.66 | 0.00 |
 
-- totals: disruption 49.08 + accrual 21.28 = schedule cost 70.36 — first step inside the 24 h clock: yes
+- totals: disruption 43.11 + accrual 24.48 = schedule cost 67.59 — first step inside the 24 h clock: yes
 - preregistered baselines: immediate 1200.00 (A), deadline 1260.25 (B) — optimized beats both: yes (supported at this λ on these inputs)
 
 - provenance: Almgren-Chriss (2000, 2001) optimal execution, adapted to cyber mitigation (adaptation per docs/economics.md mapping table) — temporary impact → disruption η(Δx)², permanent analog → exposure accrual σ·x; decision aid on contracted assumptions, baselines preregistered with every schedule
@@ -465,10 +543,10 @@
 
 ### cost breakdown (cents-exact)
 
-- mitigation disruption: 49.08
-- exposure accrual (while executing): 21.28
-- surface schedule cost: 70.36 (= disruption + accrual, exact)
-- expected-loss reduction (accrual avoided versus holding to the horizon): 38.97
+- mitigation disruption: 43.11
+- exposure accrual (while executing): 24.48
+- surface schedule cost: 67.59 (= disruption + accrual, exact)
+- expected-loss reduction (accrual avoided versus holding to the horizon): 35.77
 
 ## Surface: workspace (asset, criticality 4) — asset 120000.00 EUR, cutover 15000.00
 
@@ -489,45 +567,49 @@
 
 - S 6049.80 (quarterly expected exposure) | K 15000.00 (cutover) | T 0.0821 y | premium 0.00 (Δ 0.0000, vega 0.0000)
 - Black-76 premium 0.00 — implied vol n/a (premium below the zero-vol floor — honest None) (input 0.4984)
+- second opinion (matchgorithm GBDT over telemetry exposure): unavailable (no telemetry to price against the MC ALE 6049.80 here) — [UNAVAILABLE], the opinion declines rather than pricing an invented floor
+- second opinion n/a — the GBDT telemetry assigns no positive loss here; the opinion declines honestly rather than pricing an invented floor
 - assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process
 - provenance: Black-Scholes-Merton (1973) / Black-76 (1976) pricing analogy (standard formulation) — declared assumptions only — lognormal loss process, quarter horizon, disclosed proxy; a decision lens, never a hedge instrument
 
-### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.0663)
+### Almgren-Chriss mitigation schedule (horizon 30 days, κ 0.0741)
 
+- urgency multiplier u = 1.25 (derived): derived from the k-means risk tier (tier 1 of 3, rank 1 by mean telemetry exposure) — bounded scaling [0.5, 2]
+- matchgorithm tier: cluster 1 (of 3) — rank 1 by mean telemetry exposure
 | day | execute | exposure left | disruption | residual loss |
 |---|---|---|---|---|
-| 1 | 403.41 | 5646.39 | 66.70 | 6.19 |
-| 2 | 378.58 | 5267.81 | 58.74 | 5.77 |
-| 3 | 355.42 | 4912.40 | 51.77 | 5.38 |
-| 4 | 333.81 | 4578.58 | 45.67 | 5.02 |
-| 5 | 313.68 | 4264.90 | 40.33 | 4.67 |
-| 6 | 294.93 | 3969.97 | 35.65 | 4.35 |
-| 7 | 277.47 | 3692.50 | 31.55 | 4.05 |
-| 8 | 261.24 | 3431.26 | 27.97 | 3.76 |
-| 9 | 246.15 | 3185.12 | 24.83 | 3.49 |
-| 10 | 232.14 | 2952.97 | 22.09 | 3.24 |
-| 11 | 219.16 | 2733.82 | 19.68 | 3.00 |
-| 12 | 207.14 | 2526.68 | 17.58 | 2.77 |
-| 13 | 196.03 | 2330.66 | 15.75 | 2.55 |
-| 14 | 185.78 | 2144.88 | 14.14 | 2.35 |
-| 15 | 176.35 | 1968.53 | 12.74 | 2.16 |
-| 16 | 167.69 | 1800.84 | 11.52 | 1.97 |
-| 17 | 159.77 | 1641.07 | 10.46 | 1.80 |
-| 18 | 152.55 | 1488.52 | 9.54 | 1.63 |
-| 19 | 146.01 | 1342.51 | 8.74 | 1.47 |
-| 20 | 140.11 | 1202.40 | 8.04 | 1.32 |
-| 21 | 134.82 | 1067.58 | 7.45 | 1.17 |
-| 22 | 130.12 | 937.46 | 6.94 | 1.03 |
-| 23 | 126.00 | 811.46 | 6.51 | 0.89 |
-| 24 | 122.43 | 689.02 | 6.14 | 0.76 |
-| 25 | 119.40 | 569.62 | 5.84 | 0.62 |
-| 26 | 116.90 | 452.72 | 5.60 | 0.50 |
-| 27 | 114.91 | 337.81 | 5.41 | 0.37 |
-| 28 | 113.42 | 224.38 | 5.27 | 0.25 |
-| 29 | 112.44 | 111.95 | 5.18 | 0.12 |
-| 30 | 111.95 | 0.00 | 5.14 | 0.00 |
+| 1 | 442.86 | 5606.94 | 80.38 | 6.14 |
+| 2 | 412.04 | 5194.90 | 69.58 | 5.69 |
+| 3 | 383.48 | 4811.42 | 60.27 | 5.27 |
+| 4 | 357.03 | 4454.39 | 52.24 | 4.88 |
+| 5 | 332.55 | 4121.85 | 45.32 | 4.52 |
+| 6 | 309.89 | 3811.96 | 39.36 | 4.18 |
+| 7 | 288.93 | 3523.03 | 34.21 | 3.86 |
+| 8 | 269.57 | 3253.46 | 29.78 | 3.57 |
+| 9 | 251.68 | 3001.78 | 25.96 | 3.29 |
+| 10 | 235.18 | 2766.59 | 22.67 | 3.03 |
+| 11 | 219.97 | 2546.62 | 19.83 | 2.79 |
+| 12 | 205.98 | 2340.64 | 17.39 | 2.57 |
+| 13 | 193.11 | 2147.53 | 15.28 | 2.35 |
+| 14 | 181.30 | 1966.23 | 13.47 | 2.15 |
+| 15 | 170.50 | 1795.73 | 11.91 | 1.97 |
+| 16 | 160.62 | 1635.11 | 10.57 | 1.79 |
+| 17 | 151.64 | 1483.47 | 9.42 | 1.63 |
+| 18 | 143.48 | 1339.99 | 8.44 | 1.47 |
+| 19 | 136.12 | 1203.87 | 7.59 | 1.32 |
+| 20 | 129.50 | 1074.38 | 6.87 | 1.18 |
+| 21 | 123.59 | 950.78 | 6.26 | 1.04 |
+| 22 | 118.37 | 832.42 | 5.74 | 0.91 |
+| 23 | 113.79 | 718.63 | 5.31 | 0.79 |
+| 24 | 109.84 | 608.79 | 4.94 | 0.67 |
+| 25 | 106.49 | 502.29 | 4.65 | 0.55 |
+| 26 | 103.73 | 398.56 | 4.41 | 0.44 |
+| 27 | 101.54 | 297.02 | 4.23 | 0.33 |
+| 28 | 99.91 | 197.11 | 4.09 | 0.22 |
+| 29 | 98.83 | 98.29 | 4.00 | 0.11 |
+| 30 | 98.29 | 0.00 | 3.96 | 0.00 |
 
-- totals: disruption 592.99 + accrual 72.64 = schedule cost 665.62 — first step inside the 24 h clock: yes
+- totals: disruption 628.15 + accrual 68.69 = schedule cost 696.84 — first step inside the 24 h clock: yes
 - preregistered baselines: immediate 15000.00 (A), deadline 15198.90 (B) — optimized beats both: yes (supported at this λ on these inputs)
 
 - provenance: Almgren-Chriss (2000, 2001) optimal execution, adapted to cyber mitigation (adaptation per docs/economics.md mapping table) — temporary impact → disruption η(Δx)², permanent analog → exposure accrual σ·x; decision aid on contracted assumptions, baselines preregistered with every schedule
@@ -538,10 +620,10 @@
 
 ### cost breakdown (cents-exact)
 
-- mitigation disruption: 592.99
-- exposure accrual (while executing): 72.64
-- surface schedule cost: 665.63 (= disruption + accrual, exact)
-- expected-loss reduction (accrual avoided versus holding to the horizon): 126.26
+- mitigation disruption: 628.15
+- exposure accrual (while executing): 68.69
+- surface schedule cost: 696.84 (= disruption + accrual, exact)
+- expected-loss reduction (accrual avoided versus holding to the horizon): 130.20
 
 ## Deadline calendar (regulation registry — the deadline authority)
 
@@ -552,10 +634,10 @@
 
 ## Totals (cost decomposition, cents-exact)
 
-- mitigation disruption total: 886.03
-- exposure accrual total: 144.32
-- schedule cost total: 1030.35 (== disruption + accrual, exact in cents)
-- expected-loss reduction total: 233.21
+- mitigation disruption total: 932.02
+- exposure accrual total: 140.83
+- schedule cost total: 1072.85 (== disruption + accrual, exact in cents)
+- expected-loss reduction total: 236.67
 
 ## Honest limits
 

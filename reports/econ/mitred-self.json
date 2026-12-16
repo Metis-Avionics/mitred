@@ -161,256 +161,274 @@
         },
         "disclosure": "assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process"
       },
+      "cross_model": {
+        "mc_loss": 1570.4112606718033,
+        "gbdt_loss": -0.0,
+        "delta": null,
+        "delta_pct": null,
+        "confidence": "unavailable",
+        "note": "second opinion n/a — the GBDT telemetry assigns no positive loss here; the opinion declines honestly rather than pricing an invented floor"
+      },
+      "tier_assignment": {
+        "tier": 0,
+        "tier_rank": 0,
+        "tiers": 3
+      },
+      "urgency": {
+        "value": 2.0,
+        "derived": true,
+        "note": "derived from the k-means risk tier (tier 0 of 3, rank 0 by mean telemetry exposure) — bounded scaling [0.5, 2]"
+      },
       "schedule": {
         "surface_id": "ci-pipeline",
         "steps": [
           {
             "step": 1,
             "day": 1,
-            "executed": 78.98106665211094,
-            "remaining_exposure": 1491.4301940196924,
-            "disruption_cost": 12.647048738064658,
-            "residual_expected_loss": 2.451666072361138
+            "executed": 100.80375226585738,
+            "remaining_exposure": 1469.607508405946,
+            "disruption_cost": 20.601393600156467,
+            "residual_expected_loss": 2.415793164502925
           },
           {
             "step": 2,
             "day": 2,
-            "executed": 75.99884366914034,
-            "remaining_exposure": 1415.431350350552,
-            "disruption_cost": 11.710007463536924,
-            "residual_expected_loss": 2.3267364663296743
+            "executed": 94.92559920013196,
+            "remaining_exposure": 1374.681909205814,
+            "disruption_cost": 18.268794784380383,
+            "residual_expected_loss": 2.2597510836259955
           },
           {
             "step": 3,
             "day": 3,
-            "executed": 73.16858589324215,
-            "remaining_exposure": 1342.26276445731,
-            "disruption_cost": 10.854067702376403,
-            "residual_expected_loss": 2.206459338833934
+            "executed": 89.42713064116242,
+            "remaining_exposure": 1285.2547785646516,
+            "disruption_cost": 16.213687390185825,
+            "residual_expected_loss": 2.112747581202167
           },
           {
             "step": 4,
             "day": 4,
-            "executed": 70.48463401845743,
-            "remaining_exposure": 1271.7781304388525,
-            "disruption_cost": 10.07237997743909,
-            "residual_expected_loss": 2.090594187022771
+            "executed": 84.2863537509761,
+            "remaining_exposure": 1200.9684248136755,
+            "disruption_cost": 14.403158369899884,
+            "residual_expected_loss": 1.9741946709265896
           },
           {
             "step": 5,
             "day": 5,
-            "executed": 67.94162128809762,
-            "remaining_exposure": 1203.8365091507549,
-            "disruption_cost": 9.35868899781598,
-            "residual_expected_loss": 1.9789093301108298
+            "executed": 79.48270639086172,
+            "remaining_exposure": 1121.4857184228138,
+            "disruption_cost": 12.808211658340065,
+            "residual_expected_loss": 1.8435381672703786
           },
           {
             "step": 6,
             "day": 6,
-            "executed": 65.53446276353247,
-            "remaining_exposure": 1138.3020463872224,
-            "disruption_cost": 8.707283602191064,
-            "residual_expected_loss": 1.871181446115982
+            "executed": 74.99697487669437,
+            "remaining_exposure": 1046.4887435461194,
+            "disruption_cost": 11.403303793738461,
+            "residual_expected_loss": 1.720255468842936
           },
           {
             "step": 7,
             "day": 7,
-            "executed": 63.25834515647921,
-            "remaining_exposure": 1075.0437012307432,
-            "disruption_cost": 8.112951056477305,
-            "residual_expected_loss": 1.7671951253108107
+            "executed": 70.81121712781396,
+            "remaining_exposure": 975.6775264183054,
+            "disruption_cost": 10.165934832950647,
+            "residual_expected_loss": 1.6038534680848855
           },
           {
             "step": 8,
             "day": 8,
-            "executed": 61.108717204488244,
-            "remaining_exposure": 1013.9349840262549,
-            "disruption_cost": 7.570935340014583,
-            "residual_expected_loss": 1.6667424394952135
+            "executed": 66.90869090208969,
+            "remaining_exposure": 908.7688355162157,
+            "disruption_cost": 9.076288009363713,
+            "residual_expected_loss": 1.4938665789307655
           },
           {
             "step": 9,
             "day": 9,
-            "executed": 59.08128057035913,
-            "remaining_exposure": 954.8537034558958,
-            "disruption_cost": 7.076899086517813,
-            "residual_expected_loss": 1.5696225262288697
+            "executed": 63.27378683010454,
+            "remaining_exposure": 845.4950486861112,
+            "disruption_cost": 8.116912362530288,
+            "residual_expected_loss": 1.3898548745525114
           },
           {
             "step": 10,
             "day": 10,
-            "executed": 57.17198124730726,
-            "remaining_exposure": 897.6817222085886,
-            "disruption_cost": 6.626888875220448,
-            "residual_expected_loss": 1.4756411871922002
+            "executed": 59.8919659806171,
+            "remaining_exposure": 785.6030827054941,
+            "disruption_cost": 7.2724432567672554,
+            "residual_expected_loss": 1.2914023277350588
           },
           {
             "step": 11,
             "day": 11,
-            "executed": 55.37700145268002,
-            "remaining_exposure": 842.3047207559085,
-            "disruption_cost": 6.217303594459106,
-            "residual_expected_loss": 1.3846104998727262
+            "executed": 56.749701707581835,
+            "remaining_exposure": 728.8533809979123,
+            "disruption_cost": 6.529356312757876,
+            "residual_expected_loss": 1.198115146845883
           },
           {
             "step": 12,
             "day": 12,
-            "executed": 53.69275199402182,
-            "remaining_exposure": 788.6119687618867,
-            "disruption_cost": 5.844865624537881,
-            "residual_expected_loss": 1.2963484418003617
+            "executed": 53.83442554610906,
+            "remaining_exposure": 675.0189554518032,
+            "disruption_cost": 5.875750811307162,
+            "residual_expected_loss": 1.10962020074269
           },
           {
             "step": 13,
             "day": 13,
-            "executed": 52.11586509222968,
-            "remaining_exposure": 736.496103669657,
-            "disruption_cost": 5.506594609270489,
-            "residual_expected_loss": 1.210678526580258
+            "executed": 51.13447694097738,
+            "remaining_exposure": 623.8844785108258,
+            "disruption_cost": 5.301159100413426,
+            "residual_expected_loss": 1.0255635263191656
           },
           {
             "step": 14,
             "day": 14,
-            "executed": 50.64318764742575,
-            "remaining_exposure": 685.8529160222313,
-            "disruption_cost": 5.199783606307494,
-            "residual_expected_loss": 1.1274294509954486
+            "executed": 48.63905660660885,
+            "remaining_exposure": 575.245421904217,
+            "disruption_cost": 4.796378953260341,
+            "residual_expected_loss": 0.9456089127192607
           },
           {
             "step": 15,
             "day": 15,
-            "executed": 49.27177493411182,
-            "remaining_exposure": 636.5811410881195,
-            "disruption_cost": 4.921977425403402,
-            "residual_expected_loss": 1.046434752473621
+            "executed": 46.33818333196268,
+            "remaining_exposure": 528.9072385722543,
+            "disruption_cost": 4.353326192303427,
+            "residual_expected_loss": 0.8694365565571303
           },
           {
             "step": 16,
             "day": 16,
-            "executed": 47.99888471297277,
-            "remaining_exposure": 588.5822563751467,
-            "disruption_cost": 4.670952981274439,
-            "residual_expected_loss": 0.9675324762331178
+            "executed": 44.222654057571276,
+            "remaining_exposure": 484.684584514683,
+            "disruption_cost": 3.9649052191888194,
+            "residual_expected_loss": 0.7967417827638624
           },
           {
             "step": 17,
             "day": 17,
-            "executed": 46.82197174757289,
-            "remaining_exposure": 541.7602846275738,
-            "disruption_cost": 4.444701503828747,
-            "residual_expected_loss": 0.890564851442587
+            "executed": 42.28400706503851,
+            "remaining_exposure": 442.4005774496445,
+            "disruption_cost": 3.6248953770101044,
+            "residual_expected_loss": 0.727233825944621
           },
           {
             "step": 18,
             "day": 18,
-            "executed": 45.73868271496809,
-            "remaining_exposure": 496.0216019126057,
-            "disruption_cost": 4.241412463407483,
-            "residual_expected_loss": 0.8153779757467491
+            "executed": 40.51448813175881,
+            "remaining_exposure": 401.8860893178857,
+            "disruption_cost": 3.327851324965776,
+            "residual_expected_loss": 0.6606346673718668
           },
           {
             "step": 19,
             "day": 19,
-            "executed": 44.746851500067635,
-            "remaining_exposure": 451.2747504125381,
-            "disruption_cost": 4.059459082404015,
-            "residual_expected_loss": 0.7418215075274598
+            "executed": 38.90701951548965,
+            "remaining_exposure": 362.97906980239605,
+            "disruption_cost": 3.069015829894445,
+            "residual_expected_loss": 0.5966779229628428
           },
           {
             "step": 20,
             "day": 20,
-            "executed": 43.84449486432902,
-            "remaining_exposure": 407.43025554820906,
-            "disruption_cost": 3.8973853173196087,
-            "residual_expected_loss": 0.6697483652847271
+            "executed": 37.455171644715165,
+            "remaining_exposure": 325.5238981576809,
+            "disruption_cost": 2.844243578021748,
+            "residual_expected_loss": 0.535107777793448
           },
           {
             "step": 21,
             "day": 21,
-            "executed": 43.02980848012834,
-            "remaining_exposure": 364.4004470680807,
-            "disruption_cost": 3.753894207082848,
-            "residual_expected_loss": 0.599014433536571
+            "executed": 36.153137401573815,
+            "remaining_exposure": 289.3707607561071,
+            "disruption_cost": 2.6499347867464684,
+            "residual_expected_loss": 0.47567796288675135
           },
           {
             "step": 22,
             "day": 22,
-            "executed": 42.30116332287673,
-            "remaining_exposure": 322.099283745204,
-            "disruption_cost": 3.627837494392713,
-            "residual_expected_loss": 0.5294782746496504
+            "executed": 34.99570889447875,
+            "remaining_exposure": 254.37505186162832,
+            "disruption_cost": 2.48297755324113,
+            "residual_expected_loss": 0.41815077018349855
           },
           {
             "step": 23,
             "day": 23,
-            "executed": 41.65710241366679,
-            "remaining_exposure": 280.4421813315372,
-            "disruption_cost": 3.5182064370319566,
-            "residual_expected_loss": 0.4610008460244447
+            "executed": 33.978256627535416,
+            "remaining_exposure": 220.3967952340929,
+            "disruption_cost": 2.3406980165673015,
+            "residual_expected_loss": 0.36229610175467325
           },
           {
             "step": 24,
             "day": 24,
-            "executed": 41.09633790593804,
-            "remaining_exposure": 239.34584342559916,
-            "disruption_cost": 3.424123735620683,
-            "residual_expected_loss": 0.393445222069478
+            "executed": 33.096710983429176,
+            "remaining_exposure": 187.30008425066373,
+            "disruption_cost": 2.2208175351383477,
+            "residual_expected_loss": 0.3078905494531458
           },
           {
             "step": 25,
             "day": 25,
-            "executed": 40.6177485103334,
-            "remaining_exposure": 198.72809491526576,
-            "disruption_cost": 3.344836513213232,
-            "residual_expected_loss": 0.326676320408656
+            "executed": 32.3475459457226,
+            "remaining_exposure": 154.95253830494113,
+            "disruption_cost": 2.1214161937169282,
+            "residual_expected_loss": 0.2547165013231909
           },
           {
             "step": 26,
             "day": 26,
-            "executed": 40.22037725260054,
-            "remaining_exposure": 158.50771766266521,
-            "disruption_cost": 3.2797102905595907,
-            "residual_expected_loss": 0.26056063177424416
+            "executed": 31.727764995455757,
+            "remaining_exposure": 123.22477330948537,
+            "disruption_cost": 2.040902055502991,
+            "residual_expected_loss": 0.20256127119367456
           },
           {
             "step": 27,
             "day": 27,
-            "executed": 39.90342956005186,
-            "remaining_exposure": 118.60428810261335,
-            "disruption_cost": 3.2282239088191207,
-            "residual_expected_loss": 0.1949659530453918
+            "executed": 31.234889125633785,
+            "remaining_exposure": 91.98988418385159,
+            "disruption_cost": 1.9779856668762972,
+            "residual_expected_loss": 0.15121624797345465
           },
           {
             "step": 28,
             "day": 28,
-            "executed": 39.666271672759095,
-            "remaining_exposure": 78.93801642985426,
-            "disruption_cost": 3.1899653590970893,
-            "residual_expected_loss": 0.12976112289839056
+            "executed": 30.86694692566673,
+            "remaining_exposure": 61.122937258184855,
+            "disruption_cost": 1.9316594064813264,
+            "residual_expected_loss": 0.10047606124633127
           },
           {
             "step": 29,
             "day": 29,
-            "executed": 39.50842937630353,
-            "remaining_exposure": 39.429587053550726,
-            "disruption_cost": 3.164628485430385,
-            "residual_expected_loss": 0.06481575954008338
+            "executed": 30.622466696098446,
+            "remaining_exposure": 30.50047056208641,
+            "disruption_cost": 1.901181347924729,
+            "residual_expected_loss": 0.05013775982808724
           },
           {
             "step": 30,
             "day": 30,
-            "executed": 39.429587053550726,
+            "executed": 30.50047056208641,
             "remaining_exposure": 0.0,
-            "disruption_cost": 3.1520105348392313,
+            "disruption_cost": 1.8860633776426723,
             "residual_expected_loss": 0.0
           }
         ],
         "exposure": 1570.4112606718033,
-        "kappa": 0.04471285631115379,
+        "kappa": 0.06323352780767313,
         "sigma_per_day": 0.001643835616438356,
-        "total_disruption": 175.42502401395382,
-        "total_residual_loss": 32.51501353090538,
-        "total_cost": 207.9400375448592,
+        "total_disruption": 193.5706466972742,
+        "total_residual_loss": 28.893120931537787,
+        "total_cost": 222.463767628812,
         "horizon_days": 30,
         "front_load_deadline_hours": 24,
         "baseline_immediate_cost": 5000.0,
@@ -424,10 +442,10 @@
       },
       "controls": [],
       "cost": {
-        "mitigation_disruption_cents": 17543,
-        "exposure_accrual_cents": 3252,
-        "schedule_cost_cents": 20795,
-        "expected_loss_reduction_cents": 4493
+        "mitigation_disruption_cents": 19357,
+        "exposure_accrual_cents": 2889,
+        "schedule_cost_cents": 22246,
+        "expected_loss_reduction_cents": 4855
       }
     },
     {
@@ -519,256 +537,274 @@
         },
         "disclosure": "assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process"
       },
+      "cross_model": {
+        "mc_loss": 829.8824897927333,
+        "gbdt_loss": -0.0,
+        "delta": null,
+        "delta_pct": null,
+        "confidence": "unavailable",
+        "note": "second opinion n/a — the GBDT telemetry assigns no positive loss here; the opinion declines honestly rather than pricing an invented floor"
+      },
+      "tier_assignment": {
+        "tier": 2,
+        "tier_rank": 2,
+        "tiers": 3
+      },
+      "urgency": {
+        "value": 0.5,
+        "derived": true,
+        "note": "derived from the k-means risk tier (tier 2 of 3, rank 2 by mean telemetry exposure) — bounded scaling [0.5, 2]"
+      },
       "schedule": {
         "surface_id": "ontology-corpus",
         "steps": [
           {
             "step": 1,
             "day": 1,
-            "executed": 37.808706554024866,
-            "remaining_exposure": 792.0737832387084,
-            "disruption_cost": 4.151264769612385,
-            "residual_expected_loss": 1.302039095734863
+            "executed": 32.93974784391469,
+            "remaining_exposure": 796.9427419488186,
+            "disruption_cost": 3.1509196876264682,
+            "residual_expected_loss": 1.3100428634775099
           },
           {
             "step": 2,
             "day": 2,
-            "executed": 36.70303180797566,
-            "remaining_exposure": 755.3707514307328,
-            "disruption_cost": 3.912016459385601,
-            "residual_expected_loss": 1.2417053448176427
+            "executed": 32.383544470255174,
+            "remaining_exposure": 764.5591974785634,
+            "disruption_cost": 3.0454085083352536,
+            "residual_expected_loss": 1.256809639690789
           },
           {
             "step": 3,
             "day": 3,
-            "executed": 35.64859170222428,
-            "remaining_exposure": 719.7221597285085,
-            "disruption_cost": 3.69046888987067,
-            "residual_expected_loss": 1.1831049201016577
+            "executed": 31.849942264455763,
+            "remaining_exposure": 732.7092552141077,
+            "disruption_cost": 2.9458734886904234,
+            "residual_expected_loss": 1.2044535702149715
           },
           {
             "step": 4,
             "day": 4,
-            "executed": 34.64391431859724,
-            "remaining_exposure": 685.0782454099112,
-            "disruption_cost": 3.485384575146058,
-            "residual_expected_loss": 1.1261560198519087
+            "executed": 31.338568814130895,
+            "remaining_exposure": 701.3706863999768,
+            "disruption_cost": 2.852036709738112,
+            "residual_expected_loss": 1.1529381146300988
           },
           {
             "step": 5,
             "day": 5,
-            "executed": 33.68759720389596,
-            "remaining_exposure": 651.3906482060153,
-            "disruption_cost": 3.2956179871757922,
-            "residual_expected_loss": 1.0707791477359154
+            "executed": 30.849067220820075,
+            "remaining_exposure": 670.5216191791567,
+            "disruption_cost": 2.763636162996207,
+            "residual_expected_loss": 1.1022273191986136
           },
           {
             "step": 6,
             "day": 6,
-            "executed": 32.77830541217804,
-            "remaining_exposure": 618.6123427938372,
-            "disruption_cost": 3.1201091572971484,
-            "residual_expected_loss": 1.0168970018528831
+            "executed": 30.381095850898305,
+            "remaining_exposure": 640.1405233282584,
+            "disruption_cost": 2.6804250188809915,
+            "residual_expected_loss": 1.0522857917724795
           },
           {
             "step": 7,
             "day": 7,
-            "executed": 31.914769641274574,
-            "remaining_exposure": 586.6975731525627,
-            "disruption_cost": 2.957877755612783,
-            "residual_expected_loss": 0.9644343668261304
+            "executed": 29.934328097144203,
+            "remaining_exposure": 610.2061952311142,
+            "disruption_cost": 2.6021709375166195,
+            "residual_expected_loss": 1.0030786770922424
           },
           {
             "step": 8,
             "day": 8,
-            "executed": 31.09578446094099,
-            "remaining_exposure": 555.6017886916217,
-            "disruption_cost": 2.8080176152166407,
-            "residual_expected_loss": 0.9133180088081452
+            "executed": 29.508452150792323,
+            "remaining_exposure": 580.6977430803219,
+            "disruption_cost": 2.5286554200018188,
+            "residual_expected_loss": 0.954571632460803
           },
           {
             "step": 9,
             "day": 9,
-            "executed": 30.320206630168627,
-            "remaining_exposure": 525.281582061453,
-            "disruption_cost": 2.669691670668015,
-            "residual_expected_loss": 0.8634765732517036
+            "executed": 29.10317078391813,
+            "remaining_exposure": 551.5945722964037,
+            "disruption_cost": 2.45967319832376,
+            "residual_expected_loss": 0.9067308037749102
           },
           {
             "step": 10,
             "day": 10,
-            "executed": 29.58695350130563,
-            "remaining_exposure": 495.6946285601474,
-            "disruption_cost": 2.542127282441435,
-            "residual_expected_loss": 0.8148404853043518
+            "executed": 28.71820114199204,
+            "remaining_exposure": 522.8763711544117,
+            "disruption_cost": 2.3950316622136105,
+            "residual_expected_loss": 0.859522801897663
           },
           {
             "step": 11,
             "day": 11,
-            "executed": 28.895001508765006,
-            "remaining_exposure": 466.7996270513824,
-            "disruption_cost": 2.424611921237427,
-            "residual_expected_loss": 0.7673418526872039
+            "executed": 28.3532745464733,
+            "remaining_exposure": 494.5230966079384,
+            "disruption_cost": 2.3345503213461196,
+            "residual_expected_loss": 0.8129146793555151
           },
           {
             "step": 12,
             "day": 12,
-            "executed": 28.24338474020402,
-            "remaining_exposure": 438.5562423111784,
-            "disruption_cost": 2.3164891880471186,
-            "residual_expected_loss": 0.720914370922485
+            "executed": 28.008136307290215,
+            "remaining_exposure": 466.51496030064817,
+            "disruption_cost": 2.278060301378927,
+            "residual_expected_loss": 0.7668739073435312
           },
           {
             "step": 13,
             "day": 13,
-            "executed": 27.631193588184146,
-            "remaining_exposure": 410.92504872299423,
-            "disruption_cost": 2.2171551477408675,
-            "residual_expected_loss": 0.6754932307775248
+            "executed": 27.682545545089113,
+            "remaining_exposure": 438.83241475555906,
+            "disruption_cost": 2.2254038724266882,
+            "residual_expected_loss": 0.7213683530228368
           },
           {
             "step": 14,
             "day": 14,
-            "executed": 27.057573480428232,
-            "remaining_exposure": 383.867475242566,
-            "disruption_cost": 2.1260549557014343,
-            "residual_expected_loss": 0.6310150277959988
+            "executed": 27.376275023117614,
+            "remaining_exposure": 411.45613973244144,
+            "disruption_cost": 2.1764340086516993,
+            "residual_expected_loss": 0.6763662570944242
           },
           {
             "step": 15,
             "day": 15,
-            "executed": 26.521723686902817,
-            "remaining_exposure": 357.3457515556632,
-            "disruption_cost": 2.042679758659337,
-            "residual_expected_loss": 0.5874176737901312
+            "executed": 27.089110988631774,
+            "remaining_exposure": 384.36702874380967,
+            "disruption_cost": 2.131013977742475,
+            "residual_expected_loss": 0.6318362116336597
           },
           {
             "step": 16,
             "day": 16,
-            "executed": 26.022896202059826,
-            "remaining_exposure": 331.32285535360336,
-            "disruption_cost": 1.9665638524194595,
-            "residual_expected_loss": 0.5446403101703069
+            "executed": 26.820853023714676,
+            "remaining_exposure": 357.546175720095,
+            "disruption_cost": 2.089016959133722,
+            "residual_expected_loss": 0.5877471381700191
           },
           {
             "step": 17,
             "day": 17,
-            "executed": 25.560394700677534,
-            "remaining_exposure": 305.7624606529258,
-            "disruption_cost": 1.8972820806030406,
-            "residual_expected_loss": 0.502623222991111
+            "executed": 26.5713139053982,
+            "remaining_exposure": 330.9748618146968,
+            "disruption_cost": 2.050325689901075,
+            "residual_expected_loss": 0.5440682659967618
           },
           {
             "step": 18,
             "day": 18,
-            "executed": 25.133573565844074,
-            "remaining_exposure": 280.62888708708175,
-            "disruption_cost": 1.8344474598754434,
-            "residual_expected_loss": 0.46130775959520287
+            "executed": 26.340319474998353,
+            "remaining_exposure": 304.63454233969844,
+            "disruption_cost": 2.014832137343122,
+            "residual_expected_loss": 0.5007691106953946
           },
           {
             "step": 19,
             "day": 19,
-            "executed": 24.74183698772461,
-            "remaining_exposure": 255.88705009935714,
-            "disruption_cost": 1.7777090183947841,
-            "residual_expected_loss": 0.42063624673866923
+            "executed": 26.12770851656478,
+            "remaining_exposure": 278.50683382313366,
+            "disruption_cost": 1.9824371973352373,
+            "residual_expected_loss": 0.4578194528599457
           },
           {
             "step": 20,
             "day": 20,
-            "executed": 24.384638131856775,
-            "remaining_exposure": 231.50241196750036,
-            "disruption_cost": 1.726749835408156,
-            "residual_expected_loss": 0.3805519100835622
+            "executed": 25.93333264436481,
+            "remaining_exposure": 252.57350117876885,
+            "disruption_cost": 1.9530504176137786,
+            "residual_expected_loss": 0.4151893170061953
           },
           {
             "step": 21,
             "day": 21,
-            "executed": 24.061478375810538,
-            "remaining_exposure": 207.44093359168983,
-            "disruption_cost": 1.6812852710449104,
-            "residual_expected_loss": 0.34099879494524354
+            "executed": 25.757056199323074,
+            "remaining_exposure": 226.81644497944578,
+            "disruption_cost": 1.9265897452179352,
+            "residual_expected_loss": 0.3728489506511437
           },
           {
             "step": 22,
             "day": 22,
-            "executed": 23.771906613150605,
-            "remaining_exposure": 183.66902697853922,
-            "disruption_cost": 1.641061376419777,
-            "residual_expected_loss": 0.3019216881839001
+            "executed": 25.598756154340492,
+            "remaining_exposure": 201.21768882510528,
+            "disruption_cost": 1.9029812973834506,
+            "residual_expected_loss": 0.3307688035481183
           },
           {
             "step": 23,
             "day": 23,
-            "executed": 23.515518623724688,
-            "remaining_exposure": 160.15350835481453,
-            "disruption_cost": 1.6058534751645108,
-            "residual_expected_loss": 0.26326604113120194
+            "executed": 25.458322028432207,
+            "remaining_exposure": 175.75936679667308,
+            "disruption_cost": 1.8821591552493722,
+            "residual_expected_loss": 0.2889195070630242
           },
           {
             "step": 24,
             "day": 24,
-            "executed": 23.291956509403576,
-            "remaining_exposure": 136.86155184541096,
-            "disruption_cost": 1.575464908465708,
-            "residual_expected_loss": 0.22497789344451113
+            "executed": 25.335655809620334,
+            "remaining_exposure": 150.42371098705274,
+            "disruption_cost": 1.8640651798011807,
+            "residual_expected_loss": 0.24727185367734697
           },
           {
             "step": 25,
             "day": 25,
-            "executed": 23.10090819448297,
-            "remaining_exposure": 113.76064365092799,
-            "disruption_cost": 1.5497259365986742,
-            "residual_expected_loss": 0.18700379778234735
+            "executed": 25.23067188652844,
+            "remaining_exposure": 125.1930391005243,
+            "disruption_cost": 1.8486488495364999,
+            "residual_expected_loss": 0.20579677660360157
           },
           {
             "step": 26,
             "day": 26,
-            "executed": 22.942106990048686,
-            "remaining_exposure": 90.8185366608793,
-            "disruption_cost": 1.5284927908215837,
-            "residual_expected_loss": 0.14929074519596597
+            "executed": 25.143296988632827,
+            "remaining_exposure": 100.04974211189148,
+            "disruption_cost": 1.8358671194005336,
+            "residual_expected_loss": 0.16446532949899967
           },
           {
             "step": 27,
             "day": 27,
-            "executed": 22.815331221699836,
-            "remaining_exposure": 68.00320543917947,
-            "disruption_cost": 1.5116468703345045,
-            "residual_expected_loss": 0.11178609113289775
+            "executed": 25.07347013512475,
+            "remaining_exposure": 74.97627197676672,
+            "disruption_cost": 1.8256843005967385,
+            "residual_expected_loss": 0.12324866626317817
           },
           {
             "step": 28,
             "day": 28,
-            "executed": 22.720403920107998,
-            "remaining_exposure": 45.28280151907147,
-            "disruption_cost": 1.499094079817487,
-            "residual_expected_loss": 0.07443748194915857
+            "executed": 25.021142592350593,
+            "remaining_exposure": 49.95512938441613,
+            "disruption_cost": 1.8180719609375395,
+            "residual_expected_loss": 0.08211802090588953
           },
           {
             "step": 29,
             "day": 29,
-            "executed": 22.65719257398152,
-            "remaining_exposure": 22.62560894508995,
-            "disruption_cost": 1.4907643038475762,
-            "residual_expected_loss": 0.037192781827545124
+            "executed": 24.98627783979981,
+            "remaining_exposure": 24.96885154461632,
+            "disruption_cost": 1.8130088454567888,
+            "residual_expected_loss": 0.04104468747060217
           },
           {
             "step": 30,
             "day": 30,
-            "executed": 22.62560894508995,
+            "executed": 24.96885154461632,
             "remaining_exposure": 0.0,
-            "disruption_cost": 1.4866110152590157,
+            "disruption_cost": 1.8104808170622042,
             "residual_expected_loss": 0.0
           }
         ],
         "exposure": 829.8824897927333,
-        "kappa": 0.03735989258120801,
+        "kappa": 0.02641743338857317,
         "sigma_per_day": 0.001643835616438356,
-        "total_disruption": 68.53231940828734,
-        "total_residual_loss": 17.879567885430166,
-        "total_cost": 86.4118872937175,
+        "total_disruption": 67.18651294783834,
+        "total_residual_loss": 18.774096503070265,
+        "total_cost": 85.9606094509086,
         "horizon_days": 30,
         "front_load_deadline_hours": 24,
         "baseline_immediate_cost": 2000.0000000000002,
@@ -782,10 +818,10 @@
       },
       "controls": [],
       "cost": {
-        "mitigation_disruption_cents": 6853,
-        "exposure_accrual_cents": 1788,
-        "schedule_cost_cents": 8641,
-        "expected_loss_reduction_cents": 2305
+        "mitigation_disruption_cents": 6719,
+        "exposure_accrual_cents": 1877,
+        "schedule_cost_cents": 8596,
+        "expected_loss_reduction_cents": 2215
       }
     },
     {
@@ -877,256 +913,274 @@
         },
         "disclosure": "assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process"
       },
+      "cross_model": {
+        "mc_loss": 733.0245476781208,
+        "gbdt_loss": -0.0,
+        "delta": null,
+        "delta_pct": null,
+        "confidence": "unavailable",
+        "note": "second opinion n/a — the GBDT telemetry assigns no positive loss here; the opinion declines honestly rather than pricing an invented floor"
+      },
+      "tier_assignment": {
+        "tier": 2,
+        "tier_rank": 2,
+        "tiers": 3
+      },
+      "urgency": {
+        "value": 0.5,
+        "derived": true,
+        "note": "derived from the k-means risk tier (tier 2 of 3, rank 2 by mean telemetry exposure) — bounded scaling [0.5, 2]"
+      },
       "schedule": {
         "surface_id": "reports-page",
         "steps": [
           {
             "step": 1,
             "day": 1,
-            "executed": 51.73464481495557,
-            "remaining_exposure": 681.2899028631653,
-            "disruption_cost": 5.97732888601839,
-            "residual_expected_loss": 1.8665476790771651
+            "executed": 39.70260384950029,
+            "remaining_exposure": 693.3219438286205,
+            "disruption_cost": 3.520320377657767,
+            "residual_expected_loss": 1.899512174872933
           },
           {
             "step": 2,
             "day": 2,
-            "executed": 48.29846624662832,
-            "remaining_exposure": 632.9914366165369,
-            "disruption_cost": 5.209678081719094,
-            "residual_expected_loss": 1.7342231140179094
+            "executed": 37.954539164887365,
+            "remaining_exposure": 655.3674046637332,
+            "disruption_cost": 3.2171525465617794,
+            "residual_expected_loss": 1.7955271360650225
           },
           {
             "step": 3,
             "day": 3,
-            "executed": 45.105887581810975,
-            "remaining_exposure": 587.885549034726,
-            "disruption_cost": 4.543710734199586,
-            "residual_expected_loss": 1.610645339821167
+            "executed": 36.30216882562911,
+            "remaining_exposure": 619.0652358381041,
+            "disruption_cost": 2.943129373333228,
+            "residual_expected_loss": 1.696069139282477
           },
           {
             "step": 4,
             "day": 4,
-            "executed": 42.14080661446815,
-            "remaining_exposure": 545.7447424202578,
-            "disruption_cost": 3.9659743137233208,
-            "residual_expected_loss": 1.495191075123994
+            "executed": 34.74132672929454,
+            "remaining_exposure": 584.3239091088095,
+            "disruption_cost": 2.6954855500692343,
+            "residual_expected_loss": 1.6008874222159164
           },
           {
             "step": 5,
             "day": 5,
-            "executed": 39.38826855423753,
-            "remaining_exposure": 506.3564738660203,
-            "disruption_cost": 3.46479855386465,
-            "residual_expected_loss": 1.3872780105918363
+            "executed": 33.26807754256356,
+            "remaining_exposure": 551.055831566246,
+            "disruption_cost": 2.471721976370596,
+            "residual_expected_loss": 1.5097420042910847
           },
           {
             "step": 6,
             "day": 6,
-            "executed": 36.834390599904054,
-            "remaining_exposure": 469.5220832661162,
-            "disruption_cost": 3.030059712314157,
-            "residual_expected_loss": 1.2863618719619623
+            "executed": 31.878706779117806,
+            "remaining_exposure": 519.1771247871282,
+            "disruption_cost": 2.2695805396425666,
+            "residual_expected_loss": 1.4224030816085702
           },
           {
             "step": 7,
             "day": 7,
-            "executed": 34.46629191959909,
-            "remaining_exposure": 435.05579134651714,
-            "disruption_cost": 2.6529760714465906,
-            "residual_expected_loss": 1.1919336749219647
+            "executed": 30.569711434346573,
+            "remaining_exposure": 488.6074133527816,
+            "disruption_cost": 2.0870213273261338,
+            "residual_expected_loss": 1.3386504475418672
           },
           {
             "step": 8,
             "day": 8,
-            "executed": 32.27202868456658,
-            "remaining_exposure": 402.78376266195056,
-            "disruption_cost": 2.3259305477655223,
-            "residual_expected_loss": 1.1035171579779468
+            "executed": 29.337791153263936,
+            "remaining_exposure": 459.26962219951764,
+            "disruption_cost": 1.9222020410980993,
+            "residual_expected_loss": 1.2582729375329251
           },
           {
             "step": 9,
             "day": 9,
-            "executed": 30.24053382883369,
-            "remaining_exposure": 372.54322883311687,
-            "disruption_cost": 2.0423168269389835,
-            "residual_expected_loss": 1.0206663803647038
+            "executed": 28.17983990935943,
+            "remaining_exposure": 431.0897822901582,
+            "disruption_cost": 1.7734594052967487,
+            "residual_expected_loss": 1.181067896685365
           },
           {
             "step": 10,
             "day": 10,
-            "executed": 28.36156123095452,
-            "remaining_exposure": 344.18166760216235,
-            "disruption_cost": 1.79640591635603,
-            "residual_expected_loss": 0.9429634728826366
+            "executed": 27.092938173410516,
+            "remaining_exposure": 403.9968441167477,
+            "disruption_cost": 1.6392923819572087,
+            "residual_expected_loss": 1.1068406688130075
           },
           {
             "step": 11,
             "day": 11,
-            "executed": 26.625634036296958,
-            "remaining_exposure": 317.5560335658654,
-            "disruption_cost": 1.5832304195676639,
-            "residual_expected_loss": 0.8700165303174394
+            "executed": 26.074345552505008,
+            "remaining_exposure": 377.9224985642427,
+            "disruption_cost": 1.5183470230698668,
+            "residual_expected_loss": 1.0354041056554595
           },
           {
             "step": 12,
             "day": 12,
-            "executed": 25.023996859235808,
-            "remaining_exposure": 292.5320367066296,
-            "disruption_cost": 1.3984841949585516,
-            "residual_expected_loss": 0.8014576348126838
+            "executed": 25.121493880722085,
+            "remaining_exposure": 352.8010046835206,
+            "disruption_cost": 1.4094028071992495,
+            "residual_expected_loss": 0.9665780950233441
           },
           {
             "step": 13,
             "day": 13,
-            "executed": 23.548571624169142,
-            "remaining_exposure": 268.98346508246044,
-            "disruption_cost": 1.2384353717552397,
-            "residual_expected_loss": 0.736941000225919
+            "executed": 24.231980744043256,
+            "remaining_exposure": 328.56902393947735,
+            "disruption_cost": 1.3113603225781616,
+            "residual_expected_loss": 0.9001891066834996
           },
           {
             "step": 14,
             "day": 14,
-            "executed": 22.191916822642867,
-            "remaining_exposure": 246.79154825981757,
-            "disruption_cost": 1.0998509662965081,
-            "residual_expected_loss": 0.6761412281090893
+            "executed": 23.40356342317392,
+            "remaining_exposure": 305.1654605163034,
+            "disruption_cost": 1.223230172381668,
+            "residual_expected_loss": 0.8360697548391874
           },
           {
             "step": 15,
             "day": 15,
-            "executed": 20.947189981087035,
-            "remaining_exposure": 225.84435827873054,
-            "disruption_cost": 0.9799315758152123,
-            "residual_expected_loss": 0.6187516665170699
+            "executed": 22.634153239001193,
+            "remaining_exposure": 282.53130727730223,
+            "disruption_cost": 1.1441229902180525,
+            "residual_expected_loss": 0.7740583761021979
           },
           {
             "step": 16,
             "day": 16,
-            "executed": 19.80811314986792,
-            "remaining_exposure": 206.03624512886262,
-            "disruption_cost": 0.8762548305473914,
-            "residual_expected_loss": 0.5644828633667469
+            "executed": 21.921810286430286,
+            "remaining_exposure": 260.60949699087195,
+            "disruption_cost": 1.0732404650778864,
+            "residual_expected_loss": 0.7139986218927998
           },
           {
             "step": 17,
             "day": 17,
-            "executed": 18.768941239591413,
-            "remaining_exposure": 187.2673038892712,
-            "disruption_cost": 0.7867264619017822,
-            "residual_expected_loss": 0.5130611065459485
+            "executed": 21.26473854332525,
+            "remaining_exposure": 239.3447584475467,
+            "disruption_cost": 1.0098672851697188,
+            "residual_expected_loss": 0.655739064239854
           },
           {
             "step": 18,
             "day": 18,
-            "executed": 17.824433044961694,
-            "remaining_exposure": 169.4428708443095,
-            "disruption_cost": 0.7095379982679471,
-            "residual_expected_loss": 0.4642270434090672
+            "executed": 20.661281342217507,
+            "remaining_exposure": 218.6834771053292,
+            "disruption_cost": 0.9533639193430301,
+            "residual_expected_loss": 0.5991328139872033
           },
           {
             "step": 19,
             "day": 19,
-            "executed": 16.969824810047044,
-            "remaining_exposure": 152.47304603426247,
-            "disruption_cost": 0.6431302339187289,
-            "residual_expected_loss": 0.4177343726966095
+            "executed": 20.10991719337011,
+            "remaining_exposure": 198.57355991195908,
+            "disruption_cost": 0.9031601632526071,
+            "residual_expected_loss": 0.5440371504437235
           },
           {
             "step": 20,
             "day": 20,
-            "executed": 16.20080620162696,
-            "remaining_exposure": 136.2722398326355,
-            "disruption_cost": 0.5861617330795797,
-            "residual_expected_loss": 0.37334860228119315
+            "executed": 19.609255948663105,
+            "remaining_exposure": 178.96430396329598,
+            "disruption_cost": 0.8587493851350434,
+            "residual_expected_loss": 0.49031316154327664
           },
           {
             "step": 21,
             "day": 21,
-            "executed": 15.513498569438369,
-            "remaining_exposure": 120.75874126319714,
-            "disruption_cost": 0.5374817329474203,
-            "residual_expected_loss": 0.3308458664745127
+            "executed": 19.158035296627986,
+            "remaining_exposure": 159.806268666668,
+            "disruption_cost": 0.8196834131285714,
+            "residual_expected_loss": 0.43782539360730954
           },
           {
             "step": 22,
             "day": 22,
-            "executed": 14.90443538367424,
-            "remaining_exposure": 105.8543058795229,
-            "disruption_cost": 0.49610689830050575,
-            "residual_expected_loss": 0.29001179693019974
+            "executed": 18.755117579797343,
+            "remaining_exposure": 141.05115108687065,
+            "disruption_cost": 0.7855680125418298,
+            "residual_expected_loss": 0.3864415098270429
           },
           {
             "step": 23,
             "day": 23,
-            "executed": 14.3705447510673,
-            "remaining_exposure": 91.4837611284556,
-            "disruption_cost": 0.46120145814269764,
-            "residual_expected_loss": 0.25064044144782355
+            "executed": 18.39948692634161,
+            "remaining_exposure": 122.65166416052904,
+            "disruption_cost": 0.7560589074300431,
+            "residual_expected_loss": 0.33603195660418916
           },
           {
             "step": 24,
             "day": 24,
-            "executed": 13.909133921377176,
-            "remaining_exposure": 77.57462720707842,
-            "disruption_cost": 0.43206032314274617,
-            "residual_expected_loss": 0.2125332252248724
+            "executed": 18.09024668876296,
+            "remaining_exposure": 104.56141747176608,
+            "disruption_cost": 0.7308583063304854,
+            "residual_expected_loss": 0.28646963690894817
           },
           {
             "step": 25,
             "day": 25,
-            "executed": 13.517875706137687,
-            "remaining_exposure": 64.05675150094073,
-            "disruption_cost": 0.40809484284113984,
-            "residual_expected_loss": 0.17549794931764584
+            "executed": 17.82661718318849,
+            "remaining_exposure": 86.73480028857759,
+            "disruption_cost": 0.7097118970966417,
+            "residual_expected_loss": 0.23762958983171942
           },
           {
             "step": 26,
             "day": 26,
-            "executed": 13.194796741163806,
-            "remaining_exposure": 50.86195475977693,
-            "disruption_cost": 0.38882091492023263,
-            "residual_expected_loss": 0.13934782125966283
+            "executed": 17.607933723561956,
+            "remaining_exposure": 69.12686656501563,
+            "disruption_cost": 0.6924062805043311,
+            "residual_expected_loss": 0.18938867552059077
           },
           {
             "step": 27,
             "day": 27,
-            "executed": 12.938267533620447,
-            "remaining_exposure": 37.92368722615648,
-            "disruption_cost": 0.3738492063452106,
-            "residual_expected_loss": 0.10390051294837392
+            "executed": 17.433644945778653,
+            "remaining_exposure": 51.69322161923698,
+            "disruption_cost": 0.6787668167310783,
+            "residual_expected_loss": 0.1416252647102383
           },
           {
             "step": 28,
             "day": 28,
-            "executed": 12.746994243453035,
-            "remaining_exposure": 25.176692982703447,
-            "disruption_cost": 0.36287728884303294,
-            "residual_expected_loss": 0.0689772410485026
+            "executed": 17.303311417537074,
+            "remaining_exposure": 34.389910201699905,
+            "disruption_cost": 0.6686558629763758,
+            "residual_expected_loss": 0.0942189320594518
           },
           {
             "step": 29,
             "day": 29,
-            "executed": 12.620012157728679,
-            "remaining_exposure": 12.556680824974768,
-            "disruption_cost": 0.35568352985616764,
-            "residual_expected_loss": 0.03440186527390347
+            "executed": 17.21660453040376,
+            "remaining_exposure": 17.173305671296145,
+            "disruption_cost": 0.6619713844378672,
+            "residual_expected_loss": 0.047050152524099026
           },
           {
             "step": 30,
             "day": 30,
-            "executed": 12.556680824974768,
+            "executed": 17.173305671296145,
             "remaining_exposure": 0.0,
-            "disruption_cost": 0.35212261556847807,
+            "disruption_cost": 0.6586459246259677,
             "residual_expected_loss": 0.0
           }
         ],
         "exposure": 733.0245476781208,
-        "kappa": 0.0710036477314248,
+        "kappa": 0.050207160799871295,
         "sigma_per_day": 0.0027397260273972603,
-        "total_disruption": 49.07922224136253,
-        "total_residual_loss": 21.281646544948554,
-        "total_cost": 70.36086878631109,
+        "total_disruption": 43.10653685854183,
+        "total_residual_loss": 24.4811742709133,
+        "total_cost": 67.58771112945513,
         "horizon_days": 30,
         "front_load_deadline_hours": 24,
         "baseline_immediate_cost": 1200.0,
@@ -1140,10 +1194,10 @@
       },
       "controls": [],
       "cost": {
-        "mitigation_disruption_cents": 4908,
-        "exposure_accrual_cents": 2128,
-        "schedule_cost_cents": 7036,
-        "expected_loss_reduction_cents": 3897
+        "mitigation_disruption_cents": 4311,
+        "exposure_accrual_cents": 2448,
+        "schedule_cost_cents": 6759,
+        "expected_loss_reduction_cents": 3577
       }
     },
     {
@@ -1235,256 +1289,274 @@
         },
         "disclosure": "assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate — placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process"
       },
+      "cross_model": {
+        "mc_loss": 6049.7970861373615,
+        "gbdt_loss": -0.0,
+        "delta": null,
+        "delta_pct": null,
+        "confidence": "unavailable",
+        "note": "second opinion n/a — the GBDT telemetry assigns no positive loss here; the opinion declines honestly rather than pricing an invented floor"
+      },
+      "tier_assignment": {
+        "tier": 1,
+        "tier_rank": 1,
+        "tiers": 3
+      },
+      "urgency": {
+        "value": 1.25,
+        "derived": true,
+        "note": "derived from the k-means risk tier (tier 1 of 3, rank 1 by mean telemetry exposure) — bounded scaling [0.5, 2]"
+      },
       "schedule": {
         "surface_id": "workspace",
         "steps": [
           {
             "step": 1,
             "day": 1,
-            "executed": 403.4073277905818,
-            "remaining_exposure": 5646.38975834678,
-            "disruption_cost": 66.69560368493886,
-            "residual_expected_loss": 6.187824392708801
+            "executed": 442.8571252786387,
+            "remaining_exposure": 5606.939960858723,
+            "disruption_cost": 80.3779481297867,
+            "residual_expected_loss": 6.144591737927368
           },
           {
             "step": 2,
             "day": 2,
-            "executed": 378.5790955421435,
-            "remaining_exposure": 5267.810662804636,
-            "disruption_cost": 58.7385066450943,
-            "residual_expected_loss": 5.7729431921146706
+            "executed": 412.03584806246363,
+            "remaining_exposure": 5194.904112796259,
+            "disruption_cost": 69.57923457188792,
+            "residual_expected_loss": 5.6930456030643946
           },
           {
             "step": 3,
             "day": 3,
-            "executed": 355.4155464117339,
-            "remaining_exposure": 4912.395116392902,
-            "disruption_cost": 51.770514781577305,
-            "residual_expected_loss": 5.3834467028963315
+            "executed": 383.47952663051365,
+            "remaining_exposure": 4811.4245861657455,
+            "disruption_cost": 60.26900303602173,
+            "residual_expected_loss": 5.272794067030954
           },
           {
             "step": 4,
             "day": 4,
-            "executed": 333.8148259397558,
-            "remaining_exposure": 4578.5802904531465,
-            "disruption_cost": 45.668935110546556,
-            "residual_expected_loss": 5.017622236113038
+            "executed": 357.03118724928936,
+            "remaining_exposure": 4454.393398916456,
+            "disruption_cost": 52.24225930168511,
+            "residual_expected_loss": 4.881527012511185
           },
           {
             "step": 5,
             "day": 5,
-            "executed": 313.68195171663956,
-            "remaining_exposure": 4264.898338736507,
-            "disruption_cost": 40.32633050655074,
-            "residual_expected_loss": 4.673861193135899
+            "executed": 332.54544373566114,
+            "remaining_exposure": 4121.847955180795,
+            "disruption_cost": 45.32226919544452,
+            "residual_expected_loss": 4.517093649513201
           },
           {
             "step": 6,
             "day": 6,
-            "executed": 294.92839572741605,
-            "remaining_exposure": 3969.969943009091,
-            "disruption_cost": 35.64862794063273,
-            "residual_expected_loss": 4.35065199233873
+            "executed": 309.8876982708639,
+            "remaining_exposure": 3811.960256909931,
+            "disruption_cost": 39.35666722861796,
+            "residual_expected_loss": 4.177490692504034
           },
           {
             "step": 7,
             "day": 7,
-            "executed": 277.4716950774782,
-            "remaining_exposure": 3692.4982479316127,
-            "disruption_cost": 31.55346203456515,
-            "residual_expected_loss": 4.046573422390809
+            "executed": 288.9334015180102,
+            "remaining_exposure": 3523.026855391921,
+            "disruption_cost": 34.21410178870148,
+            "residual_expected_loss": 3.8608513483747084
           },
           {
             "step": 8,
             "day": 8,
-            "executed": 261.23508938778514,
-            "remaining_exposure": 3431.2631585438276,
-            "disruption_cost": 27.9687247643733,
-            "residual_expected_loss": 3.760288392924743
+            "executed": 269.5673679759948,
+            "remaining_exposure": 3253.459487415926,
+            "disruption_cost": 29.78134301780624,
+            "residual_expected_loss": 3.565435054702385
           },
           {
             "step": 9,
             "day": 9,
-            "executed": 246.14718326513548,
-            "remaining_exposure": 3185.115975278692,
-            "disruption_cost": 24.83129577622008,
-            "residual_expected_loss": 3.490538055099937
+            "executed": 251.68314280624963,
+            "remaining_exposure": 3001.7763446096765,
+            "disruption_cost": 25.96078969888248,
+            "residual_expected_loss": 3.289617911901016
           },
           {
             "step": 10,
             "day": 10,
-            "executed": 232.14163236324475,
-            "remaining_exposure": 2952.9743429154473,
-            "disruption_cost": 22.08593095792897,
-            "residual_expected_loss": 3.23613626620871
+            "executed": 235.1824166518718,
+            "remaining_exposure": 2766.5939279578047,
+            "disruption_cost": 22.668320255954846,
+            "residual_expected_loss": 3.0318837566660877
           },
           {
             "step": 11,
             "day": 11,
-            "executed": 219.1568516542634,
-            "remaining_exposure": 2733.817491261184,
-            "disruption_cost": 19.68428969603831,
-            "residual_expected_loss": 2.9959643739848594
+            "executed": 219.9744852323397,
+            "remaining_exposure": 2546.619442725465,
+            "disruption_cost": 19.831440551323542,
+            "residual_expected_loss": 2.7908158276443453
           },
           {
             "step": 12,
             "day": 12,
-            "executed": 207.13574462785982,
-            "remaining_exposure": 2526.681746633324,
-            "disruption_cost": 17.584083690228987,
-            "residual_expected_loss": 2.7689662976803557
+            "executed": 205.97575074324823,
+            "remaining_exposure": 2340.6436919822168,
+            "disruption_cost": 17.38768769763032,
+            "residual_expected_loss": 2.5650889775147583
           },
           {
             "step": 13,
             "day": 13,
-            "executed": 196.02545222720482,
-            "remaining_exposure": 2330.6562944061193,
-            "disruption_cost": 15.748332337398013,
-            "residual_expected_loss": 2.554143884280679
+            "executed": 193.1092623202435,
+            "remaining_exposure": 2147.5344296619733,
+            "disruption_cost": 15.283254739654835,
+            "residual_expected_loss": 2.353462388670656
           },
           {
             "step": 14,
             "day": 14,
-            "executed": 185.77712041779296,
-            "remaining_exposure": 2144.8791739883263,
-            "disruption_cost": 14.144711574101642,
-            "residual_expected_loss": 2.3505525194392622
+            "executed": 181.30429304110817,
+            "remaining_exposure": 1966.230136620865,
+            "disruption_cost": 13.47180592386012,
+            "residual_expected_loss": 2.154772752461222
           },
           {
             "step": 15,
             "day": 15,
-            "executed": 176.345685367123,
-            "remaining_exposure": 1968.5334886212033,
-            "disruption_cost": 12.744984711743074,
-            "residual_expected_loss": 2.157296973831456
+            "executed": 170.49595114077806,
+            "remaining_exposure": 1795.734185480087,
+            "disruption_cost": 11.91345647009459,
+            "residual_expected_loss": 1.9679278744987259
           },
           {
             "step": 16,
             "day": 16,
-            "executed": 167.68967529058477,
-            "remaining_exposure": 1800.8438133306186,
-            "disruption_cost": 11.52450524259514,
-            "residual_expected_loss": 1.9735274666636917
+            "executed": 160.6248233021331,
+            "remaining_exposure": 1635.109362177954,
+            "disruption_cost": 10.573894381893407,
+            "residual_expected_loss": 1.7919006708799496
           },
           {
             "step": 17,
             "day": 17,
-            "executed": 159.77102809226812,
-            "remaining_exposure": 1641.0727852383504,
-            "disruption_cost": 10.461782862030615,
-            "residual_expected_loss": 1.7984359290283294
+            "executed": 151.6366480617603,
+            "remaining_exposure": 1483.4727141161936,
+            "disruption_cost": 9.423624959256447,
+            "residual_expected_loss": 1.6257235223191164
           },
           {
             "step": 18,
             "day": 18,
-            "executed": 152.5549239988061,
-            "remaining_exposure": 1488.5178612395443,
-            "disruption_cost": 9.538105065439993,
-            "residual_expected_loss": 1.6312524506734734
+            "executed": 143.4820175353791,
+            "remaining_exposure": 1339.9906965808145,
+            "disruption_cost": 8.437321379456272,
+            "residual_expected_loss": 1.4684829551570573
           },
           {
             "step": 19,
             "day": 19,
-            "executed": 146.00963245031357,
-            "remaining_exposure": 1342.5082287892308,
-            "disruption_cost": 8.73720765688399,
-            "residual_expected_loss": 1.4712418945635408
+            "executed": 136.11610582333537,
+            "remaining_exposure": 1203.8745907574792,
+            "disruption_cost": 7.5932670468593395,
+            "residual_expected_loss": 1.3193146200081964
           },
           {
             "step": 20,
             "day": 20,
-            "executed": 140.10637257517942,
-            "remaining_exposure": 1202.4018562140513,
-            "disruption_cost": 8.044988367770554,
-            "residual_expected_loss": 1.317700664344166
+            "executed": 129.49842260320725,
+            "remaining_exposure": 1074.376168154272,
+            "disruption_cost": 6.8728774333255584,
+            "residual_expected_loss": 1.1773985404430378
           },
           {
             "step": 21,
             "day": 21,
-            "executed": 134.81918663519014,
-            "remaining_exposure": 1067.5826695788612,
-            "disruption_cost": 7.449258542929492,
-            "residual_expected_loss": 1.1699536104973822
+            "executed": 123.592590555014,
+            "remaining_exposure": 950.7835775992579,
+            "disruption_cost": 6.260290880987796,
+            "residual_expected_loss": 1.041954605588228
           },
           {
             "step": 22,
             "day": 22,
-            "executed": 130.12482588449393,
-            "remaining_exposure": 937.4578436943673,
-            "disruption_cost": 6.939528521751796,
-            "residual_expected_loss": 1.0273510615828685
+            "executed": 118.36614539556126,
+            "remaining_exposure": 832.4174322036966,
+            "disruption_cost": 5.742019357641808,
+            "residual_expected_loss": 0.9122382818670649
           },
           {
             "step": 23,
             "day": 23,
-            "executed": 126.0026483405237,
-            "remaining_exposure": 811.4551953538436,
-            "disruption_cost": 6.506822935368744,
-            "residual_expected_loss": 0.8892659675110616
+            "executed": 113.79035742268695,
+            "remaining_exposure": 718.6270747810097,
+            "disruption_cost": 5.306651475017907,
+            "residual_expected_loss": 0.787536520307956
           },
           {
             "step": 24,
             "day": 24,
-            "executed": 122.43452801732701,
-            "remaining_exposure": 689.0206673365166,
-            "disruption_cost": 6.143522667604634,
-            "residual_expected_loss": 0.7550911422865936
+            "executed": 109.8400735884577,
+            "remaining_exposure": 608.787001192552,
+            "disruption_cost": 4.944601230943544,
+            "residual_expected_loss": 0.6671638369233447
           },
           {
             "step": 25,
             "day": 25,
-            "executed": 119.40477522222182,
-            "remaining_exposure": 569.6158921142948,
-            "disruption_cost": 5.84323069694238,
-            "residual_expected_loss": 0.6242365940978574
+            "executed": 106.49357923318638,
+            "remaining_exposure": 502.2934219593656,
+            "disruption_cost": 4.647896943159245,
+            "residual_expected_loss": 0.5504585446130035
           },
           {
             "step": 26,
             "day": 26,
-            "executed": 116.90006756527913,
-            "remaining_exposure": 452.7158245490156,
-            "disruption_cost": 5.600659457232989,
-            "residual_expected_loss": 0.4961269310126199
+            "executed": 103.73247872022506,
+            "remaining_exposure": 398.56094323914056,
+            "disruption_cost": 4.410005727497799,
+            "residual_expected_loss": 0.43677911587851026
           },
           {
             "step": 27,
             "day": 27,
-            "executed": 114.90939137828184,
-            "remaining_exposure": 337.8064331707338,
-            "disruption_cost": 5.4115377337883315,
-            "residual_expected_loss": 0.3701988308720371
+            "executed": 101.54159431538619,
+            "remaining_exposure": 297.01934892375436,
+            "disruption_cost": 4.225689655758314,
+            "residual_expected_loss": 0.32550065635479936
           },
           {
             "step": 28,
             "day": 28,
-            "executed": 113.42399328556598,
-            "remaining_exposure": 224.3824398851678,
-            "disruption_cost": 5.2725354554756025,
-            "residual_expected_loss": 0.24589856425771817
+            "executed": 99.90888275513177,
+            "remaining_exposure": 197.1104661686226,
+            "disruption_cost": 4.090890426135244,
+            "residual_expected_loss": 0.216011469773833
           },
           {
             "step": 29,
             "day": 29,
-            "executed": 112.4373417137886,
-            "remaining_exposure": 111.9450981713792,
-            "disruption_cost": 5.181205058545991,
-            "residual_expected_loss": 0.12267955963986764
+            "executed": 98.82536904490794,
+            "remaining_exposure": 98.28509712371465,
+            "disruption_cost": 4.002640006856851,
+            "residual_expected_loss": 0.10770969547804346
           },
           {
             "step": 30,
             "day": 30,
-            "executed": 111.9450981713792,
+            "executed": 98.28509712371465,
             "remaining_exposure": 0.0,
-            "disruption_cost": 5.135938389727517,
+            "disruption_cost": 3.958995285569888,
             "residual_expected_loss": 0.0
           }
         ],
         "exposure": 6049.7970861373615,
-        "kappa": 0.06629914614945054,
+        "kappa": 0.07412469882018242,
         "sigma_per_day": 0.0010958904109589042,
-        "total_disruption": 592.9851628660255,
-        "total_residual_loss": 72.6397705621795,
-        "total_cost": 665.6249334282049,
+        "total_disruption": 628.1502477977119,
+        "total_residual_loss": 68.69457169057719,
+        "total_cost": 696.8448194882891,
         "horizon_days": 30,
         "front_load_deadline_hours": 24,
         "baseline_immediate_cost": 15000.0,
@@ -1498,18 +1570,69 @@
       },
       "controls": [],
       "cost": {
-        "mitigation_disruption_cents": 59299,
-        "exposure_accrual_cents": 7264,
-        "schedule_cost_cents": 66563,
-        "expected_loss_reduction_cents": 12626
+        "mitigation_disruption_cents": 62815,
+        "exposure_accrual_cents": 6869,
+        "schedule_cost_cents": 69684,
+        "expected_loss_reduction_cents": 13020
       }
     }
   ],
   "totals": {
-    "mitigation_disruption_cents": 88603,
-    "exposure_accrual_cents": 14432,
-    "schedule_cost_cents": 103035,
-    "expected_loss_reduction_cents": 23321
+    "mitigation_disruption_cents": 93202,
+    "exposure_accrual_cents": 14083,
+    "schedule_cost_cents": 107285,
+    "expected_loss_reduction_cents": 23667
+  },
+  "coupling": {
+    "tier_map": {
+      "rows": {
+        "ci-pipeline": {
+          "tier": 0,
+          "tier_rank": 0,
+          "tiers": 3
+        },
+        "ontology-corpus": {
+          "tier": 2,
+          "tier_rank": 2,
+          "tiers": 3
+        },
+        "reports-page": {
+          "tier": 2,
+          "tier_rank": 2,
+          "tiers": 3
+        },
+        "workspace": {
+          "tier": 1,
+          "tier_rank": 1,
+          "tiers": 3
+        }
+      },
+      "tier_order": [
+        0,
+        1,
+        2
+      ],
+      "tier_mean_exposure": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fit": {
+        "iterations": 1,
+        "converged": true,
+        "inertia": 0.0
+      }
+    },
+    "tiers": 3,
+    "analysis_seed": 42,
+    "divergence_threshold": 0.2,
+    "findings_rows": 2,
+    "tested_by_edges": 1,
+    "provenance": {
+      "source": "mitred-matchgorithm analytics (kmeans/boosting/heatmap) × mitred-economics (AC/BSM)",
+      "version": "MATCHGOITHM-AC wave, 2026-12-15",
+      "basis": "first-approximation coupling — risk-driven urgency, not a full causal model; the tier feature geometry and severity ladder are the analytics suite's identical code paths"
+    }
   },
   "provenances": [
     {
@@ -1531,6 +1654,11 @@
       "source": "FIRST CVSS specifications",
       "version": "v3.1 + v4.0",
       "basis": "qualitative scales verified against the FIRST rating tables; scores are NVD/CNA published values"
+    },
+    {
+      "source": "mitred-matchgorithm analytics (kmeans/boosting/heatmap) × mitred-economics (AC/BSM)",
+      "version": "MATCHGOITHM-AC wave, 2026-12-15",
+      "basis": "first-approximation coupling — risk-driven urgency, not a full causal model; the tier feature geometry and severity ladder are the analytics suite's identical code paths"
     }
   ]
 }
