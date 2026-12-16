@@ -85,6 +85,23 @@ a computed figure, not a claim."** The report's mapping header:
 assignment cost 0.0000, 0 techniques unmapped, seed 42
 (stamp 13679457532755275413).
 
+## The cross-repo threat map — five repos, one union
+
+The same instrument, scaled from one fixture corpus to five real
+repos: the union interchange (270 nodes / 221 edges, the five
+committed cross-repo fixtures merged on their documented merge keys),
+six scanner ledgers merged into 19 typed findings, and the union
+report rendered against the full-bundle catalog (867 techniques / 149
+defenses). The punchline is computed, in the report's own honesty
+line: **D3FEND coverage 31.1% computed (84/270)** — 0
+test-covered, the uncovered list per repo on the committed
+coverage tables. The directus example's financial framing rides the
+same union: ten cited surfaces priced through the healthcare-DC
+tenant, the schedule inside the NIS2 window at
+**156,073.58 EUR** (cents-exact, two-run byte-equal). See
+[the cross-repo threat map](the-cross-repo-threat-map.html) for the
+union, the battery and the pricing, end to end.
+
 Around it: `cargo test --workspace` (36 test binaries, 0 failures),
 clippy `-D warnings --all-targets`, `cargo fmt --check`, `cargo deny
 check`, `cargo-machete`; the economics report carries the same

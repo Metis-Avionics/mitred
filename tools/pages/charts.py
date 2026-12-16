@@ -333,6 +333,23 @@ def _numbers_details(name: str, data: dict) -> str:
         rows = [cells, ecells]
         head = "<th>node kinds</th><th>edge kinds</th>"
         data_block = {"self_graph": data.get("self_graph", {})}
+    elif name == "heat-cross-repo":
+        cross_rows = data.get("cross_vectors", [])
+        rows = [
+            "<td>{repo}</td><td>{surfaces}</td><td>{mean:.4f}</td><td>{cov}</td>"
+            "<td>{mit}</td><td>{unc}</td>".format(
+                repo=html.escape(str(r.get("repo", "?"))),
+                surfaces=r.get("surfaces", 0),
+                mean=float(r.get("mean_heat", 0.0)),
+                cov=r.get("covered", 0),
+                mit=r.get("mitigated", 0),
+                unc=r.get("uncovered", 0),
+            )
+            for r in cross_rows
+        ]
+        head = ("<th>repo</th><th>surfaces</th><th>mean heat</th>"
+                "<th>1.0 rows</th><th>0.5 rows</th><th>0.0 rows</th>")
+        data_block = {"cross_vectors": cross_rows}
     elif name == "vectors-surface":
         rows = []
         for surface in data.get("surfaces", []):
@@ -362,6 +379,7 @@ def _numbers_details(name: str, data: dict) -> str:
 GOLDEN = Path("fixtures/golden/risk-financial-v1.json")
 GOLDEN_SURFACE = Path("fixtures/golden/attack-surface-v1.md")
 INTERCHANGE_SELF = Path("fixtures/interchange/mitred-self.json")
+CROSS_VECTORS = Path("reports/cross-corpus/coverage-tables.md")
 
 NODE_KIND_COLOR = {
     "collection": ACCENT,
@@ -563,6 +581,115 @@ def fig_vectors(surfaces: list[dict], out: Path) -> None:
     _save(fig, out, "vectors-surface")
 
 
+def parse_cross_vectors(path: Path) -> list[dict]:
+    """The five-repo heatmap-vector rows from the committed coverage tables.
+
+    Contract: the `## Per-repo heatmap vectors (the five-repo heatmap)` section's
+    pipe table — rows `| repo | surfaces | mean heat (contract aggregate) |
+    1.0 rows | 0.5 rows | 0.0 rows |`. Fail-closed: an unrecognized header row, a
+    malformed data row, or a missing separator is an error, never a guessed chart.
+    """
+    if not path.is_file():
+        raise ValueError(f"charts: cross-corpus coverage tables not found: {path}")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    rows: list[dict] = []
+    inside = False
+    after_separator = False
+    for line in lines:
+        if line.startswith("## Per-repo heatmap vectors"):
+            inside = True
+            continue
+        if not inside:
+            continue
+        if not line.strip():
+            continue
+        if line.startswith("- contract check:"):
+            break
+        if not line.startswith("|"):
+            raise ValueError(f"charts: unpiped line inside the five-repo table: {line!r}")
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) != 6:
+            raise ValueError(
+                f"charts: the five-repo table row does not carry 6 cells: {line!r}"
+            )
+        if all(set(c) <= {"-"} for c in cells):
+            after_separator = True
+            continue
+        if cells[0] == "repo":
+            expected = (
+                "repo",
+                "surfaces",
+                "mean heat (contract aggregate)",
+                "1.0 rows",
+                "0.5 rows",
+                "0.0 rows",
+            )
+            if tuple(cells) != expected:
+                raise ValueError(f"charts: unrecognized five-repo table header: {cells!r}")
+            continue
+        if not after_separator:
+            raise ValueError(f"charts: data row before the separator: {line!r}")
+        repo, surfaces, mean_heat, one, half, zero = cells
+        try:
+            rows.append({
+                "repo": repo,
+                "surfaces": int(surfaces),
+                "mean_heat": float(mean_heat),
+                "covered": int(one),
+                "mitigated": int(half),
+                "uncovered": int(zero),
+            })
+        except ValueError as err:
+            raise ValueError(
+                f"charts: malformed five-repo table row: {line!r}"
+            ) from err
+    if not rows:
+        raise ValueError("charts: no five-repo heatmap-vector rows parsed")
+    return rows
+
+
+def fig_heatmap_cross(rows: list[dict], out: Path) -> None:
+    """The five-repo heatmap — per-repo mitred.heatmap.v1 state vectors as bars.
+
+    Source: reports/cross-corpus/coverage-tables.md — the per-repo aggregate mean
+    (the contract's mean rule) + the 1.0/0.5/0.0 row counts read from the union
+    report's own surface-heat lines. Contract range only: covered 1.00 /
+    mitigated 0.50 / uncovered 0.00.
+    """
+    repos = list(range(len(rows)))
+    fig, ax = plt.subplots(figsize=(7.6, 0.62 * len(rows) + 2.0))
+    covered = [r["covered"] for r in rows]
+    mitigated = [r["mitigated"] for r in rows]
+    uncovered = [r["uncovered"] for r in rows]
+    left_zero = [c + m for c, m in zip(covered, mitigated)]
+    if any(covered):
+        ax.barh(repos, covered, color="#3f8f6e", edgecolor=PANEL, height=0.58,
+                label="1.00 covered (TESTED_BY)")
+        for i, c in enumerate(covered):
+            if c:
+                ax.plot([c - 0.5], [i], marker="D", markersize=6, color="#f5e9d0")
+    ax.barh(repos, mitigated, left=covered, color=ACCENT, edgecolor=PANEL, height=0.58,
+            label="0.50 mitigated (D3FEND defense, no test)")
+    ax.barh(repos, uncovered, left=left_zero, color=PANEL, edgecolor=LINE, height=0.58,
+            label="0.00 uncovered (recorded)")
+    for i, row in enumerate(rows):
+        ax.annotate(f"mean {row['mean_heat']:.4f}", (0, i), xytext=(-6, 0),
+                    textcoords="offset points", ha="right", va="center",
+                    fontsize=8, color=INK)
+    ax.set_yticks(repos)
+    ax.set_yticklabels([f"{r['repo']}  ({r['surfaces']} surfaces)" for r in rows],
+                       fontsize=9, color=INK)
+    ax.set_title("the five-repo heatmap — contract states per repo (values = mitred.heatmap.v1)",
+                 fontsize=10.5, color=INK)
+    ax.set_xlabel("surfaces in state")
+    ax.legend(loc="lower right", fontsize=7, frameon=False)
+    ax.tick_params(length=0)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    fig.tight_layout()
+    _save(fig, out, "heat-cross-repo")
+
+
 def build(out: Path) -> None:
     data = _load_golden()
     surfaces = list(_require(data, "surfaces"))
@@ -604,11 +731,19 @@ def build(out: Path) -> None:
         fig_dual_engine(surfaces, charts_dir)
         drawn.append(("dual-engine", "Dual-engine cross-check — Monte-Carlo vs GBDT",
                       "surfaces[i].cross_model (mc_loss, gbdt_loss, delta_pct, confidence)"))
+    if CROSS_VECTORS.is_file():
+        cross_rows = parse_cross_vectors(CROSS_VECTORS)
+        fig_heatmap_cross(cross_rows, charts_dir)
+        drawn.append(("heat-cross-repo", "The five-repo heatmap — mitred.heatmap.v1 state vectors per repo",
+                      "reports/cross-corpus/coverage-tables.md: per-repo aggregate mean "
+                      "(contract mean rule) + 1.0/0.5/0.0 row counts from the union report"))
+        data["cross_vectors"] = cross_rows
 
     source_line = (
         f"Every figure is rendered from committed fixtures at build time — "
         f"<code>{GOLDEN.as_posix()}</code>, <code>{GOLDEN_SURFACE.as_posix()}</code>, "
-        f"<code>{INTERCHANGE_SELF.as_posix()}</code> — seed 42, byte-compared across "
+        f"<code>{INTERCHANGE_SELF.as_posix()}</code>{', <code>' + CROSS_VECTORS.as_posix() + '</code>' if CROSS_VECTORS.is_file() else ''}"
+        " — seed 42, byte-compared across "
         "two runs in CI. A regenerated fixture regenerates the figure "
         "deterministically; nothing here is drawn by hand. Figures whose series "
         "are not yet in the committed fixtures appear when their wave lands — "

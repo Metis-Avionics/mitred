@@ -1,0 +1,280 @@
+# cross-corpus.toml — the directus example: the healthcare-DC framing priced over the cross-corpus surfaces of record
+#
+# THE MAP-RENDERER wave's risk-financial rerun tenant (cross-repo threat-mapping
+# programme, 2026-12-16). It applies the fixtures/econ/healthcare-dc.toml framing —
+# the validated healthcare data-centre GRC tenant — to the cross-corpus surfaces the
+# five-repo threat-mapping union actually recorded: every [surfaces.*] row below is
+# a surface node of the committed union interchange
+# (reports/cross-corpus/union-interchange.json; built from
+# fixtures/interchange/cross-repo/{directus-rs,theDAF,thesix,economic-prv}.json +
+# fixtures/interchange/mitred-self.json), with the CWEs the fixtures' nodes carry
+# and the ATT&CK technique the union report's mapping assigned to that exact node
+# (reports/cross-corpus/attack-surface.md — the per-surface `- technique:` lines).
+# Where the scanner battery fired on a real boot (the SCAN-ORCHESTRATOR wave,
+# fixtures/scanning/cross-repo/), the finding-typed CWEs are carried with the
+# ledger citation; where nothing fired, the row says so.
+#
+# Every value is machine-checked by `mitred-economics::tenant` (schema + bounds +
+# registry resolution) exactly like fixtures/econ/healthcare-dc.toml, and the
+# contract rows live in mitred.toml [contracts.economics] (the deadline registry;
+# the tenant rides `--tenant` explicitly — the config's tenant-of-record list is
+# untouched so the config-contract tests of the other lanes hold).
+#
+# PROVENANCE: authored fixture (validated-use-case pattern). Loss inputs are
+# CALIBRATION PLACEHOLDERS carried over the healthcare-DC scale — do not present
+# them as measured facts (docs/economics.md honest-limits rule). All monetary
+# values are EUR (the [economics] reporting currency).
+
+# Risk appetite + ALE budget (EUR, annual). The healthcare-DC framing's appetite
+# (lambda 2.0) and a slightly larger ALE budget than the validated tenant's
+# 250k: the priced estate is now the platform plus its deploy/ABI/serve seams
+# (ten surfaces, not five).
+risk_aversion_lambda = 2.0
+ale_budget_eur = 260000
+
+# 800-53 control already in force at the tenant — the healthcare-DC example's
+# IA-2 (identification and authentication) row, unchanged: the framing is the
+# same estate posture, the control ranking then reports the still-to-do set
+# against these cross-corpus surfaces.
+controls_present = ["IA-2"]
+
+schema = "mitred.econ.tenant/v1"
+provenance = "authored fixture — MAP-RENDERER wave cross-corpus rerun (2026-12-16); the healthcare-DC framing (fixtures/econ/healthcare-dc.toml) applied to the committed cross-corpus union surfaces; cwes/techniques cited per row from the union interchange + union report + scanner ledgers; loss inputs are calibration placeholders"
+
+[operator]
+name = "Ardmore Regional Health Data Centre — the directus example (the healthcare-DC framing priced over the cross-corpus union surfaces)"
+nis2_sector = "health"
+cer_critical_entity = true
+markets = ["EMEA", "ASEAN"]
+currency = "EUR"
+reporting_currency = "EUR"
+
+# Applicable regimes — the healthcare-DC framing's rows (NIS2 health sector,
+# CER critical entity, GDPR). Declared explicitly (never inferred); every id
+# resolves in fixtures/econ/regulation-deadlines.toml.
+regimes = ["NIS2", "CER", "GDPR"]
+
+# The scheduling-horizon authority: same NIS2 obligation the healthcare-DC
+# tenant binds (Art.23(3) final report, 720 h).
+[schedule_binding]
+regime = "NIS2"
+obligation_id = "Art.23(3) final report"
+hours = 720
+
+# --- Surfaces (the cross-corpus rows of record) -----------------------------
+# Each row cites its inputs inline. Techniques are the union report's assigned
+# ids (the report renders one technique per surface at full-corpus scale, seed
+# 42); cwes are the fixture nodes' declared rows plus — only where a real boot
+# fired — the ledger-typed ids. asset/LEF/LM values are placeholder calibrations
+# on the healthcare-DC scale (lm_max <= asset, ALE <= asset sanity holds).
+
+[surfaces.dr-platform-core]
+kind = "asset"
+name = "directus-rs data-platform API core — /items, /auth, health + token seams (the deployed platform the battery attacked)"
+criticality = 5
+asset_value_eur = 1750000
+cutover_cost_eur = 135000
+# cwes: fld:dr-rte.items CWE-502, fld:dr-rte.auth-login CWE-307,
+#       fld:dr-rte.server-health CWE-285, fld:dr-mw.token-extract CWE-20
+#       (directus-rs.json, each with a basis row in the fixture);
+#       CWE-943 + CWE-693 typed by the REAL fork boot (ledger
+#       findings-directus-rs.json — zap-40033 NoSQL inj. CWE-943 high
+#       (EXPLOITS-qualified, 1 anchor), CWE-693 ×4, CWE-497 ×2, CWE-524 ×1).
+cwes = ["CWE-502", "CWE-307", "CWE-285", "CWE-20", "CWE-943", "CWE-693"]
+# technique: the union report assigns T1192 (Multifactor Authentication
+# Request Generation) to fld:dr-routes — the mounted route-table row these
+# seams live under (attack-surface.md, heat 0.00, gap rank 118).
+techniques = ["T1192"]
+depends_on = ["dr-mcp-lane"]
+lef_median_per_year = 1.2
+lef_sigma = 0.6
+lm_min_eur = 40000
+lm_mode_eur = 380000
+lm_max_eur = 1150000
+
+[surfaces.dr-mcp-lane]
+kind = "service"
+name = "directus-rs /mcp tool lane — the mounted MCP router + 12-tool catalog + limiter"
+criticality = 4
+asset_value_eur = 620000
+cutover_cost_eur = 48000
+# cwes: fld:dr-mcp.lane CWE-770 (+ crate:directus-mcp CWE-770, the same lane's
+# parent node, directus-rs.json with basis).
+cwes = ["CWE-770"]
+# technique: T1659 (Command and Scripting Interpreter) — the union report's
+# assignment to fld:dr-mcp.lane (heat 0.00, gap rank 100).
+techniques = ["T1659"]
+depends_on = []
+lef_median_per_year = 0.4
+lef_sigma = 0.7
+lm_min_eur = 20000
+lm_mode_eur = 150000
+lm_max_eur = 460000
+
+[surfaces.dr-flows-ops]
+kind = "service"
+name = "directus-rs flows op lane — 17 ops of record (10 ported + 7 valves), the exec/request seams"
+criticality = 4
+asset_value_eur = 680000
+cutover_cost_eur = 52000
+# cwes: fld:dr-op.exec CWE-94, fld:dr-op.request + fld:dr-op.condition CWE-20
+# (directus-rs.json with basis rows).
+cwes = ["CWE-94", "CWE-20"]
+# technique: T1564.012 (Hide Artifacts: Process Arg Spoofing) — the union
+# report's assignment to fld:dr-ops.ported (heat 0.00, gap rank 114).
+techniques = ["T1564.012"]
+depends_on = []
+lef_median_per_year = 0.5
+lef_sigma = 0.6
+lm_min_eur = 20000
+lm_mode_eur = 160000
+lm_max_eur = 500000
+
+[surfaces.dr-ext-host-seam]
+kind = "service"
+name = "directus-rs ext-host capability seam — request/log/sleep gates, fork-deny posture"
+criticality = 4
+asset_value_eur = 520000
+cutover_cost_eur = 40000
+# cwes: fld:dr-ext.caps CWE-918 + fld:dr-ext.log-sleep CWE-918
+# (directus-rs.json with basis rows; CR ext-host is the TA0002 seam).
+cwes = ["CWE-918"]
+# technique: T1568.002 (Exfiltration Over Asymmetric Encrypted Non-C2
+# Protocol) — the union report's assignment to fld:dr-ext.caps (heat 0.50,
+# gap rank 95; 16 D3FEND defenses counter it).
+techniques = ["T1568.002"]
+depends_on = []
+lef_median_per_year = 0.4
+lef_sigma = 0.7
+lm_min_eur = 15000
+lm_mode_eur = 130000
+lm_max_eur = 400000
+
+[surfaces.dr-deploy-rails]
+kind = "service"
+name = "directus-rs deploy rails — the branch-mounted 13-method DeployDriver + netlify/vercel adapters + env-only credentials"
+criticality = 3
+asset_value_eur = 460000
+cutover_cost_eur = 32000
+# cwes: deploy:dr-deploy CWE-798 (directus-rs.json with basis; the env-only
+# DEPLOY_* credential rule is the recorded posture).
+cwes = ["CWE-798"]
+# technique: T1574 (Hijack Execution Flow) — the union report's assignment
+# to the deploy rail (heat 0.50, gap rank 60; 24 defenses counter it).
+techniques = ["T1574"]
+depends_on = []
+lef_median_per_year = 0.3
+lef_sigma = 0.6
+lm_min_eur = 15000
+lm_mode_eur = 120000
+lm_max_eur = 360000
+
+[surfaces.daf-tls-edge]
+kind = "service"
+name = "theDAF TLS edge — rustls TLS13-only server + client configs, pq-first groups, WebPki mTLS"
+criticality = 5
+asset_value_eur = 720000
+cutover_cost_eur = 50000
+# cwes: fld:daf-tls.server CWE-295 + CWE-326 (theDAF.json with basis rows —
+# the classes the TLS seam must hold). The battery: target NOT bootable
+# standalone (missing-target ledger findings-theDAF.json, 0 observations —
+# the mTLS ML-DSA-65 provisioning recipe is the named future work); no
+# finding-typed CWEs exist for this row, and none are invented here.
+cwes = ["CWE-295", "CWE-326"]
+# technique: T1588.003 (Obtain Capabilities: Code Signing Certificates) —
+# the union report's assignment to fld:daf-tls.server (heat 0.00, gap rank 74).
+techniques = ["T1588.003"]
+depends_on = []
+lef_median_per_year = 0.3
+lef_sigma = 0.5
+lm_min_eur = 30000
+lm_mode_eur = 220000
+lm_max_eur = 520000
+
+[surfaces.daf-abi-lane]
+kind = "asset"
+name = "theDAF C-ABI data plane — the 17 bindings of record (8 data-lane + 9 PQC) over the facade"
+criticality = 4
+asset_value_eur = 840000
+cutover_cost_eur = 56000
+# cwes: fld:daff.binding.ops CWE-125 + CWE-476, fld:daff.binding.new-free
+# CWE-415 + CWE-476, fld:daff.pqc.keyring CWE-798 (theDAF.json with basis
+# rows — the raw-pointer C ABI classes of record).
+cwes = ["CWE-125", "CWE-415", "CWE-476", "CWE-798"]
+# technique: T1586.001 (compromise client software binary) — the union
+# report's assignment to the parent crate:daf-ffi (heat 0.00, gap rank 11).
+techniques = ["T1586.001"]
+depends_on = ["thesix-crypto-face"]
+lef_median_per_year = 0.35
+lef_sigma = 0.6
+lm_min_eur = 25000
+lm_mode_eur = 210000
+lm_max_eur = 600000
+
+[surfaces.thesix-crypto-face]
+kind = "asset"
+name = "theSix published module face — the 17 module groups incl. FIPS-203/204 crypto surface + the contract face"
+criticality = 4
+asset_value_eur = 640000
+cutover_cost_eur = 46000
+# cwes: fld:thesix.secure-plane CWE-798, fld:thesix.contract-toml CWE-20
+# (thesix.json with basis rows). The battery: no HTTP surface of record —
+# missing-target ledger findings-theSix.json, 0 observations (recorded).
+cwes = ["CWE-798", "CWE-20"]
+# technique: T1601 (Modify System Process) — the union report's assignment
+# to crate:thesix (heat 0.00, gap rank 59).
+techniques = ["T1601"]
+depends_on = []
+lef_median_per_year = 0.3
+lef_sigma = 0.6
+lm_min_eur = 20000
+lm_mode_eur = 170000
+lm_max_eur = 470000
+
+[surfaces.econ-data-loader]
+kind = "service"
+name = "economic-prv operator data lane — the loader's File::open of operator paths + the HelixDB contract gate"
+criticality = 3
+asset_value_eur = 440000
+cutover_cost_eur = 30000
+# cwes: crate:prv-data CWE-22 + CWE-20, fld:ep-data.loader CWE-22 + CWE-20
+# (economic-prv.json with basis rows). The battery: repo not materialized
+# locally — missing-target ledger findings-economic-prv.json, 0 observations.
+cwes = ["CWE-22", "CWE-20"]
+# technique: T1608.002 (Stage Capabilities: Upload Tool) — the union
+# report's assignment to crate:prv-data (heat 0.00, gap rank 50).
+techniques = ["T1608.002"]
+# depends_on: the real cross-repo dependency of record — prv-data depends on
+# thesix (rel:data-thesix in economic-prv.json, ext:thesix remapped to
+# crate:thesix by the documented merge key; the union graph's edge).
+depends_on = ["thesix-crypto-face"]
+lef_median_per_year = 0.35
+lef_sigma = 0.55
+lm_min_eur = 12000
+lm_mode_eur = 110000
+lm_max_eur = 330000
+
+[surfaces.evidence-serve-seam]
+kind = "service"
+name = "the instrument's evidence serve seam — mitred-serve 127.0.0.1:8857, six routes, the finding/interchange/heat readouts"
+criticality = 2
+asset_value_eur = 110000
+cutover_cost_eur = 14000
+# cwes: none — the serve-seam nodes carry no declared CWEs
+# (fixtures/interchange/mitred-self.json serve rows).
+cwes = []
+# technique: T1685 (Power Settings) — the union report's assignment to
+# crate:mitred-serve (heat 0.00, gap rank 45). The battery DID fire here
+# (3 informational rows, sqlmap NOT injectable — findings-mitred-serve.json,
+# :8857, generated 2026-12-16T00:37:48Z); nothing above info was observed,
+# and severity info does not qualify the exploit gate (the landed rule).
+techniques = ["T1685"]
+depends_on = []
+lef_median_per_year = 0.4
+lef_sigma = 0.5
+lm_min_eur = 3000
+lm_mode_eur = 26000
+lm_max_eur = 78000
+
+[economics_note]
+model_note = "The BSM premium is a pricing analogy with declared assumptions (lognormal loss process, quarter horizon, disclosed risk-free proxy) — never presented as a hedge instrument; the AC mitigation schedule is a decision aid inside the NIS2 window, not a proven optimum (docs/economics.md falsifiability discipline). Tenant note: the priced estate is the healthcare-DC framing's — the loss numbers are placeholders scaled from fixtures/econ/healthcare-dc.toml to these ten surfaces; the CWE/technique/dependency rows above are NOT placeholders: each cites its committed source (fixture node basis, union-report assignment line, or scanner ledger where a boot fired). The technique assignments are the mapper's injective full-corpus choices (867 techniques, solver cap 1024, seed 42) — the uncovered-majority heatmap (84/270 mitigated, 0 test-covered) is why 'execute next' matters: the controls ranking below runs against surfaces whose defenses mostly do not map yet."
