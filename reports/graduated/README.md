@@ -38,11 +38,13 @@ mitred ingest --attack data/enterprise-attack.json \
 The run's own printed accounting — asserted equal to the landed
 loader's recorded counts (docs/program-evidence/cross-corpus-map.md
 §3 and docs/blog/06-the-cross-repo-threat-map.md), and
-machine-asserted by the opt-in pins proofs:
+machine-asserted by the opt-in pins proofs against the committed
+bundles (results of record, this graduation run: **2 passed** /
+**1 passed**, finished in 12.10 s / 18.67 s):
 
 ```
-cargo test -p mitred-ingest --test full_bundle_data -- --locked -- --ignored
-cargo test -p mitred-matchgorithm --test full_corpus_mapping -- --locked -- --ignored
+cargo test -p mitred-ingest --locked --test full_bundle_data -- --ignored
+cargo test -p mitred-matchgorithm --locked --test full_corpus_mapping -- --ignored
 ```
 
 - full-bundle ATT&CK ingest: **26,698 objects** — tactics **15**,
