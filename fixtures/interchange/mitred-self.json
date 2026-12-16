@@ -2,6 +2,7 @@
   "contract": "mitred.interchange.v1",
   "generated_by": "authored fixture — MITRED-CI+LEAN wave self-dogfood (2026-12-15): mitred's own nine battery crates (core, config, scanners, ingest, graph, matchgorithm, gates, economics, report) as surface nodes; the relation rows are the committed dependency truth of Cargo.toml at the fixture's commit; only relations inside the nine-crate slice are modeled (teams/quantify/enumerate/osint ride the later enumerate-walker wave). The real `mitred enumerate` walker regenerates this file from the live tree; until then this is the hand-rated, provisional surface map — tactics/cwes are claims of record, not measurements.",
   "license": "MIT — see docs/MATCHGOITHM.md (open methodology)",
+  "contract_notes": "surface-emitter extension (2026-12-16), contract shape unchanged: the serve seam (crates/mitred-serve — the deterministic loopback HTTP target of the scanning lane, its six routes of record) and the CLI's landed new options (the full-bundle ingest half: --attack/--counters/--catalog-out; the report half: --catalog/--analytics/--findings) are added as nodes. New serde-ignored fields used here and on the cross-repo fixtures: node.basis (object: tactic/CWE id → citation; REQUIRED wherever tactics/cwes are non-empty), node.source (repo-relative path(s)), and this top-level contract_notes. No new node kinds, edge kinds or core fields.",
   "nodes": [
     {
       "id": "crate:mitred-core",
@@ -72,6 +73,99 @@
       "label": "the mitred CLI binary (crates/mitred) — the instrument applied to its own author's codebase",
       "tactics": ["TA0002"],
       "cwes": []
+    },
+    {
+      "id": "fld:mitred-cli.ingest-options",
+      "kind": "field",
+      "label": "the full-bundle ingest options of record (the ingest CLI half) — --attack (the pinned enterprise STIX bundle; the M-id/x_mitre_deprecated invariant: 268 CoA = 44 M-id mitigations + 224 deprecated stubs) · --counters (the D3FEND published counter mappings) · --catalog-out (the deterministic OntologyCatalog snapshot the report's --catalog mode renders)",
+      "parent": "agent:mitred-cli",
+      "tactics": ["TA0007"],
+      "cwes": [],
+      "source": "crates/mitred/src/main.rs (Ingest);crates/mitred-ingest/src/{attack.rs,d3fend.rs,catalog.rs}",
+      "basis": {
+        "TA0007": "the options load THIRD-PARTY MITRE/D3FEND corpus artifacts into the catalog — operator-supplied external data processing is the collection-stage surface of record (the loader's invariant: typed rejections + skip accounting, never silent)"
+      }
+    },
+    {
+      "id": "fld:mitred-cli.report-options",
+      "kind": "field",
+      "label": "the report options of record (the report CLI half) — --catalog (render against the real bundles' ontology) · --analytics (risk-tier summary JSON) · --findings (the coupling's label + TESTED_BY source for the risk-financial report)",
+      "parent": "agent:mitred-cli",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/mitred/src/main.rs (Report attack-surface/risk-financial)"
+    },
+    {
+      "id": "crate:mitred-serve",
+      "kind": "collection",
+      "label": "mitred-serve — the serve seam: the deterministic loopback HTTP target (127.0.0.1:8857) the security-scanning lane exercises; STANDALONE non-member crate (own Cargo.lock, no SQL anywhere by design)",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/mitred-serve/src/lib.rs",
+      "basis": {
+        "TA0001": "T1190-adjacent: the loopback listener is the scan TARGET the ZAP/nuclei/sqlmap workflows drive — a test_only surface by declared posture (pol:self-scan-guardrails), exposed to the scanner lane by design"
+      }
+    },
+    {
+      "id": "fld:mitred-serve.healthz",
+      "kind": "field",
+      "label": "GET /healthz — constant status/service/version JSON (two-run byte-equal)",
+      "parent": "crate:mitred-serve",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/mitred-serve/src/lib.rs (surface table)"
+    },
+    {
+      "id": "fld:mitred-serve.interchange-summary",
+      "kind": "field",
+      "label": "GET /interchange/summary — the static mitred.interchange.v1 document of record (the nine-crate self-dogfood interchange embedded at compile time)",
+      "parent": "crate:mitred-serve",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/mitred-serve/src/lib.rs (surface table)"
+    },
+    {
+      "id": "fld:mitred-serve.findings",
+      "kind": "field",
+      "label": "GET /findings — the in-memory findings ledger view: one mitred.findings/v1 artifact per accepted POST, arrival order, postures never merged",
+      "parent": "crate:mitred-serve",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/mitred-serve/src/lib.rs (surface table)"
+    },
+    {
+      "id": "fld:mitred-serve.ingest-findings",
+      "kind": "field",
+      "label": "POST /ingest/findings — accepts a mitred.findings/v1 artifact (bounded, adapter-validated) → 201 with the deterministic artifact_id; duplicate ids idempotent (accepted:false); rejections one documented error shape",
+      "parent": "crate:mitred-serve",
+      "tactics": ["TA0001"],
+      "cwes": ["CWE-502"],
+      "source": "crates/mitred-serve/src/lib.rs (surface table + rejection shapes)",
+      "basis": {
+        "TA0001": "T1190-adjacent: the POST accepts scanner-produced artifacts over HTTP on the loopback listener — the ingestion seam the lane exercises (test_only posture)",
+        "CWE-502": "the route parses untrusted mitred.findings/v1 JSON bodies (bounded, adapter-validated) — the unchecked-deserialization class the bounds control"
+      }
+    },
+    {
+      "id": "fld:mitred-serve.heat",
+      "kind": "field",
+      "label": "GET /heat/{surface} — deterministic per-token JSON (fnv1a-32 mod 101 + band); the parameterized surface the scanners exercise",
+      "parent": "crate:mitred-serve",
+      "tactics": ["TA0001"],
+      "cwes": [],
+      "source": "crates/mitred-serve/src/lib.rs (surface table)",
+      "basis": {
+        "TA0001": "T1190-adjacent: the parameterized route is the deliberate probe target of the scanning lane (test_only posture; no fs path use — the token only shapes a hash)"
+      }
+    },
+    {
+      "id": "fld:mitred-serve.fallback",
+      "kind": "field",
+      "label": "the loud fallback — 404 with the documented single rejection shape {error: {code: no-route, path: …}} for every unmatched route",
+      "parent": "crate:mitred-serve",
+      "tactics": [],
+      "cwes": [],
+      "source": "crates/mitred-serve/src/lib.rs (surface table)"
     },
     {
       "id": "pol:self-scan-guardrails",
@@ -268,7 +362,16 @@
     { "from": "rel:economics-config", "to": "crate:mitred-config", "kind": "fan-in" },
     { "from": "rel:report-core", "to": "crate:mitred-core", "kind": "fan-in" },
     { "from": "rel:report-economics", "to": "crate:mitred-economics", "kind": "fan-in" },
+    { "from": "agent:mitred-cli", "to": "fld:mitred-cli.ingest-options", "kind": "fan-out" },
+    { "from": "agent:mitred-cli", "to": "fld:mitred-cli.report-options", "kind": "fan-out" },
+    { "from": "crate:mitred-serve", "to": "fld:mitred-serve.healthz", "kind": "fan-out" },
+    { "from": "crate:mitred-serve", "to": "fld:mitred-serve.interchange-summary", "kind": "fan-out" },
+    { "from": "crate:mitred-serve", "to": "fld:mitred-serve.findings", "kind": "fan-out" },
+    { "from": "crate:mitred-serve", "to": "fld:mitred-serve.ingest-findings", "kind": "fan-out" },
+    { "from": "crate:mitred-serve", "to": "fld:mitred-serve.heat", "kind": "fan-out" },
+    { "from": "crate:mitred-serve", "to": "fld:mitred-serve.fallback", "kind": "fan-out" },
     { "from": "pol:self-scan-guardrails", "to": "agent:mitred-cli", "kind": "policy-coverage" },
-    { "from": "pol:self-scan-guardrails", "to": "crate:mitred-scanners", "kind": "policy-coverage" }
+    { "from": "pol:self-scan-guardrails", "to": "crate:mitred-scanners", "kind": "policy-coverage" },
+    { "from": "pol:self-scan-guardrails", "to": "crate:mitred-serve", "kind": "policy-coverage" }
   ]
 }
