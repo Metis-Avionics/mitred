@@ -48,6 +48,8 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 use std::path::Path;
 
+pub mod governance_matrix;
+
 // ---------------------------------------------------------------------
 // Artifact inputs (the PoC pipeline's JSON outputs)
 // ---------------------------------------------------------------------
