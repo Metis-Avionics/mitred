@@ -1,9 +1,9 @@
 <!--
 title: Methodology
-date: 2026-12-15
+date: 2026-12-16
 order: 2
 slug: methodology
-summary: The interchange contract, the heatmap contract, the analytics and economics methodology, and the falsifiability stance.
+summary: The interchange contract, the heatmap contract, the analytics and economics methodology, the falsifiability stance, and the graduated production-scale evidence.
 -->
 
 # Methodology
@@ -125,6 +125,39 @@ such; deadline data is NOT legal advice.
   in a README.
 - Coverage does not imply security: an unmapped attack path
   contributes no number, and the coverage gates are what catch that.
+
+## The graduated production scale — computed at production scale
+
+Since the graduation production run (2026-12-16) the three pinned
+MITRE bundles are committed in `data/`, and the full-corpus ontology
+ingest is the CLI of record — the report surfaces ride a production
+catalog, not the embedded samples. The production ingest's own
+printed accounting (asserted equal to the loader's recorded pins,
+machine-checked by the opt-in bundle proofs):
+
+| production count | value |
+| --- | --- |
+| ATT&CK Enterprise 20.1 STIX objects | 26,698 |
+| techniques admitted | 867 |
+| tactics | 15 |
+| mitigations admitted (M-id class) | 44 |
+| deprecated stubs recorded (skip accounting) | 224 (268 = 44 + 224) |
+| D3FEND published counter bindings | 12,921 |
+| resolved counter edges | 9,926 |
+| D3FEND defenses | 149 |
+| skips recorded, never silent | 2,995 (offense-only 1,534 + internal-counter 456 + technique-not-in-catalog 1,005) |
+
+The heatmap contract's honesty line, computed at catalog scale: the
+resolved counter edges land on **441 of the 867** admitted techniques
+(**50.9%**, 5,257 edges over 149 defenses) — the full-corpus analog
+of the PoC-era 363/706 lower bound above. Over the union corpus (270
+surfaces across the five cross-repo fixtures) the graduated live
+report computes the per-surface rows the report carries: 597
+techniques recorded unmapped (injective mapping, assignment cost
+476.0000, seed 42, λ 1.0), and **84/270 = 31.1% D3FEND coverage** —
+computed, not claimed. The graduated report, its two-run byte proof
+and the full runbook of record sit in `reports/graduated/`.
+
 ## Visual contracts, drawn
 
 ![the heatmap contract grid](charts/heat-surface-technique.svg)
