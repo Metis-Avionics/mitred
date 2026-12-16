@@ -19,13 +19,21 @@ allow = [
     "Unicode-3.0",
     "Zlib",
     "CDLA-Permissive-2.0",
+    # ISC — reviewed at the platform level: theDAF 049ad2e (the daf-crypto
+    # 0.3.5 registry band) carries aws-lc-rs/aws-lc-sys (`ISC AND
+    # (Apache-2.0 OR ISC)`), the ML-KEM/ML-DSA authority under daf-core
+    # 0.3.5. mitred's graph rides the same band. The sys-crate expression
+    # additionally ORs MIT-0, which resolves through the allowed
+    # Apache-2.0/ISC carriers without MIT-0 landing in the allow list.
+    "ISC",
 ]
 
 [graph]
 # Audit the graph CI actually builds — mitred-graph's `daf-six`
 # feature is off by default but the workspace tree is what ships.
-# Kept default (no all-features): the daf-six path dep points at the
-# theDAF coordinator clone, which is not part of CI's feature matrix.
+# Kept default (no all-features): the `daf-six` all-features profile
+# is exercised by an explicit `--features daf-six` check in the gate
+# (registry-sourced since the 2026-12-16 pins flip).
 all-features = false
 
 [advisories]

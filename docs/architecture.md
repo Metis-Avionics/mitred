@@ -101,10 +101,12 @@ outside world (scanners, live stores, prv engine).
 | `mitred-disclosure` | Coordinated disclosure + payout | Scaffold |
 
 Dependencies: theDAF framework crates are the foundation —
-`daf-core`, `daf-application` (crates.io, pinned — see
-[docs/dependencies.md](dependencies.md)); `daf-six`, `daf-crypto`,
-`daf-agents` are pending (stub traits / optional features, never
-pretended published); `thesix` for the L5 graph tiers; `prv-*` for
+`daf-core` `=0.3.5`, `daf-application` `=0.3.1`, `daf-six` `=0.3.4`
+(optional, feature-off) — all registry-pinned crates.io rows (see
+[docs/dependencies.md](dependencies.md)); `daf-crypto` rides the daf-core
+band (0.3.5 on the index), `daf-agents` is the one pending row (stub
+traits, lands when the index carries it — never pretended published);
+`thesix` `=0.6.2` for the L5 graph tiers; `prv-*` for
 economics behind the optional `prv-engine` feature.
 
 ## Stores — dogfooding
