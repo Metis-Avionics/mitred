@@ -1,0 +1,1372 @@
+{
+  "contract": "mitred.heatmap.v1",
+  "analysis_seed": 42,
+  "ranking": [
+    [
+      "agent:eph-evidence",
+      0.0
+    ],
+    [
+      "agent:eph-helix",
+      0.0
+    ],
+    [
+      "agent:eph-publish",
+      0.0
+    ],
+    [
+      "agent:mitred-cli",
+      0.0
+    ],
+    [
+      "agent:thesix-xtask",
+      0.0
+    ],
+    [
+      "crate:daf-agents",
+      0.0
+    ],
+    [
+      "crate:daf-algorithms",
+      0.0
+    ],
+    [
+      "crate:daf-application",
+      0.0
+    ],
+    [
+      "crate:daf-core",
+      0.0
+    ],
+    [
+      "crate:daf-crypto",
+      0.0
+    ],
+    [
+      "crate:daf-ffi",
+      0.0
+    ],
+    [
+      "crate:daf-http",
+      0.0
+    ],
+    [
+      "crate:daf-messaging",
+      0.0
+    ],
+    [
+      "crate:daf-repository",
+      0.0
+    ],
+    [
+      "crate:daf-resilience",
+      0.0
+    ],
+    [
+      "crate:daf-runtime",
+      0.0
+    ],
+    [
+      "crate:daf-six",
+      0.0
+    ],
+    [
+      "crate:directus-agents",
+      0.0
+    ],
+    [
+      "crate:directus-api",
+      0.0
+    ],
+    [
+      "crate:directus-auth",
+      0.0
+    ],
+    [
+      "crate:directus-cache",
+      0.0
+    ],
+    [
+      "crate:directus-core",
+      0.0
+    ],
+    [
+      "crate:directus-db",
+      0.0
+    ],
+    [
+      "crate:directus-ext-host",
+      0.0
+    ],
+    [
+      "crate:directus-flows",
+      0.0
+    ],
+    [
+      "crate:directus-mcp",
+      0.0
+    ],
+    [
+      "crate:directus-permissions",
+      0.0
+    ],
+    [
+      "crate:directus-query",
+      0.0
+    ],
+    [
+      "crate:directus-router",
+      0.0
+    ],
+    [
+      "crate:directus-schema",
+      0.0
+    ],
+    [
+      "crate:directus-store",
+      0.0
+    ],
+    [
+      "crate:directus-web",
+      0.0
+    ],
+    [
+      "crate:directus-xtask",
+      0.0
+    ],
+    [
+      "crate:directus-xtest",
+      0.0
+    ],
+    [
+      "crate:ep-xtask",
+      0.0
+    ],
+    [
+      "crate:mitred-config",
+      0.0
+    ],
+    [
+      "crate:mitred-core",
+      0.0
+    ],
+    [
+      "crate:mitred-economics",
+      0.0
+    ],
+    [
+      "crate:mitred-gates",
+      0.0
+    ],
+    [
+      "crate:mitred-graph",
+      0.0
+    ],
+    [
+      "crate:mitred-ingest",
+      0.0
+    ],
+    [
+      "crate:mitred-matchgorithm",
+      0.0
+    ],
+    [
+      "crate:mitred-report",
+      0.0
+    ],
+    [
+      "crate:mitred-scanners",
+      0.0
+    ],
+    [
+      "crate:mitred-serve",
+      0.0
+    ],
+    [
+      "crate:prv-assurance",
+      0.0
+    ],
+    [
+      "crate:prv-cache",
+      0.0
+    ],
+    [
+      "crate:prv-cli",
+      0.0
+    ],
+    [
+      "crate:prv-core",
+      0.0
+    ],
+    [
+      "crate:prv-data",
+      0.0
+    ],
+    [
+      "crate:prv-evaluation",
+      0.0
+    ],
+    [
+      "crate:prv-filter",
+      0.0
+    ],
+    [
+      "crate:prv-geometry",
+      0.0
+    ],
+    [
+      "crate:prv-monte-carlo",
+      0.0
+    ],
+    [
+      "crate:prv-optimizer",
+      0.0
+    ],
+    [
+      "crate:prv-osint-db",
+      0.0
+    ],
+    [
+      "crate:prv-pipeline",
+      0.0
+    ],
+    [
+      "crate:prv-policy",
+      0.0
+    ],
+    [
+      "crate:thesix",
+      0.0
+    ],
+    [
+      "deploy:dr-deploy",
+      0.0
+    ],
+    [
+      "fld:daf-agents.rig",
+      0.0
+    ],
+    [
+      "fld:daf-algorithms.compute",
+      0.0
+    ],
+    [
+      "fld:daf-application.dataaccess",
+      0.0
+    ],
+    [
+      "fld:daf-core.generation",
+      0.0
+    ],
+    [
+      "fld:daf-core.shapes",
+      0.0
+    ],
+    [
+      "fld:daf-repository.memory",
+      0.0
+    ],
+    [
+      "fld:daf-resilience.bucket",
+      0.0
+    ],
+    [
+      "fld:daf-route.data-post",
+      0.0
+    ],
+    [
+      "fld:daf-route.data-put-delete",
+      0.0
+    ],
+    [
+      "fld:daf-route.query",
+      0.0
+    ],
+    [
+      "fld:daf-runtime.handle",
+      0.0
+    ],
+    [
+      "fld:daf-six.facade",
+      0.0
+    ],
+    [
+      "fld:daf-tls.client",
+      0.0
+    ],
+    [
+      "fld:daf-tls.server",
+      0.0
+    ],
+    [
+      "fld:daff-data",
+      0.0
+    ],
+    [
+      "fld:daff-pqc",
+      0.0
+    ],
+    [
+      "fld:daff.binding.errbytes",
+      0.0
+    ],
+    [
+      "fld:daff.binding.new-free",
+      0.0
+    ],
+    [
+      "fld:daff.binding.ops",
+      0.0
+    ],
+    [
+      "fld:daff.pqc.dsa",
+      0.0
+    ],
+    [
+      "fld:daff.pqc.kem",
+      0.0
+    ],
+    [
+      "fld:daff.pqc.keyring",
+      0.0
+    ],
+    [
+      "fld:dafh-routes",
+      0.0
+    ],
+    [
+      "fld:dafh-tls",
+      0.0
+    ],
+    [
+      "fld:dafm-registry",
+      0.0
+    ],
+    [
+      "fld:dafm-topics",
+      0.0
+    ],
+    [
+      "fld:dafm.envelopes",
+      0.0
+    ],
+    [
+      "fld:dafm.topic.deadletter",
+      0.0
+    ],
+    [
+      "fld:dafm.topic.export",
+      0.0
+    ],
+    [
+      "fld:dafm.topic.flow",
+      0.0
+    ],
+    [
+      "fld:dafm.topic.mail",
+      0.0
+    ],
+    [
+      "fld:dafm.topic.schedule",
+      0.0
+    ],
+    [
+      "fld:dr-auth.verify-token",
+      0.0
+    ],
+    [
+      "fld:dr-core.error-taxonomy",
+      0.0
+    ],
+    [
+      "fld:dr-ext.caps",
+      0.0
+    ],
+    [
+      "fld:dr-ext.log-sleep",
+      0.0
+    ],
+    [
+      "fld:dr-ext.scope",
+      0.0
+    ],
+    [
+      "fld:dr-mcp.catalog-content",
+      0.0
+    ],
+    [
+      "fld:dr-mcp.catalog-schema",
+      0.0
+    ],
+    [
+      "fld:dr-mcp.lane",
+      0.0
+    ],
+    [
+      "fld:dr-mcp.registry-roots",
+      0.0
+    ],
+    [
+      "fld:dr-mw",
+      0.0
+    ],
+    [
+      "fld:dr-mw.token-extract",
+      0.0
+    ],
+    [
+      "fld:dr-mw.token-verify",
+      0.0
+    ],
+    [
+      "fld:dr-mw.valve-503",
+      0.0
+    ],
+    [
+      "fld:dr-op.basic",
+      0.0
+    ],
+    [
+      "fld:dr-op.condition",
+      0.0
+    ],
+    [
+      "fld:dr-op.exec",
+      0.0
+    ],
+    [
+      "fld:dr-op.lanes",
+      0.0
+    ],
+    [
+      "fld:dr-op.request",
+      0.0
+    ],
+    [
+      "fld:dr-op.unknown-refusal",
+      0.0
+    ],
+    [
+      "fld:dr-op.valves",
+      0.0
+    ],
+    [
+      "fld:dr-ops",
+      0.0
+    ],
+    [
+      "fld:dr-ops.ported",
+      0.0
+    ],
+    [
+      "fld:dr-permissions.accountability",
+      0.0
+    ],
+    [
+      "fld:dr-query.qs-parser",
+      0.0
+    ],
+    [
+      "fld:dr-router.rungs",
+      0.0
+    ],
+    [
+      "fld:dr-routes",
+      0.0
+    ],
+    [
+      "fld:dr-rtd.auth",
+      0.0
+    ],
+    [
+      "fld:dr-rtd.items",
+      0.0
+    ],
+    [
+      "fld:dr-rtd.schema-apply",
+      0.0
+    ],
+    [
+      "fld:dr-rtd.server",
+      0.0
+    ],
+    [
+      "fld:dr-rte.auth-login",
+      0.0
+    ],
+    [
+      "fld:dr-rte.auth-logout",
+      0.0
+    ],
+    [
+      "fld:dr-rte.auth-refresh",
+      0.0
+    ],
+    [
+      "fld:dr-rte.ddl-collections",
+      0.0
+    ],
+    [
+      "fld:dr-rte.ddl-permissions",
+      0.0
+    ],
+    [
+      "fld:dr-rte.ddl-policies",
+      0.0
+    ],
+    [
+      "fld:dr-rte.ddl-relations",
+      0.0
+    ],
+    [
+      "fld:dr-rte.fallback-404",
+      0.0
+    ],
+    [
+      "fld:dr-rte.items",
+      0.0
+    ],
+    [
+      "fld:dr-rte.items-id",
+      0.0
+    ],
+    [
+      "fld:dr-rte.server-health",
+      0.0
+    ],
+    [
+      "fld:dr-rte.server-info",
+      0.0
+    ],
+    [
+      "fld:dr-rte.server-ping",
+      0.0
+    ],
+    [
+      "fld:dr-schema.system-ddl",
+      0.0
+    ],
+    [
+      "fld:dr-store.repositories",
+      0.0
+    ],
+    [
+      "fld:dr-web.console",
+      0.0
+    ],
+    [
+      "fld:dro-deploy.adapters",
+      0.0
+    ],
+    [
+      "fld:dro-deploy.driver",
+      0.0
+    ],
+    [
+      "fld:ep-cli.experiment-status",
+      0.0
+    ],
+    [
+      "fld:ep-cli.spec-living",
+      0.0
+    ],
+    [
+      "fld:ep-data.loader",
+      0.0
+    ],
+    [
+      "fld:eph.helix-dangling",
+      0.0
+    ],
+    [
+      "fld:eph.helix-gate",
+      0.0
+    ],
+    [
+      "fld:eph.publish-rails",
+      0.0
+    ],
+    [
+      "fld:mitred-cli.ingest-options",
+      0.0
+    ],
+    [
+      "fld:mitred-cli.report-options",
+      0.0
+    ],
+    [
+      "fld:mitred-config.toml-loader",
+      0.0
+    ],
+    [
+      "fld:mitred-ingest.stix-parser",
+      0.0
+    ],
+    [
+      "fld:mitred-matchgorithm.rng-assignment",
+      0.0
+    ],
+    [
+      "fld:mitred-scanners.runner-shell",
+      0.0
+    ],
+    [
+      "fld:mitred-serve.fallback",
+      0.0
+    ],
+    [
+      "fld:mitred-serve.findings",
+      0.0
+    ],
+    [
+      "fld:mitred-serve.healthz",
+      0.0
+    ],
+    [
+      "fld:mitred-serve.heat",
+      0.0
+    ],
+    [
+      "fld:mitred-serve.ingest-findings",
+      0.0
+    ],
+    [
+      "fld:mitred-serve.interchange-summary",
+      0.0
+    ],
+    [
+      "fld:thesix.contract-plane",
+      0.0
+    ],
+    [
+      "fld:thesix.contract-toml",
+      0.0
+    ],
+    [
+      "fld:thesix.data-plane",
+      0.0
+    ],
+    [
+      "fld:thesix.secure-plane",
+      0.0
+    ],
+    [
+      "pol:daf-one-authority",
+      0.0
+    ],
+    [
+      "pol:dr-auth-gate",
+      0.0
+    ],
+    [
+      "pol:eph-spec-and-go",
+      0.0
+    ],
+    [
+      "pol:self-scan-guardrails",
+      0.0
+    ],
+    [
+      "rel:agents-application",
+      0.0
+    ],
+    [
+      "rel:agents-core",
+      0.0
+    ],
+    [
+      "rel:agents-repository",
+      0.0
+    ],
+    [
+      "rel:algorithms-core",
+      0.0
+    ],
+    [
+      "rel:app-thesix",
+      0.0
+    ],
+    [
+      "rel:application-core",
+      0.0
+    ],
+    [
+      "rel:application-crypto",
+      0.0
+    ],
+    [
+      "rel:application-repository",
+      0.0
+    ],
+    [
+      "rel:cache-thesix",
+      0.0
+    ],
+    [
+      "rel:cli-core",
+      0.0
+    ],
+    [
+      "rel:cli-data",
+      0.0
+    ],
+    [
+      "rel:cli-evaluation",
+      0.0
+    ],
+    [
+      "rel:cli-filter",
+      0.0
+    ],
+    [
+      "rel:cli-montecarlo",
+      0.0
+    ],
+    [
+      "rel:cli-pipeline",
+      0.0
+    ],
+    [
+      "rel:cli-policy",
+      0.0
+    ],
+    [
+      "rel:cli-thesix",
+      0.0
+    ],
+    [
+      "rel:config-core",
+      0.0
+    ],
+    [
+      "rel:core-crypto",
+      0.0
+    ],
+    [
+      "rel:core-thesix",
+      0.0
+    ],
+    [
+      "rel:crypto-thesix",
+      0.0
+    ],
+    [
+      "rel:d-agents-core",
+      0.0
+    ],
+    [
+      "rel:d-api-auth",
+      0.0
+    ],
+    [
+      "rel:d-api-core",
+      0.0
+    ],
+    [
+      "rel:d-api-db",
+      0.0
+    ],
+    [
+      "rel:d-api-mcp",
+      0.0
+    ],
+    [
+      "rel:d-api-permissions",
+      0.0
+    ],
+    [
+      "rel:d-api-query",
+      0.0
+    ],
+    [
+      "rel:d-api-schema",
+      0.0
+    ],
+    [
+      "rel:d-api-web",
+      0.0
+    ],
+    [
+      "rel:d-auth-core",
+      0.0
+    ],
+    [
+      "rel:d-auth-db",
+      0.0
+    ],
+    [
+      "rel:d-exthost-agents",
+      0.0
+    ],
+    [
+      "rel:d-exthost-core",
+      0.0
+    ],
+    [
+      "rel:d-exthost-store",
+      0.0
+    ],
+    [
+      "rel:d-flows-core",
+      0.0
+    ],
+    [
+      "rel:d-flows-store",
+      0.0
+    ],
+    [
+      "rel:d-mcp-auth",
+      0.0
+    ],
+    [
+      "rel:d-mcp-core",
+      0.0
+    ],
+    [
+      "rel:d-mcp-db",
+      0.0
+    ],
+    [
+      "rel:d-mcp-permissions",
+      0.0
+    ],
+    [
+      "rel:d-mcp-store",
+      0.0
+    ],
+    [
+      "rel:d-permissions-core",
+      0.0
+    ],
+    [
+      "rel:d-permissions-db",
+      0.0
+    ],
+    [
+      "rel:d-query-core",
+      0.0
+    ],
+    [
+      "rel:d-query-db",
+      0.0
+    ],
+    [
+      "rel:d-query-permissions",
+      0.0
+    ],
+    [
+      "rel:d-query-schema",
+      0.0
+    ],
+    [
+      "rel:d-router-core",
+      0.0
+    ],
+    [
+      "rel:d-schema-cache",
+      0.0
+    ],
+    [
+      "rel:d-schema-db",
+      0.0
+    ],
+    [
+      "rel:d-store-core",
+      0.0
+    ],
+    [
+      "rel:d-web-core",
+      0.0
+    ],
+    [
+      "rel:d-xtask-auth",
+      0.0
+    ],
+    [
+      "rel:d-xtask-db",
+      0.0
+    ],
+    [
+      "rel:d-xtask-schema",
+      0.0
+    ],
+    [
+      "rel:data-cache",
+      0.0
+    ],
+    [
+      "rel:data-core",
+      0.0
+    ],
+    [
+      "rel:data-thesix",
+      0.0
+    ],
+    [
+      "rel:economics-config",
+      0.0
+    ],
+    [
+      "rel:economics-core",
+      0.0
+    ],
+    [
+      "rel:evaluation-core",
+      0.0
+    ],
+    [
+      "rel:evaluation-data",
+      0.0
+    ],
+    [
+      "rel:evaluation-montecarlo",
+      0.0
+    ],
+    [
+      "rel:evaluation-policy",
+      0.0
+    ],
+    [
+      "rel:ffi-algorithms",
+      0.0
+    ],
+    [
+      "rel:ffi-application",
+      0.0
+    ],
+    [
+      "rel:ffi-core",
+      0.0
+    ],
+    [
+      "rel:ffi-crypto",
+      0.0
+    ],
+    [
+      "rel:ffi-repository",
+      0.0
+    ],
+    [
+      "rel:filter-core",
+      0.0
+    ],
+    [
+      "rel:gates-config",
+      0.0
+    ],
+    [
+      "rel:gates-core",
+      0.0
+    ],
+    [
+      "rel:geometry-core",
+      0.0
+    ],
+    [
+      "rel:geometry-montecarlo",
+      0.0
+    ],
+    [
+      "rel:graph-config",
+      0.0
+    ],
+    [
+      "rel:graph-core",
+      0.0
+    ],
+    [
+      "rel:http-application",
+      0.0
+    ],
+    [
+      "rel:http-core",
+      0.0
+    ],
+    [
+      "rel:http-crypto",
+      0.0
+    ],
+    [
+      "rel:http-messaging",
+      0.0
+    ],
+    [
+      "rel:ingest-config",
+      0.0
+    ],
+    [
+      "rel:ingest-core",
+      0.0
+    ],
+    [
+      "rel:matchgorithm-core",
+      0.0
+    ],
+    [
+      "rel:matchgorithm-ingest",
+      0.0
+    ],
+    [
+      "rel:messaging-crypto",
+      0.0
+    ],
+    [
+      "rel:messaging-resilience",
+      0.0
+    ],
+    [
+      "rel:messaging-thesix",
+      0.0
+    ],
+    [
+      "rel:montecarlo-core",
+      0.0
+    ],
+    [
+      "rel:montecarlo-filter",
+      0.0
+    ],
+    [
+      "rel:osintdb-dafcore",
+      0.0
+    ],
+    [
+      "rel:pipeline-montecarlo",
+      0.0
+    ],
+    [
+      "rel:pipeline-osintdb",
+      0.0
+    ],
+    [
+      "rel:pipeline-thesix",
+      0.0
+    ],
+    [
+      "rel:policy-core",
+      0.0
+    ],
+    [
+      "rel:policy-montecarlo",
+      0.0
+    ],
+    [
+      "rel:report-core",
+      0.0
+    ],
+    [
+      "rel:report-economics",
+      0.0
+    ],
+    [
+      "rel:repository-core",
+      0.0
+    ],
+    [
+      "rel:scanners-config",
+      0.0
+    ],
+    [
+      "rel:scanners-core",
+      0.0
+    ],
+    [
+      "rel:six-core",
+      0.0
+    ],
+    [
+      "rel:six-thesix",
+      0.0
+    ],
+    [
+      "rel:xtask-thesix",
+      0.0
+    ]
+  ],
+  "tiers": {
+    "agent:eph-evidence": 1,
+    "agent:eph-helix": 1,
+    "agent:eph-publish": 1,
+    "agent:mitred-cli": 1,
+    "agent:thesix-xtask": 1,
+    "crate:daf-agents": 1,
+    "crate:daf-algorithms": 1,
+    "crate:daf-application": 1,
+    "crate:daf-core": 0,
+    "crate:daf-crypto": 0,
+    "crate:daf-ffi": 1,
+    "crate:daf-http": 1,
+    "crate:daf-messaging": 2,
+    "crate:daf-repository": 1,
+    "crate:daf-resilience": 1,
+    "crate:daf-runtime": 1,
+    "crate:daf-six": 1,
+    "crate:directus-agents": 1,
+    "crate:directus-api": 1,
+    "crate:directus-auth": 1,
+    "crate:directus-cache": 1,
+    "crate:directus-core": 0,
+    "crate:directus-db": 0,
+    "crate:directus-ext-host": 2,
+    "crate:directus-flows": 1,
+    "crate:directus-mcp": 2,
+    "crate:directus-permissions": 1,
+    "crate:directus-query": 1,
+    "crate:directus-router": 1,
+    "crate:directus-schema": 1,
+    "crate:directus-store": 1,
+    "crate:directus-web": 1,
+    "crate:directus-xtask": 1,
+    "crate:directus-xtest": 1,
+    "crate:ep-xtask": 1,
+    "crate:mitred-config": 0,
+    "crate:mitred-core": 0,
+    "crate:mitred-economics": 1,
+    "crate:mitred-gates": 1,
+    "crate:mitred-graph": 1,
+    "crate:mitred-ingest": 1,
+    "crate:mitred-matchgorithm": 1,
+    "crate:mitred-report": 1,
+    "crate:mitred-scanners": 1,
+    "crate:mitred-serve": 2,
+    "crate:prv-assurance": 1,
+    "crate:prv-cache": 1,
+    "crate:prv-cli": 1,
+    "crate:prv-core": 0,
+    "crate:prv-data": 1,
+    "crate:prv-evaluation": 1,
+    "crate:prv-filter": 1,
+    "crate:prv-geometry": 1,
+    "crate:prv-monte-carlo": 0,
+    "crate:prv-optimizer": 1,
+    "crate:prv-osint-db": 1,
+    "crate:prv-pipeline": 1,
+    "crate:prv-policy": 1,
+    "crate:thesix": 0,
+    "deploy:dr-deploy": 1,
+    "fld:daf-agents.rig": 1,
+    "fld:daf-algorithms.compute": 1,
+    "fld:daf-application.dataaccess": 1,
+    "fld:daf-core.generation": 1,
+    "fld:daf-core.shapes": 1,
+    "fld:daf-repository.memory": 1,
+    "fld:daf-resilience.bucket": 1,
+    "fld:daf-route.data-post": 1,
+    "fld:daf-route.data-put-delete": 1,
+    "fld:daf-route.query": 1,
+    "fld:daf-runtime.handle": 1,
+    "fld:daf-six.facade": 1,
+    "fld:daf-tls.client": 1,
+    "fld:daf-tls.server": 1,
+    "fld:daff-data": 2,
+    "fld:daff-pqc": 2,
+    "fld:daff.binding.errbytes": 1,
+    "fld:daff.binding.new-free": 1,
+    "fld:daff.binding.ops": 1,
+    "fld:daff.pqc.dsa": 1,
+    "fld:daff.pqc.kem": 1,
+    "fld:daff.pqc.keyring": 1,
+    "fld:dafh-routes": 2,
+    "fld:dafh-tls": 1,
+    "fld:dafm-registry": 1,
+    "fld:dafm-topics": 2,
+    "fld:dafm.envelopes": 1,
+    "fld:dafm.topic.deadletter": 1,
+    "fld:dafm.topic.export": 1,
+    "fld:dafm.topic.flow": 1,
+    "fld:dafm.topic.mail": 1,
+    "fld:dafm.topic.schedule": 1,
+    "fld:dr-auth.verify-token": 1,
+    "fld:dr-core.error-taxonomy": 1,
+    "fld:dr-ext.caps": 1,
+    "fld:dr-ext.log-sleep": 1,
+    "fld:dr-ext.scope": 1,
+    "fld:dr-mcp.catalog-content": 1,
+    "fld:dr-mcp.catalog-schema": 1,
+    "fld:dr-mcp.lane": 1,
+    "fld:dr-mcp.registry-roots": 1,
+    "fld:dr-mw": 2,
+    "fld:dr-mw.token-extract": 1,
+    "fld:dr-mw.token-verify": 1,
+    "fld:dr-mw.valve-503": 1,
+    "fld:dr-op.basic": 1,
+    "fld:dr-op.condition": 1,
+    "fld:dr-op.exec": 1,
+    "fld:dr-op.lanes": 1,
+    "fld:dr-op.request": 1,
+    "fld:dr-op.unknown-refusal": 1,
+    "fld:dr-op.valves": 1,
+    "fld:dr-ops": 2,
+    "fld:dr-ops.ported": 2,
+    "fld:dr-permissions.accountability": 1,
+    "fld:dr-query.qs-parser": 1,
+    "fld:dr-router.rungs": 1,
+    "fld:dr-routes": 2,
+    "fld:dr-rtd.auth": 2,
+    "fld:dr-rtd.items": 1,
+    "fld:dr-rtd.schema-apply": 2,
+    "fld:dr-rtd.server": 2,
+    "fld:dr-rte.auth-login": 1,
+    "fld:dr-rte.auth-logout": 1,
+    "fld:dr-rte.auth-refresh": 1,
+    "fld:dr-rte.ddl-collections": 1,
+    "fld:dr-rte.ddl-permissions": 1,
+    "fld:dr-rte.ddl-policies": 1,
+    "fld:dr-rte.ddl-relations": 1,
+    "fld:dr-rte.fallback-404": 1,
+    "fld:dr-rte.items": 1,
+    "fld:dr-rte.items-id": 1,
+    "fld:dr-rte.server-health": 1,
+    "fld:dr-rte.server-info": 1,
+    "fld:dr-rte.server-ping": 1,
+    "fld:dr-schema.system-ddl": 1,
+    "fld:dr-store.repositories": 1,
+    "fld:dr-web.console": 1,
+    "fld:dro-deploy.adapters": 1,
+    "fld:dro-deploy.driver": 1,
+    "fld:ep-cli.experiment-status": 1,
+    "fld:ep-cli.spec-living": 1,
+    "fld:ep-data.loader": 1,
+    "fld:eph.helix-dangling": 1,
+    "fld:eph.helix-gate": 1,
+    "fld:eph.publish-rails": 1,
+    "fld:mitred-cli.ingest-options": 1,
+    "fld:mitred-cli.report-options": 1,
+    "fld:mitred-config.toml-loader": 1,
+    "fld:mitred-ingest.stix-parser": 1,
+    "fld:mitred-matchgorithm.rng-assignment": 1,
+    "fld:mitred-scanners.runner-shell": 1,
+    "fld:mitred-serve.fallback": 1,
+    "fld:mitred-serve.findings": 1,
+    "fld:mitred-serve.healthz": 1,
+    "fld:mitred-serve.heat": 1,
+    "fld:mitred-serve.ingest-findings": 1,
+    "fld:mitred-serve.interchange-summary": 1,
+    "fld:thesix.contract-plane": 1,
+    "fld:thesix.contract-toml": 1,
+    "fld:thesix.data-plane": 1,
+    "fld:thesix.secure-plane": 1,
+    "pol:daf-one-authority": 2,
+    "pol:dr-auth-gate": 2,
+    "pol:eph-spec-and-go": 2,
+    "pol:self-scan-guardrails": 2,
+    "rel:agents-application": 1,
+    "rel:agents-core": 1,
+    "rel:agents-repository": 1,
+    "rel:algorithms-core": 1,
+    "rel:app-thesix": 1,
+    "rel:application-core": 1,
+    "rel:application-crypto": 1,
+    "rel:application-repository": 1,
+    "rel:cache-thesix": 1,
+    "rel:cli-core": 1,
+    "rel:cli-data": 1,
+    "rel:cli-evaluation": 1,
+    "rel:cli-filter": 1,
+    "rel:cli-montecarlo": 1,
+    "rel:cli-pipeline": 1,
+    "rel:cli-policy": 1,
+    "rel:cli-thesix": 1,
+    "rel:config-core": 1,
+    "rel:core-crypto": 1,
+    "rel:core-thesix": 1,
+    "rel:crypto-thesix": 1,
+    "rel:d-agents-core": 1,
+    "rel:d-api-auth": 1,
+    "rel:d-api-core": 1,
+    "rel:d-api-db": 1,
+    "rel:d-api-mcp": 1,
+    "rel:d-api-permissions": 1,
+    "rel:d-api-query": 1,
+    "rel:d-api-schema": 1,
+    "rel:d-api-web": 1,
+    "rel:d-auth-core": 1,
+    "rel:d-auth-db": 1,
+    "rel:d-exthost-agents": 1,
+    "rel:d-exthost-core": 1,
+    "rel:d-exthost-store": 1,
+    "rel:d-flows-core": 1,
+    "rel:d-flows-store": 1,
+    "rel:d-mcp-auth": 1,
+    "rel:d-mcp-core": 1,
+    "rel:d-mcp-db": 1,
+    "rel:d-mcp-permissions": 1,
+    "rel:d-mcp-store": 1,
+    "rel:d-permissions-core": 1,
+    "rel:d-permissions-db": 1,
+    "rel:d-query-core": 1,
+    "rel:d-query-db": 1,
+    "rel:d-query-permissions": 1,
+    "rel:d-query-schema": 1,
+    "rel:d-router-core": 1,
+    "rel:d-schema-cache": 1,
+    "rel:d-schema-db": 1,
+    "rel:d-store-core": 1,
+    "rel:d-web-core": 1,
+    "rel:d-xtask-auth": 1,
+    "rel:d-xtask-db": 1,
+    "rel:d-xtask-schema": 1,
+    "rel:data-cache": 1,
+    "rel:data-core": 1,
+    "rel:data-thesix": 1,
+    "rel:economics-config": 1,
+    "rel:economics-core": 1,
+    "rel:evaluation-core": 1,
+    "rel:evaluation-data": 1,
+    "rel:evaluation-montecarlo": 1,
+    "rel:evaluation-policy": 1,
+    "rel:ffi-algorithms": 1,
+    "rel:ffi-application": 1,
+    "rel:ffi-core": 1,
+    "rel:ffi-crypto": 1,
+    "rel:ffi-repository": 1,
+    "rel:filter-core": 1,
+    "rel:gates-config": 1,
+    "rel:gates-core": 1,
+    "rel:geometry-core": 1,
+    "rel:geometry-montecarlo": 1,
+    "rel:graph-config": 1,
+    "rel:graph-core": 1,
+    "rel:http-application": 1,
+    "rel:http-core": 1,
+    "rel:http-crypto": 1,
+    "rel:http-messaging": 1,
+    "rel:ingest-config": 1,
+    "rel:ingest-core": 1,
+    "rel:matchgorithm-core": 1,
+    "rel:matchgorithm-ingest": 1,
+    "rel:messaging-crypto": 1,
+    "rel:messaging-resilience": 1,
+    "rel:messaging-thesix": 1,
+    "rel:montecarlo-core": 1,
+    "rel:montecarlo-filter": 1,
+    "rel:osintdb-dafcore": 1,
+    "rel:pipeline-montecarlo": 1,
+    "rel:pipeline-osintdb": 1,
+    "rel:pipeline-thesix": 1,
+    "rel:policy-core": 1,
+    "rel:policy-montecarlo": 1,
+    "rel:report-core": 1,
+    "rel:report-economics": 1,
+    "rel:repository-core": 1,
+    "rel:scanners-config": 1,
+    "rel:scanners-core": 1,
+    "rel:six-core": 1,
+    "rel:six-thesix": 1,
+    "rel:xtask-thesix": 1
+  },
+  "tier_order": [
+    0,
+    1,
+    2
+  ],
+  "tier_mean_exposure": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "lambda": 1.0,
+  "surfaces": 270,
+  "techniques_unmapped": 597,
+  "assignment_cost": 476.0
+}
