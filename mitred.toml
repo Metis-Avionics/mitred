@@ -59,8 +59,14 @@ path = "/home/hatch/workspace/metis/daf-ts"
 languages = ["typescript"]
 
 # --- MITRE datasets (pinned; see docs/sources.md for URLs + licences) ------
-# Files are fetched into data/ by `mitred ingest`. Never committed, never
-# vendored — pin the version, fetch on demand.
+# Files are fetched into data/ by `mitred ingest` — pin the version, fetch on
+# demand. EXCEPT the graduation data commit (the production-run wave,
+# 2026-12-16): the three full-corpus inputs the graduated run needs —
+# ATT&CK enterprise 20.1 (data/enterprise-attack.json), the D3FEND published
+# counter-mapping merge (data/d3fend-counters.json) and D3FEND 1.6.0
+# (data/d3fend.json) — are committed in data/ (largest 49,257,997 bytes,
+# GitHub's 100 MB cap respected; sizes + sha256s on the commit and in
+# reports/graduated/README.md). CAPEC / CWE stay fetch-on-demand.
 [datasets.attack]
 file = "data/enterprise-attack.json"
 version = "20.1"  # x-mitre-collection, modified 2026-11-05
@@ -299,14 +305,14 @@ tenants = ["fixtures/econ/healthcare-dc.toml"]
 # report surface carries: the sample report (and the committed golden)
 # render from the embedded authored fixtures; the graduated live report
 # renders from the full-bundle ATT&CK + D3FEND catalog snapshot that
-# `mitred ingest --attack … --d3fend … --catalog-out …` emits (fetched
-# data, never vendored, never committed).
+# `mitred ingest --attack … --catalog-out …` emits (committed in data/ at
+# the graduation data commit — reproducibility from committed inputs).
 [contracts.matchgorithm]
 analysis_seed = 42     # == mitred_matchgorithm::attack_surface::ANALYSIS_SEED
 risk_tiers = 3         # == mitred_matchgorithm::attack_surface::RISK_TIERS (k-means)
 blend_lambda_bounds = [0.0, 1.0]  # == mitred_matchgorithm::attack_surface::BLEND_BOUNDS
 sample_corpus = "embedded authored fixtures (data/samples/, MITRED-ONTOLOGY wave) — the sample report and its golden render from these"
-real_corpus = "full-bundle ATT&CK enterprise STIX + D3FEND OWL JSON-LD + published counter mappings (fetched into data/, never vendored, never committed) — the graduated live report renders from these"
+real_corpus = "full-bundle ATT&CK enterprise STIX + D3FEND OWL JSON-LD + published counter mappings (committed in data/ at the graduation data commit, sizes + sha256s recorded) — the graduated live report renders from these"
 
 # --- Outputs -----------------------------------------------------------------
 [outputs]

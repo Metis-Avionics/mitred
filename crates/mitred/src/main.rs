@@ -51,9 +51,10 @@ enum Commands {
     },
     /// Fetch + normalize the pinned MITRE datasets (assess prerequisite).
     /// No path args: the fetch half (still scaffold). With `--attack`:
-    /// the full-bundle load half — the fetched pinned files (data/,
-    /// never committed; data/README.md) load into one catalog snapshot
-    /// `mitred report attack-surface --catalog` renders.
+    /// the full-bundle load half — the committed pinned files (data/,
+    /// the graduation data commit; data/README.md) load into one
+    /// catalog snapshot `mitred report attack-surface --catalog`
+    /// renders.
     Ingest {
         /// Path to the fetched ATT&CK enterprise STIX bundle
         /// (data/enterprise-attack.json, the version pin in

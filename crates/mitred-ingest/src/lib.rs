@@ -5,12 +5,16 @@
 //! output), CAPEC (STIX 2.1) and CWE (XML) — and load them into the
 //! `OntologyCatalog` the graph, mapping and report stages consume.
 //!
-//! Datasets are pinned by version and fetched on demand; they are
-//! never vendored and never committed. Every report records the
-//! versions it ran with (see docs/sources.md). The samples in
-//! `data/samples/` are authored fixtures (see docs/MATCHGOITHM.md
-//! data-provenance) that make the loaders runnable today; full-bundle
-//! *fetching* is the remaining scaffold half.
+//! Datasets are pinned by version and CAPEC/CWE are fetched on demand;
+//! the full-corpus ATT&CK enterprise bundle, the D3FEND published
+//! counter-mapping merge and the D3FEND graph are committed in `data/`
+//! since the graduation data commit (2026-12-16 — the production-run
+//! wave: the graduated run reproduces from committed inputs; sizes +
+//! sha256s ride that commit and reports/graduated/README.md). Every
+//! report records the versions it ran with (see docs/sources.md). The
+//! samples in `data/samples/` are authored fixtures (see
+//! docs/MATCHGOITHM.md data-provenance) that make the loaders runnable
+//! today; the full-bundle *fetch* half is the remaining scaffold.
 //!
 //! Loaders (all trust boundaries — malformed inputs are typed
 //! rejections, never silently skipped):

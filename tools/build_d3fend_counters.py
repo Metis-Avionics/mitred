@@ -21,7 +21,9 @@ Output:
 
 Deterministic: bindings are assembled in sorted-filename order and the
 document carries no timestamp. Run offline after the fetch; see
-data/README.md — the output is never committed.
+data/README.md — since the graduation data commit (2026-12-16) the
+merge IS committed (reproducible inputs; a rebuild must reproduce the
+recorded sha256 or it is a conscious pin update).
 """
 
 import argparse

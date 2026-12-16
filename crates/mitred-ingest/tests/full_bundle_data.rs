@@ -1,12 +1,13 @@
-//! The fetched full-bundle proofs — opt-in, because the pinned
-//! datasets are fetched into `data/` and never committed
-//! (data/README.md). The normal suite stays green without pretending
-//! the data exists; the proof runs when it is asked for:
+//! The full-bundle proofs — opt-in, because the pinned datasets are
+//! large (the 20.1 enterprise bundle is ~49 MB) and the parse is not
+//! battery-sized. Since the graduation data commit (2026-12-16,
+//! production-run wave) the pinned files ARE committed in `data/`
+//! (data/README.md), so the proof runs anywhere from the repo itself:
 //!
 //!     cargo test -p mitred-ingest --test full_bundle_data -- --ignored
 //!
 //! The pinned numbers asserted here are the 20.1 bundle's — the same
-//! pin `mitred_ingest::ATTACK_VERSION` records. A refreshed fetch is
+//! pin `mitred_ingest::ATTACK_VERSION` records. A refreshed bundle is
 //! a conscious pin update: the pins and this proof move together, or
 //! the test fails loudly rather than passing on drifted data.
 //!
@@ -19,7 +20,7 @@
 
 use mitred_ingest::catalog::OntologyCatalog;
 
-/// The fetched pinned files (never committed; fetch per data/README.md).
+/// The pinned files — committed at the graduation data commit (2026-12-16).
 const ATTACK_PATH: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../data/enterprise-attack.json"
@@ -31,11 +32,11 @@ const COUNTERS_PATH: &str = concat!(
 
 fn attack_text() -> String {
     std::fs::read_to_string(ATTACK_PATH)
-        .expect("the fetched pinned ATT&CK bundle must exist in data/ — fetch per data/README.md, re-run with -- --ignored")
+        .expect("the pinned ATT&CK bundle must exist in data/ — committed at graduation; re-run with -- --ignored")
 }
 
 #[test]
-#[ignore = "needs the fetched pinned files in data/ (never committed) — run with -- --ignored"]
+#[ignore = "heavy: the committed pinned files in data/ (~49 MB parse) — run with -- --ignored where the battery does not"]
 fn the_enterprise_bundle_carries_the_m_id_deprecated_invariant() {
     let text = attack_text();
     eprintln!("loading the pinned bundle ({} bytes)…", text.len());
@@ -77,12 +78,12 @@ fn the_enterprise_bundle_carries_the_m_id_deprecated_invariant() {
 }
 
 #[test]
-#[ignore = "needs the fetched pinned files in data/ (never committed) — run with -- --ignored"]
+#[ignore = "heavy: the committed pinned files in data/ (~49 MB parse) — run with -- --ignored where the battery does not"]
 fn the_counter_mappings_resolve_or_record_across_the_whole_document() {
     let text = attack_text();
     let (attack, _stats) = mitred_ingest::attack::load(&text).expect("pinned ATT&CK loads");
     let counters_text = std::fs::read_to_string(COUNTERS_PATH)
-        .expect("the fetched D3FEND published counter mappings must exist in data/ — build per tools/build_d3fend_counters.py, re-run with -- --ignored");
+        .expect("the D3FEND published counter mappings must exist in data/ — committed at graduation; re-run with -- --ignored");
     let (defense_catalog, stats) =
         mitred_ingest::d3fend::load_counter_mappings(&counters_text, &attack)
             .expect("the published counter mappings resolve-or-record cleanly");

@@ -1,5 +1,5 @@
 //! The full-corpus mapping proof — opt-in, because the pinned
-//! datasets are fetched into `data/`, never committed
+//! datasets are committed in `data/` (the graduation data commit, 2026-12-16)
 //! (data/README.md):
 //!
 //!     cargo test -p mitred-matchgorithm --test full_corpus_mapping -- --ignored
@@ -22,10 +22,10 @@ const ATTACK_PATH: &str = concat!(
 );
 
 #[test]
-#[ignore = "needs the fetched pinned files in data/ (never committed) — run with -- --ignored"]
+#[ignore = "heavy: the committed pinned files in data/ (~49 MB parse) — run with -- --ignored where the battery does not"]
 fn the_graduated_mapping_solves_at_full_corpus_scale() {
     let text = std::fs::read_to_string(ATTACK_PATH)
-        .expect("fetch per data/README.md, re-run with -- --ignored");
+        .expect("the committed pinned bundle must exist in data/ (graduation data commit); re-run with -- --ignored");
     let (catalog, _stats) =
         mitred_ingest::attack::load(&text).expect("the pinned enterprise bundle loads");
     let interchange_text = include_str!("../../../fixtures/interchange/v1.json");

@@ -593,7 +593,7 @@ fn default_matchgorithm_sample_corpus() -> String {
     "embedded authored fixtures (data/samples/, MITRED-ONTOLOGY wave) — the sample report and its golden render from these".to_string()
 }
 fn default_matchgorithm_real_corpus() -> String {
-    "full-bundle ATT&CK enterprise STIX + D3FEND OWL JSON-LD + published counter mappings (fetched into data/, never vendored, never committed) — the graduated live report renders from these".to_string()
+    "full-bundle ATT&CK enterprise STIX + D3FEND OWL JSON-LD + published counter mappings (committed in data/ at the graduation data commit, sizes + sha256s recorded) — the graduated live report renders from these".to_string()
 }
 
 /// `[contracts.heatmap]` — `mitred.heatmap.v1`.
