@@ -1,0 +1,11 @@
+sqlmap/1.10.12#pip (https://sqlmap.org)
+
+[*] starting @ 01:12:07 /2026-12-18/
+
+[01:12:07] [INFO] target URL: http://127.0.0.1:8857/heat/scan-probe
+[01:12:07] [WARNING] URI parameter '#1*' does not seem to be injectable
+[01:12:07] [ERROR] all tested parameters do not appear to be injectable
+[01:12:07] [WARNING] HTTP error codes detected during run:
+400 (Bad Request) - 92 times
+
+[*] ending @ 01:12:07 /2026-12-18/

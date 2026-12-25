@@ -1,0 +1,17 @@
+sqlmap/1.10.12#pip (https://sqlmap.org)
+
+[*] starting @ 01:00:00 /2026-12-18/
+
+[01:00:01] [INFO] testing connection to the target URL
+[01:00:01] [INFO] target URL: http://127.0.0.1:8857/heat/scan-probe
+[01:00:02] [INFO] heuristic (basic) test shows that URI parameter '#1*' might not be injectable
+
+sqlmap identified the following injection point(s) with a total of 42 HTTP(s) requests:
+---
+Parameter: #1* (URI)
+    Type: boolean-based blind
+    Title: AND boolean-based blind - WHERE or HAVING clause (SYNTHETIC dogfood fixture — not a real finding)
+    Payload: http://127.0.0.1:8857/heat/scan-probe' AND 1=1 AND 'x'='x
+---
+
+[*] ending @ 01:00:20 /2026-12-18/
