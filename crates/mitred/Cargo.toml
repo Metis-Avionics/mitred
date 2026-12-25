@@ -11,6 +11,12 @@ repository.workspace = true
 name = "mitred"
 path = "src/main.rs"
 
+[features]
+# OS keyring seed custody (Secret Service). Off by default.
+os-keyring = ["mitred-verify/os-keyring"]
+# PKCS#11 HSM in-token ML-DSA signing. Off by default.
+hsm-pkcs11 = ["mitred-verify/hsm-pkcs11"]
+
 [dependencies]
 clap.workspace = true
 chrono.workspace = true
@@ -18,16 +24,13 @@ serde_json.workspace = true
 mitred-core.workspace = true
 mitred-config.workspace = true
 mitred-scope.workspace = true
-mitred-enumerate.workspace = true
 mitred-osint.workspace = true
 mitred-ingest.workspace = true
-mitred-graph.workspace = true
 mitred-analysis.workspace = true
 mitred-scanners.workspace = true
-mitred-proof.workspace = true
 mitred-gates.workspace = true
 mitred-economics.workspace = true
-mitred-teams.workspace = true
 mitred-report.workspace = true
-mitred-disclosure.workspace = true
 mitred-matchgorithm.workspace = true
+mitred-campaign.workspace = true
+mitred-verify.workspace = true
