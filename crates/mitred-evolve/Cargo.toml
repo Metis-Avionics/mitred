@@ -1,0 +1,38 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# mitred-evolve — genetic architecture evolution for the MITRED cybersecurity
+# GNN: specification proof crate (Leo directive 2026-12-18 01:06; his initial
+# uncommitted GNN research proposed a GNN that trims, grows and prunes itself
+# through a genetic algorithm, "grossly underspecified" in his words).
+#
+# SPECIFICATION BEFORE BUILD: this crate proves small cases of
+# docs/genetic-gnn-spec.md (genome validity, trim/grow/prune/crossover/mutate,
+# fitness arithmetic, deterministic replay, fail-closed refusals, provenance
+# chain, stopping conditions, promotion gate). It contains NO GNN, NO
+# training, and NO verdict type: the GNN proposes, evidence disposes, and an
+# evolved architecture cannot mint verdicts.
+#
+# STANDALONE NON-MEMBER CRATE, same pattern as mitred-eval / mitred-verify /
+# mitred-complexity: own [workspace] root below, root Cargo.toml/Cargo.lock
+# untouched. Build/test through this manifest:
+#   cargo test --manifest-path crates/mitred-evolve/Cargo.toml
+#
+# Plain data only, no sibling dependencies.
+# ─────────────────────────────────────────────────────────────────────────────
+[package]
+name = "mitred-evolve"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+repository = "https://github.com/RAliane-REBORN/mitred"
+description = "mitred genetic GNN architecture evolution — genome, operators, settled-evidence fitness, provenance, promotion gate (specification proof crate)"
+
+# Own workspace root — see the header comment.
+
+[dependencies]
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.157"
+sha2 = "=0.10.9"
+
+[lints.rust]
+unsafe_code = "forbid"

@@ -64,10 +64,11 @@ pub struct EconomicGateReport {
 }
 
 impl EconomicGateReport {
-    /// `true` when every gate passed.
+    /// `true` when every gate passed. An empty report is not a
+    /// pass (vacuous truth).
     #[must_use]
     pub fn all_pass(&self) -> bool {
-        self.results.iter().all(|r| r.pass)
+        !self.results.is_empty() && self.results.iter().all(|r| r.pass)
     }
 
     /// The failed gate names (for the CLI's exit reporting).
@@ -111,7 +112,7 @@ pub fn load_econ_inputs() -> Result<
     let nvd = load_nvd(NVD_SAMPLE)?;
     let registry = load_registry(DEADLINE_REGISTRY)?;
     let findings = crate::coupling::load_findings(FINDINGS_V1)?;
-    assert_eq!(stats.len(), 4, "one sample dataset per loader");
+    assert_eq!(stats.len(), 5, "one sample dataset per loader");
     Ok((tenant, catalog, nvd, registry, findings))
 }
 
@@ -173,11 +174,15 @@ fn gate_convergence(inputs: &EconomicGateInputs) -> EconomicGateResult {
             format!("{}: {}", if pass { "OK" } else { "FAIL" }, detail)
         })
         .collect();
+    // Empty surface set: a failed gate, never vacuous pass or a
+    // reachable assert panic on hand-built inputs (round two).
+    if lines.is_empty() {
+        return EconomicGateResult::fail(
+            "econ/convergence",
+            "no surfaces declared; convergence not evidenced".to_string(),
+        );
+    }
     let all_pass = lines.iter().all(|line| line.starts_with("OK:"));
-    assert!(
-        !lines.is_empty(),
-        "the gate runs over every declared surface"
-    );
     if all_pass {
         EconomicGateResult::pass("econ/convergence", lines.join("; "))
     } else {
@@ -502,7 +507,7 @@ mod tests {
         let registry = load_registry(DEADLINE_REGISTRY).expect("registry");
         let nvd = load_nvd(NVD_SAMPLE).expect("nvd");
         let (catalog, stats) = mitred_ingest::load_sample_catalog().expect("catalog");
-        assert_eq!(stats.len(), 4, "one sample dataset per loader");
+        assert_eq!(stats.len(), 5, "one sample dataset per loader");
         let findings = crate::coupling::load_findings(FINDINGS_V1).expect("findings");
         let inputs = EconomicGateInputs {
             tenant: &tenant,
@@ -568,5 +573,9 @@ mod tests {
                 assert_eq!(a.detail, b.detail);
             }
         });
+    }
+    #[test]
+    fn failopen_empty_economic_gate_report_is_not_a_pass() {
+        assert!(!EconomicGateReport { results: vec![] }.all_pass());
     }
 }

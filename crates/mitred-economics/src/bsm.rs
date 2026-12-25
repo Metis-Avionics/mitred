@@ -123,6 +123,15 @@ pub struct BsmValuation {
     pub delta: f64,
     /// Vega: sensitivity of the premium to the volatility.
     pub vega: f64,
+    /// Theta: sensitivity of the premium to the passage of time,
+    /// per year (negative: the waiting option decays as the horizon
+    /// approaches). Prices time decay only — it carries no hazard
+    /// accrual, so it must never be read as the full cost of delay.
+    #[serde(default)]
+    pub theta: f64,
+    /// Gamma: sensitivity of delta to the exposure.
+    #[serde(default)]
+    pub gamma: f64,
     /// Black-76 premium on the forward (quarter carry convention).
     pub black76_premium: f64,
     /// Implied volatility recovered from the premium (bisection on
@@ -342,6 +351,73 @@ fn bsm_terms(
     Ok((normal_cdf(d1), normal_cdf(d2), sqrt_t, d1))
 }
 
+/// The full Greek set for one priced delay option.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+pub struct BsmGreeks {
+    /// Call premium — the value of waiting.
+    pub premium: f64,
+    /// Δ: premium sensitivity per unit of exposure.
+    pub delta: f64,
+    /// ν: premium sensitivity per unit (100 points) of volatility.
+    pub vega: f64,
+    /// Θ: premium sensitivity per year of elapsed time (decay).
+    pub theta: f64,
+    /// Γ: delta sensitivity per unit of exposure.
+    pub gamma: f64,
+}
+
+/// Price the BSM call with its Greeks — the guarded core.
+///
+/// Same guards as [`bsm_call_premium`]. Theta is the analytic
+/// call theta, `−S·φ(d1)·σ/(2√T) − r·K·e^(−rT)·N(d2)`, per year;
+/// gamma is `φ(d1)/(S·σ·√T)`. At zero volatility theta collapses
+/// to the carry term `−r·K·e^(−rT)` in the money and 0 out of it,
+/// gamma to 0 — deterministic, no NaN.
+pub fn bsm_call_greeks(
+    spot: f64,
+    strike: f64,
+    time_years: f64,
+    risk_free: f64,
+    volatility: f64,
+) -> Result<BsmGreeks, MitredError> {
+    let (premium, delta, vega) = bsm_call_premium(spot, strike, time_years, risk_free, volatility)?;
+    if volatility == 0.0 {
+        let theta = if premium > 0.0 {
+            -risk_free * strike * (-risk_free * time_years).exp()
+        } else {
+            0.0
+        };
+        assert!(theta.is_finite(), "zero-vol theta finite");
+        return Ok(BsmGreeks {
+            premium,
+            delta,
+            vega,
+            theta,
+            gamma: 0.0,
+        });
+    }
+    let (n_d2, sqrt_t, d1) = {
+        let (_, n_d2, sqrt_t, d1) = bsm_terms(spot, strike, time_years, risk_free, volatility)?;
+        (n_d2, sqrt_t, d1)
+    };
+    let pdf_d1 = (-0.5 * d1 * d1).exp() / (2.0 * std::f64::consts::PI).sqrt();
+    let theta = -spot * pdf_d1 * volatility / (2.0 * sqrt_t)
+        - risk_free * strike * (-risk_free * time_years).exp() * n_d2;
+    let gamma = pdf_d1 / (spot * volatility * sqrt_t);
+    if !(theta.is_finite() && gamma.is_finite()) {
+        return Err(MitredError::Economics(format!(
+            "BSM theta/gamma non-finite (spot {spot}, strike {strike}, sigma {volatility}, t {time_years}) — guarded refusal"
+        )));
+    }
+    Ok(BsmGreeks {
+        premium,
+        delta,
+        vega,
+        theta,
+        gamma,
+    })
+}
+
 /// Black-76 on the forward (the quarter-carry convention): the same
 /// underlying priced at its forward F = S·e^(rt), discounted back.
 pub fn black76_forward_premium(
@@ -452,13 +528,14 @@ pub fn price_delay_option(
     assumptions: &PricingAssumptions,
 ) -> Result<BsmValuation, MitredError> {
     assumptions.validate()?;
-    let (premium, delta, vega) = bsm_call_premium(
+    let greeks = bsm_call_greeks(
         spot,
         strike,
         time_years,
         assumptions.risk_free_proxy.rate,
         volatility,
     )?;
+    let (premium, delta, vega) = (greeks.premium, greeks.delta, greeks.vega);
     let black76 = black76_forward_premium(
         spot,
         strike,
@@ -478,6 +555,8 @@ pub fn price_delay_option(
         premium,
         delta,
         vega,
+        theta: greeks.theta,
+        gamma: greeks.gamma,
         black76_premium: black76,
         implied_volatility: implied,
         input_volatility: volatility,
@@ -617,6 +696,51 @@ mod tests {
                 .expect("bracket")
                 .is_none()
         );
+    }
+
+    #[test]
+    fn theta_and_gamma_match_finite_differences() {
+        // Analytic Greeks cross-checked against central differences
+        // of the premium/delta — the proving test for the new legs.
+        for (spot, strike, t, r, sigma) in [
+            (1_931_414.0, 2_000_000.0, 0.25, 0.03, 0.75),
+            (30_000.0, 30_000.0, 0.25, 0.03, 0.35),
+            (10_000.0, 8_000.0, 0.5, 0.04, 0.9),
+        ] {
+            let g = bsm_call_greeks(spot, strike, t, r, sigma).expect("greeks");
+            let dt = 1e-5;
+            let (later, _, _) =
+                bsm_call_premium(spot, strike, t + dt, r, sigma).expect("later premium");
+            let (earlier, _, _) =
+                bsm_call_premium(spot, strike, t - dt, r, sigma).expect("earlier premium");
+            // Theta is dV/d(elapsed) = −dV/dT.
+            let fd_theta = -(later - earlier) / (2.0 * dt);
+            assert!(
+                (g.theta - fd_theta).abs() <= 1e-4 * fd_theta.abs().max(1.0),
+                "theta {} vs finite-difference {fd_theta}",
+                g.theta
+            );
+            assert!(g.theta < 0.0, "waiting option decays");
+            let ds = spot * 1e-5;
+            let (_, delta_up, _) =
+                bsm_call_premium(spot + ds, strike, t, r, sigma).expect("delta up");
+            let (_, delta_down, _) =
+                bsm_call_premium(spot - ds, strike, t, r, sigma).expect("delta down");
+            let fd_gamma = (delta_up - delta_down) / (2.0 * ds);
+            assert!(
+                (g.gamma - fd_gamma).abs() <= 1e-4 * fd_gamma.abs().max(1e-12),
+                "gamma {} vs finite-difference {fd_gamma}",
+                g.gamma
+            );
+            assert!(g.gamma > 0.0, "call gamma positive");
+        }
+        // Zero-vol: theta is the carry term in the money, 0 out.
+        let itm = bsm_call_greeks(100.0, 80.0, 0.25, 0.03, 0.0).expect("zero-vol ITM greeks");
+        let carry = -0.03 * 80.0 * (-0.03_f64 * 0.25).exp();
+        assert!((itm.theta - carry).abs() < 1e-12);
+        assert_eq!(itm.gamma, 0.0);
+        let otm = bsm_call_greeks(50.0, 80.0, 0.25, 0.03, 0.0).expect("zero-vol OTM greeks");
+        assert_eq!(otm.theta, 0.0);
     }
 
     #[test]

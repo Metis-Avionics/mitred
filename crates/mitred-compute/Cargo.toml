@@ -1,0 +1,26 @@
+[package]
+name = "mitred-compute"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Deterministic compute backend seam: serial / Rayon ordered-parallel / optional wgpu detection with labelled CPU fallback. Standalone core never requires a GPU."
+repository.workspace = true
+
+[features]
+default = ["rayon"]
+rayon = ["dep:rayon"]
+# Optional GPU lane, off by default: standalone mitred runs with no GPU.
+# Detection + fallback seam only; dispatch unproven until shader-vs-oracle
+# on real hardware (2026-12-25 compute pack).
+gpu = ["dep:wgpu", "dep:pollster"]
+tokio-boundary = ["dep:tokio"]
+
+[dependencies]
+rayon = { version = "=1.12.0", optional = true }
+wgpu = { version = "24", optional = true, default-features = false, features = ["wgsl"] }
+pollster = { version = "0.4", optional = true }
+tokio = { version = "=1.55.0", optional = true, features = ["rt", "macros"] }
+
+[lints.rust]
+unsafe_code = "forbid"
