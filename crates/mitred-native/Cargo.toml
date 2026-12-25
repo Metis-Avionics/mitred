@@ -1,0 +1,46 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# mitred-native — native Rust scanner subset (sqlmap/ZAP/Nuclei-class checks
+# mitred actually uses), emitting mitred.findings/v1 artifacts under the
+# documented tool="native" producer extension (never oracle impersonation).
+#
+# Workspace member. Build/test through this manifest or the workspace:
+#   cargo test --manifest-path crates/mitred-native/Cargo.toml
+#
+# NOT a wholesale port of sqlmap (GPLv2-or-later), ZAP (Apache-2.0) or Nuclei
+# (MIT): a clean-room subset. Nuclei templates stay pinned upstream YAML data;
+# this crate executes only the documented subset and records everything else
+# Unsupported-with-reason, never silently passed. The real tools remain the
+# oracle (oracle-differential verification, docs/native-scanners.md).
+# Loopback IP literals only, fail-closed, deterministic, no clock/RNG reads.
+# ─────────────────────────────────────────────────────────────────────────────
+[package]
+name = "mitred-native"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+repository = "https://github.com/RAliane-REBORN/mitred"
+description = "mitred native scanner subset — ZAP-class passive checks, Nuclei template subset executor, sqlmap-class detection heuristics, bounded active probes (loopback only, findings-v1-shaped)"
+
+[dependencies]
+# Exact pins, per the project rule. serde_yaml =0.9.34 is the cached pin;
+# note upstream serde_yaml is deprecated/unmaintained — recorded as a
+# closure in docs/native-scanners.md (subset parser replacement path).
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.157"
+serde_yaml = "=0.9.34"
+# regex =1.13.2 — adopted 2026-12-18 for Nuclei regex matchers
+# (docs/native-scanners.md §2.3): MIT OR Apache-2.0, maintained
+# (BurntSushi), linear-time matching (no ReDoS surface), and already
+# resolved in the workspace lockfile via spareval — the direct exact
+# pin adds no new supply-chain node. Patterns compile at parse time
+# under explicit size bounds in src/nuclei.rs.
+regex = "=1.13.2"
+
+# sha2 =0.10.9 — raw-evidence hashing for the optional Crossfyre
+# Toolmark adapter lane (2026-12-25); already in workspace lockfile.
+sha2 = "=0.10.9"
+# rayon =1.12.0 — CPU fan-out inside spawn_blocking for daemonless
+# Apalis native-scan jobs (2026-12-25); already in workspace lockfile
+# via mitred-analysis. Ordered collect keeps output deterministic.
+rayon = "=1.12.0"
