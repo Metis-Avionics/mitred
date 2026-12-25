@@ -29,7 +29,7 @@ anyone else's:
 1. **`mitred scope`** — the fail-closed gate: the tool refuses to run
    against a target whose scope record is not satisfied (this is why a dog
    can't be pointed at strangers). Validates for real.
-2. **`mitred enumerate` / the matchgorithm analytics** — the target's
+2. **enumeration (feroxbuster/native lane, campaign repo walk) / the matchgorithm analytics** — the target's
    surfaces become interchange-v1 nodes; k-means++ ranks risk tiers,
    the Hungarian solver maps tactics to surfaces, gradient descent and a
    50-stage GBDT model exposure — all deterministic under the shared
@@ -56,25 +56,23 @@ anyone else's:
 
 | crate | role |
 |---|---|
-| `mitred` | CLI: scope, enumerate, ingest-findings, gates, reports |
+| `mitred` | CLI: scope, ingest-findings, gates, reports, campaign |
 | `mitred-analysis` | analytical core over the graph |
 | `mitred-config` | the record/config contract, fail-closed |
 | `mitred-core` | interchange + ontology types |
-| `mitred-disclosure` | disclosure policy lanes |
 | `mitred-economics` | MITRE risk-financial: CVSS → MC → BSM → AC → controls |
-| `mitred-enumerate` | surface enumeration |
 | `mitred-gates` | CI regression gates (G1–G6) |
-| `mitred-graph` | the ontology graph + hypergraph emitter |
+| `mitred-live` | the real graph: Oxigraph named graphs, SPARQL, event log |
+| `mitred-native` | native checks + feroxbuster/Dalfox/plessor lanes (enumeration) |
 | `mitred-ingest` | STIX + findings-v1 ingest (ATT&CK/D3FEND loaders) |
 | `mitred-lean` | Lean Six Sigma Black Belt (below) |
-| `mitred-matchgorithm` | k-means++ / Hungarian / GD / GBDT (designed, not ported — see the blog) |
+| `mitred-matchgorithm` | k-means++ / Hungarian / GD / GBDT / softmax grading + pipeline |
 | `mitred-osint` | OSINT lanes |
 | `mitred-proof` | proof/artifact lanes |
 | `mitred-quantify` | FAIR-aligned Monte-Carlo sampler |
 | `mitred-report` | rendering (attack-surface, risk-financial) |
 | `mitred-scanners` | scanner adapters + the findings contract |
 | `mitred-scope` | the scope gate |
-| `mitred-teams` | red/blue/purple teaming lanes |
 
 ## The self-dogfood
 

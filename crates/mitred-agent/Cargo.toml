@@ -1,0 +1,55 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# mitred-agent — agents driving mitred tools, fail-closed.
+#
+# STANDALONE NON-MEMBER CRATE, same pattern as mitred-verify: it deliberately
+# does NOT join the workspace ([workspace] table below is its own root), so
+# the root Cargo.toml/Cargo.lock stay untouched while other workstreams land.
+# Build/test through this manifest:
+#   cargo test --manifest-path crates/mitred-agent/Cargo.toml
+#   cargo test --manifest-path crates/mitred-agent/Cargo.toml --features daf-agents
+#
+# Adopt-vs-build (verified 2026-12-18, see docs/agentic-mitred.md):
+#   * daf-crypto =0.3.5 is published and adoptable: ML-DSA sign/verify via
+#     its re-exported Keyring (trust_verifying_key / verify_trusted). This
+#     crate signs tool calls with ML-DSA-65 through it — no home-grown
+#     signature scheme, no HMAC test double.
+#   * daf-agents =0.1.0 is published (Rig bridge, DataAccess-only Tool
+#     trait) but carries NO signing, allowlist, replay or approval surface,
+#     so the signed gateway here is the authority and daf-agents is an
+#     optional, default-off adapter (feature `daf-agents`) that can only
+#     reach tools through that gateway.
+# ─────────────────────────────────────────────────────────────────────────────
+[package]
+name = "mitred-agent"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+repository = "https://github.com/RAliane-REBORN/mitred"
+description = "mitred agentic tool layer — ML-DSA-signed tool calls, per-agent allowlists, replay protection, human approval gates, hash-chained audit, MITRE ATLAS surface mapping (fail-closed)"
+
+
+[features]
+default = []
+# Rig/daf-agents adapter. Default OFF: the signed gateway is the surface;
+# enabling this only adds host-side adapters that sign and submit through
+# the same gateway (allowlist/approval/replay still arbitrate).
+daf-agents = ["dep:daf-agents", "dep:daf-core", "dep:async-trait"]
+
+[dependencies]
+# Exact pins, per the project rule for crypto/framework versions.
+daf-crypto = "=0.3.5"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.157"
+sha2 = "=0.10.9"
+# FindingPolicy/promote_validated gate for report-send (validation P0 wiring).
+mitred-verify = { path = "../mitred-verify", version = "0.1.0" }
+daf-agents = { version = "=0.1.0", optional = true }
+# Only to name daf_core::generic::Subject in the upstream Tool trait impl.
+daf-core = { version = "=0.3.5", optional = true }
+async-trait = { version = "=0.1.89", optional = true }
+
+[dev-dependencies]
+mitred-verify = { path = "../mitred-verify", version = "0.1.0" }
+daf-crypto = "=0.3.5"
+serde_json = "=1.0.157"
