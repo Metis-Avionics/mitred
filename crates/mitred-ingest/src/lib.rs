@@ -2,7 +2,8 @@
 //!
 //! Purpose: fetch and normalize the pinned MITRE datasets into
 //! `data/` — ATT&CK (enterprise STIX 2.1), D3FEND (OWL + inference
-//! output), CAPEC (STIX 2.1) and CWE (XML) — and load them into the
+//! output), CAPEC (STIX 2.1), CWE (XML) and ATLAS (YAML export,
+//! JSON normal form) — and load them into the
 //! `OntologyCatalog` the graph, mapping and report stages consume.
 //!
 //! Datasets are pinned by version and CAPEC/CWE are fetched on demand;
@@ -24,6 +25,8 @@
 //!   counter mappings (resolved against the loaded ATT&CK catalog).
 //! - [`capec`] — CAPEC STIX bundle (mitre/cti).
 //! - [`cwe`] — CWE weaknesses document (JSON form; full XML later).
+//! - [`atlas`] — ATLAS AI-attack matrix (JSON normal form of the
+//!   YAML export; version-pinned, fail-closed on mismatch).
 //! - [`quads`] — the catalogue in the PoC's `urn:mitred:` IRI scheme,
 //!   ready for the Oxigraph tier (durable) and the HelixDB mirror.
 //!
@@ -38,6 +41,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod atlas;
 pub mod attack;
 pub mod capec;
 pub mod catalog;
@@ -59,6 +63,12 @@ pub const D3FEND_VERSION: &str = "1.6.0";
 pub const CAPEC_VERSION: &str = "3.9 (STIX 2.1, mitre/cti)";
 /// Pinned CWE version. Source: cwe.mitre.org.
 pub const CWE_VERSION: &str = "5.0";
+/// Pinned MITRE ATLAS content version (monthly `YYYY.MM`;
+/// collection modified 2026-11-27, format-version 6.2.0).
+/// Source: mitre-atlas/atlas-data, `dist/v6/ATLAS-2026.11.yaml`
+/// (verified live 2026-12-18). The ATLAS loader fails closed on
+/// any other collection version — bump this pin deliberately.
+pub const ATLAS_VERSION: &str = "2026.11";
 
 /// The embedded sample fixtures — the loaders' runnable inputs.
 pub mod samples {
@@ -70,6 +80,9 @@ pub mod samples {
     pub const CAPEC: &str = include_str!("../../../data/samples/capec-sample.json");
     /// CWE sample (weaknesses document).
     pub const CWE: &str = include_str!("../../../data/samples/cwe-sample.json");
+    /// ATLAS sample — AUTHORED subset in the JSON normal form of
+    /// the ATLAS YAML export, not vendored ATLAS data.
+    pub const ATLAS: &str = include_str!("../../../data/samples/atlas-sample.json");
 }
 
 /// Whether one dataset was fetched, is missing, or is stale.
@@ -83,7 +96,7 @@ pub enum IngestStatus {
 /// The status of one dataset after ingest.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DatasetStatus {
-    /// Dataset name: `attack`, `d3fend`, `capec`, `cwe`.
+    /// Dataset name: `attack`, `d3fend`, `capec`, `cwe`, `atlas`.
     pub name: String,
     /// Pinned version that was requested.
     pub version: String,
@@ -109,7 +122,7 @@ pub struct IngestReport {
 /// point wires fetching, which needs the pinned-source downloaders.
 pub fn ingest_all(_config: &mitred_config::Config) -> Result<IngestReport, MitredError> {
     Err(MitredError::Scaffold(
-        "mitred_ingest::ingest_all fetch half is scaffold: wire the pinned-source downloaders; the loaders (attack/d3fend/capec/cwe) are implemented",
+        "mitred_ingest::ingest_all fetch half is scaffold: wire the pinned-source downloaders (incl. ATLAS YAML -> JSON normal form); the loaders (attack/d3fend/capec/cwe/atlas) are implemented",
     ))
 }
 
@@ -126,6 +139,7 @@ pub fn load_sample_catalog()
         ("d3fend", samples::D3FEND),
         ("capec", samples::CAPEC),
         ("cwe", samples::CWE),
+        ("atlas", samples::ATLAS),
     ] {
         let text_len = text.len();
         assert!(text_len > 0, "each embedded sample is non-empty");
@@ -134,6 +148,7 @@ pub fn load_sample_catalog()
             "d3fend" => d3fend::load(text)?,
             "capec" => capec::load(text)?,
             "cwe" => cwe::load(text)?,
+            "atlas" => atlas::load(text)?,
             other => {
                 return Err(MitredError::InvalidInput(format!(
                     "ingest: unknown dataset {other:?}"
@@ -157,6 +172,7 @@ mod tests {
         assert_eq!(D3FEND_VERSION, "1.6.0");
         assert_eq!(CWE_VERSION, "5.0");
         assert!(CAPEC_VERSION.starts_with("3.9"));
+        assert_eq!(ATLAS_VERSION, "2026.11");
     }
 
     #[test]
@@ -170,7 +186,7 @@ mod tests {
     fn samples_merge_into_one_catalog() {
         let (catalog, stats) = load_sample_catalog().expect("samples load");
         catalog.assert_shape();
-        assert_eq!(stats.len(), 4, "one stats row per dataset");
+        assert_eq!(stats.len(), 5, "one stats row per dataset");
         // The joined sample catalogue: techniques, tactics,
         // mitigations, patterns, weaknesses, defenses — non-empty.
         assert!(catalog.techniques.len() >= 3);
@@ -179,6 +195,14 @@ mod tests {
         assert!(catalog.patterns.len() >= 2);
         assert!(catalog.weaknesses.len() >= 2);
         assert!(catalog.defenses.len() >= 3);
+        assert!(catalog.atlas_tactics.len() >= 3);
+        assert!(catalog.atlas_techniques.len() >= 3);
+        assert!(catalog.atlas_mitigations.len() >= 2);
+        assert!(!catalog.atlas_case_studies.is_empty());
+        assert!(
+            catalog.atlas_technique("AML.T0051").is_some(),
+            "LLM Prompt Injection rides the sample catalog"
+        );
         // Cross-dataset honesty: every counters edge targets a technique
         // that exists in the catalogue.
         for defense in &catalog.defenses {
@@ -192,7 +216,7 @@ mod tests {
         }
         // Datasets recorded their names + counts.
         let names: Vec<&str> = stats.iter().map(|s| s.dataset.as_str()).collect();
-        assert_eq!(names, vec!["attack", "d3fend", "capec", "cwe"]);
+        assert_eq!(names, vec!["attack", "d3fend", "capec", "cwe", "atlas"]);
     }
 
     #[test]

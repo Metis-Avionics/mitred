@@ -1,0 +1,72 @@
+{
+  "_fixture": "EXCERPT of live OSV record fetched 2026-12-18 from https://api.osv.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q (full record 20722 bytes). details dropped; affected[0].versions dropped; references trimmed to 4. Retained fields verbatim.",
+  "schema_version": "1.9.0",
+  "id": "GHSA-jfh8-c2jp-5v3q",
+  "summary": "Remote code injection in Log4j",
+  "aliases": [
+    "CVE-2021-44228"
+  ],
+  "modified": "2025-10-22T19:37:02.616807Z",
+  "published": "2021-12-10T00:40:56Z",
+  "severity": [
+    {
+      "type": "CVSS_V3",
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H/E:H"
+    }
+  ],
+  "database_specific": {
+    "severity": "CRITICAL",
+    "github_reviewed": true,
+    "github_reviewed_at": "2021-12-10T00:40:41Z",
+    "nvd_published_at": "2021-12-10T10:15:00Z",
+    "cwe_ids": [
+      "CWE-20",
+      "CWE-400",
+      "CWE-502",
+      "CWE-917"
+    ]
+  },
+  "affected": [
+    {
+      "package": {
+        "name": "org.apache.logging.log4j:log4j-core",
+        "ecosystem": "Maven",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "2.13.0"
+            },
+            {
+              "fixed": "2.15.0"
+            }
+          ]
+        }
+      ],
+      "database_specific": {
+        "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/12/GHSA-jfh8-c2jp-5v3q/GHSA-jfh8-c2jp-5v3q.json"
+      }
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/apache/logging-log4j2/pull/608"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/github/advisory-database/pull/5501"
+    },
+    {
+      "type": "WEB",
+      "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-397453.pdf"
+    }
+  ]
+}
