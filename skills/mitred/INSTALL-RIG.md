@@ -1,7 +1,6 @@
 # Installing the mitred skill for a Rig agent
 
-Local bundle only — nothing here is pushed or published. Leo owns the
-push/merge/publish gate.
+Draft PR copy for Leo review — Leo owns the merge/publish gate.
 
 ## Layout
 
