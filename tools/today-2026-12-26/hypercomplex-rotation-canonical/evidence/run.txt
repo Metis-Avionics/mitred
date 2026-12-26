@@ -1,0 +1,245 @@
+{
+  "gimbal": {
+    "euler_condition_pitch_deg": {
+      "0": 1.0,
+      "45": 2.41,
+      "80": 11.43,
+      "89": 114.59,
+      "89.9": 1145.92,
+      "90": 41054594108.09
+    },
+    "note": "condition -> inf at pitch 90deg (roll/yaw axes align); quaternion composition has no singular parameterisation",
+    "quat_step_norms_through_90deg": [
+      0.008727,
+      0.008727,
+      0.008727
+    ]
+  },
+  "scenario_A_triad_drift": {
+    "k=3,sigma=0.0": {
+      "plain": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      },
+      "quat_triad": {
+        "rmse": 0.0,
+        "mrr": 1.0
+      },
+      "full_so7": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      }
+    },
+    "k=3,sigma=0.05": {
+      "plain": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      },
+      "quat_triad": {
+        "rmse": 0.0342,
+        "mrr": 1.0
+      },
+      "full_so7": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      }
+    },
+    "k=3,sigma=0.2": {
+      "plain": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      },
+      "quat_triad": {
+        "rmse": 0.1453,
+        "mrr": 0.9929
+      },
+      "full_so7": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      }
+    },
+    "k=5,sigma=0.0": {
+      "plain": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      },
+      "quat_triad": {
+        "rmse": 0.0,
+        "mrr": 1.0
+      },
+      "full_so7": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      }
+    },
+    "k=5,sigma=0.05": {
+      "plain": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      },
+      "quat_triad": {
+        "rmse": 0.0199,
+        "mrr": 1.0
+      },
+      "full_so7": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      }
+    },
+    "k=5,sigma=0.2": {
+      "plain": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      },
+      "quat_triad": {
+        "rmse": 0.0808,
+        "mrr": 1.0
+      },
+      "full_so7": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      }
+    },
+    "k=10,sigma=0.0": {
+      "plain": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      },
+      "quat_triad": {
+        "rmse": 0.0,
+        "mrr": 1.0
+      },
+      "full_so7": {
+        "rmse": 0.0,
+        "mrr": 1.0
+      }
+    },
+    "k=10,sigma=0.05": {
+      "plain": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      },
+      "quat_triad": {
+        "rmse": 0.0129,
+        "mrr": 1.0
+      },
+      "full_so7": {
+        "rmse": 0.0466,
+        "mrr": 1.0
+      }
+    },
+    "k=10,sigma=0.2": {
+      "plain": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      },
+      "quat_triad": {
+        "rmse": 0.0531,
+        "mrr": 1.0
+      },
+      "full_so7": {
+        "rmse": 0.1907,
+        "mrr": 0.9953
+      }
+    },
+    "k=20,sigma=0.0": {
+      "plain": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      },
+      "quat_triad": {
+        "rmse": 0.0,
+        "mrr": 1.0
+      },
+      "full_so7": {
+        "rmse": 0.0,
+        "mrr": 1.0
+      }
+    },
+    "k=20,sigma=0.05": {
+      "plain": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      },
+      "quat_triad": {
+        "rmse": 0.0097,
+        "mrr": 1.0
+      },
+      "full_so7": {
+        "rmse": 0.0289,
+        "mrr": 1.0
+      }
+    },
+    "k=20,sigma=0.2": {
+      "plain": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      },
+      "quat_triad": {
+        "rmse": 0.0388,
+        "mrr": 1.0
+      },
+      "full_so7": {
+        "rmse": 0.1159,
+        "mrr": 1.0
+      }
+    },
+    "k=50,sigma=0.0": {
+      "plain": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      },
+      "quat_triad": {
+        "rmse": 0.0,
+        "mrr": 1.0
+      },
+      "full_so7": {
+        "rmse": 0.0,
+        "mrr": 1.0
+      }
+    },
+    "k=50,sigma=0.05": {
+      "plain": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      },
+      "quat_triad": {
+        "rmse": 0.0063,
+        "mrr": 1.0
+      },
+      "full_so7": {
+        "rmse": 0.018,
+        "mrr": 1.0
+      }
+    },
+    "k=50,sigma=0.2": {
+      "plain": {
+        "rmse": 1.0149,
+        "mrr": 0.1825
+      },
+      "quat_triad": {
+        "rmse": 0.0249,
+        "mrr": 1.0
+      },
+      "full_so7": {
+        "rmse": 0.0725,
+        "mrr": 1.0
+      }
+    }
+  },
+  "scenario_B_full_so7_drift": {
+    "plain_rmse": 1.4764,
+    "quat_triad_rmse": 1.2957,
+    "full_so7_rmse": 0.0
+  },
+  "scenario_C_octonion": {
+    "oct_fit_rmse": 0.0,
+    "full_so8_rmse": 0.0,
+    "composition_gap_LbLa_vs_Lba": 1.8748,
+    "quat_composition_gap": 0.0
+  },
+  "embedding_32d_procrustes": {
+    "plain_rmse": 1.4324,
+    "aligned_rmse": 0.0
+  }
+}

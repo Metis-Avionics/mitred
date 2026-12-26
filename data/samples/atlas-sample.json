@@ -1,0 +1,200 @@
+{
+  "case-studies": {
+    "AML.CS0020": {
+      "id": "AML.CS0020",
+      "name": "Indirect Prompt Injection Threats: Bing Chat Data Pirate Exercise",
+      "object-type": "case-study",
+      "type": "Exercise"
+    }
+  },
+  "collection": {
+    "description": "Adversarial Threat Landscape for AI Systems",
+    "id": "ATLAS-collection",
+    "modified-date": "2026-11-27",
+    "name": "ATLAS",
+    "object-type": "collection",
+    "version": "2026.11"
+  },
+  "format-version": "6.2.0",
+  "mitigations": {
+    "AML.M0015": {
+      "id": "AML.M0015",
+      "name": "Predictive AI Adversarial Input Detection",
+      "object-type": "mitigation"
+    },
+    "AML.M0029": {
+      "id": "AML.M0029",
+      "name": "Human In-the-Loop for AI Agent Actions",
+      "object-type": "mitigation"
+    },
+    "AML.M0030": {
+      "id": "AML.M0030",
+      "name": "Restrict AI Agent Tool Invocation on Untrusted Data",
+      "object-type": "mitigation"
+    }
+  },
+  "provenance": {
+    "license": "sample data, MIT; ATLAS itself is MITRE Corporation work (docs/sources.md: attribution rules)",
+    "source": "AUTHORED SAMPLE (2026-12-18) \u2014 a hand-authored subset in the JSON normal form of the MITRE ATLAS YAML distribution (mitre-atlas/atlas-data, dist/v6/ATLAS-2026.11.yaml); ids, names and relationship edges below were checked against that release, but this file is NOT vendored ATLAS data and must never be reported as the full corpus"
+  },
+  "relationships": {
+    "AML.CS0020": {
+      "employs": [
+        {
+          "relationship-type": "employs",
+          "source": "AML.CS0020",
+          "tactic": "AML.TA0005",
+          "target": "AML.T0051.001"
+        }
+      ]
+    },
+    "AML.M0015": {
+      "mitigates": [
+        {
+          "relationship-type": "mitigates",
+          "source": "AML.M0015",
+          "target": "AML.T0043"
+        }
+      ]
+    },
+    "AML.M0029": {
+      "mitigates": [
+        {
+          "relationship-type": "mitigates",
+          "source": "AML.M0029",
+          "target": "AML.T0053"
+        },
+        {
+          "relationship-type": "mitigates",
+          "source": "AML.M0029",
+          "target": "AML.T0086"
+        }
+      ]
+    },
+    "AML.M0030": {
+      "mitigates": [
+        {
+          "relationship-type": "mitigates",
+          "source": "AML.M0030",
+          "target": "AML.T0053"
+        },
+        {
+          "relationship-type": "mitigates",
+          "source": "AML.M0030",
+          "target": "AML.T0086"
+        }
+      ]
+    },
+    "AML.T0043": {
+      "achieves": [
+        {
+          "relationship-type": "achieves",
+          "source": "AML.T0043",
+          "target": "AML.TA0001"
+        }
+      ]
+    },
+    "AML.T0051": {
+      "achieves": [
+        {
+          "relationship-type": "achieves",
+          "source": "AML.T0051",
+          "target": "AML.TA0005"
+        }
+      ]
+    },
+    "AML.T0051.001": {
+      "achieves": [
+        {
+          "relationship-type": "achieves",
+          "source": "AML.T0051.001",
+          "target": "AML.TA0005"
+        }
+      ],
+      "specializes": [
+        {
+          "relationship-type": "specializes",
+          "source": "AML.T0051.001",
+          "target": "AML.T0051"
+        }
+      ]
+    },
+    "AML.T0053": {
+      "achieves": [
+        {
+          "relationship-type": "achieves",
+          "source": "AML.T0053",
+          "target": "AML.TA0005"
+        },
+        {
+          "relationship-type": "achieves",
+          "source": "AML.T0053",
+          "target": "AML.TA0012"
+        }
+      ]
+    },
+    "AML.T0086": {
+      "achieves": [
+        {
+          "relationship-type": "achieves",
+          "source": "AML.T0086",
+          "target": "AML.TA0010"
+        }
+      ]
+    }
+  },
+  "tactics": {
+    "AML.TA0001": {
+      "id": "AML.TA0001",
+      "name": "AI Attack Adaptation",
+      "object-type": "tactic"
+    },
+    "AML.TA0005": {
+      "id": "AML.TA0005",
+      "name": "Execution",
+      "object-type": "tactic"
+    },
+    "AML.TA0010": {
+      "id": "AML.TA0010",
+      "name": "Exfiltration",
+      "object-type": "tactic"
+    },
+    "AML.TA0012": {
+      "id": "AML.TA0012",
+      "name": "Privilege Escalation",
+      "object-type": "tactic"
+    }
+  },
+  "techniques": {
+    "AML.T0043": {
+      "id": "AML.T0043",
+      "maturity": "Realized",
+      "name": "Craft Adversarial Data",
+      "object-type": "technique"
+    },
+    "AML.T0051": {
+      "id": "AML.T0051",
+      "maturity": "Realized",
+      "name": "LLM Prompt Injection",
+      "object-type": "technique"
+    },
+    "AML.T0051.001": {
+      "id": "AML.T0051.001",
+      "maturity": "Realized",
+      "name": "Indirect",
+      "object-type": "technique"
+    },
+    "AML.T0053": {
+      "id": "AML.T0053",
+      "maturity": "Demonstrated",
+      "name": "AI Agent Tool Invocation",
+      "object-type": "technique"
+    },
+    "AML.T0086": {
+      "id": "AML.T0086",
+      "maturity": "Realized",
+      "name": "Exfiltration via AI Agent Tool Invocation",
+      "object-type": "technique"
+    }
+  }
+}

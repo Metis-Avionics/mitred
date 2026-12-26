@@ -1,0 +1,18 @@
+[package]
+name = "mitred-hybrid"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+description = "Bayesian-Financial Informed GNN Hybrid for mitred: GNN-proposed candidates ranked by posterior expected loss scaled by company size, every figure carrying its calibration state, fail-closed"
+repository = "https://github.com/RAliane-REBORN/mitred"
+
+# Standalone crate: deliberately NOT a member of the mitred workspace yet.
+# The coordinator integrates it (workspace member + internal dep row); the
+# empty [workspace] table keeps `cargo test` here from walking up into the
+# parent workspace in the meantime. Plain data only: no dependencies on
+# sibling crates (mitred-eval posteriors and GNN scores arrive as values).
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

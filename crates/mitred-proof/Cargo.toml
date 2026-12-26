@@ -4,13 +4,20 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description = "Proof-of-concept exploitation (proof, not harm) + per-PoC checklist"
+description = "Proof-of-concept exploitation (proof, not harm), per-PoC checklist, Merkle evidence tree"
 repository.workspace = true
 
 [dependencies]
 mitred-core.workspace = true
 mitred-config.workspace = true
+mitred-compute.workspace = true
 serde.workspace = true
+# Merkle evidence tree hashing (RFC 6962 domain separation).
+# Pinned to the version already in the workspace lockfile.
+sha2 = "0.10.9"
+# ML-DSA-65 evidence-root signing; same adopted pin as mitred-verify custody.
+ml-dsa = { version = "=0.1.2", default-features = false, features = ["alloc", "getrandom"] }
 
 [dev-dependencies]
 toml.workspace = true
+proptest.workspace = true

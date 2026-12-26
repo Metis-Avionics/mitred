@@ -109,3 +109,12 @@ credentials*.toml
 
 # rendered pages output (determinism is proven in CI, not committed)
 /site/
+
+# Adversarial dogfood campaign artifacts (2026-12-18): substantiated
+# run record, whitelisted like the rolling readout pattern above.
+!reports/campaign-2026-12-18/
+reports/campaign-2026-12-18/*
+!reports/campaign-2026-12-18/*.json
+!reports/campaign-2026-12-18/*.md
+!reports/campaign-2026-12-18/*.nquads
+!reports/campaign-2026-12-18/*.jsonl

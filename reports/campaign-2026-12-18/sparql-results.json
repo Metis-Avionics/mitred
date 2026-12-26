@@ -1,0 +1,61 @@
+{
+  "query": "SELECT ?s ?status WHERE { GRAPH <urn:mitred:graph:findings> { ?s <urn:mitred:status> ?status } }",
+  "rows": [
+    {
+      "s": "<urn:mitred:candidate:grc2-body-null-literal-accept>",
+      "status": "\"unverified\""
+    },
+    {
+      "s": "<urn:mitred:candidate:grc2-body-positioned-text-mapping-residual>",
+      "status": "\"unverified\""
+    },
+    {
+      "s": "<urn:mitred:candidate:grc2-body-quote-escaping-divergence>",
+      "status": "\"unverified\""
+    },
+    {
+      "s": "<urn:mitred:candidate:grc2-body-ws-and-structural-families>",
+      "status": "\"unverified\""
+    },
+    {
+      "s": "<urn:mitred:candidate:grc2-create-gate-read-action-403-parity>",
+      "status": "\"unverified\""
+    },
+    {
+      "s": "<urn:mitred:candidate:grc2-policies-required-presence-missing>",
+      "status": "\"unverified\""
+    },
+    {
+      "s": "<urn:mitred:candidate:grc2-process-payload-filter-rules-residual>",
+      "status": "\"unverified\""
+    },
+    {
+      "s": "<urn:mitred:candidate:grc2-restricted-resource-entitlement-gate-residual>",
+      "status": "\"unverified\""
+    },
+    {
+      "s": "<urn:mitred:candidate:grc2-schema-only-create-false-forbidden>",
+      "status": "\"unverified\""
+    },
+    {
+      "s": "<urn:mitred:candidate:grc2-sqlite-fk-violation-served-503>",
+      "status": "\"unverified\""
+    },
+    {
+      "s": "<urn:mitred:candidate:native-csp-missing>",
+      "status": "\"unverified\""
+    },
+    {
+      "s": "<urn:mitred:candidate:native-frame-protection-missing>",
+      "status": "\"unverified\""
+    },
+    {
+      "s": "<urn:mitred:candidate:native-x-content-type-options-missing>",
+      "status": "\"unverified\""
+    }
+  ],
+  "variables": [
+    "s",
+    "status"
+  ]
+}

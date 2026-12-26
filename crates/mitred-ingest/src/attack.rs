@@ -87,11 +87,15 @@ fn load_bundle(
                 // deprecated stubs whose external references carry
                 // technique (T…) ids. A stub is recorded accounting,
                 // never admitted, never a panic.
-                let deprecated = obj
-                    .extra
-                    .get("x_mitre_deprecated")
-                    .and_then(serde_json::Value::as_bool)
-                    .unwrap_or(false);
+                let deprecated = match obj.extra.get("x_mitre_deprecated") {
+                    None => false,
+                    Some(v) => v.as_bool().ok_or_else(|| {
+                        MitredError::InvalidInput(format!(
+                            "attack: course-of-action {} x_mitre_deprecated is not a bool",
+                            obj.id
+                        ))
+                    })?,
+                };
                 if deprecated {
                     stats.deprecated_stubs += 1;
                     continue;
@@ -130,8 +134,12 @@ fn parse_tactic(obj: &crate::stix::RawStixObject) -> Result<(Tactic, String), Mi
         .get("x_mitre_shortname")
         .and_then(|v| v.as_str())
         .map_or_else(|| id.to_lowercase(), |s| s.to_string());
-    assert!(!id.is_empty(), "validated external id");
-    assert!(!shortname.is_empty(), "phase name never empty");
+    if id.is_empty() || shortname.trim().is_empty() {
+        return Err(MitredError::InvalidInput(format!(
+            "attack: x-mitre-tactic {} has an empty id or shortname",
+            obj.id
+        )));
+    }
     Ok((
         Tactic {
             id,
@@ -154,7 +162,11 @@ fn parse_technique(
             obj.id
         ))
     })?;
-    assert!(id.starts_with('T'), "ATT&CK technique ids start with T");
+    if !id.starts_with('T') {
+        return Err(MitredError::InvalidInput(format!(
+            "attack: technique id {id:?} does not start with T"
+        )));
+    }
     let tactic = obj
         .kill_chain_phases
         .iter()
@@ -179,7 +191,11 @@ fn parse_mitigation(
             obj.id
         ))
     })?;
-    assert!(id.starts_with('M'), "ATT&CK mitigation ids start with M");
+    if !id.starts_with('M') {
+        return Err(MitredError::InvalidInput(format!(
+            "attack: mitigation id {id:?} does not start with M (deprecated stub without the deprecated flag?)"
+        )));
+    }
     let mut mitigates: Vec<String> = Vec::new();
     for rel in &bundle.objects {
         if rel.kind.as_str() != StixType::Relationship.as_str() {

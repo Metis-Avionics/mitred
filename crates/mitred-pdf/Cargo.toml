@@ -1,0 +1,19 @@
+[package]
+name = "mitred-pdf"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+description = "Printable client security reports for mitred: validated dictionary, validated report schema, deterministic hand-rolled PDF writer (A4, branded, fail-closed honesty labels)"
+repository = "https://github.com/RAliane-REBORN/mitred"
+
+# Standalone crate: deliberately NOT a member of the mitred workspace yet.
+# The coordinator integrates it; the empty [workspace] table keeps
+# `cargo test` here from walking up into the parent workspace meanwhile.
+# Plain data only: no dependencies on sibling crates. The PDF engine is
+# hand-rolled in src/pdf.rs (see docs/reporting.md for the adopt-vs-build
+# evaluation); serde is the only dependency, for the JSON report input.
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

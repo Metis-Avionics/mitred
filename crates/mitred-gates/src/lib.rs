@@ -23,9 +23,12 @@
 //! - **G6** — an unmapped CWE id anywhere in the surface
 //!   (re-validated by the surface validation step; recorded here).
 //!
-//! Baselines are the regression floor: the first run (or
-//! `--record-baseline`) writes `gates/baseline.json` from the
-//! current run; later runs compare against it. A baseline number
+//! Baselines are the regression floor: only an explicit
+//! `--record-baseline` writes `gates/baseline.json` from the
+//! current run; a run with no baseline FAILS the baseline checks
+//! (it never self-baselines into a pass — fail-open sweep
+//! 2026-12-19). Later runs compare against the recorded baseline.
+//! A baseline number
 //! may only improve — unmapped sets shrink, coverage grows, hubs
 //! and risky clusters never appear anew.
 //!
@@ -56,21 +59,27 @@ pub mod governance_matrix;
 
 /// `graph/surface-stats.json` (from `validate_surface.py`).
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct SurfaceStats {
-    #[serde(default)]
     pub entries_unmapped: Vec<String>,
-    #[serde(default)]
     pub db_elements_unmapped: Vec<String>,
+    /// Evidence the surface validation step checked every CWE id
+    /// against the CWE catalogue (G6). Absent = not evidenced =
+    /// G6 fails; the gate never asserts it on the producer's behalf.
+    #[serde(default)]
+    pub cwe_validated: bool,
 }
 
 /// `graph/build-stats.json` (from `build.py`).
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct BuildStats {
     pub heatmaps: HeatmapStats,
 }
 
 /// Heatmap coverage numbers inside `build-stats.json`.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct HeatmapStats {
     pub techniques_test_covered: u32,
     pub techniques_in_surface: u32,
@@ -78,16 +87,16 @@ pub struct HeatmapStats {
 
 /// `graph/deps.json` (from `deps.py`).
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct DepsStats {
     pub stats: DepsInnerStats,
 }
 
 /// Dependency-graph numbers inside `deps.json`.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct DepsInnerStats {
-    #[serde(default)]
     pub hubs: Vec<String>,
-    #[serde(default)]
     pub critical_nodes: Vec<String>,
     pub cycle_count: u32,
     pub max_fan_in: u32,
@@ -96,20 +105,18 @@ pub struct DepsInnerStats {
 
 /// `graph/clusters.json` (from `clusters.py`).
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Clusters {
-    #[serde(default)]
     pub clusters: Vec<Cluster>,
 }
 
 /// One AST hypergraph cluster.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Cluster {
-    #[serde(default)]
     pub modules: Vec<String>,
-    #[serde(default)]
     pub risk_flags: Vec<String>,
     pub size: u32,
-    #[serde(default)]
     pub functions: Vec<String>,
 }
 
@@ -142,6 +149,9 @@ pub struct GateSnapshot {
     pub max_fan_out: u32,
     pub risky_clusters: Vec<String>,
     pub risky_cluster_count: u32,
+    /// G6 evidence carried from surface-stats (see [`SurfaceStats`]).
+    #[serde(default)]
+    pub cwe_validated: bool,
 }
 
 /// One gate's result.
@@ -162,9 +172,11 @@ pub struct GateReport {
 }
 
 impl GateReport {
-    /// True when every gate passed.
+    /// True when every gate passed. An empty result set is not a
+    /// pass (vacuous truth), and `failed` must agree with the
+    /// per-gate results.
     pub fn all_pass(&self) -> bool {
-        self.failed.is_empty()
+        !self.results.is_empty() && self.results.iter().all(|r| r.pass) && self.failed.is_empty()
     }
 }
 
@@ -223,6 +235,7 @@ pub fn snapshot_from_inputs(inputs: &GateInputs) -> GateSnapshot {
         max_fan_out: inputs.deps.stats.max_fan_out,
         risky_cluster_count: risky.len() as u32,
         risky_clusters: risky.into_iter().collect(),
+        cwe_validated: inputs.surface.cwe_validated,
     }
 }
 
@@ -230,9 +243,11 @@ pub fn snapshot_from_inputs(inputs: &GateInputs) -> GateSnapshot {
 // Gate evaluation (ported from gates.py)
 // ---------------------------------------------------------------------
 
-/// Run the gates: `current` against `baseline` (None = first run /
-/// `--record-baseline`: the baseline checks pass and the caller
-/// records the baseline from `current`).
+/// Run the gates: `current` against `baseline`. `None` (no
+/// baseline recorded) FAILS the baseline checks — a gate that
+/// cannot compare is never green. Recording is the caller's
+/// explicit act (`--record-baseline`), after which the caller
+/// passes the recorded snapshot as the baseline.
 pub fn run_gates(
     current: &GateSnapshot,
     baseline: Option<&GateSnapshot>,
@@ -277,30 +292,33 @@ pub fn run_gates(
         None => {
             check(
                 "G2-db-unmapped-baseline",
-                true,
+                false,
                 format!(
-                    "baseline recorded; unmapped DB elements: {}",
+                    "NO BASELINE (record one explicitly with --record-baseline); current: unmapped DB elements: {}",
                     current.db_unmapped.join(", ")
                 ),
             );
             check(
                 "G3-coverage-baseline",
-                true,
+                false,
                 format!(
-                    "baseline recorded; techniques test-covered: {}/{}",
+                    "NO BASELINE (record one explicitly with --record-baseline); current: techniques test-covered: {}/{}",
                     current.techniques_test_covered, current.techniques_in_surface
                 ),
             );
             check(
                 "G4-hubs-baseline",
-                true,
-                format!("baseline recorded; hubs: {}", current.hubs.join(", ")),
+                false,
+                format!(
+                    "NO BASELINE (record one explicitly with --record-baseline); current: hubs: {}",
+                    current.hubs.join(", ")
+                ),
             );
             check(
                 "G5-clusters-baseline",
-                true,
+                false,
                 format!(
-                    "baseline recorded; risky clusters (size>=5): {}",
+                    "NO BASELINE (record one explicitly with --record-baseline); current: risky clusters (size>=5): {}",
                     current.risky_cluster_count
                 ),
             );
@@ -407,8 +425,16 @@ pub fn run_gates(
 
     check(
         "G6-cwe-validated",
-        true,
-        "all CWE ids in the surface were validated against CWE 5.0 by the surface validation step (the run fails on unknown ids)".to_string(),
+        current.cwe_validated,
+        if current.cwe_validated {
+            "surface-stats carries cwe_validated evidence: CWE ids were validated \
+             against the CWE catalogue by the surface validation step"
+                .to_string()
+        } else {
+            "surface-stats carries no cwe_validated evidence; G6 cannot assert \
+             CWE validation the artifacts do not evidence"
+                .to_string()
+        },
     );
 
     let failed: Vec<String> = results
@@ -493,11 +519,15 @@ pub fn run_gate_flow(
 ) -> Result<GateReport, MitredError> {
     let inputs = load_artifacts(artifacts_dir)?;
     let current = snapshot_from_inputs(&inputs);
-    let baseline = load_baseline(gates_dir)?;
-    let report = run_gates(&current, baseline.as_ref(), &config.gates);
-    if record_baseline_flag || baseline.is_none() {
+    let baseline = if record_baseline_flag {
+        // Explicit operator attestation: record, then judge
+        // against the just-recorded baseline.
         record_baseline(gates_dir, &current)?;
-    }
+        Some(current.clone())
+    } else {
+        load_baseline(gates_dir)?
+    };
+    let report = run_gates(&current, baseline.as_ref(), &config.gates);
     write_last_run(gates_dir, &report)?;
     Ok(report)
 }
@@ -523,14 +553,20 @@ mod tests {
             max_fan_out: 12,
             risky_clusters: vec!["cluster-a".to_string()],
             risky_cluster_count: 1,
+            cwe_validated: true,
         }
     }
 
     #[test]
-    fn first_run_records_the_baseline_and_passes() {
+    fn failopen_first_run_without_baseline_fails() {
         let current = test_snapshot();
         let report = run_gates(&current, None, &test_gates());
-        assert!(report.all_pass());
+        assert!(!report.all_pass());
+        assert!(
+            report
+                .failed
+                .contains(&"G2-db-unmapped-baseline".to_string())
+        );
         // 8 results on a first run: G1, G4-no-cycles, G4-fan-thresholds,
         // the four baseline-recording checks (G2/G3/G4-hubs/G5), G6.
         // G4-fan-growth has nothing to compare against until a baseline exists.
@@ -636,5 +672,34 @@ mod tests {
         let text = serde_json::to_string(&snapshot).expect("serializes");
         let back: GateSnapshot = serde_json::from_str(&text).expect("deserializes");
         assert_eq!(snapshot, back);
+    }
+    #[test]
+    fn failopen_g6_without_cwe_evidence_fails() {
+        let mut current = test_snapshot();
+        current.cwe_validated = false;
+        let report = run_gates(&current, Some(&current.clone()), &test_gates());
+        assert!(!report.all_pass());
+        assert!(report.failed.contains(&"G6-cwe-validated".to_string()));
+    }
+
+    #[test]
+    fn failopen_empty_gate_report_is_not_a_pass() {
+        let report = GateReport {
+            current: GateSnapshot::default(),
+            results: vec![],
+            failed: vec![],
+        };
+        assert!(!report.all_pass());
+    }
+
+    #[test]
+    fn failopen_surface_stats_missing_fields_refused() {
+        assert!(serde_json::from_str::<SurfaceStats>("{}").is_err());
+        assert!(
+            serde_json::from_str::<SurfaceStats>(
+                r#"{"entries_unmapped":[],"db_elements_unmapped":[],"typo":1}"#
+            )
+            .is_err()
+        );
     }
 }

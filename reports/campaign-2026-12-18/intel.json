@@ -1,0 +1,106 @@
+[
+  {
+    "candidate": "grc2-create-gate-read-action-403-parity",
+    "matched_record_ids": [],
+    "probe_suggestion": "NoveltyExploration",
+    "rationale": "NoMatch against an EMPTY intel snapshot: absence from an empty evidence base is not evidence; prior unchanged, candidate remains unverified (unknown labelled unknown). UNCALIBRATED.",
+    "snapshot_records": 0,
+    "verdict": "NoMatch"
+  },
+  {
+    "candidate": "grc2-body-null-literal-accept",
+    "matched_record_ids": [],
+    "probe_suggestion": "NoveltyExploration",
+    "rationale": "NoMatch against an EMPTY intel snapshot: absence from an empty evidence base is not evidence; prior unchanged, candidate remains unverified (unknown labelled unknown). UNCALIBRATED.",
+    "snapshot_records": 0,
+    "verdict": "NoMatch"
+  },
+  {
+    "candidate": "grc2-body-quote-escaping-divergence",
+    "matched_record_ids": [],
+    "probe_suggestion": "NoveltyExploration",
+    "rationale": "NoMatch against an EMPTY intel snapshot: absence from an empty evidence base is not evidence; prior unchanged, candidate remains unverified (unknown labelled unknown). UNCALIBRATED.",
+    "snapshot_records": 0,
+    "verdict": "NoMatch"
+  },
+  {
+    "candidate": "grc2-body-ws-and-structural-families",
+    "matched_record_ids": [],
+    "probe_suggestion": "NoveltyExploration",
+    "rationale": "NoMatch against an EMPTY intel snapshot: absence from an empty evidence base is not evidence; prior unchanged, candidate remains unverified (unknown labelled unknown). UNCALIBRATED.",
+    "snapshot_records": 0,
+    "verdict": "NoMatch"
+  },
+  {
+    "candidate": "grc2-policies-required-presence-missing",
+    "matched_record_ids": [],
+    "probe_suggestion": "NoveltyExploration",
+    "rationale": "NoMatch against an EMPTY intel snapshot: absence from an empty evidence base is not evidence; prior unchanged, candidate remains unverified (unknown labelled unknown). UNCALIBRATED.",
+    "snapshot_records": 0,
+    "verdict": "NoMatch"
+  },
+  {
+    "candidate": "grc2-schema-only-create-false-forbidden",
+    "matched_record_ids": [],
+    "probe_suggestion": "NoveltyExploration",
+    "rationale": "NoMatch against an EMPTY intel snapshot: absence from an empty evidence base is not evidence; prior unchanged, candidate remains unverified (unknown labelled unknown). UNCALIBRATED.",
+    "snapshot_records": 0,
+    "verdict": "NoMatch"
+  },
+  {
+    "candidate": "grc2-sqlite-fk-violation-served-503",
+    "matched_record_ids": [],
+    "probe_suggestion": "NoveltyExploration",
+    "rationale": "NoMatch against an EMPTY intel snapshot: absence from an empty evidence base is not evidence; prior unchanged, candidate remains unverified (unknown labelled unknown). UNCALIBRATED.",
+    "snapshot_records": 0,
+    "verdict": "NoMatch"
+  },
+  {
+    "candidate": "grc2-restricted-resource-entitlement-gate-residual",
+    "matched_record_ids": [],
+    "probe_suggestion": "NoveltyExploration",
+    "rationale": "NoMatch against an EMPTY intel snapshot: absence from an empty evidence base is not evidence; prior unchanged, candidate remains unverified (unknown labelled unknown). UNCALIBRATED.",
+    "snapshot_records": 0,
+    "verdict": "NoMatch"
+  },
+  {
+    "candidate": "grc2-process-payload-filter-rules-residual",
+    "matched_record_ids": [],
+    "probe_suggestion": "NoveltyExploration",
+    "rationale": "NoMatch against an EMPTY intel snapshot: absence from an empty evidence base is not evidence; prior unchanged, candidate remains unverified (unknown labelled unknown). UNCALIBRATED.",
+    "snapshot_records": 0,
+    "verdict": "NoMatch"
+  },
+  {
+    "candidate": "grc2-body-positioned-text-mapping-residual",
+    "matched_record_ids": [],
+    "probe_suggestion": "NoveltyExploration",
+    "rationale": "NoMatch against an EMPTY intel snapshot: absence from an empty evidence base is not evidence; prior unchanged, candidate remains unverified (unknown labelled unknown). UNCALIBRATED.",
+    "snapshot_records": 0,
+    "verdict": "NoMatch"
+  },
+  {
+    "candidate": "native-csp-missing",
+    "matched_record_ids": [],
+    "probe_suggestion": "NoveltyExploration",
+    "rationale": "NoMatch against an EMPTY intel snapshot: absence from an empty evidence base is not evidence; prior unchanged, candidate remains unverified (unknown labelled unknown). UNCALIBRATED.",
+    "snapshot_records": 0,
+    "verdict": "NoMatch"
+  },
+  {
+    "candidate": "native-frame-protection-missing",
+    "matched_record_ids": [],
+    "probe_suggestion": "NoveltyExploration",
+    "rationale": "NoMatch against an EMPTY intel snapshot: absence from an empty evidence base is not evidence; prior unchanged, candidate remains unverified (unknown labelled unknown). UNCALIBRATED.",
+    "snapshot_records": 0,
+    "verdict": "NoMatch"
+  },
+  {
+    "candidate": "native-x-content-type-options-missing",
+    "matched_record_ids": [],
+    "probe_suggestion": "NoveltyExploration",
+    "rationale": "NoMatch against an EMPTY intel snapshot: absence from an empty evidence base is not evidence; prior unchanged, candidate remains unverified (unknown labelled unknown). UNCALIBRATED.",
+    "snapshot_records": 0,
+    "verdict": "NoMatch"
+  }
+]

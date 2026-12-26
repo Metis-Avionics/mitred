@@ -1,0 +1,171 @@
+{
+  "target_repo": "../directus-rs",
+  "files_walked": 392,
+  "files_by_extension": {
+    "<none>": 7,
+    "conf": 1,
+    "html": 1,
+    "js": 1,
+    "json": 104,
+    "jsonl": 1,
+    "lock": 2,
+    "log": 1,
+    "md": 21,
+    "proptest-regressions": 3,
+    "py": 5,
+    "rs": 198,
+    "sh": 4,
+    "toml": 37,
+    "txt": 1,
+    "yaml": 1,
+    "yml": 4
+  },
+  "rust_files": 198,
+  "rust_lines": 81114,
+  "crates": [
+    "agents",
+    "api",
+    "auth",
+    "cache",
+    "core",
+    "db",
+    "ext-host",
+    "flows",
+    "mcp",
+    "permissions",
+    "query",
+    "router",
+    "schema",
+    "store",
+    "web",
+    "xtest"
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "file": "crates/web/src/app.rs"
+    },
+    {
+      "path": "/:..segments",
+      "file": "crates/web/src/app.rs"
+    },
+    {
+      "path": "/auth-gate",
+      "file": "crates/web/src/app.rs"
+    },
+    {
+      "path": "/auth/login",
+      "file": "crates/api/src/server.rs"
+    },
+    {
+      "path": "/auth/logout",
+      "file": "crates/api/src/server.rs"
+    },
+    {
+      "path": "/auth/refresh",
+      "file": "crates/api/src/server.rs"
+    },
+    {
+      "path": "/collections",
+      "file": "crates/api/src/server.rs"
+    },
+    {
+      "path": "/items/{collection}",
+      "file": "crates/api/src/server.rs"
+    },
+    {
+      "path": "/items/{collection}/{id}",
+      "file": "crates/api/src/server.rs"
+    },
+    {
+      "path": "/mcp",
+      "file": "crates/mcp/src/router.rs"
+    },
+    {
+      "path": "/parity-health",
+      "file": "crates/web/src/app.rs"
+    },
+    {
+      "path": "/permissions",
+      "file": "crates/api/src/server.rs"
+    },
+    {
+      "path": "/policies",
+      "file": "crates/api/src/server.rs"
+    },
+    {
+      "path": "/relations",
+      "file": "crates/api/src/server.rs"
+    },
+    {
+      "path": "/server/health",
+      "file": "crates/api/src/server.rs"
+    },
+    {
+      "path": "/server/health",
+      "file": "crates/web/tests/probe_live.rs"
+    },
+    {
+      "path": "/server/info",
+      "file": "crates/api/src/server.rs"
+    },
+    {
+      "path": "/server/info",
+      "file": "crates/web/tests/probe_live.rs"
+    },
+    {
+      "path": "/server/ping",
+      "file": "crates/api/src/server.rs"
+    },
+    {
+      "path": "/server/ping",
+      "file": "crates/web/tests/probe_live.rs"
+    },
+    {
+      "path": "/server/ping",
+      "file": "crates/web/tests/router_seam.rs"
+    }
+  ],
+  "capability_seam_files": [
+    "crates/api/src/auth/mod.rs",
+    "crates/api/src/permissions.rs",
+    "crates/api/tests/auth_login.rs",
+    "crates/auth/src/jwt.rs",
+    "crates/auth/src/lib.rs",
+    "crates/auth/src/login.rs",
+    "crates/auth/src/verify.rs",
+    "crates/auth/tests/cross_boot.rs",
+    "crates/auth/tests/verify_fixture.rs",
+    "crates/ext-host/src/capability.rs",
+    "crates/ext-host/src/policy.rs",
+    "crates/ext-host/src/policy_file.rs",
+    "crates/ext-host/src/scope.rs",
+    "crates/ext-host/tests/loader_capability.rs",
+    "crates/ext-host/tests/policy_parse.rs",
+    "crates/ext-host/tests/resolver_policy.rs",
+    "crates/ext-host/tests/sdk_scope.rs",
+    "crates/mcp/src/auth.rs",
+    "crates/permissions/src/field_map.rs",
+    "crates/permissions/src/gate.rs",
+    "crates/permissions/src/lib.rs",
+    "crates/permissions/src/policy.rs",
+    "crates/permissions/tests/gate_fixture.rs",
+    "crates/web/src/pages/auth_gate.rs",
+    "xtask/src/policy.rs"
+  ],
+  "marker_counts": {
+    "NotImplemented": 113,
+    "TODO": 5,
+    "default deny": 1,
+    "default-DENY": 29,
+    "fail closed": 46,
+    "fail-closed": 89,
+    "todo!": 0,
+    "unimplemented!": 0
+  },
+  "skipped_dirs": [
+    ".git",
+    "target"
+  ],
+  "oversized_files_skipped": 0
+}

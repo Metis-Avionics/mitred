@@ -56,12 +56,9 @@
 //!   verified markets (`ie`, `gb`); later markets return a clear
 //!   error, never a silent run.
 //!
-//! Dependency note: the design lists `mitred-graph` as a
-//! dependency, but that would create a workspace cycle
-//! (graph → enumerate → osint → graph). The graph-writing side
-//! therefore lives in `mitred-graph`, which owns the Entity/Asset
-//! node mapping; this crate exposes the types and never touches a
-//! store.
+//! Dependency note: this crate exposes the Entity types and never
+//! touches a store; graph writing is `mitred-live`'s (the
+//! `mitred-graph` scaffold was discarded 2026-12-19).
 //!
 //! Status: DESIGN INTEGRATED, NOT IMPLEMENTED. The types, the
 //! market validation, the NIS2 class rule, the config validation

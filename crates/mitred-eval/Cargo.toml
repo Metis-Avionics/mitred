@@ -1,0 +1,17 @@
+[package]
+name = "mitred-eval"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+description = "Bayesian eval loop for mitred: findings as hypotheses, evidence as log-likelihood ratios, posteriors with explicit inconclusive, self-scoring calibration"
+repository = "https://github.com/RAliane-REBORN/mitred"
+
+# Standalone crate: deliberately NOT a member of the mitred workspace yet.
+# The coordinator integrates it (workspace member + internal dep row); the
+# empty [workspace] table keeps `cargo test` here from walking up into the
+# parent workspace in the meantime.
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

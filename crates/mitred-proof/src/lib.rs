@@ -15,14 +15,27 @@
 //! records its evidence and its cleanup, and the report carries
 //! both — a claim without evidence is not a finding.
 //!
-//! Status: SCAFFOLD — not implemented. The checklist shape below
-//! is real design (ported from the Python prototype's proof module
-//! and docs/guardrails.md); the runners are not.
+//! Status: the Merkle evidence tree ([`evidence`]) is
+//! implemented — RFC 6962 domain-separated hashing over
+//! post-redaction artifact hashes, deterministic sorted-leaf
+//! roots, inclusion proofs, fail-closed verification. The root
+//! is UNSIGNED unless signed via `EvidenceTree::sign_root`
+//! (ML-DSA-65, custodied signer presented by caller); no signing is faked (see `evidence::ROOT_SIGNING_STATUS`).
+//! The PoC runners remain SCAFFOLD — not implemented. The
+//! checklist shape below is real design (ported from the Python
+//! prototype's proof module and docs/guardrails.md).
 
 #![forbid(unsafe_code)]
 
+pub mod evidence;
+
 use mitred_core::MitredError;
 use serde::{Deserialize, Serialize};
+
+pub use evidence::{
+    EvidenceTree, InclusionProof, ROOT_SIGNING_STATUS, RootSigner, SignedEvidenceRoot,
+    hash_artifact, hash_hex, leaf_hash, signed_root_bytes, verify_inclusion, verify_signed_root,
+};
 
 /// The proof-not-harm checklist every PoC must satisfy before it runs.
 #[derive(Debug, Clone, Serialize, Deserialize)]

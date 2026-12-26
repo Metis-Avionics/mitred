@@ -1,11 +1,13 @@
 # Guardrails — the safety design of mitred
 
-> Status: **scaffolded, not enforced.** The config schema (`[scope]`
-> and `[disclosure]` in `mitred.toml`), the `mitred.scope` module slot,
-> and this document exist now. Enforcement lands with the first real
-> runner. Until then mitred refuses nothing by itself, because nothing
-> in it runs yet. Do not mistake the presence of these guardrails for
-> enforcement.
+> Status (2026-12-19, fail-open sweep): **scope gate enforced in the
+> CLI runners.** `mitred scan` and `mitred campaign` call
+> `mitred_scope::validate_run` before touching a target (campaign
+> active probes require a `test_only` allowlisted target), `mitred
+> prove` is a typed Scaffold refusal until it takes real
+> finding/target/checklist inputs, and native/OSCP/verify runners are
+> loopback-typed at the type level. Remaining closures are recorded
+> in `docs/FAILOPEN-SWEEP-2026-12-19.md`.
 
 Mitred is whitehat tooling for proving vulnerabilities and reporting
 them for bounty and remediation. The guardrails below are what make
@@ -37,9 +39,15 @@ list; scope expired; target looks like production and the operation is
 a red-team scenario or PoC without an explicit test-only flag.
 Production is never a default.
 
-Enforcement point: `mitred.scope.validate_run`, called by every runner
-before doing anything. The allowlist is the enforcement point, not a
-suggestion.
+Enforcement point: `mitred_scope::validate_run`, called by the CLI
+runners (`scan`, `campaign`) before doing anything; loopback-typed
+runners (native, OSCP, verify) additionally refuse non-loopback
+targets by construction. The allowlist is the enforcement point, not
+a suggestion. Basis must be one of the three forms above; a bounty
+basis requires a real `[scope.program]` (name, platform, scope URLs,
+allowed types — an empty allowed-types list allows nothing), and
+unknown config fields are refused so a typo cannot drop a
+restriction.
 
 ## 2. Proof, not harm
 
@@ -98,10 +106,10 @@ to `reports/`.
 
 | Guardrail | Scaffolded now | Enforced |
 |---|---|---|
-| `[scope]` config schema | yes (`mitred.toml`) | no |
-| `mitred.scope` module slot | yes | no |
-| Per-PoC checklist | yes (this doc) | no |
-| `[disclosure]` config schema | yes (`mitred.toml`) | no |
-| `mitred.proof` / `mitred.disclosure` slots | yes | no |
-| Evidence redaction | documented | no |
-| Scope gate in runners | designed | no — lands with first real runner |
+| `[scope]` config schema | yes (`mitred.toml`) | yes — unknown fields, basis, target shape, schema version refused at load |
+| `mitred-scope` crate | yes | yes — `validate_run`/`check_scope_record` |
+| Per-PoC checklist | yes (this doc) | partial — `mitred prove` refuses typed until real inputs exist; no fabricated all-true checklist |
+| `[disclosure]` config schema | yes (`mitred.toml`) | schema only |
+| `mitred-proof` runner | typed Scaffold | refuses, never returns success |
+| Evidence redaction | in `mitred-report` | yes |
+| Scope gate in runners | yes | yes — CLI `scan`/`campaign`; loopback-typed native/OSCP/verify |

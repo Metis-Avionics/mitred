@@ -21,10 +21,12 @@ use serde::Deserialize;
 
 /// The whole `mitred.toml`, deserialized.
 ///
-/// Sections not modelled here are ignored by serde (unknown fields
-/// are skipped), so a config with extra sections still loads; the
-/// scope section is required and validated eagerly.
+/// Unknown fields are refused (`deny_unknown_fields` throughout):
+/// a typo'd `out_of_scop` or `expirse` must not silently drop a
+/// scope restriction (fail-open sweep 2026-12-19). The scope
+/// section is required and validated eagerly.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Config {
     /// Config schema version.
     #[serde(default = "default_schema_version")]
@@ -43,9 +45,6 @@ pub struct Config {
     /// Regression-gate thresholds.
     #[serde(default)]
     pub gates: Gates,
-    /// Disclosure + delivery.
-    #[serde(default)]
-    pub disclosure: DisclosureConfig,
     /// Quantification defaults.
     #[serde(default)]
     pub quantification: QuantificationConfig,
@@ -71,6 +70,7 @@ fn default_schema_version() -> u32 {
 
 /// `[scope]` — scope + authorization. See docs/guardrails.md.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ScopeConfig {
     /// Who authorized the run.
     pub owner: String,
@@ -91,6 +91,7 @@ pub struct ScopeConfig {
 
 /// `[scope.program]` — a bounty program's published scope / RoE.
 #[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ScopeProgram {
     #[serde(default)]
     pub name: String,
@@ -106,6 +107,7 @@ pub struct ScopeProgram {
 
 /// One `[[scope.targets]]` entry.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ScopeTarget {
     /// "repo" or "test-instance".
     #[serde(default)]
@@ -123,6 +125,7 @@ pub struct ScopeTarget {
 
 /// One `[[repos]]` entry.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct RepoConfig {
     pub name: String,
     pub path: String,
@@ -132,6 +135,7 @@ pub struct RepoConfig {
 
 /// `[datasets.*]` — one pinned MITRE dataset each.
 #[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Datasets {
     #[serde(default)]
     pub attack: DatasetRef,
@@ -145,6 +149,7 @@ pub struct Datasets {
 
 /// One dataset pin: file, version, source.
 #[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct DatasetRef {
     #[serde(default)]
     pub file: String,
@@ -156,6 +161,7 @@ pub struct DatasetRef {
 
 /// `[stores.*]` — the threat-graph stores (dogfooding the L5 tiers).
 #[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Stores {
     #[serde(default)]
     pub oxigraph: OxigraphStore,
@@ -165,6 +171,7 @@ pub struct Stores {
 
 /// In-process Oxigraph store path.
 #[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct OxigraphStore {
     #[serde(default)]
     pub path: String,
@@ -172,6 +179,7 @@ pub struct OxigraphStore {
 
 /// Live HelixDB store.
 #[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct HelixStore {
     #[serde(default)]
     pub url: String,
@@ -181,6 +189,7 @@ pub struct HelixStore {
 
 /// `[gates]` — regression-gate thresholds.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Gates {
     #[serde(default = "default_max_fan_in")]
     pub max_fan_in: u32,
@@ -219,25 +228,9 @@ impl Default for Gates {
     }
 }
 
-/// `[disclosure]` — whitehat report delivery.
-#[derive(Debug, Clone, Default, Deserialize)]
-pub struct DisclosureConfig {
-    #[serde(default)]
-    pub recipient: String,
-    #[serde(default)]
-    pub channel: String,
-    #[serde(default = "default_embargo_days")]
-    pub embargo_days: u32,
-    #[serde(default)]
-    pub follow_up_days: Vec<u32>,
-}
-
-fn default_embargo_days() -> u32 {
-    90
-}
-
 /// `[quantification]` — FAIR-style defaults (placeholders until calibrated).
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct QuantificationConfig {
     #[serde(default = "default_currency")]
     pub currency: String,
@@ -299,6 +292,7 @@ impl Default for QuantificationConfig {
 /// EMEA rate as a placeholder until an EU-specific rate is
 /// calibrated.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct EconomicsConfig {
     #[serde(default = "default_currency")]
     pub currency: String,
@@ -392,6 +386,7 @@ impl Default for EconomicsConfig {
 
 /// `[economics.engine]` — the prv Rust engine binary.
 #[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct EconomicsEngine {
     #[serde(default)]
     pub binary: String,
@@ -407,6 +402,7 @@ pub struct EconomicsEngine {
 /// depend on it without a cycle). Keys are NEVER in this file:
 /// `[osint.keys]` maps provider → environment variable NAME only.
 #[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct OsintConfig {
     /// Markets enabled for enumeration. Only verified markets may
     /// be listed: Phase 1 `ie`, `gb`.
@@ -438,6 +434,7 @@ fn default_osint_market() -> String {
 
 /// One provider's configured rate limit.
 #[derive(Debug, Clone, Copy, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct RateLimitConfig {
     #[serde(default)]
     pub requests: u32,
@@ -447,6 +444,7 @@ pub struct RateLimitConfig {
 
 /// `[osint.cache]` settings.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct OsintCacheConfig {
     #[serde(default = "default_cache_enabled")]
     pub enabled: bool,
@@ -477,6 +475,7 @@ impl Default for OsintCacheConfig {
 /// `[osint.budget]` settings. The run stops (fail closed) rather
 /// than silently spending past the budget.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct OsintBudget {
     #[serde(default = "default_shodan_credits")]
     pub shodan_monthly_credits: u32,
@@ -513,6 +512,7 @@ impl Default for OsintBudget {
 /// cross-assert config rows against code constants, so a config edit
 /// away from the implementation fails the gate, not silently.
 #[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ContractsConfig {
     /// `[contracts.heatmap]` — the heatmap-vector formula contract.
     #[serde(default)]
@@ -544,6 +544,7 @@ pub struct ContractsConfig {
 /// `[contracts.matchgorithm]` — the matchgorithm analytics constants
 /// and the sample-vs-real corpus distinction rows.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct MatchgorithmContract {
     /// The deterministic analysis seed — machine-checked against
     /// `mitred_matchgorithm::attack_surface::ANALYSIS_SEED`.
@@ -598,6 +599,7 @@ fn default_matchgorithm_real_corpus() -> String {
 
 /// `[contracts.heatmap]` — `mitred.heatmap.v1`.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct HeatmapContract {
     /// Formula id; must match `mitred_matchgorithm::heatmap::HEATMAP_
     /// CONTRACT`.
@@ -640,6 +642,7 @@ fn default_heatmap_uncovered() -> f64 {
 
 /// `[contracts.interchange]` — `mitred.interchange.v1`.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct InterchangeContract {
     /// Schema version (1).
     #[serde(default = "default_interchange_version")]
@@ -708,6 +711,7 @@ fn default_interchange_max_fan_out() -> u32 {
 
 /// `[contracts.findings]` — `mitred.findings.v1`.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct FindingsContract {
     /// Schema version (1).
     #[serde(default = "default_findings_version")]
@@ -750,6 +754,7 @@ fn default_findings_fixture() -> String {
 /// (see `crates/mitred-scanners/src/findings.rs`); the config and the
 /// implementation cannot drift apart silently.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ScanningContract {
     /// The schema/version pin — any other value is rejected loudly.
     #[serde(default = "default_scanning_schema")]
@@ -840,6 +845,7 @@ fn default_scanning_fixtures() -> Vec<String> {
 /// assert the config row against the in-code constants so the config
 /// and the implementation cannot drift apart silently.
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct EconomicsContract {
     /// The report schema pin — any other value is rejected loudly.
     #[serde(default = "default_econ_schema")]
@@ -909,6 +915,7 @@ fn default_econ_tenants() -> Vec<String> {
 
 /// `[outputs]` — where run artifacts land.
 #[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct OutputsConfig {
     #[serde(default)]
     pub graph_json: String,
@@ -940,6 +947,63 @@ pub fn load_config(path: &str) -> Result<Config, MitredError> {
                 .to_string(),
         ));
     }
+    // A future/foreign schema version is refused, never
+    // reinterpreted under v1 semantics.
+    if config.schema_version != 1 {
+        return Err(MitredError::Config(format!(
+            "config schema_version {} is not supported (expected 1); refusing to reinterpret",
+            config.schema_version
+        )));
+    }
+    let basis = config.scope.basis.trim().to_ascii_lowercase();
+    if !["own repo", "bounty program", "written permission"]
+        .into_iter()
+        .any(|known| basis == known)
+    {
+        return Err(MitredError::Config(format!(
+            "config [scope] basis {:?} is not one of 'own repo', 'bounty program', \
+             'written permission' (see docs/guardrails.md)",
+            config.scope.basis
+        )));
+    }
+    for target in &config.scope.targets {
+        let well_formed = match target.kind.as_str() {
+            "repo" => {
+                target.path.as_deref().is_some_and(|p| !p.trim().is_empty()) && target.url.is_none()
+            }
+            "test-instance" => {
+                target.url.as_deref().is_some_and(|u| !u.trim().is_empty()) && target.path.is_none()
+            }
+            _ => false,
+        };
+        if !well_formed {
+            return Err(MitredError::Config(format!(
+                "config scope target kind {:?} is malformed: 'repo' requires path only, \
+                 'test-instance' requires url only",
+                target.kind
+            )));
+        }
+    }
+    // Gate thresholds that cannot mean what they say are refused:
+    // a mapped-surface floor outside [0, 1] or a zero fan cap would
+    // silently disable or invert the gate.
+    let gates = &config.gates;
+    if gates.max_fan_in == 0
+        || gates.max_fan_out == 0
+        || !gates.min_surface_mapped.is_finite()
+        || !(0.0..=1.0).contains(&gates.min_surface_mapped)
+        || !gates.min_surface_test_covered.is_finite()
+        || !(0.0..=1.0).contains(&gates.min_surface_test_covered)
+    {
+        return Err(MitredError::Config(format!(
+            "config [gates] thresholds are out of range: max_fan_in={}, max_fan_out={}, \
+             min_surface_mapped={}, min_surface_test_covered={}",
+            gates.max_fan_in,
+            gates.max_fan_out,
+            gates.min_surface_mapped,
+            gates.min_surface_test_covered
+        )));
+    }
     Ok(config)
 }
 
@@ -960,7 +1024,6 @@ mod tests {
         assert_eq!(config.quantification.runs, 10_000);
         assert_eq!(config.economics.paths, 100_000_000);
         assert_eq!(config.gates.max_fan_in, 12);
-        assert_eq!(config.disclosure.embargo_days, 90);
         // MITRED-ONTOLOGY contract rows load with the file and default
         // to the same constants the crates assert.
         assert_eq!(config.contracts.heatmap.formula, "mitred.heatmap.v1");
@@ -996,6 +1059,19 @@ mod tests {
         let text = "schema_version = 1\n[scope]\nowner = \"\"\n[[scope.targets]]\nkind = \"repo\"\npath = \"/tmp/x\"\n";
         let config: Config = toml::from_str(text).expect("parses");
         assert!(config.scope.owner.trim().is_empty());
+    }
+
+    #[test]
+    fn failopen_unknown_config_field_is_refused() {
+        // A typo'd restriction must not silently drop.
+        let text = "schema_version = 1\n[scope]\nowner = \"Leo\"\nbasis = \"own repo\"\nout_of_scop = [\"x\"]\n[[scope.targets]]\nkind = \"repo\"\npath = \"/tmp/x\"\n";
+        assert!(toml::from_str::<Config>(text).is_err());
+    }
+
+    #[test]
+    fn failopen_unknown_top_level_section_is_refused() {
+        let text = "schema_version = 1\n[scope]\nowner = \"Leo\"\nbasis = \"own repo\"\n[[scope.targets]]\nkind = \"repo\"\npath = \"/tmp/x\"\n[disclosure]\nembargo_days = 90\n";
+        assert!(toml::from_str::<Config>(text).is_err());
     }
 
     #[test]

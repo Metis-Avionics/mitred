@@ -1,0 +1,19 @@
+# mitred-oscp — OSCP-process coverage lanes the guardrails allow.
+# Std-only by design (adopt-vs-build: no adoptable licence-clean library
+# covers proof-shaped credential/service/identity/pivot/detection-gap
+# lanes; Hydra/Metasploit-class tooling is exploitation-shaped and GPL/
+# proprietary-adjacent). Proof, not harm: loopback only, bounded,
+# lockout-aware, no traversal, no persistence.
+[package]
+name = "mitred-oscp"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+repository = "https://github.com/RAliane-REBORN/mitred"
+description = "mitred OSCP-process coverage: coverage matrix, credential proof, service probes, identity-graph paths, pivot-as-proof, detection-gap analysis (loopback only, proof not harm)"
+
+[dependencies]
+
+[dev-dependencies]
+proptest = { workspace = true }

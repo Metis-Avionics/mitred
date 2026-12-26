@@ -1,6 +1,6 @@
 //! Analysis — AST hypergraph, fan-in/fan-out, clusters, DB schemas.
 //!
-//! Purpose: the assess stage's analysis over the enumeration —
+//! Purpose: the assess stage's analysis over the enumerated surface —
 //! the AST hypergraph (modules as nodes, imports/exports as
 //! hyperedges), fan-in/fan-out metrics, cluster analysis, and
 //! database-schema analysis (tables, RLS policies, data shapes).
@@ -10,16 +10,21 @@
 //! `mitred.toml` (`max_fan_in`, `max_fan_out`, `max_cycle_length`)
 //! fail the run when they are breached.
 //!
-//! Status: SCAFFOLD — not implemented. The PoC's threat-graph
-//! worker (`~/workspace/metis/threat-graph/`) is the reference:
-//! its syn-based AST hypergraph and dependency-graph metrics are
-//! the design to port; see docs/migration.md.
+//! Status: hypergraph core implemented 2026-12-19 (syn AST extraction,
+//! multi-party hyperedges, coupling ranking; formulas pre-registered
+//! in docs/hypergraph-coupling-stress-preregistration.md). Cluster
+//! and DB-schema analysis remain unimplemented and return empty.
 
 #![forbid(unsafe_code)]
 
 use mitred_core::MitredError;
-use mitred_enumerate::Enumeration;
 use serde::{Deserialize, Serialize};
+
+pub mod agent_view;
+pub mod ekf_refine;
+pub mod hypergraph;
+pub mod pathfind;
+pub mod ports;
 
 /// Fan-in / fan-out metrics for one module.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -70,25 +75,35 @@ pub struct AnalysisResult {
 }
 
 impl AnalysisResult {
-    /// True when no gate is breached: no hubs, no over-coupled
-    /// modules, no cycles.
+    /// True when no gate is breached: at least one module was
+    /// analysed (an empty analysis is not a pass — vacuous truth),
+    /// no hubs, no over-coupled modules, no cycles, and no
+    /// database findings.
     pub fn gates_pass(&self) -> bool {
-        self.modules.iter().all(|m| !m.is_hub && !m.is_over_coupled) && self.cycles.is_empty()
+        !self.modules.is_empty()
+            && self.modules.iter().all(|m| !m.is_hub && !m.is_over_coupled)
+            && self.cycles.is_empty()
+            && self.database_findings.is_empty()
     }
 }
 
-/// Analyse an enumeration: AST hypergraph + fan-in/fan-out +
-/// clusters + DB schemas. Scaffold — not implemented.
-///
-/// Ports the PoC's syn-based AST hypergraph: parse each module,
-/// build the import/export hypergraph, compute fan-in/fan-out,
-/// detect cycles and clusters, and analyse each database schema.
+/// Analyse an engagement: AST hypergraph + fan-in/fan-out +
+/// clusters + DB schemas. Scaffold in this tree — the real
+/// hypergraph lives on the hypergraph lane; enumeration input is
+/// the feroxbuster/native lane output plus the campaign repo walk
+/// (the `mitred-enumerate` scaffold was discarded 2026-12-19).
 pub fn analyse(
-    _enumeration: &Enumeration,
+    _engagement: &str,
     _config: &mitred_config::Config,
 ) -> Result<AnalysisResult, MitredError> {
+    // Typed closure, fail-closed: the hypergraph engine
+    // (`hypergraph::build_hypergraph`) is real, but this entry
+    // point has no enumeration input to run it over since the
+    // mitred-enumerate scaffold was discarded. Returning an empty
+    // Ok analysis here would read as "analysed, nothing found".
     Err(MitredError::Scaffold(
-        "mitred_analysis::analyse is scaffold-only: port the PoC AST hypergraph (threat-graph/)",
+        "mitred_analysis::analyse is scaffold-only: no enumeration input wired \
+         (hypergraph::build_hypergraph is the implemented engine)",
     ))
 }
 
@@ -97,28 +112,22 @@ mod tests {
     use super::*;
 
     #[test]
-    fn gates_pass_on_an_empty_analysis() {
+    fn failopen_empty_analysis_does_not_pass_gates() {
         let result = AnalysisResult {
             modules: vec![],
             cycles: vec![],
             clusters: vec![],
             database_findings: vec![],
         };
-        assert!(result.gates_pass());
+        assert!(!result.gates_pass());
     }
 
     #[test]
     fn analyse_is_scaffold() {
-        let enumeration = Enumeration {
-            engagement: "test".to_string(),
-            repos: vec![],
-            databases: vec![],
-            osint_entities: vec![],
-        };
         let toml = "schema_version = 1\n[scope]\nowner = \"Leo\"\n[[scope.targets]]\nkind = \"repo\"\npath = \"/tmp/x\"\n";
         let config: mitred_config::Config = toml::from_str(toml).expect("parses");
         assert!(matches!(
-            analyse(&enumeration, &config),
+            analyse("test", &config),
             Err(MitredError::Scaffold(_))
         ));
     }

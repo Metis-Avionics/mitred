@@ -482,7 +482,19 @@ fn surface_bsm(
     assumptions: &PricingAssumptions,
     context: &ScheduleContext,
 ) -> Result<BsmValuation, MitredError> {
-    let input_vol = curve.lognormal_fit.sigma.unwrap_or(0.0) / QUARTER_YEARS.sqrt();
+    // Missing sigma is not zero volatility: pricing delay at
+    // sigma=0 understates the option. Refuse typed.
+    let sigma = curve.lognormal_fit.sigma.ok_or_else(|| {
+        MitredError::InvalidInput(format!(
+            "{surface_id}: loss curve carries no lognormal sigma; refusing to price delay at zero volatility"
+        ))
+    })?;
+    if !sigma.is_finite() || sigma <= 0.0 {
+        return Err(MitredError::InvalidInput(format!(
+            "{surface_id}: lognormal sigma {sigma} is not positive and finite"
+        )));
+    }
+    let input_vol = sigma / QUARTER_YEARS.sqrt();
     let spot = curve.expected_quarterly_loss;
     let strike = surface.cutover_cost_eur;
     let time_years = (f64::from(context.binding_days) / 365.25).min(QUARTER_YEARS);

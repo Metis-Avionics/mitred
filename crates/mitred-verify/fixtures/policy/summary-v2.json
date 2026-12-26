@@ -1,0 +1,52 @@
+{
+ "version": "v2",
+ "access_date": "2026-12-25",
+ "total_records": 232,
+ "by_classification": {
+  "SECURITY_TRUE_POSITIVE": 111,
+  "SECURITY_FALSE_POSITIVE": 120,
+  "ENGINEERING_OBSERVATION": 1
+ },
+ "by_stratum": {
+  "directus_advisory": 111,
+  "vendor_settled_directus": 1,
+  "internal_bounty_settled": 75,
+  "internal_campaign_settled": 20,
+  "fixture_control": 15,
+  "public_adjacent_stack": 10
+ },
+ "by_training_use": {
+  "usable_as_true_positive": 111,
+  "usable_as_semantic_negative": 100,
+  "exclude_methodology_stratum": 2,
+  "policy_evidence_fixture_control": 14,
+  "exclude_engineering_true_positive": 1,
+  "DO_NOT_USE_AS_SEMANTIC_NEGATIVE": 4
+ },
+ "semantic_negatives_core": 100,
+ "true_positives": 111,
+ "fixture_controls": 14,
+ "excluded_from_training": 7,
+ "negative_privilege_distribution": {
+  "admin": 2,
+  "unauthenticated": 7,
+  "unknown": 82,
+  "non-admin": 9
+ },
+ "negative_execution_distribution": {
+  "performance": 14,
+  "functional/security": 85,
+  "functional/security+performance": 1
+ },
+ "negative_label_distribution": {
+  "SECURITY_FALSE_POSITIVE": 94,
+  "ENGINEERING_OBSERVATION": 7,
+  "VERSION_SPECIFIC_BEHAVIOUR": 3,
+  "REFUTED_HYPOTHESIS": 74,
+  "DOCUMENTED_BY_DESIGN": 12,
+  "VENDOR_REJECTED": 6,
+  "CNA_REJECTED": 4,
+  "NOT_A_VULNERABILITY": 6,
+  "WITHDRAWN": 2
+ }
+}

@@ -25,6 +25,8 @@
 //! | [`kmeans`] | Designed fresh (no source exists — escalation E2), seeded k-means++ + bounded Lloyd. |
 //! | [`gradient`] | Designed fresh (no source exists — escalation E3), GD/momentum/Adam + finite-difference verification. |
 //! | [`assignment`] | Designed fresh (OR-Tools was never used for matching), O(n³) Hungarian/JV, brute-force-verified. |
+//! | [`softmax`] | Built 2026-12-19 (was absent): temperature softmax grading of previous choices + the connected softmax → hard-constraints → GBDT-correction pipeline. |
+//! | [`calibration`] | Built 2026-12-25 (P1): temperature scaling fit on train settled choices, judged held-out (NLL+Brier gate, ECE reported); softmax alone is not calibration, unproven fits are unusable. |
 //! | [`rng`] | SplitMix64 — the suite's only randomness, fully seeded. |
 //! | [`heatmap`] | The `mitred.heatmap.v1` contract (contract row in mitred.toml). |
 //! | [`interchange`] | The directus-rs hypergraph interchange reader + validator (docs/interchange.md, fixture fixtures/interchange/v1.json). |
@@ -40,7 +42,9 @@
 
 pub mod assignment;
 pub mod attack_surface;
+pub mod bayes;
 pub mod boosting;
+pub mod calibration;
 pub mod constraints;
 pub mod gradient;
 pub mod heatmap;
@@ -48,6 +52,8 @@ pub mod interchange;
 pub mod kmeans;
 pub mod mapping;
 pub mod rng;
+pub mod softmax;
+pub mod valley;
 
 /// The suite's shared determinism rule, stated as data: every
 /// algorithm records its seed (or proves it needs none) so a result
@@ -85,6 +91,7 @@ mod tests {
 mod prop_suite {
     use crate::gradient::{self, Objective};
     use crate::kmeans::{self, KMeansFit, KMeansParams};
+    use crate::softmax;
     use mitred_core::MitredError;
     use proptest::prelude::*;
 
@@ -164,6 +171,30 @@ mod prop_suite {
             let start_value = q.value(&q.start);
             prop_assert!(fit.value < start_value, "descent must improve");
             prop_assert!(fit.solution.iter().all(|v| v.is_finite()));
+        }
+
+        /// Softmax over arbitrary finite scores/temperatures: sums
+        /// to one, every grade in [0, 1], order-preserving
+        /// (monotonicity: a higher score never grades lower).
+        #[test]
+        fn softmax_sums_to_one_and_is_monotone(
+            scores in proptest::collection::vec(-50.0f64..50.0, 1..24),
+            temperature in 0.05f64..20.0,
+        ) {
+            let p = as_fail(softmax::softmax(&scores, temperature))?;
+            prop_assert_eq!(p.len(), scores.len());
+            prop_assert!(p.iter().all(|x| (0.0..=1.0).contains(x)));
+            prop_assert!((p.iter().sum::<f64>() - 1.0).abs() < 1e-9);
+            for i in 0..scores.len() {
+                for j in 0..scores.len() {
+                    if scores[i] > scores[j] {
+                        prop_assert!(p[i] >= p[j]);
+                    }
+                }
+            }
+            // Log form agrees and stays finite/non-positive.
+            let logs = as_fail(softmax::log_softmax(&scores, temperature))?;
+            prop_assert!(logs.iter().all(|l| l.is_finite() && *l <= 0.0));
         }
     }
 }

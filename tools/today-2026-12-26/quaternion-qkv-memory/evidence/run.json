@@ -1,0 +1,217 @@
+{
+  "kv_drift": {
+    "drift_angle_rad": 1.8,
+    "anchor_noise": 0.01,
+    "n_anchors": 16,
+    "q_angle_error_rad": 0.009787832839089511,
+    "anchor_residual_quaternion": 0.010135326425421495,
+    "anchor_residual_full_procrustes": 0.0034439183682951633,
+    "heldout_residual_quaternion": 0.000611738941967523,
+    "heldout_residual_full_procrustes": 0.1541809037799283,
+    "variants": {
+      "plain_drifted_cache": {
+        "top1": 1.0,
+        "mrr": 1.0,
+        "output_cosine": 0.6180885598020424,
+        "attention_kl": 0.007176638235085683
+      },
+      "quaternion_canonical": {
+        "top1": 1.0,
+        "mrr": 1.0,
+        "output_cosine": 0.9999878316063665,
+        "attention_kl": 2.1855522669978264e-07
+      },
+      "full_procrustes": {
+        "top1": 0.1875,
+        "mrr": 0.2708416210415471,
+        "output_cosine": 0.2241467982997494,
+        "attention_kl": 0.013752883659935202
+      },
+      "oracle_no_drift": {
+        "top1": 1.0,
+        "mrr": 1.0,
+        "output_cosine": 1.0,
+        "attention_kl": 0.0
+      }
+    }
+  },
+  "kv_drift_strong": {
+    "drift_angle_rad": 2.6,
+    "anchor_noise": 0.01,
+    "n_anchors": 16,
+    "q_angle_error_rad": 0.008001922348533821,
+    "anchor_residual_quaternion": 0.010363532957853284,
+    "anchor_residual_full_procrustes": 0.003936067282281993,
+    "heldout_residual_quaternion": 0.0005001198132097478,
+    "heldout_residual_full_procrustes": 0.14708356614910692,
+    "variants": {
+      "plain_drifted_cache": {
+        "top1": 0.015625,
+        "mrr": 0.12849326468823427,
+        "output_cosine": 0.25894290894630567,
+        "attention_kl": 0.014608916880621249
+      },
+      "quaternion_canonical": {
+        "top1": 1.0,
+        "mrr": 1.0,
+        "output_cosine": 0.999991777838317,
+        "attention_kl": 1.4696272896812105e-07
+      },
+      "full_procrustes": {
+        "top1": 0.1875,
+        "mrr": 0.2864261622453322,
+        "output_cosine": 0.10279080212104297,
+        "attention_kl": 0.013651489611138996
+      },
+      "oracle_no_drift": {
+        "top1": 1.0,
+        "mrr": 1.0,
+        "output_cosine": 1.0,
+        "attention_kl": 0.0
+      }
+    }
+  },
+  "kv_drift_many_anchors": {
+    "drift_angle_rad": 1.8,
+    "anchor_noise": 0.01,
+    "n_anchors": 256,
+    "q_angle_error_rad": 0.002791523820652487,
+    "anchor_residual_quaternion": 0.009942016351083258,
+    "anchor_residual_full_procrustes": 0.009332439773011729,
+    "heldout_residual_quaternion": 0.0001744702246285163,
+    "heldout_residual_full_procrustes": 0.0035581523460596082,
+    "variants": {
+      "plain_drifted_cache": {
+        "top1": 1.0,
+        "mrr": 1.0,
+        "output_cosine": 0.6180885598020424,
+        "attention_kl": 0.007176638235085683
+      },
+      "quaternion_canonical": {
+        "top1": 1.0,
+        "mrr": 1.0,
+        "output_cosine": 0.9999990069214371,
+        "attention_kl": 1.771020696602588e-08
+      },
+      "full_procrustes": {
+        "top1": 1.0,
+        "mrr": 1.0,
+        "output_cosine": 0.9995273752415441,
+        "attention_kl": 6.925449035588493e-06
+      },
+      "oracle_no_drift": {
+        "top1": 1.0,
+        "mrr": 1.0,
+        "output_cosine": 1.0,
+        "attention_kl": 0.0
+      }
+    }
+  },
+  "general_drift_refusal": {
+    "residual_quaternion": 1.4263829055086115,
+    "residual_full": 0.00039647220407412444,
+    "gate": 0.05,
+    "quaternion_refused": true,
+    "full_accepted": true
+  },
+  "rope_relative": {
+    "rope": {
+      "dots": [
+        -3.3654239368402967,
+        -3.3654239368402954,
+        -3.3654239368402714,
+        -3.3654239368403567
+      ],
+      "max_shift_deviation": 8.526512829121202e-14
+    },
+    "quat_rope": {
+      "dots": [
+        -0.2239686705180735,
+        -0.22396867051808036,
+        -0.22396867051807368,
+        -0.22396867051804106
+      ],
+      "max_shift_deviation": 3.930189507173054e-14
+    }
+  },
+  "cost": {
+    "1024": {
+      "ms_median": {
+        "plain_copy": 0.07382100011454895,
+        "quaternion_blocks": 1.986986000702018,
+        "dense_matrix": 30.95613600089564
+      },
+      "cache_bytes_fp32_kv": 4194304,
+      "descriptor_bytes_quaternion_per_head": 16,
+      "descriptor_bytes_matrix_per_head": 16384
+    },
+    "8192": {
+      "ms_median": {
+        "plain_copy": 0.8179789983842056,
+        "quaternion_blocks": 29.958087001432432,
+        "dense_matrix": 317.9975939965516
+      },
+      "cache_bytes_fp32_kv": 33554432,
+      "descriptor_bytes_quaternion_per_head": 16,
+      "descriptor_bytes_matrix_per_head": 16384
+    },
+    "32768": {
+      "ms_median": {
+        "plain_copy": 8.83666799927596,
+        "quaternion_blocks": 127.83323100302368,
+        "dense_matrix": 1329.7002660001453
+      },
+      "cache_bytes_fp32_kv": 134217728,
+      "descriptor_bytes_quaternion_per_head": 16,
+      "descriptor_bytes_matrix_per_head": 16384
+    }
+  },
+  "query_fold": {
+    "n_queries": 128,
+    "heads": 8,
+    "d": 64,
+    "ms_median_q_and_output_fold": 0.5935870012763189
+  },
+  "ekf_feed_dense_anchors": {
+    "quaternion_ekf": {
+      "mean_rad": 0.004484148099556466,
+      "max_rad": 0.009371117549285794,
+      "mean_near_pitch90_rad": 0.004001154765366067
+    },
+    "euler_ekf": {
+      "mean_rad": 0.004866899624965537,
+      "max_rad": 0.010828279245308095,
+      "mean_near_pitch90_rad": 0.005068824812859116
+    },
+    "static_frame": {
+      "mean_rad": 0.6247444740168201,
+      "max_rad": 1.2402780122641082,
+      "mean_near_pitch90_rad": 0.6269933387031603
+    },
+    "meas_noise": 0.01,
+    "steps": 240,
+    "meas_every": 1,
+    "gyro_noise": 0.02
+  },
+  "ekf_feed_sparse_anchors": {
+    "quaternion_ekf": {
+      "mean_rad": 0.013485012550246183,
+      "max_rad": 0.024799694673398747,
+      "mean_near_pitch90_rad": 0.007270876377637067
+    },
+    "euler_ekf": {
+      "mean_rad": 0.010457121360561702,
+      "max_rad": 0.020847420408875782,
+      "mean_near_pitch90_rad": 0.0074743508602302
+    },
+    "static_frame": {
+      "mean_rad": 0.6247444740168201,
+      "max_rad": 1.2402780122641082,
+      "mean_near_pitch90_rad": 0.6269933387031603
+    },
+    "meas_noise": 0.01,
+    "steps": 240,
+    "meas_every": 20,
+    "gyro_noise": 0.02
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "assignment_cost": 12.0,
+  "atlas_note": "presence in catalog only; no ATLAS technique claimed observed on this target",
+  "atlas_techniques_in_catalog": [
+    "AML.T0043",
+    "AML.T0051",
+    "AML.T0051.001",
+    "AML.T0053",
+    "AML.T0086"
+  ],
+  "catalog": "embedded sample catalog",
+  "catalog_counts": {
+    "atlas_techniques": 5,
+    "attack_techniques": 6,
+    "capec_patterns": 2,
+    "cwe_weaknesses": 2,
+    "d3fend_defenses": 6
+  },
+  "surfaces": [
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [
+        "d3f:DiskEncryption"
+      ],
+      "heatmap": {
+        "aggregate": 0.5,
+        "contract": "mitred.heatmap.v1",
+        "surface": "col:authors",
+        "vector": {
+          "T1059.001": 0.5
+        }
+      },
+      "surface": "col:authors",
+      "techniques": [
+        "T1059.001"
+      ]
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [
+        "d3f:NetworkTrafficAnalysis"
+      ],
+      "heatmap": {
+        "aggregate": 0.5,
+        "contract": "mitred.heatmap.v1",
+        "surface": "col:blog_posts",
+        "vector": {
+          "T1071.001": 0.5
+        }
+      },
+      "surface": "col:blog_posts",
+      "techniques": [
+        "T1071.001"
+      ]
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [
+        "d3f:MultiFactorAuthentication"
+      ],
+      "heatmap": {
+        "aggregate": 0.5,
+        "contract": "mitred.heatmap.v1",
+        "surface": "col:blog_posts_tags",
+        "vector": {
+          "T1078": 0.5
+        }
+      },
+      "surface": "col:blog_posts_tags",
+      "techniques": [
+        "T1078"
+      ]
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [
+        "d3f:MultiFactorAuthentication"
+      ],
+      "heatmap": {
+        "aggregate": 0.5,
+        "contract": "mitred.heatmap.v1",
+        "surface": "col:tags",
+        "vector": {
+          "T1098": 0.5
+        }
+      },
+      "surface": "col:tags",
+      "techniques": [
+        "T1098"
+      ]
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [
+        "d3f:CredentialRotation",
+        "d3f:MultiFactorAuthentication"
+      ],
+      "heatmap": {
+        "aggregate": 0.5,
+        "contract": "mitred.heatmap.v1",
+        "surface": "fld:authors.country",
+        "vector": {
+          "T1110.001": 0.5
+        }
+      },
+      "surface": "fld:authors.country",
+      "techniques": [
+        "T1110.001"
+      ]
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [
+        "d3f:SoftwareUpdate"
+      ],
+      "heatmap": {
+        "aggregate": 0.5,
+        "contract": "mitred.heatmap.v1",
+        "surface": "fld:authors.id",
+        "vector": {
+          "T1595.002": 0.5
+        }
+      },
+      "surface": "fld:authors.id",
+      "techniques": [
+        "T1595.002"
+      ]
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [],
+      "heatmap": {
+        "aggregate": 0.0,
+        "contract": "mitred.heatmap.v1",
+        "surface": "fld:authors.name",
+        "vector": {}
+      },
+      "surface": "fld:authors.name",
+      "techniques": []
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [],
+      "heatmap": {
+        "aggregate": 0.0,
+        "contract": "mitred.heatmap.v1",
+        "surface": "fld:blog_posts.author",
+        "vector": {}
+      },
+      "surface": "fld:blog_posts.author",
+      "techniques": []
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [],
+      "heatmap": {
+        "aggregate": 0.0,
+        "contract": "mitred.heatmap.v1",
+        "surface": "fld:blog_posts.id",
+        "vector": {}
+      },
+      "surface": "fld:blog_posts.id",
+      "techniques": []
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [],
+      "heatmap": {
+        "aggregate": 0.0,
+        "contract": "mitred.heatmap.v1",
+        "surface": "fld:blog_posts.published",
+        "vector": {}
+      },
+      "surface": "fld:blog_posts.published",
+      "techniques": []
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [],
+      "heatmap": {
+        "aggregate": 0.0,
+        "contract": "mitred.heatmap.v1",
+        "surface": "fld:blog_posts.title",
+        "vector": {}
+      },
+      "surface": "fld:blog_posts.title",
+      "techniques": []
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [],
+      "heatmap": {
+        "aggregate": 0.0,
+        "contract": "mitred.heatmap.v1",
+        "surface": "fld:blog_posts.views",
+        "vector": {}
+      },
+      "surface": "fld:blog_posts.views",
+      "techniques": []
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [],
+      "heatmap": {
+        "aggregate": 0.0,
+        "contract": "mitred.heatmap.v1",
+        "surface": "fld:blog_posts_tags.id",
+        "vector": {}
+      },
+      "surface": "fld:blog_posts_tags.id",
+      "techniques": []
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [],
+      "heatmap": {
+        "aggregate": 0.0,
+        "contract": "mitred.heatmap.v1",
+        "surface": "fld:blog_posts_tags.post",
+        "vector": {}
+      },
+      "surface": "fld:blog_posts_tags.post",
+      "techniques": []
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [],
+      "heatmap": {
+        "aggregate": 0.0,
+        "contract": "mitred.heatmap.v1",
+        "surface": "fld:blog_posts_tags.tag",
+        "vector": {}
+      },
+      "surface": "fld:blog_posts_tags.tag",
+      "techniques": []
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [],
+      "heatmap": {
+        "aggregate": 0.0,
+        "contract": "mitred.heatmap.v1",
+        "surface": "fld:tags.id",
+        "vector": {}
+      },
+      "surface": "fld:tags.id",
+      "techniques": []
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [],
+      "heatmap": {
+        "aggregate": 0.0,
+        "contract": "mitred.heatmap.v1",
+        "surface": "fld:tags.tag",
+        "vector": {}
+      },
+      "surface": "fld:tags.tag",
+      "techniques": []
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [],
+      "heatmap": {
+        "aggregate": 0.0,
+        "contract": "mitred.heatmap.v1",
+        "surface": "pol:policy-admin",
+        "vector": {}
+      },
+      "surface": "pol:policy-admin",
+      "techniques": []
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [],
+      "heatmap": {
+        "aggregate": 0.0,
+        "contract": "mitred.heatmap.v1",
+        "surface": "rel:blog_posts-author",
+        "vector": {}
+      },
+      "surface": "rel:blog_posts-author",
+      "techniques": []
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [],
+      "heatmap": {
+        "aggregate": 0.0,
+        "contract": "mitred.heatmap.v1",
+        "surface": "rel:blog_posts_tags-post",
+        "vector": {}
+      },
+      "surface": "rel:blog_posts_tags-post",
+      "techniques": []
+    },
+    {
+      "capecs": [],
+      "cwes": [],
+      "defenses": [],
+      "heatmap": {
+        "aggregate": 0.0,
+        "contract": "mitred.heatmap.v1",
+        "surface": "rel:blog_posts_tags-tag",
+        "vector": {}
+      },
+      "surface": "rel:blog_posts_tags-tag",
+      "techniques": []
+    }
+  ],
+  "unmapped_techniques": []
+}

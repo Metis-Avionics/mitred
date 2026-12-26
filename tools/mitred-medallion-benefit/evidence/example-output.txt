@@ -1,0 +1,37 @@
+{
+ "applied": {
+  "applied": 5,
+  "unchanged": 0,
+  "head_hash": "0bf63b3e65064a29dd89f0f05fa7a71423bceb35335027e5c3b0c3aa47185a06"
+ },
+ "gold_hash": "32d3b33e484071fc3f7dbd317fd21016f1db48f1910d7ce206996eab0b31c6cb",
+ "focus_working_set": [
+  "gld_4e453c70cb69ae0c"
+ ],
+ "externalised_gold": 1,
+ "living_sync_logs": [
+  "sync-gld_4e453c70cb69ae0c",
+  "sync-gld_830572527e387ee2"
+ ],
+ "accounting": {
+  "bronze": 4,
+  "silver": 2,
+  "gold": 2,
+  "cited": 1,
+  "excluded_unmapped": 1,
+  "held_quality_gate": 0,
+  "quarantined": 2
+ }
+}
+## Annex: medallion gold context (daf-medallion)
+
+- Tenant: `metis-lab` · focus: `payments-api exposure T1190`
+- Calibration: AP-labelled context; not a verdict; signed FindingPolicy gate arbitrates promotion
+- Gold hash: `32d3b33e484071fc3f7dbd317fd21016f1db48f1910d7ce206996eab0b31c6cb` · annex hash: `5f3c17cde1b890b5d9b593fa5f45d8f1ea8442f7c81b9b401cec95d805439d10`
+- Accounting: bronze 4, silver 2, gold 2, cited 1, excluded-unmapped 1, held 0, quarantined 2
+
+- `gld_4e453c70cb69ae0c` payments-api (exposure, 2026-12-26T02:57:00Z) [attack=T1190, cwe=CWE-862] completeness 1.0
+  lineage bronze `brz_fac092376e2cec03` -> silver `slv_676c45bda3ff8776` -> gold `gld_4e453c70cb69ae0c`; content `e268aac931a6598f7c2b4c1d93554794b430f677935cf385b479fba4304e254b`
+
+Excluded from citation (not framework-mapped): `gld_830572527e387ee2`
+

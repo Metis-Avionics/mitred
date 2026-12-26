@@ -1,0 +1,118 @@
+{
+  "captures": [
+    {
+      "body_len": 4,
+      "body_sha256": "9795c5ff8937f23526ccb207a5684c1fc94a7854e19c021b39d944e51f5baef2",
+      "content_type": "text/html; charset=utf-8",
+      "passive_observation_ids": [
+        "native-csp-missing",
+        "native-frame-protection-missing",
+        "native-x-content-type-options-missing"
+      ],
+      "path": "/server/ping",
+      "status": 200
+    },
+    {
+      "body_len": 75,
+      "body_sha256": "1ce1c414d70fcac387f0da689e6a3c183e96d7e614eca8f088626dce7607ba9d",
+      "content_type": "application/json",
+      "passive_observation_ids": [
+        "native-x-content-type-options-missing"
+      ],
+      "path": "/server/info",
+      "status": 200
+    },
+    {
+      "body_len": 102,
+      "body_sha256": "362f5e1afe2d05073cab786ab6c9892d65423c7f21877c0d1ea76148ac648b7f",
+      "content_type": "application/json",
+      "passive_observation_ids": [
+        "native-x-content-type-options-missing"
+      ],
+      "path": "/server/health",
+      "status": 403
+    },
+    {
+      "body_len": 273,
+      "body_sha256": "5444d23e15ebd34a7de5e4f7a29af59a2e78ec19e1016f80db04abccec34eed3",
+      "content_type": "application/json",
+      "passive_observation_ids": [
+        "native-x-content-type-options-missing"
+      ],
+      "path": "/items/blog_posts",
+      "status": 403
+    },
+    {
+      "body_len": 100,
+      "body_sha256": "82c15badacbe4f1cd76e4a4f0fef8b68412e7271b584923aed9f4d46ace07ac4",
+      "content_type": "application/json",
+      "passive_observation_ids": [
+        "native-x-content-type-options-missing"
+      ],
+      "path": "/",
+      "status": 404
+    }
+  ],
+  "observations": [
+    {
+      "attack_ids": [
+        "T1059.007"
+      ],
+      "capec_id": "CAPEC-63",
+      "confidence": "high",
+      "cwe_id": "CWE-693",
+      "id": "native-csp-missing",
+      "request_excerpt": "status 200 text/html without Content-Security-Policy",
+      "severity": "medium",
+      "title": "Content Security Policy (CSP) Header Not Set",
+      "tool_id": "10038"
+    },
+    {
+      "attack_ids": [
+        "T1204.001"
+      ],
+      "capec_id": "CAPEC-103",
+      "confidence": "medium",
+      "cwe_id": "CWE-1021",
+      "id": "native-frame-protection-missing",
+      "request_excerpt": "status 200 text/html without X-Frame-Options or CSP frame-ancestors",
+      "severity": "medium",
+      "title": "Missing Anti-clickjacking Header",
+      "tool_id": "10020"
+    },
+    {
+      "attack_ids": [
+        "T1059.007"
+      ],
+      "capec_id": "CAPEC-63",
+      "confidence": "medium",
+      "cwe_id": "CWE-693",
+      "id": "native-x-content-type-options-missing",
+      "request_excerpt": "X-Content-Type-Options: <absent>",
+      "severity": "low",
+      "title": "X-Content-Type-Options Header Missing",
+      "tool_id": "10021"
+    }
+  ],
+  "origin": "http://127.0.0.1:18057",
+  "probes": {
+    "auth_wall_note": "anonymous probes: a 403 baseline means the param surface sits behind auth; not-observed here is NOT evidence of safety (FN risk recorded)",
+    "open_redirect": {
+      "detail": "status 403 Location: <absent> — external marker not honoured",
+      "verdict": "not-observed"
+    },
+    "param_template": "/items/blog_posts?search={value}",
+    "reflected_marker": {
+      "detail": "marker \"mitred-campaign-marker\" not reflected (status 403)",
+      "verdict": "not-observed"
+    },
+    "sqli": {
+      "detail": "no error signature and no boolean differential observed within the bounded payload set (absence of observation, not proof of safety)",
+      "probe_count": 12,
+      "technique": null,
+      "verdict": "not-observed"
+    }
+  },
+  "producer_note": "mitred-native observations; tool enum of findings/v1 not impersonated",
+  "status": "ran"
+}

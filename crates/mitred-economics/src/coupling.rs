@@ -734,11 +734,19 @@ pub fn couple(
     let predictions = predict_gbdt_losses(&features, curves)?;
     let mut verdicts = BTreeMap::new();
     for id in &features.ids {
-        let mc_loss = curves.get(id).map_or(0.0, |c| c.expected_quarterly_loss);
-        assert!(
-            mc_loss.is_finite() && mc_loss > 0.0,
-            "{id}: MC loss positive"
-        );
+        let mc_loss = curves
+            .get(id)
+            .map(|c| c.expected_quarterly_loss)
+            .ok_or_else(|| {
+                MitredError::InvalidInput(format!(
+                    "{id}: no MC loss curve supplied; refusing to treat missing loss as zero"
+                ))
+            })?;
+        if !mc_loss.is_finite() || mc_loss <= 0.0 {
+            return Err(MitredError::InvalidInput(format!(
+                "{id}: MC loss {mc_loss} is not positive and finite"
+            )));
+        }
         verdicts.insert(
             id.clone(),
             cross_model_verdict(mc_loss, predictions.get(id).copied()),

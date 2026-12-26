@@ -1,0 +1,25 @@
+[package]
+name = "mitred-board"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+description = "Board-facing Almgren-Chriss execution timeline for mitred: optimal mitigation trajectory, execute-by date, cost-of-delay curve and consequences of inaction per material exposure, every figure calibration-labelled, fail-closed"
+repository = "https://github.com/RAliane-REBORN/mitred"
+
+# Standalone crate: deliberately NOT a member of the mitred workspace yet.
+# The coordinator integrates it (workspace member + internal dep row); the
+# empty [workspace] table keeps `cargo test` here from walking up into the
+# parent workspace in the meantime. Plain data only: no dependencies on
+# sibling crates (exposures, hazards and impact coefficients arrive as
+# calibrated values; the mitred-pdf dictionary is referenced by term id,
+# never linked).
+
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+mitred-quantify = { path = "../mitred-quantify" }
+mitred-economics = { path = "../mitred-economics" }

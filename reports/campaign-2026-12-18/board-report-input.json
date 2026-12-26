@@ -1,0 +1,1507 @@
+{
+ "schema_version": "mitred.report/v1",
+ "sample": false,
+ "client": {
+  "name": "directus-rs (adversarial dogfood)",
+  "descriptor": "Leo-owned local Rust port of Directus; loopback fixture and hermetic tests only"
+ },
+ "engagement": {
+  "title": "Adversarial dogfood campaign — directus-rs through mitred",
+  "date": "2026-12-18",
+  "reference": "METIS-CAMPAIGN-2026-12-18",
+  "scope": "Authorised local clone and throwaway loopback fixture only. Enumeration, native scan, sqlmap via uv, intel priors, Bayesian eval, verification, adversarial hermetic attacks, fixes and regression gates. No production, third-party or live-oracle contact.",
+  "issuer": "Mētis Avionics"
+ },
+ "provenance": {
+  "generated_at": "2026-12-18",
+  "tool": "mitred-pdf 0.1.0 (campaign integration)",
+  "versions": {
+   "dictionary": "1.2.0",
+   "mitred": "finish/tempo-2026-12-18 campaign branch",
+   "directus-rs": "finish/tempo-2026-12-18 campaign branch"
+  },
+  "sources": [
+   "CAMPAIGN-REPORT-2026-12-18.md",
+   "CAMPAIGN-INTEL-2026-12-18.md",
+   "directus-rs docs/ADVERSARIAL-DOGFOOD-2026-12-18.md",
+   "mitred reports/campaign-2026-12-18 artifacts",
+   "Board-first rebuild 2026-12-18: client feedback (Bao-Y) — decisions and recommended actions before method; ops:bridge recommendation D implemented and verified same day, local branch only"
+  ]
+ },
+ "executive_summary": [
+  "Mitred was run end to end against the local directus-rs clone and a throwaway loopback [[fixture]], then the port was attacked at its [[authorisation]], query, MCP and [[capability-seam]] boundaries. Eleven vulnerabilities were [[verified]] by regression tests that failed before the fix and pass after it; all eleven are fixed locally with [[regression-gate]]s.",
+  "The historical [[privilege-escalation]] item remains a [[candidate]] for the pre-fix capture, while the same attack is refuted on current code: a read-only principal receives 403 and no permission row lands. Candidate, verified, refuted and [[inconclusive]] remain distinct states throughout this report.",
+  "Mitred itself was sharpened. A campaign runner was built, register ingestion and route enumeration false negatives were fixed, the live graph gained structural edges, and intel priors were anchored so unrelated weakness-class matches can no longer manufacture a known-exploited verdict.",
+  "No defensible monetary [[exposure]] is printed as a result. Company size, production reachability and loss history were not measured, so every money field is zero-valued and [[uncalibrated]] rather than an invented estimate."
+ ],
+ "board": {
+  "verdict": "Approve release of the proven fixes by 23 December 2026, or accept that the main product line stays exposed. We attacked our own software before anyone else could. We found 11 real security flaws and fixed all 11. One was High severity. It could have let a remote attacker act as a trusted internal user with admin-level access. The fixes are proven. They are not yet in the main product line. Three [[residual]] risks remain open and are named below. No honest money figure can be given yet. Company size, production reachability and loss history were not measured. Any figure today would be [[uncalibrated]] and illustrative only.",
+  "actions": [
+   {
+    "title": "Approve release of the 11 proven fixes — do not ship the unfixed code",
+    "decision": "Approve release of the fixes for all 11 [[verified]] flaws. Start with the High-severity access bypass. Hold any release until the fixes are in.",
+    "owner": "Engineering lead",
+    "execute_by": "2026-12-23",
+    "execute_by_basis": "the fixes already exist and are proven; every day they stay local is a day the main line remains exposed",
+    "ranking_basis": "highest severity at the outermost trust boundary; ranked by severity because no defensible monetary [[expected-loss]] was measured",
+    "finding_ids": [
+     "C-01",
+     "C-02",
+     "C-03"
+    ]
+   },
+   {
+    "title": "Approve the deny-by-default operations-bridge posture",
+    "decision": "Approve the implemented change. The operations bridge allows nothing by default. It grants only narrow, named sub-permissions. This is the [[fail-closed]] posture decided on 18 December 2026 and verified by 12 abuse tests.",
+    "owner": "Engineering lead",
+    "execute_by": "2026-12-23",
+    "execute_by_basis": "implemented and verified on 18 December 2026; it protects nothing until released",
+    "ranking_basis": "a [[fail-closed]] posture at a privileged boundary prevents whole classes of future abuse",
+    "finding_ids": [
+     "C-03"
+    ]
+   },
+   {
+    "title": "Keep the extension host switched off for untrusted extensions",
+    "decision": "Do not enable the extension host for any extension not fully trusted. Its resource limits are recorded, not yet enforced.",
+    "owner": "Platform lead",
+    "execute_by": "2026-12-19",
+    "execute_by_basis": "a policy decision, not a build task; confirm now, before anyone enables the feature",
+    "ranking_basis": "the risk is dormant while the host stays off; enabling it early would reopen a boundary already shown crossable",
+    "finding_ids": [
+     "C-03",
+     "C-05"
+    ]
+   },
+   {
+    "title": "Close, or explicitly accept, the three residual risk groupings",
+    "decision": "Schedule fixes for the remaining [[residual]] items. Or record a named, dated decision to accept each risk.",
+    "owner": "Engineering lead (risk acceptance: director/owner)",
+    "execute_by": "2027-01-15",
+    "execute_by_basis": "lower severity than the 11 fixed flaws, but they need a planned slot, not open-ended deferral",
+    "ranking_basis": "known, bounded weaknesses; below the fixed flaws, above unknown areas because they are already known real",
+    "finding_ids": [
+     "C-05"
+    ]
+   },
+   {
+    "title": "Accept the historical candidate as unsettled — rely on the current-code proof",
+    "decision": "Accept that the historical [[privilege-escalation]] [[candidate]] is [[inconclusive]]. It cannot be settled. The same attack against current code was refuted. No permission was created.",
+    "owner": "Security lead",
+    "execute_by": "2026-12-30",
+    "execute_by_basis": "a short written closure note before year-end prevents misquotation either way",
+    "ranking_basis": "no live risk demonstrated on current code; the risk is misreporting if the label is dropped",
+    "finding_ids": [
+     "C-04"
+    ]
+   },
+   {
+    "title": "Prove the unproven tooling in a real environment before claiming it works",
+    "decision": "Run the outstanding proofs in a real environment. Make no external claim about any of them until each one passes.",
+    "owner": "QA / release lead",
+    "execute_by": "2027-01-22",
+    "execute_by_basis": "needs a realistic environment and scheduled time; four to five weeks allows setup",
+    "ranking_basis": "closures, not known flaws; the risk is claiming capability not yet demonstrated",
+    "finding_ids": [
+     "C-05"
+    ]
+   },
+   {
+    "title": "Keep adversarial testing in the loop — do not trust automated candidates alone",
+    "decision": "Require human-led adversarial testing alongside automated scanning. All 11 flaws were found by adversarial work. None was proposed by the automated candidate list.",
+    "owner": "Security lead",
+    "execute_by": "2027-01-22",
+    "execute_by_basis": "written into the release process before the next release cycle",
+    "ranking_basis": "a demonstrated recall gap in our own tool; a process risk, ranked last but not to be forgotten",
+    "finding_ids": [
+     "C-05"
+    ]
+   }
+  ],
+  "delay": {
+   "statement": "The [[cost-of-delay]] is not quantified in money. Any money figure now would be [[uncalibrated]] and illustrative only. What delay risks is concrete. The 11 fixes stay local while the main line stays exposed. The deny-by-default posture protects nothing until released. Delay lengthens the window in which the flaws can still be exploited."
+  },
+  "consequences_of_inaction": [
+   "The High-severity access bypass remains in the main line. A remote attacker could be treated as a trusted internal user.",
+   "Six Medium flaws remain available. They include probing data the attacker was never granted, and escaping file boundaries.",
+   "A future release could ship unfixed code by accident. The proven fixes exist only locally.",
+   "The extension host could be switched on while its limits are unenforced. A dormant risk would go live.",
+   "External claims could be made on unproven ground. That damages credibility with clients and auditors.",
+   "The [[inconclusive]] historical [[candidate]] could harden into folklore. It is neither confirmed nor disproven."
+  ],
+  "already_fixed": [
+   "HIGH — access bypass [[verified]] and fixed locally. A remote peer could create data under an admin policy meant only for internal access.",
+   "MEDIUM (6) and LOW (4) — all [[verified]] and fixed locally. Each fix is proven by a test that failed before and passes after.",
+   "Operations-bridge deny-by-default posture implemented and verified on 18 December 2026. Local only, not yet released."
+  ],
+  "still_open": [
+   "RESIDUAL: extension-host resource limits recorded, not enforced. Do not enable for untrusted extensions.",
+   "RESIDUAL: three bounded weaknesses remain open. Each needs a fix date or a dated acceptance.",
+   "INCONCLUSIVE: historical [[privilege-escalation]] [[candidate]] cannot be settled. Current-code attack refuted.",
+   "UNPROVEN: several tooling lanes have not run in a real environment. No claim until each passes.",
+   "UNCALIBRATED: no defensible monetary [[exposure]] figure. Ranking is by severity and boundary position only.",
+   "TOOL LIMIT: our own tool proposed none of the 11 flaws. Human adversarial testing found them all."
+  ]
+ },
+ "methodology": [
+  {
+   "heading": "Enumerate, assess, test, report",
+   "paragraphs": [
+    "mitred works in four stages, each feeding the next. First it enumerates: the codebase, its routes, its data and its [[authorisation]] rules are mapped. Then it assesses: the map is read as a threat picture — what can reach what, and where a single missing check would matter most. Then it tests: targeted probes and control batteries check the promises the system makes, each [[control-objective]] with a named test. Finally it reports: this document, where every claim carries its status, its [[evidence-reference]]s and its [[provenance]]."
+   ],
+   "bullets": [
+    "Enumerate — routes, collections, permissions and data flows become a [[knowledge-ontology]].",
+    "Assess — attack paths are traced across trust boundaries and mapped to the five frameworks.",
+    "Test — probes run against the [[oracle]] and the replacement; divergence is a [[finding]] until explained.",
+    "Report — status, [[posterior]], [[exposure]] and [[calibration]] travel with every claim."
+   ]
+  },
+  {
+   "heading": "The knowledge ontology and the live graph",
+   "paragraphs": [
+    "Everything mitred learns is held as connected facts in a [[knowledge-ontology]]: components, permissions, findings and framework mappings as one queryable map instead of scattered prose. Each source writes into its own [[named-graph]], so every fact remembers who asserted it. As code changes and new [[known-vulnerability]] disclosures arrive, the [[live-graph]] updates, and the [[mitred-watch]] [[readout]] records the dated state of the [[attack-surface]] on every commit — six bot readouts are committed in the case-study history.",
+    "A [[gnn]] may propose where to look first by learning patterns over that map. It proposes; it never verifies. Candidates it surfaces enter the same evidence process as any other, labelled with their origin."
+   ],
+   "bullets": []
+  },
+  {
+   "heading": "Oracle checking during a strangler-fig migration",
+   "paragraphs": [
+    "In this engagement the Node Directus original is the [[oracle]] and the Rust port is the test case. Recorded oracle answers ('goldens') are replayed against the port; [[golden-parity]] on the 56-case [[fixture]] matrix is the graduation criterion the watch loop enforces on every run. Where behaviour diverges, the divergence is recorded as a [[candidate]] and settled — or left [[inconclusive]] — by a differential check, never by assertion."
+   ],
+   "bullets": []
+  },
+  {
+   "heading": "How sure are we: the Bayesian eval loop",
+   "paragraphs": [
+    "Each candidate carries a [[prior]] probability, updated by evidence in the [[bayesian-eval-loop]] to a [[posterior]]. Verification outcomes feed that loop: a verified check moves the probability strongly, a refutation moves it down, and an [[inconclusive]] result moves it not at all. The loop's own [[calibration]] — whether its probabilities match real outcomes over time — is scored, not assumed; until that history exists, posteriors in this sample are labelled illustrative."
+   ],
+   "bullets": []
+  },
+  {
+   "heading": "Known-vulnerability intelligence",
+   "paragraphs": [
+    "Candidates are cross-checked against public [[known-vulnerability]] records (CVE entries, CISA's known-exploited list, exploit databases). A match raises the [[prior]] and sharpens the probe; no match is recorded as evidence, because absence of a known match is not absence of risk. In this sample, no CVE or KEV record matches the candidate below — it is a flaw class in new code, not a catalogued product vulnerability."
+   ],
+   "bullets": []
+  }
+ ],
+ "findings": [
+  {
+   "id": "C-01",
+   "title": "IP access bypass through hardcoded loopback identity",
+   "status": "verified",
+   "severity": "high",
+   "plain_summary": "A remote caller could inherit a loopback-restricted admin policy because client identity was hardcoded and forwarding headers were trusted. The fix uses socket peer identity and fails closed for unknown peers.",
+   "detail": "Pre-fix regression created a collection from a remote peer with spoofed x-forwarded-for. Post-fix peer identity, untrusted forwarding headers and shared literal/CIDR matching are gated by tests.",
+   "framework_ids": {
+    "attack": [
+     "T1078"
+    ],
+    "d3fend": [
+     "D3-UAP",
+     "D3-APCA"
+    ],
+    "atlas": [],
+    "atlas_not_applicable_reason": "no AI/ML model surface in the affected component; ATLAS techniques target ML systems and agents",
+    "capec": [
+     "CAPEC-180"
+    ],
+    "cwe": [
+     "CWE-291"
+    ]
+   },
+   "posterior": 0.99,
+   "posterior_basis": "campaign verification state; probability is UNCALIBRATED and not a calibrated frequency",
+   "exposure": {
+    "amount": 0.0,
+    "currency": "EUR",
+    "basis": "no defensible monetary exposure measured in this campaign",
+    "calibration": {
+     "state": "uncalibrated",
+     "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — zero is a refusal to estimate, not a measured loss"
+    },
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+    "assumptions": [
+     "attempt frequency argued, no measured base rate",
+     "downtime rate published-survey range scaled by argued affected-surface share",
+     "production transfer (rate limiting, database, clustering) argued"
+    ]
+   },
+   "vulnerability_reference": "campaign register; intel verdicts recorded separately, no CVE claimed for this code flaw",
+   "evidence_refs": [
+    "directus-rs docs/ADVERSARIAL-DOGFOOD-2026-12-18.md",
+    "crates/api/tests/adversarial_dogfood.rs"
+   ],
+   "glossary_terms": [
+    "privilege-escalation",
+    "candidate",
+    "authorisation",
+    "regression-gate",
+    "oracle"
+   ],
+   "recommendation": "Keep peer-identity regression gates; add trusted-proxy configuration only as an explicit reviewed design.",
+   "verification_reference": "directus-rs docs/ADVERSARIAL-DOGFOOD-2026-12-18.md; crates/api/tests/adversarial_dogfood.rs",
+   "defence": {
+    "detection": [
+     "alert on ip_access policy decisions with loopback/absent client identity (D3-APCA)"
+    ],
+    "prevention": [
+     "derive client identity from the connection, never hardcoded loopback; least-privilege ip_access policies (D3-UAP)"
+    ],
+    "mitigation": [
+     "deny on empty/unresolvable client IP, fail-closed"
+    ],
+    "recovery": [
+     "revoke sessions issued under bypassed policy; audit access logs for the window"
+    ],
+    "validation": [
+     "regression tests: spoofed forwarding headers and empty IP refused"
+    ]
+   }
+  },
+  {
+   "id": "C-02",
+   "title": "Search and deep-query field oracles",
+   "status": "verified",
+   "severity": "medium",
+   "plain_summary": "Readers could oracle ungranted fields through search and nested deep filter or sort paths. Both paths now ride the field [[authorisation]] gate.",
+   "detail": "Substring search matched secret fields outside the allowlist; deep author filter revealed secret values by object presence. Granted-field controls still serve.",
+   "framework_ids": {
+    "attack": [
+     "T1190"
+    ],
+    "d3fend": [
+     "D3-APCA",
+     "D3-UAP"
+    ],
+    "atlas": [],
+    "atlas_not_applicable_reason": "no AI/ML model surface in the affected component; ATLAS techniques target ML systems and agents",
+    "capec": [
+     "CAPEC-54"
+    ],
+    "cwe": [
+     "CWE-862"
+    ]
+   },
+   "posterior": 0.99,
+   "posterior_basis": "campaign verification state; probability is UNCALIBRATED and not a calibrated frequency",
+   "exposure": {
+    "amount": 0.0,
+    "currency": "EUR",
+    "basis": "no defensible monetary exposure measured in this campaign",
+    "calibration": {
+     "state": "uncalibrated",
+     "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — zero is a refusal to estimate, not a measured loss"
+    },
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+    "assumptions": [
+     "attempt frequency argued, no measured base rate",
+     "downtime rate published-survey range scaled by argued affected-surface share",
+     "production transfer (rate limiting, database, clustering) argued"
+    ]
+   },
+   "vulnerability_reference": "campaign register; intel verdicts recorded separately, no CVE claimed for this code flaw",
+   "evidence_refs": [
+    "directus-rs adversarial register",
+    "adversarial_dogfood search/deep tests"
+   ],
+   "glossary_terms": [
+    "privilege-escalation",
+    "candidate",
+    "authorisation",
+    "regression-gate",
+    "oracle"
+   ],
+   "recommendation": "Keep field-gate controls in every new query surface.",
+   "verification_reference": "directus-rs adversarial register; adversarial_dogfood search/deep tests",
+   "defence": {
+    "detection": [
+     "monitor search/deep-query error-shape probing patterns (D3-APCA)"
+    ],
+    "prevention": [
+     "apply field-level authorisation before query evaluation (D3-UAP)"
+    ],
+    "mitigation": [
+     "uniform error responses that do not leak field existence"
+    ],
+    "recovery": [
+     "review query logs for oracle probing; rotate exposed field metadata if needed"
+    ],
+    "validation": [
+     "negative tests: unauthorised field search/sort/filter returns no oracle signal"
+    ]
+   }
+  },
+  {
+   "id": "C-03",
+   "title": "MCP and extension capability composition bypasses",
+   "status": "verified",
+   "severity": "medium",
+   "plain_summary": "MCP registry execution skipped caller gates; extension bridge environment and request operations could exceed their grants; filesystem candidates could traverse namespaces. Each composition now re-asserts the relevant [[capability-seam]].",
+   "detail": "Caller accountability is threaded through MCP dispatch. Bridge env is filtered by env:read rows, request egress rides network:fetch, filesystem candidates must be namespace-relative, and glob matching is linear-time.",
+   "framework_ids": {
+    "attack": [
+     "T1068"
+    ],
+    "d3fend": [
+     "D3-UAP",
+     "D3-ACH"
+    ],
+    "atlas": [
+     "AML.T0053"
+    ],
+    "capec": [
+     "CAPEC-1"
+    ],
+    "cwe": [
+     "CWE-862",
+     "CWE-22",
+     "CWE-918"
+    ]
+   },
+   "posterior": 0.99,
+   "posterior_basis": "campaign verification state; probability is UNCALIBRATED and not a calibrated frequency",
+   "exposure": {
+    "amount": 0.0,
+    "currency": "EUR",
+    "basis": "no defensible monetary exposure measured in this campaign",
+    "calibration": {
+     "state": "uncalibrated",
+     "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — zero is a refusal to estimate, not a measured loss"
+    },
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+    "assumptions": [
+     "attempt frequency argued, no measured base rate",
+     "downtime rate published-survey range scaled by argued affected-surface share",
+     "production transfer (rate limiting, database, clustering) argued"
+    ]
+   },
+   "vulnerability_reference": "campaign register; intel verdicts recorded separately, no CVE claimed for this code flaw",
+   "evidence_refs": [
+    "directus-rs adversarial register",
+    "ext-host and MCP regression tests"
+   ],
+   "glossary_terms": [
+    "privilege-escalation",
+    "candidate",
+    "authorisation",
+    "regression-gate",
+    "oracle"
+   ],
+   "recommendation": "Merge the implemented deny-by-default sub-scope posture for ops:bridge (Leo's recommendation D decision, 2026-12-18; 12 abuse tests, directus-rs workspace 686 passed / 0 failed / 2 ignored, workspace scope, local branch only); do not mount ext-host for untrusted extensions until resource caps are enforced.",
+   "verification_reference": "directus-rs adversarial register; ext-host and MCP regression tests",
+   "defence": {
+    "detection": [
+     "log MCP tool invocations and extension capability grants (D3-APCA)"
+    ],
+    "prevention": [
+     "default-deny capability scopes; execute gate on every tool call (D3-UAP, D3-ACH)"
+    ],
+    "mitigation": [
+     "bounded bridge execution with sub-scoped grants (ops:bridge recommendation D)"
+    ],
+    "recovery": [
+     "revoke extension grants; audit tool-call history for abuse"
+    ],
+    "validation": [
+     "abuse tests per capability: unsigned, replayed and out-of-scope calls refused"
+    ]
+   }
+  },
+  {
+   "id": "C-04",
+   "title": "Historical privilege-escalation candidate",
+   "status": "candidate",
+   "severity": "high",
+   "plain_summary": "The pre-fix [[privilege-escalation]] recording remains [[candidate]] because the vulnerable port capture is missing. Current code refutes the attack with 403 and no row created.",
+   "detail": "Verification verdict remains Inconclusive with LLR 0 on recorded evidence. Current-code paired behaviour and CO-E/CO-G gates prove present resistance, not the historical divergence.",
+   "framework_ids": {
+    "attack": [],
+    "d3fend": [],
+    "atlas": [],
+    "capec": [],
+    "cwe": [
+     "CWE-862"
+    ]
+   },
+   "posterior": 0.72,
+   "posterior_basis": "campaign verification state; probability is UNCALIBRATED and not a calibrated frequency",
+   "exposure": {
+    "amount": 0.0,
+    "currency": "EUR",
+    "basis": "no defensible monetary exposure measured in this campaign",
+    "calibration": {
+     "state": "uncalibrated",
+     "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — zero is a refusal to estimate, not a measured loss"
+    },
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+    "assumptions": [
+     "attempt frequency argued, no measured base rate",
+     "downtime rate published-survey range scaled by argued affected-surface share",
+     "production transfer (rate limiting, database, clustering) argued"
+    ]
+   },
+   "vulnerability_reference": "campaign register; intel verdicts recorded separately, no CVE claimed for this code flaw",
+   "evidence_refs": [
+    "GRC register grc2-create-gate-read-action-403-parity",
+    "mitred campaign verification.json"
+   ],
+   "glossary_terms": [
+    "privilege-escalation",
+    "candidate",
+    "authorisation",
+    "regression-gate",
+    "oracle"
+   ],
+   "recommendation": "Settle only with paired oracle/pre-fix port capture; keep candidate label until then.",
+   "verification_reference": "GRC register grc2-create-gate-read-action-403-parity; mitred campaign verification.json"
+  },
+  {
+   "id": "C-05",
+   "title": "Residuals and closures",
+   "status": "inconclusive",
+   "severity": "medium",
+   "plain_summary": "Residual risk remains in extension resource caps, batch atomicity, refresh rotation, JWT staleness and fork-parity reconciliation. These are [[residual]]s, not hidden findings.",
+   "detail": "Ext-host caps are stored not enforced and host is default-off. Live oracle, ZAP, Nuclei, QUIC and GPU proofs are sandbox closures requiring Kali or CI.",
+   "framework_ids": {
+    "attack": [],
+    "d3fend": [],
+    "atlas": [],
+    "capec": [],
+    "cwe": []
+   },
+   "posterior": 0.5,
+   "posterior_basis": "campaign verification state; probability is UNCALIBRATED and not a calibrated frequency",
+   "exposure": {
+    "amount": 0.0,
+    "currency": "EUR",
+    "basis": "no defensible monetary exposure measured in this campaign",
+    "calibration": {
+     "state": "uncalibrated",
+     "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — zero is a refusal to estimate, not a measured loss"
+    },
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+    "assumptions": [
+     "attempt frequency argued, no measured base rate",
+     "downtime rate published-survey range scaled by argued affected-surface share",
+     "production transfer (rate limiting, database, clustering) argued"
+    ]
+   },
+   "vulnerability_reference": "campaign register; intel verdicts recorded separately, no CVE claimed for this code flaw",
+   "evidence_refs": [
+    "CAMPAIGN-REPORT-2026-12-18.md",
+    "directus-rs adversarial register"
+   ],
+   "glossary_terms": [
+    "privilege-escalation",
+    "candidate",
+    "authorisation",
+    "regression-gate",
+    "oracle"
+   ],
+   "recommendation": "Schedule residuals explicitly and run live lanes in CI/Kali before upgrading claims.",
+   "verification_reference": "CAMPAIGN-REPORT-2026-12-18.md; directus-rs adversarial register"
+  }
+ ],
+ "exposure": {
+  "paragraphs": [
+   "[[quantified-risk]] is refused as a monetary result in this campaign. Severity and boundary position rank remediation; money fields are zero-valued and [[uncalibrated]] because no loss data, company-size band or production reachability was measured."
+  ],
+  "headline": {
+   "amount": 0.0,
+   "currency": "EUR",
+   "basis": "no defensible monetary exposure measured",
+   "calibration": {
+    "state": "uncalibrated",
+    "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — zero is a refusal to estimate, not a measured loss"
+   },
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+   "assumptions": [
+    "attempt frequency argued, no measured base rate",
+    "downtime rate published-survey range scaled by argued affected-surface share",
+    "production transfer (rate limiting, database, clustering) argued"
+   ]
+  },
+  "derivation": "No expected-loss derivation is claimed. Eleven verified issues were fixed locally; residual exposure is described qualitatively with calibration state explicit.",
+  "size_bands": [
+   {
+    "band": "Micro",
+    "headcount": "1-9",
+    "multiplier": 0.25,
+    "figure": {
+     "amount": 0.0,
+     "currency": "EUR",
+     "basis": "not estimated for this campaign",
+     "calibration": {
+      "state": "uncalibrated",
+      "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — zero is a refusal to estimate, not a measured loss"
+     },
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+     "assumptions": [
+      "attempt frequency argued, no measured base rate",
+      "downtime rate published-survey range scaled by argued affected-surface share",
+      "production transfer (rate limiting, database, clustering) argued"
+     ]
+    }
+   },
+   {
+    "band": "Small",
+    "headcount": "10-49",
+    "multiplier": 0.5,
+    "figure": {
+     "amount": 0.0,
+     "currency": "EUR",
+     "basis": "not estimated for this campaign",
+     "calibration": {
+      "state": "uncalibrated",
+      "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — zero is a refusal to estimate, not a measured loss"
+     },
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+     "assumptions": [
+      "attempt frequency argued, no measured base rate",
+      "downtime rate published-survey range scaled by argued affected-surface share",
+      "production transfer (rate limiting, database, clustering) argued"
+     ]
+    }
+   },
+   {
+    "band": "Medium",
+    "headcount": "50-249",
+    "multiplier": 1.0,
+    "figure": {
+     "amount": 0.0,
+     "currency": "EUR",
+     "basis": "not estimated for this campaign",
+     "calibration": {
+      "state": "uncalibrated",
+      "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — zero is a refusal to estimate, not a measured loss"
+     },
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+     "assumptions": [
+      "attempt frequency argued, no measured base rate",
+      "downtime rate published-survey range scaled by argued affected-surface share",
+      "production transfer (rate limiting, database, clustering) argued"
+     ]
+    }
+   },
+   {
+    "band": "Large",
+    "headcount": "250-999",
+    "multiplier": 2.5,
+    "figure": {
+     "amount": 0.0,
+     "currency": "EUR",
+     "basis": "not estimated for this campaign",
+     "calibration": {
+      "state": "uncalibrated",
+      "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — zero is a refusal to estimate, not a measured loss"
+     },
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+     "assumptions": [
+      "attempt frequency argued, no measured base rate",
+      "downtime rate published-survey range scaled by argued affected-surface share",
+      "production transfer (rate limiting, database, clustering) argued"
+     ]
+    }
+   },
+   {
+    "band": "Enterprise",
+    "headcount": "1,000+",
+    "multiplier": 6.0,
+    "figure": {
+     "amount": 0.0,
+     "currency": "EUR",
+     "basis": "not estimated for this campaign",
+     "calibration": {
+      "state": "uncalibrated",
+      "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — zero is a refusal to estimate, not a measured loss"
+     },
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+     "assumptions": [
+      "attempt frequency argued, no measured base rate",
+      "downtime rate published-survey range scaled by argued affected-surface share",
+      "production transfer (rate limiting, database, clustering) argued"
+     ]
+    }
+   }
+  ]
+ },
+ "verification": [
+  "A [[candidate]] recording is not a [[verified]] finding. Verified in this campaign means a regression test failed against pre-fix code and passes after the fix. The historical privilege item remains [[inconclusive]] because its pre-fix port capture is absent.",
+  "The [[bayesian-eval-loop]] produced no decisive settled predictions: strict TP, FP, FN and TN are all zero, with inconclusive tracked explicitly. Eleven verified vulnerabilities were unproposed discoveries; under a labelled retroactive convention they are FN-by-absence, demonstrating a recall gap rather than calibration.",
+  "Closures are printed, not hidden: live Node [[oracle]], ZAP, Nuclei, QUIC, GPU and authenticated scanning were not proven in this sandbox. [[fail-closed]] applies to claims as well as code."
+ ],
+ "worked_example": {
+  "title": "the payment that three records disagree about",
+  "honesty_label": "ILLUSTRATIVE WORKED EXAMPLE — NOT A CLIENT FINDING",
+  "board_question": "The [[payment-processor]] shows a payment as not received, the [[policy-engine]] is in [[half-open-failure]], and the bank confirms the transaction never went through. What are the consequences if this is not dealt with for a month?",
+  "finding_id": "C-05",
+  "scenario": [
+   "A customer pays. The [[payment-processor]] — the external service that takes the card payment and settles it through the banking system — shows the payment as not received. The merchant's own [[policy-engine]], the component that decides whether a payment may proceed, be held or be refused, is in [[half-open-failure]]: it neither refused cleanly nor allowed cleanly, enforcement is degraded, and its record of which checks ran cannot be trusted. The bank, asked directly, confirms the transaction never went through at all.",
+   "So the customer may have been told they paid, the merchant has no money and no reliable record, the processor has no payment, and the bank has nothing to settle. Nobody is lying; the system has lost the ability to say what happened. That loss of a trustworthy record — not any single missing payment — is the exposure. Every day it persists, more payments pass through a gate whose decisions cannot be reconstructed, and the [[reconciliation]] backlog grows: processor, bank and internal ledger drifting further apart, line by unexplained line.",
+   "Assumptions for the arithmetic (illustrative, stated so they can be challenged): a medium-sized merchant taking about 1,500 payment attempts a day at an average of EUR 80 — roughly EUR 120,000 a day of flow whose records cannot be fully trusted while the failure persists. The exposure build-up below is the mean loss if a month of this crystallises; it is not the gross flow, and it is not a forecast."
+  ],
+  "observations": [
+   {
+    "source": "Payment processor",
+    "record": "Payment not received",
+    "meaning": "No settlement is coming from the processor; if the customer was told they paid, that promise has no money behind it."
+   },
+   {
+    "source": "Policy engine (own system)",
+    "record": "Half-open: degraded enforcement, inconsistent state",
+    "meaning": "Some checks ran and some did not, with no reliable record of which — so no later audit can reconstruct why any payment was allowed, held or refused."
+   },
+   {
+    "source": "Bank",
+    "record": "Transaction never went through",
+    "meaning": "The money never moved. There is nothing to refund from the bank's side and nothing to reconcile against — the three records cannot be made to agree after the fact."
+   }
+  ],
+  "boundary_failure": "Half-open is the boundary failure the [[fail-closed]] ruling prevents. [[fail-closed]] means: when a check cannot be completed, the system says no, closes the surface, and records the closure. A clean refusal is an inconvenience a customer can retry; a clean allow is a payment everyone can reconcile. Half-open is neither — it is the one state in which the business cannot prove what it did, to the customer, to the bank, to an auditor or to a regulator. The fix is not a better error message; it is a boundary that can only ever answer yes-with-evidence or no.",
+  "exposure_components": [
+   {
+    "label": "Refunds, chargebacks and processor fees on disputed payments",
+    "figure": {
+     "amount": 55000.0,
+     "currency": "EUR",
+     "basis": "illustrative component of the section 7 exposure build-up",
+     "calibration": {
+      "state": "uncalibrated",
+      "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+     },
+     "interval": [
+      13750.0,
+      220000.0
+     ],
+     "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+     "assumptions": [
+      "attempt frequency argued, no measured base rate",
+      "downtime rate published-survey range scaled by argued affected-surface share",
+      "production transfer (rate limiting, database, clustering) argued"
+     ]
+    }
+   },
+   {
+    "label": "Manual reconciliation and customer-support handling of unexplained lines",
+    "figure": {
+     "amount": 35000.0,
+     "currency": "EUR",
+     "basis": "illustrative component of the section 7 exposure build-up",
+     "calibration": {
+      "state": "uncalibrated",
+      "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+     },
+     "interval": [
+      8750.0,
+      140000.0
+     ],
+     "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+     "assumptions": [
+      "attempt frequency argued, no measured base rate",
+      "downtime rate published-survey range scaled by argued affected-surface share",
+      "production transfer (rate limiting, database, clustering) argued"
+     ]
+    }
+   },
+   {
+    "label": "Lost and abandoned sales, customer credits and remediation",
+    "figure": {
+     "amount": 40000.0,
+     "currency": "EUR",
+     "basis": "illustrative component of the section 7 exposure build-up",
+     "calibration": {
+      "state": "uncalibrated",
+      "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+     },
+     "interval": [
+      10000.0,
+      160000.0
+     ],
+     "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+     "assumptions": [
+      "attempt frequency argued, no measured base rate",
+      "downtime rate published-survey range scaled by argued affected-surface share",
+      "production transfer (rate limiting, database, clustering) argued"
+     ]
+    }
+   },
+   {
+    "label": "Emergency engineering, re-audit and legal/compliance review",
+    "figure": {
+     "amount": 50000.0,
+     "currency": "EUR",
+     "basis": "illustrative component of the section 7 exposure build-up",
+     "calibration": {
+      "state": "uncalibrated",
+      "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+     },
+     "interval": [
+      12500.0,
+      200000.0
+     ],
+     "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+     "assumptions": [
+      "attempt frequency argued, no measured base rate",
+      "downtime rate published-survey range scaled by argued affected-surface share",
+      "production transfer (rate limiting, database, clustering) argued"
+     ]
+    }
+   }
+  ],
+  "exposure_headline": {
+   "amount": 180000.0,
+   "currency": "EUR",
+   "basis": "illustrative mean loss if a month of half-open inconsistency crystallises; components below sum to this headline",
+   "calibration": {
+    "state": "uncalibrated",
+    "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+   },
+   "interval": [
+    45000.0,
+    720000.0
+   ],
+   "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+   "assumptions": [
+    "attempt frequency argued, no measured base rate",
+    "downtime rate published-survey range scaled by argued affected-surface share",
+    "production transfer (rate limiting, database, clustering) argued"
+   ]
+  },
+  "derivation": "Derivation: components EUR 55,000 + 35,000 + 40,000 + 50,000 = EUR 180,000 [[exposure]] (illustrative, [[uncalibrated]]). The [[almgren-chriss]] timeline then prices pace and delay on stated inputs: [[hazard-rate]] 0.003 per day (about an 8.6% incident chance over 30 days at full exposure), [[volatility]] 0.05, [[risk-aversion]] 1.0, one-day emergency cutover [[disruption-cost]] EUR 120,000, 45-day mitigation window, board delay threshold EUR 10,000. Timeline figures were computed for this sample from those inputs and arrive as plain data with this provenance; they rank and date the decision, they do not forecast a loss.",
+  "timeline": {
+   "start_date": "2026-12-18",
+   "horizon_days": 45,
+   "execute_by_date": "2026-12-28",
+   "execute_by_basis": "Derived, not picked: starting on 2026-12-28 (10 days after the start date) the [[cost-of-delay]] is EUR 9,820 [UNCALIBRATED], within the board's stated EUR 10,000 threshold; starting a day later it is EUR 10,793 [UNCALIBRATED] and the threshold is crossed. The binding constraint is the cost-of-delay threshold, not the 45-day horizon.",
+   "clears_by_date": "2027-01-14",
+   "inputs": [
+    [
+     "Exposure at stake",
+     "EUR 180,000 [UNCALIBRATED] — build-up above"
+    ],
+    [
+     "Hazard rate",
+     "0.003 per day [UNCALIBRATED] — about 8.6% incident chance over 30 days at full exposure"
+    ],
+    [
+     "Volatility",
+     "0.05 per square-root day [UNCALIBRATED]"
+    ],
+    [
+     "Risk aversion",
+     "1.0 — a board preference, stated explicitly"
+    ],
+    [
+     "Disruption cost",
+     "one-day emergency cutover EUR 120,000 [UNCALIBRATED]; spreading the work cuts this sharply, which is why the trajectory is paced rather than instant"
+    ],
+    [
+     "Mitigation window",
+     "45 days from 2026-12-18"
+    ],
+    [
+     "Board delay threshold",
+     "EUR 10,000 [UNCALIBRATED] of [[cost-of-delay]] the board is willing to accept before the [[execute-by-date]] is crossed"
+    ]
+   ],
+   "trajectory": [
+    {
+     "day_offset": 0,
+     "date": "2026-12-18",
+     "remaining": {
+      "amount": 180000.0,
+      "currency": "EUR",
+      "basis": "illustrative trajectory point",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       45000.0,
+       720000.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "mitigated_percent": 0.0
+    },
+    {
+     "day_offset": 3,
+     "date": "2026-12-21",
+     "remaining": {
+      "amount": 135555.0,
+      "currency": "EUR",
+      "basis": "illustrative trajectory point",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       33888.75,
+       542220.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "mitigated_percent": 25.0
+    },
+    {
+     "day_offset": 7,
+     "date": "2026-12-25",
+     "remaining": {
+      "amount": 88894.0,
+      "currency": "EUR",
+      "basis": "illustrative trajectory point",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       22223.5,
+       355576.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "mitigated_percent": 51.0
+    },
+    {
+     "day_offset": 14,
+     "date": "2027-01-01",
+     "remaining": {
+      "amount": 34512.0,
+      "currency": "EUR",
+      "basis": "illustrative trajectory point",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       8628.0,
+       138048.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "mitigated_percent": 81.0
+    },
+    {
+     "day_offset": 21,
+     "date": "2027-01-08",
+     "remaining": {
+      "amount": 6713.0,
+      "currency": "EUR",
+      "basis": "illustrative trajectory point",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       1678.25,
+       26852.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "mitigated_percent": 96.0
+    },
+    {
+     "day_offset": 27,
+     "date": "2027-01-14",
+     "remaining": {
+      "amount": 0.0,
+      "currency": "EUR",
+      "basis": "illustrative trajectory point: exposure cleared",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "mitigated_percent": 100.0
+    }
+   ],
+   "delay_points": [
+    {
+     "day_offset": 0,
+     "date": "2026-12-18",
+     "total": {
+      "amount": 0.0,
+      "currency": "EUR",
+      "basis": "illustrative cost-of-delay point",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "expected_loss": {
+      "amount": 0.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "variance_penalty": {
+      "amount": 0.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "compression": {
+      "amount": 0.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "incident_probability_percent": 0.0
+    },
+    {
+     "day_offset": 3,
+     "date": "2026-12-21",
+     "total": {
+      "amount": 2963.0,
+      "currency": "EUR",
+      "basis": "illustrative cost-of-delay point",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       740.75,
+       11852.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "expected_loss": {
+      "amount": 1613.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       403.25,
+       6452.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "variance_penalty": {
+      "amount": 1350.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       337.5,
+       5400.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "compression": {
+      "amount": 0.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "incident_probability_percent": 0.9
+    },
+    {
+     "day_offset": 7,
+     "date": "2026-12-25",
+     "total": {
+      "amount": 6891.0,
+      "currency": "EUR",
+      "basis": "illustrative cost-of-delay point",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       1722.75,
+       27564.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "expected_loss": {
+      "amount": 3741.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       935.25,
+       14964.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "variance_penalty": {
+      "amount": 3150.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       787.5,
+       12600.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "compression": {
+      "amount": 0.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "incident_probability_percent": 2.1
+    },
+    {
+     "day_offset": 14,
+     "date": "2027-01-01",
+     "total": {
+      "amount": 13703.0,
+      "currency": "EUR",
+      "basis": "illustrative cost-of-delay point",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       3425.75,
+       54812.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "expected_loss": {
+      "amount": 7403.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       1850.75,
+       29612.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "variance_penalty": {
+      "amount": 6300.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       1575.0,
+       25200.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "compression": {
+      "amount": 0.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "incident_probability_percent": 4.1
+    },
+    {
+     "day_offset": 21,
+     "date": "2027-01-08",
+     "total": {
+      "amount": 20445.0,
+      "currency": "EUR",
+      "basis": "illustrative cost-of-delay point",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       5111.25,
+       81780.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "expected_loss": {
+      "amount": 10990.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       2747.5,
+       43960.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "variance_penalty": {
+      "amount": 9450.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       2362.5,
+       37800.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "compression": {
+      "amount": 5.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       1.25,
+       20.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "incident_probability_percent": 6.1
+    },
+    {
+     "day_offset": 30,
+     "date": "2027-01-17",
+     "total": {
+      "amount": 29646.0,
+      "currency": "EUR",
+      "basis": "illustrative cost-of-delay point",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       7411.5,
+       118584.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "expected_loss": {
+      "amount": 15492.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       3873.0,
+       61968.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "variance_penalty": {
+      "amount": 13500.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       3375.0,
+       54000.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "compression": {
+      "amount": 654.0,
+      "currency": "EUR",
+      "basis": "illustrative component",
+      "calibration": {
+       "state": "uncalibrated",
+       "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative placeholder figures, not fitted to loss data; they rank the work and must not be quoted as loss estimates"
+      },
+      "interval": [
+       163.5,
+       2616.0
+      ],
+      "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+      "assumptions": [
+       "attempt frequency argued, no measured base rate",
+       "downtime rate published-survey range scaled by argued affected-surface share",
+       "production transfer (rate limiting, database, clustering) argued"
+      ]
+     },
+     "incident_probability_percent": 8.6
+    }
+   ]
+  },
+  "consequences": [
+   "[[reconciliation]] inconsistency compounds daily: at the assumed volume, a month leaves tens of thousands of payment records whose processor, bank and ledger lines cannot be made to agree, and each unexplained line must eventually be investigated by a person or written off. The backlog, not the first missing payment, is the operational cost — and it grows whether or not any attacker ever notices.",
+   "[[replay]] becomes [[double-processing]]: customers retry, processors re-deliver notifications, and batches re-run. A healthy system recognises each repeat by its [[idempotency]] key and acts once; a half-open system that has lost track of what it already did can charge twice, credit twice or ship twice — converting an internal inconsistency into money taken from customers twice, with refunds, chargebacks and processor penalties attached.",
+   "Regulatory exposure runs on clocks shorter than a month, where the regimes apply. If cardholder data is in scope and compromise is suspected, [[pci-dss]] incident-response duties and notification through the acquiring bank are measured in days, and a month of unreconstructable decisions undermines the ability to prove the scope of any incident. If the organisation is in scope of [[nis2]] and the incident is significant, the reporting stages — 24-hour early warning, 72-hour notification, one-month final report — expire inside the month of inaction itself. Neither regime is claimed to apply to this hypothetical; both are reasons 'deal with it next month' may not be an available answer. This is not legal advice.",
+   "Customer trust is spent at the support desk: customers told they paid, charged twice on retry, or asked to pay again for an order the bank says never existed do not experience this as a policy engine defect. They experience it as a business that cannot be trusted with money, and they say so publicly. The credits and refunds in the exposure build-up are the priced part; the customers who simply never return are not in the model.",
+   "The eventual fix gets harder and more rushed: after a month, only 15 days of the 45-day window remain, so the same mitigation must be compressed into half the optimal pace — the compression term in the [[cost-of-delay]] curve — or the completion date slips. Delay does not preserve options; it spends them."
+  ],
+  "decision": "Start mitigation by the [[execute-by-date]], 2026-12-28, on these illustrative inputs: make the [[policy-engine]] [[fail-closed]] so an uncompletable check refuses and logs, add [[idempotency]] keys so [[replay]] cannot become [[double-processing]], and reconcile processor, bank and ledger daily until every unexplained line is accounted for. Waiting the full month costs EUR 29,646 [UNCALIBRATED] on the curve alone, carries an 8.6% incident chance at the stated [[hazard-rate]], and leaves the [[reconciliation]], regulatory-clock and customer-trust consequences unpriced on top. Deferral past the execute-by date should be a recorded board decision with that price attached, not a default."
+ },
+ "references": [
+  "CAMPAIGN-REPORT-2026-12-18.md",
+  "CAMPAIGN-INTEL-2026-12-18.md",
+  "CAMPAIGN-METHODOLOGY-UPDATE-2026-12-18.md",
+  "directus-rs docs/ADVERSARIAL-DOGFOOD-2026-12-18.md",
+  "mitred reports/campaign-2026-12-18/README.md",
+  "CWE-862 Missing Authorization",
+  "CWE-291 Reliance on IP Address for Authentication",
+  "MITRE ATLAS — no technique claimed observed in this campaign"
+ ]
+}

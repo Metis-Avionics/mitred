@@ -8,9 +8,13 @@ registry, the machine-checked GRC tenant, the deterministic risk-financial
 report, and the `mitred gate economic` gate set.
 
 **Status: ECONOMIC GATES IMPLEMENTED (`mitred gate economic` +
-`mitred report risk-financial`, 2026-12-15).** Still scaffold: the DCF/NPV
-per-market builder, the three-statement effects, and the whole-engagement
-executive summary. See `docs/economics.md` (Status — MITRED-ECON wave) for
+`mitred report risk-financial`, 2026-12-15).** The DCF/NPV per-market
+builder (`run_dcf`), the three-statement effects
+(`three_statement_effect`), and the whole-engagement executive summary
+(`executive_summary` / `executive_summary_for`) are implemented; the
+discount rates they consume are UNCALIBRATED placeholders, and the
+summary's `inconclusive` section names every input it could not prove.
+See `docs/economics.md` (Status — MITRED-ECON wave) for
 the full inventory, the PR #9 reuse decision (the convergence harness is
 native, the prv engine stays behind the `prv-engine` feature for the 100M
 production run), the contracted pricing assumptions, and the Almgren-Chriss

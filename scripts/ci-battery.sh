@@ -6,14 +6,14 @@
 # GATE_FULL): the battery is declared ONCE here, and both entry points are
 # projections of this one list —
 #
-#   pre-push hook  →  scripts/ci-battery.sh full   (the eight-step battery)
+#   pre-push hook  →  scripts/ci-battery.sh full   (the eleven-step battery)
 #   pre-commit     →  scripts/ci-battery.sh fast   (the compilation prefix)
-#   CI (.github/workflows/ci.yml, job `gate`) runs the SAME eight steps —
+#   CI (.github/workflows/ci.yml, job `gate`) runs the SAME eleven steps —
 #   this script and the workflow steps are line-identical on purpose, so
 #   "green locally" and "green remotely" cannot drift (see PIPELINE_PARITY.md).
 #
 # Scopes:
-#   full (default) — the ci.yml `gate` job's eight steps, in order, --locked
+#   full (default) — the ci.yml `gate` job's eleven steps, in order, --locked
 #                    exactly as CI runs them (the sibling-triangle discipline):
 #       1. metadata     cargo metadata --locked --format-version 1
 #       2. fmt-check    cargo fmt --all -- --check
@@ -23,6 +23,18 @@
 #       6. deny         cargo deny --locked check
 #       7. machete      cargo machete
 #       8. contract     cargo test --locked -p mitred-matchgorithm --test validated_use_case
+#       9. serve        cargo test --manifest-path crates/mitred-serve/Cargo.toml --locked
+#                       (standalone non-member crate: its tests executed
+#                       NOWHERE before 2026-12-19 — CI only built it)
+#      10. python       python3 -m unittest discover -s scripts/dogfood -p 'test_*.py'
+#                       (dogfood normaliser tests, previously unwired)
+#      11. features     feature-gated batteries the default workspace run
+#                       never executes (daf-agents / prv-engine; daf-six battery retired with mitred-graph in disposition bb036c2)
+#
+#   unhappy — the unhappy-path scope (docs/unhappy-path.md): serve tests,
+#             python dogfood tests, feature batteries, and the agent
+#             gateway soak at MITRED_SOAK_ROUNDS=256 (the in-gate
+#             default is 24). Run before releases / after parser work.
 #
 #   fast — the compilation prefix of the same list (the directus-rs
 #          `xtask ci --fast` semantics: slots 1–2 verbatim, slot 3 — `test` —
@@ -34,7 +46,7 @@
 # Fail-fast: the first red step stops the battery with the step's name and
 # line. Usage:
 #
-#   bash scripts/ci-battery.sh [full|fast]
+#   bash scripts/ci-battery.sh [full|fast|unhappy]
 # ─────────────────────────────────────────────────────────────────────────────
 set -u
 
@@ -44,21 +56,23 @@ cd "$REPO_ROOT" || { echo "battery: cannot cd to repo root $REPO_ROOT" >&2; exit
 
 scope="${1:-full}"
 case "$scope" in
-    full | fast) ;;
+    full | fast | unhappy) ;;
     *)
-        echo "usage: bash scripts/ci-battery.sh [full|fast]" >&2
+        echo "usage: bash scripts/ci-battery.sh [full|fast|unhappy]" >&2
         exit 2
         ;;
 esac
 
 # ci.yml installs these through taiki-e/install-action; locally they must be
 # on PATH. Fail closed, loudly, with the fix — never a silent skip.
+if [ "$scope" = full ]; then
 for tool in cargo-deny cargo-machete; do
     command -v "$tool" > /dev/null || {
         echo "battery: '$tool' not on PATH — cargo install $tool --locked (or taiki-e/install-action on CI)" >&2
         exit 1
     }
 done
+fi
 
 battery_i=0
 step() { # step <label> <cmd...>
@@ -77,7 +91,7 @@ step() { # step <label> <cmd...>
 # "Resolve --locked" step.
 case "$scope" in
     full)
-        # The eight steps, line-identical to .github/workflows/ci.yml `gate`.
+        # The eleven steps, line-identical to .github/workflows/ci.yml `gate`.
         step "metadata --locked"    cargo metadata --locked --format-version 1
         step "fmt (--check)"        cargo fmt --all -- --check
         step "clippy -D warnings"   cargo clippy --workspace --all-targets --locked -- -D warnings
@@ -87,6 +101,26 @@ case "$scope" in
         step "machete"              cargo machete
         step "contract (validated_use_case)" \
              cargo test --locked -p mitred-matchgorithm --test validated_use_case
+        step "serve (standalone crate tests)" \
+             cargo test --manifest-path crates/mitred-serve/Cargo.toml --locked
+        step "python dogfood tests" \
+             python3 -m unittest discover -s scripts/dogfood -p 'test_*.py'
+        step "features (daf-agents)" \
+             cargo test --locked -p mitred-agent --features daf-agents
+        step "features (prv-engine)" \
+             cargo test --locked -p mitred-economics --features prv-engine
+        ;;
+    unhappy)
+        step "serve (standalone crate tests)" \
+             cargo test --manifest-path crates/mitred-serve/Cargo.toml --locked
+        step "python dogfood tests" \
+             python3 -m unittest discover -s scripts/dogfood -p 'test_*.py'
+        step "features (daf-agents)" \
+             cargo test --locked -p mitred-agent --features daf-agents
+        step "features (prv-engine)" \
+             cargo test --locked -p mitred-economics --features prv-engine
+        step "gateway soak (256 rounds)" \
+             env MITRED_SOAK_ROUNDS=256 cargo test --locked -p mitred-agent --test unhappy_path
         ;;
     fast)
         # The compilation prefix: one build, two scopes (directus-rs `ci --fast`).

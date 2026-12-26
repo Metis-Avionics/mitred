@@ -5,21 +5,38 @@ members = [
     "crates/mitred-core",
     "crates/mitred-config",
     "crates/mitred-scope",
-    "crates/mitred-enumerate",
     "crates/mitred-osint",
     "crates/mitred-ingest",
-    "crates/mitred-graph",
     "crates/mitred-analysis",
     "crates/mitred-scanners",
     "crates/mitred-proof",
     "crates/mitred-gates",
     "crates/mitred-quantify",
     "crates/mitred-economics",
-    "crates/mitred-teams",
     "crates/mitred-report",
-    "crates/mitred-disclosure",
     "crates/mitred-matchgorithm",
     "crates/mitred-lean",
+    "crates/mitred-complexity",
+    "crates/mitred-eval",
+    "crates/mitred-evolve",
+    "crates/mitred-gnn",
+    "crates/mitred-hybrid",
+    "crates/mitred-intel",
+    "crates/mitred-live",
+    "crates/mitred-native",
+    "crates/mitred-pdf",
+    "crates/mitred-transport",
+    "crates/mitred-verify",
+    "crates/mitred-agent",
+    "crates/mitred-board",
+    "crates/mitred-calibrate",
+    "crates/mitred-mc",
+    "crates/mitred-campaign",
+    "crates/mitred-oscp",
+    "crates/mitred-jobs",
+    "crates/mitred-compute",
+    "crates/mitred-events",
+    "crates/mitred-living",
 ]
 
 [workspace.package]
@@ -66,20 +83,35 @@ mitred-core = { path = "crates/mitred-core", version = "0.1.0" }
 mitred-config = { path = "crates/mitred-config", version = "0.1.0" }
 mitred-matchgorithm = { path = "crates/mitred-matchgorithm", version = "0.1.0" }
 mitred-scope = { path = "crates/mitred-scope", version = "0.1.0" }
-mitred-enumerate = { path = "crates/mitred-enumerate", version = "0.1.0" }
 mitred-osint = { path = "crates/mitred-osint", version = "0.1.0" }
 mitred-ingest = { path = "crates/mitred-ingest", version = "0.1.0" }
-mitred-graph = { path = "crates/mitred-graph", version = "0.1.0" }
 mitred-analysis = { path = "crates/mitred-analysis", version = "0.1.0" }
 mitred-scanners = { path = "crates/mitred-scanners", version = "0.1.0" }
 mitred-proof = { path = "crates/mitred-proof", version = "0.1.0" }
 mitred-gates = { path = "crates/mitred-gates", version = "0.1.0" }
 mitred-quantify = { path = "crates/mitred-quantify", version = "0.1.0" }
 mitred-economics = { path = "crates/mitred-economics", version = "0.1.0" }
-mitred-teams = { path = "crates/mitred-teams", version = "0.1.0" }
 mitred-report = { path = "crates/mitred-report", version = "0.1.0" }
-mitred-disclosure = { path = "crates/mitred-disclosure", version = "0.1.0" }
 mitred-lean = { path = "crates/mitred-lean", version = "0.1.0" }
+mitred-complexity = { path = "crates/mitred-complexity", version = "0.1.0" }
+mitred-eval = { path = "crates/mitred-eval", version = "0.1.0" }
+mitred-evolve = { path = "crates/mitred-evolve", version = "0.1.0" }
+mitred-gnn = { path = "crates/mitred-gnn", version = "0.1.0" }
+mitred-hybrid = { path = "crates/mitred-hybrid", version = "0.1.0" }
+mitred-intel = { path = "crates/mitred-intel", version = "0.1.0" }
+mitred-live = { path = "crates/mitred-live", version = "0.1.0" }
+mitred-native = { path = "crates/mitred-native", version = "0.1.0" }
+mitred-pdf = { path = "crates/mitred-pdf", version = "0.1.0" }
+mitred-transport = { path = "crates/mitred-transport", version = "0.1.0" }
+mitred-verify = { path = "crates/mitred-verify", version = "0.1.0" }
+mitred-agent = { path = "crates/mitred-agent", version = "0.1.0" }
+mitred-board = { path = "crates/mitred-board", version = "0.1.0" }
+mitred-calibrate = { path = "crates/mitred-calibrate", version = "0.1.0" }
+mitred-mc = { path = "crates/mitred-mc", version = "0.1.0" }
+mitred-campaign = { path = "crates/mitred-campaign", version = "0.1.0" }
+mitred-oscp = { path = "crates/mitred-oscp", version = "0.1.0" }
+mitred-compute = { path = "crates/mitred-compute", version = "0.1.0" }
+mitred-events = { path = "crates/mitred-events", version = "0.1.0" }
 
 # Build profiles follow Leo's toolchain direction: thin LTO for builds.
 # A fat-LTO profile for publishing arrives with the first release — and

@@ -29,11 +29,8 @@ allow = [
 ]
 
 [graph]
-# Audit the graph CI actually builds — mitred-graph's `daf-six`
-# feature is off by default but the workspace tree is what ships.
-# Kept default (no all-features): the `daf-six` all-features profile
-# is exercised by an explicit `--features daf-six` check in the gate
-# (registry-sourced since the 2026-12-16 pins flip).
+# Audit the graph CI actually builds. Kept default (no
+# all-features) — the workspace tree is what ships.
 all-features = false
 
 [advisories]

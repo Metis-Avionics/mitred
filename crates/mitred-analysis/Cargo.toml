@@ -10,8 +10,15 @@ repository.workspace = true
 [dependencies]
 mitred-core.workspace = true
 mitred-config.workspace = true
-mitred-enumerate.workspace = true
+mitred-matchgorithm.workspace = true
 serde.workspace = true
+serde_json.workspace = true
+syn = { version = "=2.0.119", features = ["full", "visit"] }
+rayon = "=1.12.0"
+oxigraph = { version = "=0.5.11", default-features = false }
+sha2 = "=0.10.9"
 
 [dev-dependencies]
+proptest.workspace = true
 toml.workspace = true
+

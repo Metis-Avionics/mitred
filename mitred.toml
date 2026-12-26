@@ -105,16 +105,6 @@ min_surface_mapped = 1.0  # fraction of enumerated entry points with ATT&CK/CWE 
 min_surface_test_covered = 0.0  # baseline; raise as tests land (recorded, not asserted)
 max_unmapped_cwe_in_diff = 0
 
-# --- Disclosure + delivery -------------------------------------------------
-# Whitehat report delivery. Credentials (bounty platform API tokens,
-# SMTP passwords) are NEVER stored here — pass them via environment
-# variables. See `crates/mitred-disclosure` and docs/guardrails.md.
-[disclosure]
-recipient = ""  # vendor/program contact, e.g. "security@example.com"
-channel = ""  # "email" | "hackerone" | "bugcrowd" | "form"
-embargo_days = 90  # default coordinated-disclosure embargo
-follow_up_days = [30, 60]  # reminder schedule (days after sending)
-
 # --- Quantification (FAIR-style) -------------------------------------------
 # See `crates/mitred-quantify` and docs/quantification.md. Status:
 # SAMPLER IMPLEMENTED — the Monte Carlo sampler is real; the
@@ -268,7 +258,7 @@ fixture = "fixtures/findings/v1.json"
 # machine-checked constants (version pin, vocabularies, bounds).
 [contracts.scanning]
 schema = "mitred.findings/v1"
-tools = ["zap", "nuclei", "sqlmap", "aggregate"]
+tools = ["zap", "nuclei", "sqlmap", "native", "aggregate"]
 scan_kinds = ["passive", "active"]
 severities = ["critical", "high", "medium", "low", "info", "unknown"]
 confidences = ["high", "medium", "low", "unknown", "false-positive"]
@@ -277,6 +267,7 @@ fixtures = [
     "fixtures/scanning/findings-zap.json",
     "fixtures/scanning/findings-nuclei.json",
     "fixtures/scanning/findings-sqlmap.json",
+    "fixtures/scanning/findings-native.json",
     "fixtures/scanning/findings-baseline.json",
     "fixtures/scanning/findings-invalid.json",
     "fixtures/scanning/findings-loop.json",

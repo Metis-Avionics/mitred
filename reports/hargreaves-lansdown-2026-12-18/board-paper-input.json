@@ -1,0 +1,204 @@
+{
+ "annex": {
+  "methodology": [
+   "Public data only. No Hargreaves Lansdown system was probed, scanned or contacted; no non-public information was used. Facts are separated into confirmed, reported-but-unconfirmed, and unknown throughout, and the entry point and affected count are treated as unknown because the company has not confirmed them.",
+   "Quantification follows mitred's approach: FAIR-style frequency x magnitude Monte Carlo with distributions and input quality on every input (mitred-quantify), an [[almgren-chriss]] mitigation timeline for execute-by and cost of delay (mitred-board), a [[black-scholes-merton]] pricing of the value of waiting with [[greeks]] sensitivities, run at the point estimate and pathwise over the Monte Carlo distribution with convergence evidence (mitred-economics), and a board-paper schema that refuses to render without a single decision line, a budget with its calibration state, a quantified do-nothing consequence and stated unknowns (mitred-pdf, mitred.board-paper/v1). The numbers were computed by those crates from stated inputs (archived as numbers.json beside this paper's input); the prose was authored for the case study and dictionary-checked. Audience suitability is verified by a fail-closed gate (declared audience: board) checking the decision/budget ask, no operational lead, quantified do-nothing consequence, risk-appetite position, calibration labels, dictionary-bound text, stated unknowns and a reading-time bound; an artefact failing its declared audience is refused with named violations. Deterministic render: same input, byte-identical PDF.",
+   "Format modelled on public board-material practice: decision-first board papers (for-decision header, recommendation before position, decisions-and-costs options including do-nothing), CISO-to-board reporting (posture against appetite, scenarios in business language, the risk accepted if the board chooses otherwise), and the UK Cyber Governance Code of Practice (DSIT/NCSC, April 2025 — risk management, strategy, people, incident planning, assurance and oversight), whose board actions this paper's reporting-back line is built to evidence.",
+   "What this paper does not claim: that the programme would certainly have prevented this breach (entry point unknown), that any figure is HL's actual loss, budget or internal position, or that the counterfactual paper existed. It claims the narrower, board-relevant thing: the exposure was priceable from public scale alone, the break-even prevention budget was small against it, and a board that had seen the one line would have made the decision with its eyes open."
+  ],
+  "numbers": [
+   "Scale (public): about 2.2 million active clients and £204.6bn assets under administration at June 2026, revenue £992m for the year to June 2026, as reported from filed accounts; the prior year (to June 2025) was 2.018 million clients, £172.7bn, £860.6m revenue and 91.5% client retention. Revenue yield is therefore about 0.485% of assets, about £451 per client per year, about £93,000 of assets per client.",
+   "Loss build-up ([[uncalibrated]], illustrative): £32 variable cost per affected client (£12 notification, support and identity monitoring; £15 expected compensation at a 2% claim rate and £750 average; £5 fraud support and goodwill), £6m fixed response (forensics, legal, communications, regulator response), £4m remediation uplift, £8m regulatory-fine scenario, and attrition of 0.5% of assets (£1.02bn) at 0.485% yield = about £5.0m revenue a year, £14.9m over three years undiscounted. Totals: £36.1m at 100,000 clients; £48.9m at 500,000; £64.9m at 1,000,000; £103.3m at 2,200,000. Mean loss magnitude across the modelled distributions: £75.7m.",
+   "Monte Carlo (mitred-quantify, 200,000 runs, seed 20261218, deterministic): loss-event frequency lognormal, median 0.08 a year, sigma 0.7 (input quality: guessed — labelled as such); primary loss triangular £18m/£45m/£110m; secondary loss (fine plus attrition) triangular £2m/£12m/£40m. [[expected-loss]] £7.7m a year; annualised-loss percentiles £5.8m (50th), £15.3m (90th), £20.1m (95th), £33.5m (99th) — annualised figures, not a typical year, since most years have no event. With the £2.0m programme modelled as frequency x0.55 and magnitude x0.75, residual [[expected-loss]] is £3.2m a year; expected saving £4.5m a year; payback about 0.44 years. Sensitivity: at a 2% annual probability the expected saving is £0.9m a year; at 5%, £2.2m; at 8%, £3.6m; at 15%, £6.7m.",
+   "[[almgren-chriss]] timeline (mitred-board): exposure £75.7m, [[hazard-rate]] 0.0005 a day (about 17% annualised, an illustrative sector-threat uplift), volatility 0.02, risk aversion 2, disruption cost of mitigating in one step £60m, horizon 180 days, board delay threshold £2.5m, paper date 21 October 2026. [[execute-by-date]] (last permissible start) 15 November 2026. [[cost-of-delay]] at 30 days: £2.94m certainty-equivalent, of which £1.13m is expected-loss accrual, £1.82m risk penalty and about £0 compression. The cash-expected figure a finance director should hold is the £1.13m a month; the certainty-equivalent is what a risk-averse board should feel. Both are printed; neither is hidden inside the other.",
+   "[[black-scholes-merton]] leg (mitred-economics, [[uncalibrated]] illustrative, assumptions contracted and disclosed: BSM/Black-76, quarter horizon, risk-free proxy 3% placeholder pending treasury calibration, lognormal loss process). [[volatility]] sigma 0.75 is fitted to the Monte Carlo annualised-loss percentiles (the p50/p90, p50/p95 and p50/p99 fits agree within 0.003), so the BSM leg prices the same distribution the Monte Carlo simulated. Two lenses. Board lens: underlying = mean single-event [[exposure]] £75.7m, strike = £2.0m programme cost, time = the 25 days to the [[execute-by-date]]. The premium is £73.7m, which is intrinsic value to the pound — the option to wait carries no time value at all, delta is 1.00 (every £1m the exposure grows is £1m of decision value), vega is nil, and [[greeks]] theta is about £164 a day of pure carry. The exposure is so far above the price of fixing it that waiting is not an option with value; it is an unpriced short position. Engine lens (the convention in mitred-economics): underlying = expected quarterly loss £1.93m, strike £2.0m, one quarter. Point premium £0.27m, delta 0.55, vega about £3,800 per volatility point, theta about £1,640 a day. Priced pathwise over the same 200,000 Monte Carlo paths (seed 20261218, convergence: mean premium £0.614m at 10,000 paths, £0.610m at 50,000, £0.608m at 100,000, £0.613m at 200,000, standard error £3,000), the value of waiting a quarter is £0.61m — more than double the point estimate, because the distribution's fat right tail is exactly where waiting hurts; mean delta 0.39, mean vega about £1,600 per volatility point, mean theta about £710 a day. After the programme the residual quarterly expected loss of £0.80m prices the waiting option at about £1,200: the decision stops being close.",
+   "Three-engine cross-check, stated honestly. Direction: all three engines agree waiting destroys value, and the BSM value of waiting a full quarter (£0.61m pathwise) is about half of one month of Almgren-Chriss expected-loss delay cost (£1.13m) — the decision is the same on every lens. Magnitude: BSM theta (about £710–£1,640 a day depending on point or pathwise pricing) understates the cash cost of delay by more than an order of magnitude against both the [[almgren-chriss]] expected-loss accrual (about £37,600 a day at the illustrative 0.0005/day [[hazard-rate]]) and the Monte Carlo accrual (about £21,200 a day; the gap between those two is the deliberate hazard uplift in the timeline inputs, printed in the inputs rather than hidden). The divergence is structural, not an error: theta prices only the decay of the waiting option and carries no [[hazard-rate]] accrual, because Black-Scholes-Merton assumes the underlying diffuses, while cyber loss arrives by jump — one event, tens of millions, no warning path. BSM is therefore used here for what it is good at (the value of waiting and its [[greeks]] sensitivities: delta for exposure growth, vega for a threat-volatility regime change, theta for time decay) and never as the delay-cost number, which stays with Almgren-Chriss and Monte Carlo. Against the single-event range, the board-lens premium of £73.7m sits inside £36m–£103m as it must — it is the mean exposure less the programme cost — and against the £7.7m expected annual loss, the engine-lens premium is about 14% of one quarter's expected loss at the point estimate, 32% pathwise. Self-calibration of these parameters from settled outcomes is closed until the settled corpus reaches its minimum evidence floor; every BSM figure above is therefore [[uncalibrated]] and labelled so."
+  ],
+  "sources": [
+   "Hargreaves Lansdown statement and client email, 9 December 2026, as reported by BBC, Reuters, Sky News, Press Association and The Register: unauthorised third party obtained names, dates of birth, National Insurance numbers, contact details and balances of holdings for some clients; no evidence bank details, ID documents, passwords or Secure Numbers taken; incident contained and resolved; authorities notified.",
+   "BBC News, 10 December 2026: affected clients' difficulty accessing the TransUnion TrueIdentity monitoring service; company said reports blaming its AI chatbot were incorrect. https://huelv.com/newsroom/97968-hargreaves-lansdown-customers-struggle-to-access-checking-service-after-cyber",
+   "MoneySavingExpert, created 10 December 2026, edited 17 December 2026: HL confirmed contacted clients' data was affected; all affected customers contacted by 14 December. https://www.moneysavingexpert.com/news/2026/12/hargreaves-lansdown-cyber-attack/",
+   "BreachNews summary of HL disclosure and updates to 16 December 2026, including former-client contact, paused research-panel activity and the reported FCA meeting of 17 December (City AM). https://breachnews.com/breaches/hargreaves-lansdown-data-breach/",
+   "The Times, 14 December 2026: AJ Bell cyberattack, small number of customers, services restored, FCA/ICO/NCSC informed, shares down about 3.2%. https://www.thetimes.com/business/technology/article/aj-bell-cyberattack-fknvqr57f",
+   "HL scale: FY2025 annual report figures (2.018m clients, £172.7bn AUA, £860.6m revenue, 91.5% retention) via Money Marketing, 3 October 2025 https://www.moneymarketing.co.uk/news/hargreaves-lansdown-hits-two-million-clients-and-record-aua/ and FY2026 filed-accounts figures (about 2.2m clients, £204.6bn AUA, £992m revenue) as reported December 2026 https://www.spark-intel.co.uk/vs/hargreaves-lansdown-v-aj-bell-uk-accounts/",
+   "IBM Cost of a Data Breach Report 2025: financial-services average USD 5.56m; customer personal data USD 160 per record. https://www.spreadsheetsecurity.com/guides/cost-of-a-data-breach-2025-key-findings",
+   "UK GDPR fine ceilings: higher of £17.5m or 4% of worldwide turnover (higher tier), £8.7m or 2% (lower tier, including security obligations). https://www.dlapiperdataprotection.com/index.html?t=enforcement&c=GB",
+   "UK Cyber Governance Code of Practice, DSIT/NCSC, 8 April 2025: five principles, 22 board actions, quarterly board reporting, annual incident exercise. https://stratquad.co.uk/wiki/frameworks/cyber-governance-code",
+   "Board-paper and CISO-to-board format references: decision-first board paper template https://www.cyber-defence.io/resources/board-paper-cyber-risk-template and board reporting structure (posture against appetite, decisions required, risk accepted otherwise) https://erdalozkaya.com/ciso-board-report-template/"
+  ],
+  "unknowns": [
+   "Number of clients affected — not disclosed publicly; hence scenarios from 100,000 to the whole 2.2 million base.",
+   "Entry point and intrusion timeline — not confirmed; AI-chatbot reports were denied by the company and are not relied on here.",
+   "Attacker identity, motive and any ransom demand — none publicly confirmed.",
+   "Regulatory outcome (ICO and FCA), total incident cost, compensation and client attrition — all still to come at the date of this case study.",
+   "HL's actual internal controls, budgets and board reporting before the event — not public, and nothing here asserts them.",
+   "Calibration of every pricing parameter: frequency, [[volatility]] and the risk-free proxy are labelled illustrative inputs, and self-calibration from settled outcomes stays closed until the settled corpus reaches its evidence floor. The [[black-scholes-merton]] leg is a decision lens on stated assumptions, not a market price for this risk."
+  ]
+ },
+ "date": "2026-12-18",
+ "deck_item": {
+  "budget": {
+   "amount": 2000000.0,
+   "basis": "12-month programme to segment and tokenise crown-jewel client identity data, detect bulk export, assure supplier and AI surfaces, and harden verified client communications",
+   "calibration": {
+    "reason": "per-quantity: severity/exploitability component evidence-backed where stated in annex; money component assumption-driven — illustrative programme sizing for a platform of this scale; not a quote and not HL's actual budget",
+    "state": "uncalibrated"
+   },
+   "currency": "GBP",
+   "interval": [
+    500000.0,
+    8000000.0
+   ],
+   "provenance": "structured estimate recorded in source report input; no settled loss outcomes",
+   "assumptions": [
+    "attempt frequency argued, no measured base rate",
+    "downtime rate published-survey range scaled by argued affected-surface share",
+    "production transfer (rate limiting, database, clustering) argued"
+   ]
+  },
+  "decision_line": "Approve £2.0m, starting by 15 November 2026, to cut a quantified £36m–£103m single-event client-data [[exposure]] — or formally accept that exposure outside risk appetite.",
+  "execute_by": "2026-11-15",
+  "execute_by_basis": "the [[execute-by-date]] from the [[cost-of-delay]] analysis in the annex: beyond this start date, the cost of waiting exceeds the £2.5m the board is assumed willing to tolerate",
+  "if_we_do_nothing": "The [[exposure]] stays open at an [[expected-loss]] of about £7.7m a year on the central assumptions in the annex ([[uncalibrated]]), with a single-event loss of £36m–£103m depending on how many clients are affected. Each month of delay carries about £1.1m of expected loss (£2.9m certainty-equivalent including the risk penalty). Doing nothing is a decision to self-insure that exposure for £0 of prevention — the board should minute it as such, or approve the £2.0m.",
+  "owner": "Chief executive (accountable); chief information security officer (delivery)",
+  "recommendation": "Management recommends approval. This is the only cyber item that needs the board: not the engineering, which is management's job, but the money and the risk acceptance. Delivery is delegated on approval, outcomes reported quarterly. The date is counterfactual by design — the paper as it should have read one board cycle before the 9 December 2026 disclosure; section 3 checks it against reality. Waiting has no financial upside on any of our three pricing lenses: the value of delaying this decision by a quarter is priced at about £0.6m ([[uncalibrated]]), less than one month of the [[expected-loss]] that delay carries. The question for the board is therefore not whether to act, but whether it minutes acceptance instead.",
+  "reporting_back": "Quarterly: exposure remaining against appetite, roadmap outcomes, and three indicators — crown-jewel records tokenised, bulk-export detection coverage, last incident exercise with directors present.",
+  "risk_appetite": "Outside appetite. A single event that puts names, dates of birth, National Insurance numbers and account balances for a material share of 2.2 million clients into criminal hands is a catastrophic, trust-destroying risk for a direct-to-consumer platform whose product is trust. It cannot sit inside a normal operational risk appetite unpriced and unowned at board level."
+ },
+ "hypothetical": true,
+ "issuer": "Mētis Avionics",
+ "label": "CASE STUDY — HYPOTHETICAL ADVISORY BASED ON PUBLIC DATA ONLY",
+ "prepared_by": "Mētis Avionics, quantified cyber risk",
+ "prepared_for": "The board (case study — hypothetical)",
+ "reality_check": {
+  "bullets": [
+   "Confirmed: disclosure 9 December 2026; identity plus balances taken for some clients; money and investments stated safe; no evidence bank details, ID documents, passwords or Secure Numbers taken.",
+   "Confirmed: ICO breach report received and being assessed; FCA engaging; former clients contacted; identity monitoring offered, with access problems reported.",
+   "Confirmed: AJ Bell incident days later; FCA meeting with platform executives reported for 17 December 2026; HL research-panel activity paused for December.",
+   "Not confirmed: entry point (chatbot reports denied by the company), number of clients affected, intrusion dates, attacker identity, any ransom demand.",
+   "Not yet known: regulatory outcome, total cost, client attrition. Any figure for those today would be invented; this paper does not invent them."
+  ],
+  "paragraphs": [
+   "On 9 December 2026 Hargreaves Lansdown confirmed that an unauthorised third party had obtained some client data and began emailing affected clients. The data taken was exactly the crown-jewel record this paper prices: names, dates of birth, National Insurance numbers, contact details, and account information such as balances of holdings. The firm said client money and investments were safe, found no evidence that bank details, identity documents, passwords or Secure Numbers were taken, and said the incident was contained and resolved with further protections added and authorities notified. Former clients were also contacted. Affected clients were offered TransUnion TrueIdentity credit and identity monitoring; some struggled to access it and were locked out, which became part of the story.",
+   "The Information Commissioner's Office confirmed it had received a breach report and was assessing it; the Financial Conduct Authority said it was engaging with the firm. Days later AJ Bell, the other large UK platform, confirmed its own incident (understood to have occurred on 11 December, disclosed 14 December; its shares fell about 3.2% on the day). The FCA was reported to be meeting platform and wealth-manager executives on 17 December. Hargreaves Lansdown paused research-panel activity for the rest of December to focus on client support. How the attackers got in has not been confirmed; reports blaming the firm's AI chatbot were said by the company to be incorrect. How many clients were affected has not been disclosed — which is why this case study prices scenarios, not a count.",
+   "The lesson is not that a board should have fixed vulnerabilities itself or read technical output. The incident itself is an operational and management failure. The board question is the one this paper asks: was the catastrophic-risk exposure priced, owned and resourced at board level before the event — one line in the deck, a budget approved, outcomes reported back — or was it carried silently inside operational budgets until it crystallised? On the public record, the first time this risk reached board altitude in public was after it had already happened. That gap, between a £2m decision and a £36m–£103m event, is what quantified board reporting exists to close. It is also, bluntly, how a report like this pays for itself: the fee for pricing the exposure is rounding error against either number."
+  ],
+  "title": "Reality check — what actually happened"
+ },
+ "reference": "METIS-CASE-HL-2026-12-18",
+ "risk_paper": {
+  "consequences_of_inaction": [
+   "Client harm that cannot be undone: National Insurance numbers and dates of birth, once out, are out for life, attached to balances that mark out the wealthiest clients for targeted fraud in our name.",
+   "Regulatory intervention on two fronts at once — the Financial Conduct Authority on operational resilience and consumer outcomes, the Information Commissioner's Office on data protection — with fine ceilings of £19.8m–£39.7m on current revenue and, worse, mandated remediation on the regulator's timetable instead of ours.",
+   "Attrition at the worst moment: 0.5% of assets leaving is about £5.0m of revenue a year; a trust event at a platform whose retention is about 92% puts the growth story, not just a quarter, in play.",
+   "[[consequences-of-inaction]] compound: the same joined-up record remains reachable by the next attacker, and every month of delay is bought at about £1.1m of expected loss."
+  ],
+  "exposure_notes": [
+   "All figures [[uncalibrated]] and illustrative; the build-up is in the annex. Per affected client we assume £32 of variable cost (notification, support and identity monitoring £12; expected compensation claims £15; fraud support and goodwill £5), plus £6m fixed response, £4m remediation uplift, an £8m regulatory-fine scenario, and £14.9m of attrition revenue at risk over three years if 0.5% of assets leave. The regulatory ceiling alone is £19.8m at the lower UK GDPR tier (2% of £992m revenue) and £39.7m at the higher tier — ceilings, not predictions.",
+   "Cross-check: IBM's Cost of a Data Breach 2025 puts the average financial-services breach at USD 5.56m and customer personal data at USD 160 per record. The average is for far smaller record counts; the per-record figure at 500,000 clients implies USD 80m, which brackets our £48.9m bottom-up scenario from above. Two independent routes, same order of magnitude: tens of millions.",
+   "Annualised, the analysis in the annex gives an [[expected-loss]] of about £7.7m a year before the programme and £3.2m after it — an expected saving of £4.5m a year against a £2.0m one-year programme cost, a payback of about five months in expectation. The programme pays for itself in expectation if the true annual probability of a material breach is above about 4.5% on a one-year view, or about 2.3% over two years. Sensitivity is tabled in the annex; the board is not being asked to believe a point estimate, only that the break-even probability is low."
+  ],
+  "exposure_table": {
+   "headers": [
+    "Clients affected (scenario)",
+    "Single-event loss, GBP m",
+    "What drives it"
+   ],
+   "rows": [
+    [
+     "100,000",
+     "36.1",
+     "Fixed response, fine scenario and attrition dominate"
+    ],
+    [
+     "500,000",
+     "48.9",
+     "Per-client costs reach £16.0m"
+    ],
+    [
+     "1,000,000",
+     "64.9",
+     "Per-client costs reach £32.0m"
+    ],
+    [
+     "2,200,000 (whole base)",
+     "103.3",
+     "Ceiling scenario; per-client costs £70.4m"
+    ]
+   ],
+   "widths": [
+    1.5,
+    1.3,
+    2.2
+   ]
+  },
+  "options": [
+   {
+    "consequence": "Expected annual loss falls from about £7.7m to £3.2m on central assumptions; single-event blast radius shrinks by design; board can evidence it priced and owned the risk",
+    "cost": "£2.0m over 12 months",
+    "option": "Approve £2.0m programme, start by 15 Nov 2026 (recommended)"
+   },
+   {
+    "consequence": "Roughly half the risk reduction, a year later; each month of delay still carries about £1.1m expected loss; exposure remains outside appetite for longer",
+    "cost": "£1.0m over 12 months",
+    "option": "Approve a smaller, slower programme (£1.0m)"
+   },
+   {
+    "consequence": "The board self-insures a £36m–£103m single-event loss at about £7.7m a year expected value, unpriced in any budget. If the event happens, the question from regulators and clients will be what the board knew, when, and what it decided. This paper is that record either way",
+    "cost": "£0 now",
+    "option": "Do nothing — accept the exposure"
+   }
+  ],
+  "position": [
+   "Hargreaves Lansdown is the UK's largest direct-to-consumer investment platform: about 2.2 million active clients, £204.6bn of assets under administration and £992m of revenue in the year to June 2026 (public filings as reported; see annex). That is about £93,000 of client assets and £451 of revenue per client per year. The business sells one thing above all: the belief that client money and client data are safe.",
+   "The crown jewel is therefore not the trading engine. It is the joined-up client record: name, date of birth, National Insurance number, contact details, and what the client holds and what it is worth. National Insurance numbers and dates of birth cannot be reissued like passwords. Balances tell a criminal exactly who is worth scamming and let them sound like us when they call. Whoever holds that record holds a fraud kit targeted at our wealthiest clients, in our name."
+  ],
+  "purpose": "To put one quantified, catastrophic-risk decision in front of the board — approve a £2.0m prevention programme starting by 15 November 2026, or accept the exposure — and to show the working at board altitude. Operational detail is deliberately absent: that is management's job. This case study is written after the event from public data, reconstructing the paper that should have existed before it.",
+  "roadmap": [
+   {
+    "by": "2027-Q2",
+    "item": "Segment and tokenise crown-jewel identity data",
+    "outcome": "No single system or account can read identity plus balances for the whole base; bulk export is impossible by design, not by policy",
+    "owner": "CISO"
+   },
+   {
+    "by": "2027-Q1",
+    "item": "Bulk-export detection and egress control",
+    "outcome": "Any large movement of client records alarms in minutes and can be stopped before it completes",
+    "owner": "CISO"
+   },
+   {
+    "by": "2027-Q2",
+    "item": "Supplier and AI-surface assurance",
+    "outcome": "Every third-party or AI surface that can touch client data is inventoried, bounded and tested; none has standing bulk access",
+    "owner": "Chief operating officer"
+   },
+   {
+    "by": "2027-Q1",
+    "item": "Verified client communications",
+    "outcome": "Clients can verify any message claiming to be us in seconds, so stolen data cannot be converted into convincing scams at scale",
+    "owner": "Chief client officer"
+   },
+   {
+    "by": "2027-Q1",
+    "item": "Exercised incident plan, directors present",
+    "outcome": "The board has rehearsed its own role — regulator, clients, press — before it has to perform it",
+    "owner": "Chief risk officer"
+   },
+   {
+    "by": "From approval",
+    "item": "Quarterly board reporting against appetite",
+    "outcome": "Exposure remaining, roadmap outcomes and three indicators, every quarter, until the risk is inside appetite",
+    "owner": "Chief risk officer"
+   }
+  ],
+  "vulnerability": [
+   "The vulnerability, stated at board level, is concentration: a single security event anywhere that can reach the joined-up client record can expose identity plus wealth for a material share of the client base at once. The board does not need to know the entry point — that is operational — it needs to know that the blast radius of one event is measured in tens of millions of pounds, regulatory intervention, and client trust, and that the risk is currently carried unpriced.",
+   "Sector threat is not hypothetical. UK investment platforms are being actively targeted, and the same data set is the prize at every one of them. Our [[quantified-risk]] model therefore treats a material client-data breach as a when-and-how-big question over a multi-year horizon, not a remote tail event — while labelling every probability [[uncalibrated]], because no honest frequency can be fitted from public data alone."
+  ]
+ },
+ "schema_version": "mitred.board-paper/v1",
+ "subtitle": "One decision, one budget, one quantified exposure — written as if advising the board before the December 2026 breach, then checked against what happened",
+ "title": "Hargreaves Lansdown: the board paper that should have existed",
+ "audience": "board"
+}

@@ -21,7 +21,7 @@
 //!   targets) + one real adapter per tool; unknown tool ids are loud
 //!   errors.
 //! - [`ontology`] — the mapping: TESTED_BY coverage edges (scan runs
-//!   via `mitred-graph`'s documented predicates), EXPLOITS anchors
+//!   via `mitred_core::graph_vocab`'s documented predicates), EXPLOITS anchors
 //!   behind the active/high/high-confidence/evidence gate, catalog
 //!   cross-references, and the consumer `mitred.findings.v1` document
 //!   the `mitred report attack-surface` validated use case renders —
@@ -94,9 +94,31 @@ pub struct ScannerResult {
 }
 
 impl ScannerResult {
-    /// True when no blocking finding was produced.
+    /// True only when the result is coherent and nothing blocks.
+    /// Blocking is DERIVED from findings (round two: a High ZAP
+    /// finding with an empty hand-filled `blocking` vec passed),
+    /// and incoherent rows (empty/mismatched target or scanner)
+    /// fail closed.
     pub fn gate_passes(&self) -> bool {
-        self.blocking.is_empty()
+        if self.target.trim().is_empty() || !self.blocking.is_empty() {
+            return false;
+        }
+        self.findings.iter().all(|f| {
+            f.scanner == self.scanner
+                && f.target == self.target
+                && !f.title.trim().is_empty()
+                && !is_blocking(f)
+        })
+    }
+}
+
+fn is_blocking(f: &ScannerFinding) -> bool {
+    match f.scanner {
+        Scanner::Zap => f.severity >= ScannerSeverity::Medium,
+        Scanner::Nuclei => f.severity >= ScannerSeverity::High,
+        // SQLMap injectable / IDOR / header findings at Medium+
+        // block; undocumented lanes fail closed, not open.
+        Scanner::SqlMap | Scanner::Idor | Scanner::Headers => f.severity >= ScannerSeverity::Medium,
     }
 }
 
@@ -129,6 +151,28 @@ mod tests {
             blocking: vec![],
         };
         assert!(result.gate_passes());
+    }
+
+    #[test]
+    fn failopen2_blocking_severity_finding_cannot_pass_with_empty_blocking_vec() {
+        let result = ScannerResult {
+            scanner: Scanner::Zap,
+            target: "http://127.0.0.1:8080".to_string(),
+            findings: vec![ScannerFinding {
+                scanner: Scanner::Zap,
+                severity: ScannerSeverity::High,
+                title: "x".into(),
+                target: "http://127.0.0.1:8080".into(),
+                evidence: None,
+            }],
+            blocking: vec![],
+        };
+        assert!(!result.gate_passes());
+        let incoherent = ScannerResult {
+            target: String::new(),
+            ..result.clone()
+        };
+        assert!(!incoherent.gate_passes());
     }
 
     #[test]

@@ -12,10 +12,11 @@
 //! the scope gate (`mitred-scope`) decides whether that actor may
 //! touch a target, and the authorizer in daf-core still authorizes.
 //!
-//! Status: SCAFFOLD. The types are real design (ported from the Python
-//! prototype `src/mitred/`); the crates that consume them are stubs.
+//! Status: real foundation types; consumers across the workspace.
 
 #![forbid(unsafe_code)]
+
+pub mod graph_vocab;
 
 use serde::{Deserialize, Serialize};
 use thiserror::Error;

@@ -1,0 +1,16 @@
+{
+  "absent_evidence": [
+    "port capture: NO recorded capture of the pre-fix port answering 200 exists in the goldens. The 200-with-inserted-row behaviour is asserted only in register prose (findings-apply-path.json request_excerpt/remediation_ref) and in the CO-G doc comment (grc2_apply_path.rs:761-767). No status/body/digest was captured, so no Capture is fabricated here — the missing side is the finding.",
+    "current-port live capture: the post-fix port is asserted 403 only by the hermetic in-process battery (CO-E stage 1, CO-G) against a seeded sqlite fixture, not by a live loopback capture against a running port instance."
+  ],
+  "candidate": "grc2-create-gate-read-action-403-parity",
+  "evidence_captures": 1,
+  "llr_suggestion": {
+    "basis": "inconclusive evidence moves no posterior",
+    "calibration": "UNCALIBRATED",
+    "llr": 0.0
+  },
+  "note": "candidate != verified; Inconclusive is first-class and moves no posterior",
+  "outcome": "inconclusive",
+  "reason": "no port capture recorded for probe POST /permissions as persona \"read\"; the claim is potentially caught, not verified"
+}

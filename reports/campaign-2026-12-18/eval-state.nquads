@@ -1,0 +1,117 @@
+<urn:mitred:finding:grc2-body-null-literal-accept> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:mitred:eval:Hypothesis> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-null-literal-accept> <urn:mitred:eval:claim> "Body gate accepted the JSON null literal the reference strict gate rejects" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-null-literal-accept> <urn:mitred:eval:duplicateEvidenceCount> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-null-literal-accept> <urn:mitred:eval:evidenceCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-null-literal-accept> <urn:mitred:eval:noveltyFlag> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-null-literal-accept> <urn:mitred:eval:posterior> "0.890640267596"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-null-literal-accept> <urn:mitred:eval:prior> "0.749753463719"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-null-literal-accept> <urn:mitred:eval:state> "open" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-null-literal-accept> <urn:mitred:eval:verdict> "inconclusive" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-positioned-text-mapping-residual> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:mitred:eval:Hypothesis> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-positioned-text-mapping-residual> <urn:mitred:eval:claim> "serde/V8 positioned parse-error texts differ for unrecorded families inside the same envelope/class/status (narrowed residual)" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-positioned-text-mapping-residual> <urn:mitred:eval:duplicateEvidenceCount> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-positioned-text-mapping-residual> <urn:mitred:eval:evidenceCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-positioned-text-mapping-residual> <urn:mitred:eval:noveltyFlag> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-positioned-text-mapping-residual> <urn:mitred:eval:posterior> "0.831640384959"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-positioned-text-mapping-residual> <urn:mitred:eval:prior> "0.645037856231"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-positioned-text-mapping-residual> <urn:mitred:eval:state> "open" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-positioned-text-mapping-residual> <urn:mitred:eval:verdict> "inconclusive" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-quote-escaping-divergence> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:mitred:eval:Hypothesis> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-quote-escaping-divergence> <urn:mitred:eval:claim> "Fabricated strict-error bytes escaped the quoted body where the fork embeds raw quotes" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-quote-escaping-divergence> <urn:mitred:eval:duplicateEvidenceCount> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-quote-escaping-divergence> <urn:mitred:eval:evidenceCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-quote-escaping-divergence> <urn:mitred:eval:noveltyFlag> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-quote-escaping-divergence> <urn:mitred:eval:posterior> "0.863809528578"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-quote-escaping-divergence> <urn:mitred:eval:prior> "0.700000000000"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-quote-escaping-divergence> <urn:mitred:eval:state> "open" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-quote-escaping-divergence> <urn:mitred:eval:verdict> "inconclusive" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-ws-and-structural-families> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:mitred:eval:Hypothesis> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-ws-and-structural-families> <urn:mitred:eval:claim> "Whitespace-only bodies rode a fabricated NUL-token message; structural EOFs fabricated a first-char token" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-ws-and-structural-families> <urn:mitred:eval:duplicateEvidenceCount> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-ws-and-structural-families> <urn:mitred:eval:evidenceCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-ws-and-structural-families> <urn:mitred:eval:noveltyFlag> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-ws-and-structural-families> <urn:mitred:eval:posterior> "0.863809528578"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-ws-and-structural-families> <urn:mitred:eval:prior> "0.700000000000"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-ws-and-structural-families> <urn:mitred:eval:state> "open" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-body-ws-and-structural-families> <urn:mitred:eval:verdict> "inconclusive" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-create-gate-read-action-403-parity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:mitred:eval:Hypothesis> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-create-gate-read-action-403-parity> <urn:mitred:eval:claim> "Apply-path create gate ran the read action — non-entitled principals wrote permission rows answered 200 (the worked precedent)" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-create-gate-read-action-403-parity> <urn:mitred:eval:duplicateEvidenceCount> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-create-gate-read-action-403-parity> <urn:mitred:eval:evidenceCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-create-gate-read-action-403-parity> <urn:mitred:eval:noveltyFlag> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-create-gate-read-action-403-parity> <urn:mitred:eval:posterior> "0.912719207328"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-create-gate-read-action-403-parity> <urn:mitred:eval:prior> "0.793687510325"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-create-gate-read-action-403-parity> <urn:mitred:eval:state> "open" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-create-gate-read-action-403-parity> <urn:mitred:eval:verdict> "inconclusive" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-policies-required-presence-missing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:mitred:eval:Hypothesis> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-policies-required-presence-missing> <urn:mitred:eval:claim> "POST /policies with an empty or name-less body created a name-less policy row (200) where the fork validates the column" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-policies-required-presence-missing> <urn:mitred:eval:duplicateEvidenceCount> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-policies-required-presence-missing> <urn:mitred:eval:evidenceCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-policies-required-presence-missing> <urn:mitred:eval:noveltyFlag> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-policies-required-presence-missing> <urn:mitred:eval:posterior> "0.890640267596"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-policies-required-presence-missing> <urn:mitred:eval:prior> "0.749753463719"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-policies-required-presence-missing> <urn:mitred:eval:state> "open" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-policies-required-presence-missing> <urn:mitred:eval:verdict> "inconclusive" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-process-payload-filter-rules-residual> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:mitred:eval:Hypothesis> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-process-payload-filter-rules-residual> <urn:mitred:eval:claim> "processPayload's validation FILTER rules and presets application stay unported (the presence slice is the landed subset)" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-process-payload-filter-rules-residual> <urn:mitred:eval:duplicateEvidenceCount> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-process-payload-filter-rules-residual> <urn:mitred:eval:evidenceCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-process-payload-filter-rules-residual> <urn:mitred:eval:noveltyFlag> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-process-payload-filter-rules-residual> <urn:mitred:eval:posterior> "0.831640384959"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-process-payload-filter-rules-residual> <urn:mitred:eval:prior> "0.645037856231"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-process-payload-filter-rules-residual> <urn:mitred:eval:state> "open" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-process-payload-filter-rules-residual> <urn:mitred:eval:verdict> "inconclusive" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-restricted-resource-entitlement-gate-residual> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:mitred:eval:Hypothesis> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-restricted-resource-entitlement-gate-residual> <urn:mitred:eval:claim> "The entitlement gate (custom_permission_rules_enabled) renders fork 403s this rung deliberately does not render" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-restricted-resource-entitlement-gate-residual> <urn:mitred:eval:duplicateEvidenceCount> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-restricted-resource-entitlement-gate-residual> <urn:mitred:eval:evidenceCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-restricted-resource-entitlement-gate-residual> <urn:mitred:eval:noveltyFlag> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-restricted-resource-entitlement-gate-residual> <urn:mitred:eval:posterior> "0.863809528578"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-restricted-resource-entitlement-gate-residual> <urn:mitred:eval:prior> "0.700000000000"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-restricted-resource-entitlement-gate-residual> <urn:mitred:eval:state> "open" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-restricted-resource-entitlement-gate-residual> <urn:mitred:eval:verdict> "inconclusive" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-schema-only-create-false-forbidden> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:mitred:eval:Hypothesis> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-schema-only-create-false-forbidden> <urn:mitred:eval:claim> "Schema-only collection create answered false FORBIDDEN (the create read-back required a meta row)" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-schema-only-create-false-forbidden> <urn:mitred:eval:duplicateEvidenceCount> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-schema-only-create-false-forbidden> <urn:mitred:eval:evidenceCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-schema-only-create-false-forbidden> <urn:mitred:eval:noveltyFlag> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-schema-only-create-false-forbidden> <urn:mitred:eval:posterior> "0.890640267596"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-schema-only-create-false-forbidden> <urn:mitred:eval:prior> "0.749753463719"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-schema-only-create-false-forbidden> <urn:mitred:eval:state> "open" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-schema-only-create-false-forbidden> <urn:mitred:eval:verdict> "inconclusive" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-sqlite-fk-violation-served-503> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:mitred:eval:Hypothesis> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-sqlite-fk-violation-served-503> <urn:mitred:eval:claim> "An FK violation on the items create lane served 503 ServiceUnavailable where the fork renders 400 InvalidForeignKey" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-sqlite-fk-violation-served-503> <urn:mitred:eval:duplicateEvidenceCount> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-sqlite-fk-violation-served-503> <urn:mitred:eval:evidenceCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-sqlite-fk-violation-served-503> <urn:mitred:eval:noveltyFlag> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-sqlite-fk-violation-served-503> <urn:mitred:eval:posterior> "0.890640267596"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-sqlite-fk-violation-served-503> <urn:mitred:eval:prior> "0.749753463719"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-sqlite-fk-violation-served-503> <urn:mitred:eval:state> "open" <urn:mitred:graph:findings> .
+<urn:mitred:finding:grc2-sqlite-fk-violation-served-503> <urn:mitred:eval:verdict> "inconclusive" <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-csp-missing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:mitred:eval:Hypothesis> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-csp-missing> <urn:mitred:eval:claim> "Content Security Policy (CSP) Header Not Set" <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-csp-missing> <urn:mitred:eval:duplicateEvidenceCount> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-csp-missing> <urn:mitred:eval:evidenceCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-csp-missing> <urn:mitred:eval:noveltyFlag> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-csp-missing> <urn:mitred:eval:posterior> "0.890640267596"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-csp-missing> <urn:mitred:eval:prior> "0.749753463719"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-csp-missing> <urn:mitred:eval:state> "open" <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-csp-missing> <urn:mitred:eval:verdict> "inconclusive" <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-frame-protection-missing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:mitred:eval:Hypothesis> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-frame-protection-missing> <urn:mitred:eval:claim> "Missing Anti-clickjacking Header" <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-frame-protection-missing> <urn:mitred:eval:duplicateEvidenceCount> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-frame-protection-missing> <urn:mitred:eval:evidenceCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-frame-protection-missing> <urn:mitred:eval:noveltyFlag> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-frame-protection-missing> <urn:mitred:eval:posterior> "0.777299861175"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-frame-protection-missing> <urn:mitred:eval:prior> "0.562176500886"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-frame-protection-missing> <urn:mitred:eval:state> "open" <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-frame-protection-missing> <urn:mitred:eval:verdict> "inconclusive" <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-x-content-type-options-missing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:mitred:eval:Hypothesis> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-x-content-type-options-missing> <urn:mitred:eval:claim> "X-Content-Type-Options Header Missing" <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-x-content-type-options-missing> <urn:mitred:eval:duplicateEvidenceCount> "0"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-x-content-type-options-missing> <urn:mitred:eval:evidenceCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-x-content-type-options-missing> <urn:mitred:eval:noveltyFlag> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-x-content-type-options-missing> <urn:mitred:eval:posterior> "0.731058578630"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-x-content-type-options-missing> <urn:mitred:eval:prior> "0.500000000000"^^<http://www.w3.org/2001/XMLSchema#decimal> <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-x-content-type-options-missing> <urn:mitred:eval:state> "open" <urn:mitred:graph:findings> .
+<urn:mitred:finding:native-x-content-type-options-missing> <urn:mitred:eval:verdict> "inconclusive" <urn:mitred:graph:findings> .
