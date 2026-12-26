@@ -1,0 +1,55 @@
+{
+  "cross_check": {
+    "atlas": "N/A: no ML surface",
+    "attack_ids": [
+      "T1552.001"
+    ],
+    "capec_ids": [
+      "CAPEC-37"
+    ],
+    "confidentiality_recorded": true,
+    "cwe_ids": [
+      "CWE-200",
+      "CWE-522"
+    ],
+    "d3fend_ids": [
+      "D3-CS",
+      "D3-CTS",
+      "D3-CH",
+      "D3-EI"
+    ],
+    "defence": "exclude credential variables from builtin passthrough unless explicitly listed; regression test",
+    "primary_method": "published-binary local fixture with canary credentials",
+    "quantities": [
+      {
+        "calibration_state": "argued",
+        "interval": "7.0-8.0 if compromised-dependency model accepted; Medium/NA otherwise",
+        "name": "cvss-4.0",
+        "provenance": "triage attacker-model dependent; precondition stated"
+      }
+    ],
+    "roe_compliant": true,
+    "scope_authorised": true,
+    "second_method": "static code reading of builtin passthrough list",
+    "second_method_agrees": true
+  },
+  "fix": {
+    "fix_in_scope": false,
+    "out_of_scope_reason": "third-party code; fix via private fork only if programme asks",
+    "proposal": "exclude TURBO_*/VERCEL_*/GITHUB_*/NPM_ID_TOKEN credential vars from Strict Mode builtin passthrough",
+    "regression_fails_pre_fix": false,
+    "regression_passes_post_fix": false
+  },
+  "id": "turborepo-strict-mode-credentials",
+  "title": "Turborepo Strict Mode builtin passthrough leaks credential env vars to tasks",
+  "verification": {
+    "attack_sha256": "7110413d1eddb5a16c4aa8622df9a32d276f8b779f6326805e7cbac587a63482",
+    "cleanup_recorded": true,
+    "control_clean": true,
+    "control_executed": true,
+    "control_sha256": "e5462c4af4470cb5877a47aa433e7b633d9499234ed51ab83e34a3de4e9e9d88",
+    "fixture_executed": true,
+    "observed_sha256": "7110413d1eddb5a16c4aa8622df9a32d276f8b779f6326805e7cbac587a63482",
+    "reproduced_runs": 2
+  }
+}
