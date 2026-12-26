@@ -33,10 +33,15 @@ pub const FINDINGS_SCHEMA: &str = "mitred.findings/v1";
 /// claim about any other instance.
 pub const TARGET_OF_RECORD: &str = "http://127.0.0.1:8857";
 
-/// The four tools the v1 contract defines (`aggregate` included —
-/// merged artifacts carry per-tool id prefixes and route through the
-/// aggregate adapter below).
-pub const V1_TOOLS: [&str; 4] = ["zap", "nuclei", "sqlmap", "aggregate"];
+/// The five tools the v1 contract defines (`native` is the documented
+/// v1-compatible producer extension for mitred-native; `aggregate`
+/// included — merged artifacts carry per-tool id prefixes and route
+/// through the aggregate adapter below).
+pub const V1_TOOLS: [&str; 5] = ["zap", "nuclei", "sqlmap", "native", "aggregate"];
+
+/// The sqli technique classes the native subset can emit (detection
+/// only; mirror of the consumer's `NATIVE_SQLI_TECHNIQUES`).
+pub const NATIVE_SQLI_TECHNIQUES: [&str; 2] = ["boolean-blind", "error-blind"];
 
 /// The scan postures the v1 contract defines.
 pub const V1_SCAN_KINDS: [&str; 2] = ["passive", "active"];
@@ -162,16 +167,35 @@ impl FindingsLedger {
                     StatusCode::BAD_REQUEST,
                     "field-shape",
                     "observations: an array (an empty clean scan ships [])",
-                ))
+                ));
             }
         };
 
         let artifact_id = artifact_id_of(&tool, &scan_kind, &generated_at);
-        if self
+        if let Some(existing) = self
             .artifacts
             .iter()
-            .any(|artifact| artifact.artifact_id == artifact_id)
+            .find(|artifact| artifact.artifact_id == artifact_id)
         {
+            // Same id, different evidence is not an idempotent
+            // repeat: silently dropping it would lose findings
+            // while reporting acceptance (round two).
+            let incoming = StoredArtifact {
+                artifact_id: artifact_id.clone(),
+                tool: tool.clone(),
+                scan_kind: scan_kind.clone(),
+                generated_at: generated_at.clone(),
+                target_ref: TARGET_OF_RECORD.to_string(),
+                scan_meta: parse_scan_meta(&document)?,
+                observations: observations.to_vec(),
+            };
+            if existing.document() != incoming.document() {
+                return Err(rejected(
+                    StatusCode::CONFLICT,
+                    "artifact-id-conflict",
+                    "artifact id already stored with different content; refusing to drop differing evidence",
+                ));
+            }
             return Ok(Accepted {
                 duplicate: true,
                 observations: 0,
@@ -249,7 +273,7 @@ fn parse_document(body: &[u8]) -> Result<Value, Rejection> {
                 StatusCode::BAD_REQUEST,
                 "malformed-json",
                 &bounded_detail(format!("the body is not JSON: {error}")),
-            ))
+            ));
         }
     };
     let Some(object) = document.as_object() else {
@@ -278,6 +302,28 @@ fn parse_document(body: &[u8]) -> Result<Value, Rejection> {
 /// invariants. Called by [`FindingsLedger::accept`] before anything is
 /// stored.
 fn validate_document(document: &Value) -> Result<(), Rejection> {
+    // Mirror of consumer deny_unknown_fields (round two).
+    if let Value::Object(object) = document {
+        for key in object.keys() {
+            if ![
+                "schema",
+                "generated_at",
+                "tool",
+                "scan_kind",
+                "target_ref",
+                "scan_meta",
+                "observations",
+            ]
+            .contains(&key.as_str())
+            {
+                return Err(rejected(
+                    StatusCode::BAD_REQUEST,
+                    "unknown-field",
+                    &bounded_detail(format!("unknown top-level field {key:?}")),
+                ));
+            }
+        }
+    }
     enum_field(document, "tool", &V1_TOOLS)?;
     enum_field(document, "scan_kind", &V1_SCAN_KINDS)?;
     let generated_at = text(document, "generated_at")?;
@@ -300,7 +346,21 @@ fn validate_document(document: &Value) -> Result<(), Rejection> {
             )),
         ));
     }
-    parse_scan_meta(document)?;
+    let scan_meta = parse_scan_meta(document)?;
+    // Native producer pin (mirror of the consumer's NativeAdapter):
+    // a tool="native" artifact without scan_meta.producer is rejected
+    // fail-closed — native output must never read as oracle output.
+    if text(document, "tool")? == "native"
+        && scan_meta
+            .get("producer")
+            .is_none_or(|producer| producer.trim().is_empty())
+    {
+        return Err(rejected(
+            StatusCode::BAD_REQUEST,
+            "field-shape",
+            "findings/v1 (native): artifact does not pin scan_meta.producer — native output must carry its producer pin",
+        ));
+    }
     let Value::Array(observations) = document.get("observations").unwrap_or(&Value::Null) else {
         return Err(rejected(
             StatusCode::BAD_REQUEST,
@@ -380,14 +440,39 @@ fn valid_instant(value: &str) -> bool {
         && digit(bytes[15])
         && digit(bytes[17])
         && digit(bytes[18])
+        && {
+            let num = |a: usize, b: usize| -> u32 {
+                (bytes[a] - b'0') as u32 * 10 + (bytes[b] - b'0') as u32
+            };
+            let year: u32 = value[0..4].parse().unwrap_or(0);
+            let (month, day, hour, min, sec) =
+                (num(5, 6), num(8, 9), num(11, 12), num(14, 15), num(17, 18));
+            let leap = year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400));
+            let days = match month {
+                1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+                4 | 6 | 9 | 11 => 30,
+                2 if leap => 29,
+                2 => 28,
+                _ => 0,
+            };
+            day >= 1 && day <= days && hour < 24 && min < 60 && sec < 60
+        }
 }
 
 /// scan_meta: an object of non-empty keys ≤ [`MAX_SCAN_META`], every
 /// value a string.
 fn parse_scan_meta(document: &Value) -> Result<BTreeMap<String, String>, Rejection> {
-    let Some(Value::Object(object)) = document.get("scan_meta") else {
-        // Absent scan_meta is the schema default (empty map).
-        return Ok(BTreeMap::new());
+    let object = match document.get("scan_meta") {
+        None => return Ok(BTreeMap::new()),
+        Some(Value::Object(object)) => object,
+        // Present but wrong type must not default to empty (round two).
+        Some(_) => {
+            return Err(rejected(
+                StatusCode::BAD_REQUEST,
+                "meta-shape",
+                "scan_meta: an object of string records, or absent",
+            ));
+        }
     };
     if object.len() > MAX_SCAN_META {
         return Err(rejected(
@@ -416,10 +501,8 @@ fn parse_scan_meta(document: &Value) -> Result<BTreeMap<String, String>, Rejecti
                 return Err(rejected(
                     StatusCode::BAD_REQUEST,
                     "meta-shape",
-                    &bounded_detail(format!(
-                        "scan_meta {key:?}: every record value is a string"
-                    )),
-                ))
+                    &bounded_detail(format!("scan_meta {key:?}: every record value is a string")),
+                ));
             }
         }
     }
@@ -489,6 +572,81 @@ pub fn kebab(value: &str) -> String {
 /// The per-tool adapter invariants — the mirror of the consumer's
 /// adapter set (the join guarantee: an accepted artifact parses there).
 fn validate_observation(observation: &Value, tool: &str) -> Result<(), Rejection> {
+    if let Value::Object(object) = observation {
+        for key in object.keys() {
+            if ![
+                "id",
+                "title",
+                "tool_id",
+                "severity",
+                "confidence",
+                "cwe_id",
+                "capec_id",
+                "attack_ids",
+                "atlas_ids",
+                "template_id",
+                "request_excerpt",
+                "remediation_ref",
+            ]
+            .contains(&key.as_str())
+            {
+                return Err(rejected(
+                    StatusCode::BAD_REQUEST,
+                    "unknown-field",
+                    &bounded_detail(format!("unknown observation field {key:?}")),
+                ));
+            }
+        }
+    }
+    // Severity/confidence are required contract enums; the mirror
+    // previously accepted missing/invented values (round two).
+    let severity = field_str(observation, "severity")?;
+    if !V1_SEVERITIES.contains(&severity.as_str()) {
+        return Err(rejected(
+            StatusCode::BAD_REQUEST,
+            "unknown-value",
+            &bounded_detail(format!("severity {severity:?} is not a contract severity")),
+        ));
+    }
+    let confidence = field_str(observation, "confidence")?;
+    if !V1_CONFIDENCES.contains(&confidence.as_str()) {
+        return Err(rejected(
+            StatusCode::BAD_REQUEST,
+            "unknown-value",
+            &bounded_detail(format!(
+                "confidence {confidence:?} is not a contract confidence"
+            )),
+        ));
+    }
+    if let Some(values) = observation.get("atlas_ids") {
+        let Value::Array(items) = values else {
+            return Err(rejected(
+                StatusCode::BAD_REQUEST,
+                "field-shape",
+                "atlas_ids: an array of ATLAS technique ids",
+            ));
+        };
+        for item in items {
+            let ok = item.as_str().is_some_and(|a| {
+                a.strip_prefix("AML.T").is_some_and(|rest| {
+                    let (main, sub) = match rest.split_once('.') {
+                        Some((m, s)) => (m, Some(s)),
+                        None => (rest, None),
+                    };
+                    main.len() == 4
+                        && main.bytes().all(|b| b.is_ascii_digit())
+                        && sub.is_none_or(|s| s.len() == 3 && s.bytes().all(|b| b.is_ascii_digit()))
+                })
+            });
+            if !ok {
+                return Err(rejected(
+                    StatusCode::BAD_REQUEST,
+                    "field-shape",
+                    &bounded_detail(format!("atlas id {item} is not AML.T<n>4[.n3]")),
+                ));
+            }
+        }
+    }
     let id = field_str(observation, "id")?;
     let title = field_str(observation, "title")?;
     let tool_id = field_str(observation, "tool_id")?;
@@ -506,7 +664,9 @@ fn validate_observation(observation: &Value, tool: &str) -> Result<(), Rejection
         return Err(rejected(
             StatusCode::BAD_REQUEST,
             "field-shape",
-            &bounded_detail(format!("title of {id:?}: non-empty and ≤ {MAX_TITLE} chars")),
+            &bounded_detail(format!(
+                "title of {id:?}: non-empty and ≤ {MAX_TITLE} chars"
+            )),
         ));
     }
     if tool_id.is_empty() || tool_id.chars().count() > MAX_TOOL_ID {
@@ -576,7 +736,14 @@ fn validate_observation(observation: &Value, tool: &str) -> Result<(), Rejection
         }
     }
     for optional in ["template_id", "remediation_ref"] {
-        let _ = optional_string(observation, optional)?;
+        if let Some(value) = optional_string(observation, optional)?
+            && value.trim().is_empty() {
+                return Err(rejected(
+                    StatusCode::BAD_REQUEST,
+                    "field-shape",
+                    &bounded_detail(format!("{id:?}: {optional} is empty")),
+                ));
+            }
     }
 
     match tool {
@@ -594,9 +761,7 @@ fn validate_observation(observation: &Value, tool: &str) -> Result<(), Rejection
                 return Err(rejected(
                     StatusCode::BAD_REQUEST,
                     "field-shape",
-                    &bounded_detail(format!(
-                        "{id:?} (zap): the id must follow 'zap-<pluginid>'"
-                    )),
+                    &bounded_detail(format!("{id:?} (zap): the id must follow 'zap-<pluginid>'")),
                 ));
             }
             if observation.get("capec_id").is_some()
@@ -674,8 +839,85 @@ fn validate_observation(observation: &Value, tool: &str) -> Result<(), Rejection
                         &bounded_detail(format!(
                             "{id:?} (sqlmap): cwe_id must be CWE-89 for a technique (absent for 'unknown')"
                         )),
-                    ))
+                    ));
                 }
+            }
+        }
+        "native" => {
+            // Mirror of the consumer's NativeAdapter lane vocabulary.
+            let Some(rest) = id.strip_prefix("native-") else {
+                return Err(rejected(
+                    StatusCode::BAD_REQUEST,
+                    "field-shape",
+                    &bounded_detail(format!(
+                        "{id:?} (native): the id must carry the 'native-' producer prefix — native output must not impersonate an oracle tool"
+                    )),
+                ));
+            };
+            if rest.is_empty() {
+                return Err(rejected(
+                    StatusCode::BAD_REQUEST,
+                    "field-shape",
+                    &bounded_detail(format!("{id:?} (native): bare producer prefix")),
+                ));
+            }
+            if let Some(template_id) = observation.get("template_id").and_then(Value::as_str) {
+                if template_id != tool_id {
+                    return Err(rejected(
+                        StatusCode::BAD_REQUEST,
+                        "field-shape",
+                        &bounded_detail(format!(
+                            "{id:?} (native): template_id does not duplicate tool_id"
+                        )),
+                    ));
+                }
+                let expected = format!("native-nuclei-{}", kebab(&tool_id));
+                if id != expected {
+                    return Err(rejected(
+                        StatusCode::BAD_REQUEST,
+                        "field-shape",
+                        &bounded_detail(format!("{id:?} (native): expected id {expected:?}")),
+                    ));
+                }
+            } else if NATIVE_SQLI_TECHNIQUES.contains(&tool_id.as_str()) {
+                let suffix = id
+                    .strip_prefix(&format!("native-sqli-{tool_id}-"))
+                    .unwrap_or("");
+                if suffix.is_empty() || suffix.chars().any(|ch| !is_kebab_char(ch)) {
+                    return Err(rejected(
+                        StatusCode::BAD_REQUEST,
+                        "field-shape",
+                        &bounded_detail(format!(
+                            "{id:?} (native): the id must follow 'native-sqli-<technique>-<target+param>'"
+                        )),
+                    ));
+                }
+                if observation.get("cwe_id").and_then(Value::as_str) != Some("CWE-89") {
+                    return Err(rejected(
+                        StatusCode::BAD_REQUEST,
+                        "field-shape",
+                        &bounded_detail(format!("{id:?} (native): sqli cwe_id must be CWE-89")),
+                    ));
+                }
+            } else if !tool_id.is_empty() && tool_id.bytes().all(|byte| byte.is_ascii_digit()) {
+                if rest.starts_with("nuclei-") || rest.starts_with("sqli-") {
+                    return Err(rejected(
+                        StatusCode::BAD_REQUEST,
+                        "field-shape",
+                        &bounded_detail(format!(
+                            "{id:?} (native): template/sqli lane id with a pluginid tool_id — lane shapes must agree"
+                        )),
+                    ));
+                }
+            } else {
+                return Err(rejected(
+                    StatusCode::BAD_REQUEST,
+                    "field-shape",
+                    &bounded_detail(format!(
+                        "{id:?} (native): tool_id {tool_id:?} is outside the native lane vocabulary (pluginid digits, {}, or a template-id duplicated in template_id)",
+                        NATIVE_SQLI_TECHNIQUES.join(", ")
+                    )),
+                ));
             }
         }
         "aggregate" => {
@@ -683,6 +925,7 @@ fn validate_observation(observation: &Value, tool: &str) -> Result<(), Rejection
                 ("zap-", "zap"),
                 ("nuclei-", "nuclei"),
                 ("sqlmap-", "sqlmap"),
+                ("native-", "native"),
             ] {
                 if id.starts_with(prefix) {
                     return validate_observation(observation, routed);
@@ -692,7 +935,7 @@ fn validate_observation(observation: &Value, tool: &str) -> Result<(), Rejection
                 StatusCode::BAD_REQUEST,
                 "field-shape",
                 &bounded_detail(format!(
-                    "{id:?} (aggregate): no per-tool id prefix (one of zap-, nuclei-, sqlmap-)"
+                    "{id:?} (aggregate): no per-tool id prefix (one of zap-, nuclei-, sqlmap-, native-)"
                 )),
             ));
         }
@@ -704,7 +947,7 @@ fn validate_observation(observation: &Value, tool: &str) -> Result<(), Rejection
                     "tool {other:?} is not one of {}",
                     V1_TOOLS.join(", ")
                 )),
-            ))
+            ));
         }
     }
     Ok(())

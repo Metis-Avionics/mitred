@@ -15,12 +15,9 @@ serde_json.workspace = true
 chrono.workspace = true
 thiserror.workspace = true
 
-# NOTE on dependencies (see mitred-integration.md §2.1): the design
-# lists mitred-graph as a dependency, but that would create a
-# workspace cycle — mitred-graph depends on mitred-enumerate, which
-# consumes this crate's Entity types. So the graph-writing side
-# lives in mitred-graph (it owns the Entity/Asset node mapping);
-# this crate exposes the types and never touches a store.
+# NOTE on dependencies: this crate exposes Entity types and never
+# touches a store; graph writing is mitred-live's (the mitred-graph
+# scaffold was discarded 2026-12-19, docs/disposition-2026-12-19.md).
 # mitred-scope is likewise a consumer-side gate: the CLI calls
 # validate_run before any OSINT output is used as a target, rather
 # than this crate depending on the scope gate.

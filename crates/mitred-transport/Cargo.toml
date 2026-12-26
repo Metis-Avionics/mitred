@@ -1,0 +1,30 @@
+[package]
+name = "mitred-transport"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+repository = "https://github.com/RAliane-REBORN/mitred"
+description = "mitred transport core: sequenced hash-chained event log, SSE + GraphQL-WS protocol shapes, ingress republisher, QUIC-ready stream framing (plain data, no sockets)"
+publish = false
+
+# Standalone crate (finishing programme, Leo transport direction
+# 2026-12-18): deliberately NOT a member of the parent workspace yet.
+# Its own [workspace] keeps it out of the parent resolve until Leo
+# approves wiring it in. Plain data only: no sibling deps, no sockets,
+# no async runtime. The wire stacks (quinn, async-graphql, axum) are
+# wiring-layer choices documented in docs/transport.md, not deps here:
+# a QUIC loopback proof cannot run in the sandbox (UDP send is EPERM —
+# evidence in docs/transport.md), so this crate proves the protocol
+# core those stacks will carry and claims nothing about the wire.
+
+[dependencies]
+# Exact pins, per the project rule. sha2 =0.10.9 as specified for the
+# finishing programme; serde/serde_json match the standalone seams.
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.157"
+sha2 = "=0.10.9"
+
+[lints.clippy]
+all = "warn"
+pedantic = "warn"

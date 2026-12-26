@@ -22,6 +22,14 @@ Why Rust fits, in the first place:
 
 ## Pipeline — enumerate → assess → pentest → report
 
+> Disposition 2026-12-19 (docs/disposition-2026-12-19.md): the
+> `mitred-enumerate`/`mitred-graph`/`mitred-teams`/`mitred-disclosure`
+> scaffold crates were discarded. Enumeration is the feroxbuster
+> lane (`mitred-native`) + campaign repo walk; the real graph is
+> `mitred-live` (vocabulary in `mitred_core::graph_vocab`); the
+> findings register lives in `mitred-report`. Rows below updated;
+> the stage model itself is unchanged.
+
 Leo's operating model (2026-12-10 23:40), and the whole point of the
 tool:
 
@@ -39,10 +47,10 @@ enumeration  threat      findings +   REPORT.md
 
 | Stage | Crates | Input artifact | Output artifact |
 |---|---|---|---|
-| **Enumerate** | `mitred-enumerate`, `mitred-osint` | `mitred.toml` (repos, scope) | `enumeration.json` (repos, DBs, OSINT entities) |
-| **Assess** | `mitred-ingest`, `mitred-graph`, `mitred-analysis` | `enumeration.json` + pinned MITRE data | threat graph (Oxigraph/HelixDB), heatmaps, clusters |
+| **Enumerate** | `mitred-native` (feroxbuster lane), `mitred-campaign`, `mitred-osint` | `mitred.toml` (repos, scope) | discovered routes / repo inventory, OSINT entities |
+| **Assess** | `mitred-ingest`, `mitred-live`, `mitred-analysis` | enumeration + pinned MITRE data | threat graph (Oxigraph), heatmaps, clusters |
 | **Pentest** | `mitred-scanners`, `mitred-proof`, `mitred-gates`, `mitred-quantify`, `mitred-economics` | threat graph + analysis | findings + PoCs + risk cases + governor schedule |
-| **Report** | `mitred-teams`, `mitred-report`, `mitred-disclosure` | findings + risk cases + economics | `REPORT.md`, `findings.json`, disclosure + payout record |
+| **Report** | `mitred-report`, `mitred-pdf`, `mitred-board` | findings + risk cases + economics | `REPORT.md`, `findings.json`, board PDF |
 
 Each stage's output is the next stage's input — state the boundary
 explicitly, and a stage that cannot find its input refuses to run
@@ -86,19 +94,16 @@ outside world (scanners, live stores, prv engine).
 | `mitred-core` | Shared types, errors, `Actor` (= daf-core `Subject`) | Real types |
 | `mitred-config` | `mitred.toml` loading + validation | Real |
 | `mitred-scope` | Fail-closed scope gate | Real |
-| `mitred-enumerate` | Codebases + databases | Scaffold |
 | `mitred-osint` | OSINT candidate entities | Design integrated (types, markets, sectors, config validation real) |
 | `mitred-ingest` | MITRE dataset ingest (pinned) | Scaffold |
-| `mitred-graph` | Threat graph, PoC schema | Scaffold (schema ported) |
+| `mitred-live` | Threat graph (Oxigraph, SPARQL, event log) | Real |
 | `mitred-analysis` | AST hypergraph, fan-in/fan-out, clusters | Scaffold |
 | `mitred-scanners` | sqlmap / ZAP / Nuclei gates | Scaffold |
 | `mitred-proof` | PoC exploitation (proof, not harm) | Scaffold |
 | `mitred-gates` | CI regression gates G1–G6 | **Real** (ported from PoC `gates.py`) |
 | `mitred-quantify` | FAIR Monte Carlo | **Real** (seeded sampler) |
 | `mitred-economics` | Governor, BSM, DCF/NPV, three-statement | Scaffold (types + market tables real) |
-| `mitred-teams` | White/black/red/blue/purple synthesis | Scaffold |
 | `mitred-report` | Heatmaps, REPORT.md, findings.json | Scaffold |
-| `mitred-disclosure` | Coordinated disclosure + payout | Scaffold |
 
 Dependencies: theDAF framework crates are the foundation —
 `daf-core` `=0.3.5`, `daf-application` `=0.3.1`, `daf-six` `=0.3.4`
@@ -128,7 +133,7 @@ compatible with the PoC outputs:
   `TESTED_BY`, `CONTAINS`. The Oxigraph store is the durable copy;
   the HelixDB mirror is operational only (in-memory).
 
-See `mitred-graph` (`NodeKind`, `Predicate`, `SurfaceEntry`).
+See `mitred_core::graph_vocab` (`NodeKind`, `Predicate`, `GraphNode`, `GraphEdge`).
 
 ## The scope gate
 

@@ -49,20 +49,10 @@ async fn get(addr: SocketAddr, path: &str) -> (u16, String) {
 }
 
 /// A body-carrying request.
-async fn post_json(
-    addr: SocketAddr,
-    path: &str,
-    body: &str,
-    content_type: &str,
-) -> (u16, String) {
+async fn post_json(addr: SocketAddr, path: &str, body: &str, content_type: &str) -> (u16, String) {
     http(
         addr,
-        &request(
-            "POST",
-            path,
-            Some(body),
-            &[("Content-Type", content_type)],
-        ),
+        &request("POST", path, Some(body), &[("Content-Type", content_type)]),
     )
     .await
 }
@@ -114,7 +104,6 @@ const GOLDEN_ZAP: &str = r#"{
     "tool": "zap",
     "scan_kind": "passive",
     "target_ref": "http://127.0.0.1:8857",
-    "obs" : false,
     "observations": [
         {
             "id": "zap-10015",
@@ -146,16 +135,45 @@ const GOLDEN_SQLMAP: &str = r#"{
     ]
 }"#;
 
+/// A golden native artifact (producer pin + native- prefix rules).
+const GOLDEN_NATIVE: &str = r#"{
+    "schema": "mitred.findings/v1",
+    "generated_at": "2026-12-15T12:00:15Z",
+    "tool": "native",
+    "scan_kind": "passive",
+    "target_ref": "http://127.0.0.1:8857",
+    "scan_meta": {"producer": "mitred-native 0.1.0"},
+    "observations": [
+        {
+            "id": "native-csp-missing",
+            "title": "Content Security Policy (CSP) Header Not Set",
+            "tool_id": "10038",
+            "severity": "medium",
+            "confidence": "high",
+            "cwe_id": "CWE-693",
+            "capec_id": "CAPEC-63"
+        }
+    ]
+}"#;
+
 // ─────────────────────────── determinism ────────────────────────────────
 
 #[tokio::test]
 async fn two_boots_render_the_same_bytes() {
     let first = boot().await;
     let second = boot().await;
-    for path in ["/healthz", "/interchange/summary", "/heat/mitred", "/findings"] {
+    for path in [
+        "/healthz",
+        "/interchange/summary",
+        "/heat/mitred",
+        "/findings",
+    ] {
         let (_, a) = get(first, path).await;
         let (_, b) = get(second, path).await;
-        assert_eq!(a, b, "/interchange/{path} must render the same bytes across boots");
+        assert_eq!(
+            a, b,
+            "/interchange/{path} must render the same bytes across boots"
+        );
     }
     // ...and within one boot: two runs, same bytes.
     let (_, once) = get(first, "/interchange/summary").await;
@@ -191,8 +209,7 @@ async fn healthz_shape() {
     let addr = boot().await;
     let (status, raw) = get(addr, "/healthz").await;
     assert_eq!(status, 200);
-    let document: serde_json::Value =
-        serde_json::from_str(body_of(&raw)).expect("healthz is json");
+    let document: serde_json::Value = serde_json::from_str(body_of(&raw)).expect("healthz is json");
     assert_eq!(document["status"], "ok");
     assert_eq!(document["service"], "mitred-serve");
     assert!(
@@ -206,15 +223,17 @@ async fn heat_is_bounded_and_deterministic() {
     let addr = boot().await;
     let (status, raw) = get(addr, "/heat/mitred").await;
     assert_eq!(status, 200);
-    let document: serde_json::Value =
-        serde_json::from_str(body_of(&raw)).expect("heat is json");
+    let document: serde_json::Value = serde_json::from_str(body_of(&raw)).expect("heat is json");
     let surface = document["surface"].as_str().expect("surface echoed");
     let rendered = document["heat"].as_u64().expect("heat number");
     let derivation = heat::heat(surface);
     assert_eq!(rendered, u64::from(derivation));
     assert_eq!(document["band"], heat::band(derivation));
     assert!(derivation <= 100, "the heat stays in 0..=100");
-    assert_eq!(document["note"], "deterministic surface heat — a function of the surface token alone; no clock, no database");
+    assert_eq!(
+        document["note"],
+        "deterministic surface heat — a function of the surface token alone; no clock, no database"
+    );
 }
 
 #[tokio::test]
@@ -244,6 +263,7 @@ async fn the_ledger_accepts_golden_tools_and_echoes_deterministic_ids() {
         (GOLDEN_NUCLEI, "nuclei-passive-20261215t120000z", 201),
         (GOLDEN_ZAP, "zap-passive-20261215t120005z", 201),
         (GOLDEN_SQLMAP, "sqlmap-active-20261215t120010z", 201),
+        (GOLDEN_NATIVE, "native-passive-20261215t120015z", 201),
     ] {
         let (status, raw) = post_json(addr, "/ingest/findings", artifact, "application/json").await;
         assert_eq!(status, want_created, "{raw}");
@@ -257,12 +277,13 @@ async fn the_ledger_accepts_golden_tools_and_echoes_deterministic_ids() {
     let (status, raw) = get(addr, "/findings").await;
     assert_eq!(status, 200);
     let ledger: serde_json::Value = serde_json::from_str(body_of(&raw)).expect("ledger json");
-    assert_eq!(ledger["artifact_count"], 3);
+    assert_eq!(ledger["artifact_count"], 4);
     let artifacts = ledger["artifacts"].as_array().expect("artifact array");
     assert_eq!(artifacts[0]["tool"], "nuclei");
     assert_eq!(artifacts[1]["tool"], "zap");
     assert_eq!(artifacts[2]["tool"], "sqlmap");
     assert_eq!(artifacts[2]["target_ref"], "http://127.0.0.1:8857");
+    assert_eq!(artifacts[3]["tool"], "native");
     // Each view artifact stays a contract-shaped document.
     assert_eq!(artifacts[0]["schema"], findings::FINDINGS_SCHEMA);
 }
@@ -270,15 +291,33 @@ async fn the_ledger_accepts_golden_tools_and_echoes_deterministic_ids() {
 #[tokio::test]
 async fn a_duplicate_artifact_is_an_idempotent_no_op() {
     let addr = boot().await;
-    let (status, raw) = post_json(addr, "/ingest/findings", GOLDEN_NUCLEI, "application/json").await;
+    let (status, raw) =
+        post_json(addr, "/ingest/findings", GOLDEN_NUCLEI, "application/json").await;
     assert_eq!(status, 201, "{raw}");
-    let (status, raw) = post_json(addr, "/ingest/findings", GOLDEN_NUCLEI, "application/json").await;
+    let (status, raw) =
+        post_json(addr, "/ingest/findings", GOLDEN_NUCLEI, "application/json").await;
     assert_eq!(status, 200);
     let document: serde_json::Value = serde_json::from_str(body_of(&raw)).expect("shape");
     assert_eq!(document["accepted"], true);
     assert_eq!(document["duplicate"], true);
     assert_eq!(document["artifact_observations"], 0);
     assert_eq!(document["ledger_artifacts"], 1);
+}
+
+#[tokio::test]
+async fn native_without_producer_pin_or_with_oracle_id_is_rejected() {
+    let addr = boot().await;
+    for body in [
+        // No producer pin: fail-closed.
+        GOLDEN_NATIVE.replace(r#""scan_meta": {"producer": "mitred-native 0.1.0"},"#, ""),
+        // Oracle-prefixed id under tool=native: impersonation.
+        GOLDEN_NATIVE.replace("native-csp-missing", "zap-10038"),
+        // Unknown tool value still fails closed.
+        GOLDEN_NATIVE.replace(r#""tool": "native""#, r#""tool": "burp""#),
+    ] {
+        let (status, raw) = post_json(addr, "/ingest/findings", &body, "application/json").await;
+        assert_eq!(status, 400, "{raw}");
+    }
 }
 
 #[tokio::test]
@@ -382,8 +421,7 @@ async fn every_rejection_class_is_loud_and_documented() {
         assert!(detail.chars().count() <= findings::MAX_DETAIL);
     }
     // Malformed JSON + wrong content type + 404 fallback.
-    let (status, raw) =
-        post_json(addr, "/ingest/findings", "{not json", "application/json").await;
+    let (status, raw) = post_json(addr, "/ingest/findings", "{not json", "application/json").await;
     assert_eq!(status, 400);
     assert!(body_of(&raw).contains("malformed-json"));
     let (status, raw) = post_json(addr, "/ingest/findings", GOLDEN_NUCLEI, "text/plain").await;
@@ -475,7 +513,15 @@ async fn mutations_of_a_golden_artifact_never_panic_the_boundary() {
     // fail loudly if a body ever escaped the shape.
     let body: Vec<char> = GOLDEN_NUCLEI.chars().collect();
     let addr = boot().await;
-    for (kind, position) in [(0, 12usize), (1, 40), (2, 100), (0, 7), (1, 3), (2, 240), (0, 0)] {
+    for (kind, position) in [
+        (0, 12usize),
+        (1, 40),
+        (2, 100),
+        (0, 7),
+        (1, 3),
+        (2, 240),
+        (0, 0),
+    ] {
         let mut text: String = body[..position].iter().collect();
         if kind == 1 && position < body.len() {
             text.push('x');
@@ -499,4 +545,41 @@ async fn empty_ledger_view_is_a_valid_bounded_document() {
     let ledger: serde_json::Value = serde_json::from_str(body_of(&raw)).expect("json");
     assert_eq!(ledger["artifact_count"], 0);
     assert_eq!(ledger["artifacts"].as_array().expect("array").len(), 0);
+}
+
+#[test]
+fn failopen2_serve_mirror_refuses_unvalidated_shapes() {
+    let mut ledger = FindingsLedger::default();
+    // Missing severity.
+    let bad = GOLDEN_ZAP.replace("\"severity\": \"low\",", "");
+    assert!(ledger.accept(bad.as_bytes()).is_err());
+    // Invented confidence.
+    let bad = GOLDEN_ZAP.replace("\"confidence\": \"low\"", "\"confidence\": \"probably\"");
+    assert!(ledger.accept(bad.as_bytes()).is_err());
+    // Unknown top-level field.
+    let bad = GOLDEN_ZAP.replace("\"observations\"", "\"surprise\": true, \"observations\"");
+    assert!(ledger.accept(bad.as_bytes()).is_err());
+    // scan_meta wrong type must not default empty.
+    let bad = GOLDEN_NUCLEI.replace(
+        "\"scan_meta\": {\"note\": \"mitred-serve golden test artifact\", \"templates_dir\": \"templates/nuclei\"}",
+        "\"scan_meta\": \"producer-pin\"",
+    );
+    assert!(ledger.accept(bad.as_bytes()).is_err());
+    // Impossible instant.
+    let bad = GOLDEN_ZAP.replace("2026-12-15T12:00:05Z", "2026-99-99T99:99:99Z");
+    assert!(ledger.accept(bad.as_bytes()).is_err());
+}
+
+#[test]
+fn failopen2_duplicate_id_with_different_evidence_is_refused_not_dropped() {
+    let mut ledger = FindingsLedger::default();
+    assert!(ledger.accept(GOLDEN_ZAP.as_bytes()).is_ok());
+    // Exact repeat: idempotent.
+    let repeat = ledger.accept(GOLDEN_ZAP.as_bytes()).expect("repeat ok");
+    assert!(repeat.duplicate);
+    // Same tool/kind/instant, different observation: conflict.
+    let different = GOLDEN_ZAP
+        .replace("zap-10015", "zap-10016")
+        .replace("\"10015\"", "\"10016\"");
+    assert!(ledger.accept(different.as_bytes()).is_err());
 }

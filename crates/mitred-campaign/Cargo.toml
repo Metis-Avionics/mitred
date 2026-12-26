@@ -1,0 +1,23 @@
+[package]
+name = "mitred-campaign"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Adversarial dogfood campaign runner: enumerate an authorised local repo, scan a loopback fixture natively, and run intel/verification/Bayesian/GNN/complexity machinery into substantiated artifacts"
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+mitred-core.workspace = true
+mitred-ingest.workspace = true
+mitred-matchgorithm.workspace = true
+mitred-scanners.workspace = true
+mitred-live.workspace = true
+mitred-native.workspace = true
+mitred-eval.workspace = true
+mitred-verify.workspace = true
+mitred-intel.workspace = true
+mitred-gnn.workspace = true
+mitred-complexity.workspace = true

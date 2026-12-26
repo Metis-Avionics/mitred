@@ -10,6 +10,7 @@ repository.workspace = true
 [dependencies]
 mitred-core.workspace = true
 mitred-ingest.workspace = true
+mitred-compute.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 

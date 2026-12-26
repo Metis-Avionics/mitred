@@ -1,0 +1,56 @@
+# living.toml — declarative Rig-agent state (schema v1)
+schema_version = 1
+tenant = "metis-lab"
+
+[agent]
+id = "rig-mitred-01"
+role = "mitred pipeline operator"
+model_hint = "rig"
+
+[state]
+stage = "verify"
+scope = "loopback-fixture"
+human_gate = "submit"
+
+[[logs]]
+kind = "session"
+id = "session-2026-12-25-a"
+at = "2026-12-25T19:48:00Z"
+summary = "Session opened; skill loaded; scope declared."
+refs = ["skills/mitred/SKILL.md"]
+
+[[logs]]
+kind = "change"
+id = "change-001"
+at = "2026-12-25T19:49:00Z"
+summary = "State stage advanced enumerate -> verify."
+refs = []
+
+[[logs]]
+kind = "handover"
+id = "handover-001"
+at = "2026-12-25T19:50:00Z"
+summary = "Handover to next agent: corpus gate unchanged, learner parked."
+refs = ["corpus-v6"]
+
+[[logs]]
+kind = "sync"
+id = "sync-001"
+at = "2026-12-25T19:51:00Z"
+summary = "Agent sync: head hash exchanged, no divergence."
+refs = []
+
+[[decisions]]
+id = "d1"
+at = "2026-12-25T19:48:30Z"
+kind = "decision"
+summary = "Adopt signed FindingPolicy gate before scoring."
+refs = []
+
+[[decisions]]
+id = "d2"
+at = "2026-12-25T19:49:30Z"
+kind = "decision"
+summary = "Park learner until settled-negative gate met."
+parent = "d1"
+refs = []

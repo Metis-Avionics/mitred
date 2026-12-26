@@ -16,10 +16,12 @@ defers to:
   ([`findings::parse`]: typed rejections, the machine-checked
   `mitred.findings/v1` version pin, loopback-only targets, field
   patterns, bounds), and one **adapter per tool** (zap / nuclei /
-  sqlmap / aggregate) enforcing the tool's normalized invariants —
+  sqlmap / native / aggregate) enforcing the tool's normalized
+  invariants (`native` = the documented v1-compatible producer
+  extension for mitred-native, producer pin required) —
   unknown tool ids are loud errors, never coerced.
 - `src/ontology.rs` — the mapping into the threat-graph vocabulary
-  (`mitred-graph`'s documented `TESTED_BY` / `EXPLOITS` predicates and
+  (`mitred-core graph vocabulary`'s documented `TESTED_BY` / `EXPLOITS` predicates and
   node IRIs): scan-run provenance nodes (surface/tool/posture/
   timestamp), the exploit gate (active + severity ≥ high + confidence
   high + request evidence — passive findings never anchor exploit

@@ -31,10 +31,25 @@
 //!    classes → [`SQLMAP_DERIVED_CAPEC`] (`CAPEC-66`, SQL Injection),
 //!    labelled `derived` wherever it is recorded.
 //! 3. **Cross-references** (statement 4). Every `cwe_id` / `capec_id`
-//!    / `attack_ids` value becomes a [`CrossRef`] row checked against
-//!    the catalog the `mitred-ingest` loaders produce; unknown ids are
-//!    recorded (`known: false`), never silently dropped and never
-//!    invented.
+//!    / `attack_ids` / `atlas_ids` value becomes a [`CrossRef`] row
+//!    checked against the catalog the `mitred-ingest` loaders produce;
+//!    unknown ids are recorded (`known: false`), never silently
+//!    dropped and never invented. ATLAS ids (the v1-compatible
+//!    optional extension, see [`crate::findings`]) join emission
+//!    exactly like ATT&CK ids: `atlas` cross-reference rows,
+//!    `urn:mitred:atlas:<id>` graph nodes, EXPLOITS anchors behind
+//!    the same gate, tested-by technique rows, and consumer-document
+//!    `atlas_ids`.
+//!
+//! ATLAS closure (honest, recorded): atlas cross-references join the
+//! catalog's `atlas_techniques` section (ATLAS ingest workstream);
+//! ids the loaded catalog does not know are recorded `known: false`
+//! — unresolved, never invented. `mitred_core::graph_vocab`'s `NodeKind` has no
+//! `Atlas` variant yet, so an atlas node's IRI
+//! (`urn:mitred:atlas:<id>`) is the authoritative join key while its
+//! `kind` field carries the `Attack` placeholder; that closure closes
+//! when `mitred_core::graph_vocab` lands its ATLAS arm, with no change to the
+//! emitted IRIs.
 //!
 //! The consumer document ([`ConsumerFindings`]) is the second output:
 //! the same ingests shaped as `mitred.findings.v1` (the contract
@@ -51,7 +66,7 @@
 
 use crate::findings::{self, FindingsTool, Observation, ScanFindings};
 use mitred_core::MitredError;
-use mitred_graph::{GraphEdge, GraphNode, NodeKind, Predicate};
+use mitred_core::graph_vocab::{GraphEdge, GraphNode, NodeKind, Predicate};
 use mitred_ingest::catalog::OntologyCatalog;
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
@@ -77,7 +92,7 @@ const MAX_RECORDED_PATHS: usize = 256;
 /// The emitted threat graph: nodes and edges in the documented
 /// vocabulary ([`GraphNode`]/[`GraphEdge`]), plus run provenance.
 /// Equality is byte-level on the (deterministic) rendered JSON —
-/// [`mitred_graph`] node types do not carry `PartialEq`.
+/// `mitred_core::graph_vocab` node types do not carry `PartialEq`.
 #[derive(Debug, Clone, Serialize)]
 pub struct ScanGraph {
     /// Provenance of the emission (deterministic — no clock).
@@ -92,7 +107,8 @@ pub struct ScanGraph {
 /// ontology catalog.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct CrossRef {
-    /// Catalog section the id joins: `cwe`, `capec` or `attack`.
+    /// Catalog section the id joins: `cwe`, `capec`, `attack` or
+    /// `atlas`.
     pub section: &'static str,
     /// The id verbatim from the finding, e.g. `CWE-89`.
     pub id: String,
@@ -126,6 +142,11 @@ pub struct ConsumerFinding {
     /// ATT&CK technique ids when mapped.
     #[serde(default)]
     pub attack_ids: Vec<String>,
+    /// MITRE ATLAS technique ids when mapped (v1-compatible
+    /// extension; omitted when empty so pre-extension consumer
+    /// documents stay byte-identical).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub atlas_ids: Vec<String>,
 }
 
 /// One TESTED_BY row of the consumer document.
@@ -315,6 +336,17 @@ pub fn ingest_findings(
             );
             mapped.push(node_iri_of(NodeKind::Attack, attack));
         }
+        for atlas in &obs.atlas_ids {
+            add_cross_ref(
+                &mut cross_refs,
+                "atlas",
+                atlas.clone(),
+                atlas_node_iri(atlas),
+                false,
+                catalog,
+            );
+            mapped.push(atlas_node_iri(atlas));
+        }
         // The documented ontology-side cross-walk: sqlmap injection
         // techniques anchor CAPEC-66 (derived, labelled as such).
         if run_tool == FindingsTool::Sqlmap && obs.tool_id != "unknown" {
@@ -334,7 +366,13 @@ pub fn ingest_findings(
         for iri in &mapped {
             let label = catalog_label(catalog, iri);
             let short_id = iri_short_id(iri)?;
-            let node = GraphNode::new(node_kind_for_iri(iri)?, &short_id, &label);
+            let mut node = GraphNode::new(node_kind_for_iri(iri)?, &short_id, &label);
+            // The mapped IRI is authoritative: for atlas nodes it is
+            // `urn:mitred:atlas:<id>` even though `kind` still carries
+            // the `Attack` placeholder (no `NodeKind::Atlas` yet — see
+            // the module-doc closure). For every other kind this is
+            // the IRI `GraphNode::new` already built.
+            node.id = iri.clone();
             nodes.insert(node.id.clone(), node);
         }
 
@@ -363,6 +401,7 @@ pub fn ingest_findings(
                 severity: severity.to_string(),
                 cwe: obs.cwe_id.clone(),
                 attack_ids: obs.attack_ids.clone(),
+                atlas_ids: obs.atlas_ids.clone(),
             });
             stats.consumer_findings += 1;
         }
@@ -385,16 +424,23 @@ pub fn ingest_findings(
             nodes.insert(node.id.clone(), node);
             // The run exercised this collection surface — TESTED_BY.
             edges.insert((surface_iri, run.node.id.clone(), Predicate::Tests.as_str()));
-            tested
+            let techniques = tested
                 .entry((run.node.id.clone(), surface_id.clone()))
-                .or_default()
-                .extend(obs.attack_ids.iter().cloned());
+                .or_default();
+            techniques.extend(obs.attack_ids.iter().cloned());
+            techniques.extend(obs.atlas_ids.iter().cloned());
         }
         for attack in &obs.attack_ids {
             tested
                 .entry((run.node.id.clone(), "col-origin".to_string()))
                 .or_default()
                 .insert(attack.clone());
+        }
+        for atlas in &obs.atlas_ids {
+            tested
+                .entry((run.node.id.clone(), "col-origin".to_string()))
+                .or_default()
+                .insert(atlas.clone());
         }
     }
     assert!(
@@ -542,13 +588,14 @@ fn observation_run_tool(
         ("zap-", FindingsTool::Zap),
         ("nuclei-", FindingsTool::Nuclei),
         ("sqlmap-", FindingsTool::Sqlmap),
+        ("native-", FindingsTool::Native),
     ] {
         if obs.id.starts_with(prefix) {
             return Ok(tool);
         }
     }
     Err(MitredError::InvalidInput(format!(
-        "findings/v1: aggregate observation {} has no per-tool prefix (one of zap-, nuclei-, sqlmap-)",
+        "findings/v1: aggregate observation {} has no per-tool prefix (one of zap-, nuclei-, sqlmap-, native-)",
         obs.id
     )))
 }
@@ -653,11 +700,21 @@ fn add_cross_ref(
 }
 
 /// The node kind a mapped `urn:mitred:` IRI belongs to.
+/// The graph node IRI for one ATLAS technique id:
+/// `urn:mitred:atlas:<id>` (see the module-doc closure on the
+/// placeholder `kind` field).
+fn atlas_node_iri(id: &str) -> String {
+    format!("urn:mitred:atlas:{id}")
+}
+
 fn node_kind_for_iri(iri: &str) -> Result<NodeKind, MitredError> {
     for (prefix, kind) in [
         ("urn:mitred:cwe:", NodeKind::Cwe),
         ("urn:mitred:capec:", NodeKind::Capec),
         ("urn:mitred:attack:", NodeKind::Attack),
+        // No `NodeKind::Atlas` in `mitred_core::graph_vocab` yet: the IRI segment is
+        // authoritative, the kind field is the documented placeholder.
+        ("urn:mitred:atlas:", NodeKind::Attack),
         ("urn:mitred:surface:", NodeKind::Surface),
         ("urn:mitred:test:", NodeKind::Test),
     ] {
@@ -725,6 +782,25 @@ fn catalog_label(catalog: Option<&OntologyCatalog>, iri: &str) -> String {
     let Ok(short) = iri_short_id(iri) else {
         return format!("{iri} (unmapped IRI shape)");
     };
+    if iri.starts_with("urn:mitred:atlas:") {
+        // Join the catalog's ATLAS section; unresolved ids stay
+        // labelled unresolved, never an invented name.
+        return match catalog {
+            Some(catalog) => catalog
+                .atlas_techniques
+                .iter()
+                .find(|t| t.id == short)
+                .map(|t| format!("{short} — {} (MITRE ATLAS)", t.name))
+                .unwrap_or_else(|| {
+                    format!(
+                        "{short} — MITRE ATLAS technique (unresolved cross-reference: not in loaded catalog)"
+                    )
+                }),
+            None => format!(
+                "{short} — MITRE ATLAS technique (no catalog loaded — unresolved cross-reference)"
+            ),
+        };
+    }
     let Some(catalog) = catalog else {
         return format!("{short} (no catalog loaded — unresolved cross-reference)");
     };
@@ -763,10 +839,11 @@ fn catalog_knows(catalog: &OntologyCatalog, section: &str, id: &str) -> bool {
         "cwe" => catalog.weaknesses.iter().any(|w| w.id == id),
         "capec" => catalog.patterns.iter().any(|p| p.id == id),
         "attack" => catalog.techniques.iter().any(|t| t.id == id),
+        "atlas" => catalog.atlas_techniques.iter().any(|t| t.id == id),
         other => {
             assert!(
-                matches!(other, "cwe" | "capec" | "attack"),
-                "cross-ref sections are cwe|capec|attack"
+                matches!(other, "cwe" | "capec" | "attack" | "atlas"),
+                "cross-ref sections are cwe|capec|attack|atlas"
             );
             false
         }
@@ -1164,6 +1241,7 @@ mod tests {
             cwe_id: Some("CWE-89".to_string()),
             capec_id: None,
             attack_ids: vec![],
+            atlas_ids: vec![],
             template_id: None,
             request_excerpt: None,
             remediation_ref: None,
@@ -1177,19 +1255,103 @@ mod tests {
             .validate_observation(&sqlmap_obs)
             .expect_err("loud");
         assert!(err.to_string().contains("double-blind"));
-        // Aggregate with an unknown per-tool prefix.
+        // Aggregate register observation (campaign 2026-12-18): a
+        // non-tool-prefixed kebab id ingests as a register candidate;
+        // tool impersonation and nuclei-only fields still fail loud.
         let mut agg_obs = obs.clone();
-        agg_obs.id = "burp-40018".to_string();
+        agg_obs.id = "grc2-create-gate-read-action-403-parity".to_string();
+        agg_obs.tool_id = "grc2-create-gate".to_string();
+        assert!(AggregateAdapter.validate_observation(&agg_obs).is_ok());
+        agg_obs.template_id = Some("x".to_string());
         let err = AggregateAdapter
             .validate_observation(&agg_obs)
             .expect_err("loud");
-        assert!(err.to_string().contains("per-tool id prefix"));
+        assert!(err.to_string().contains("template_id"));
+        let mut impersonation = obs.clone();
+        impersonation.id = "zap-ten".to_string();
+        assert!(
+            AggregateAdapter
+                .validate_observation(&impersonation)
+                .is_err(),
+            "zap- ids keep zap rules inside aggregate"
+        );
         // The known prefixes route to their tool's adapter.
         let mut nuclei_obs = obs.clone();
         nuclei_obs.id = "nuclei-cve".into();
         nuclei_obs.tool_id = "CVE".into();
         nuclei_obs.template_id = Some("CVE".into());
         assert!(NucleiAdapter.validate_observation(&nuclei_obs).is_ok());
+    }
+
+    #[test]
+    fn atlas_ids_emit_atlas_nodes_edges_and_consumer_rows() {
+        // Active + high + high-confidence + evidence: the ATLAS id
+        // joins emission like an ATT&CK id — cross-ref row, graph
+        // node, EXPLOITS anchor, consumer atlas_ids, tested-by row.
+        let text = r#"{
+            "schema": "mitred.findings/v1",
+            "generated_at": "2026-12-18T00:00:00Z",
+            "tool": "nuclei",
+            "scan_kind": "active",
+            "target_ref": "http://127.0.0.1:8057",
+            "observations": [
+                {"id": "nuclei-ai-endpoint", "title": "LLM endpoint exposed",
+                 "tool_id": "ai-endpoint", "template_id": "ai-endpoint",
+                 "severity": "high", "confidence": "high",
+                 "atlas_ids": ["AML.T0051"],
+                 "request_excerpt": "http://127.0.0.1:8057/items/blog_posts GET"}
+            ]
+        }"#;
+        let doc = findings::parse(text).expect("parses");
+        let ingest = ingest_findings(&doc, Some(&catalog()), None).expect("ingests");
+        // Cross-reference row: atlas section, joined against the
+        // catalog's atlas_techniques (the sample catalog knows
+        // AML.T0051).
+        let row = ingest
+            .cross_refs
+            .iter()
+            .find(|r| r.section == "atlas")
+            .expect("atlas cross-ref row");
+        assert_eq!(row.id, "AML.T0051");
+        assert_eq!(row.node_iri, "urn:mitred:atlas:AML.T0051");
+        assert!(row.known && !row.derived);
+        // Graph node present under the atlas IRI, honestly labelled.
+        let node = ingest
+            .graph
+            .nodes
+            .iter()
+            .find(|n| n.id == "urn:mitred:atlas:AML.T0051")
+            .expect("atlas graph node");
+        assert!(node.label.contains("MITRE ATLAS"), "{}", node.label);
+        assert!(
+            node.label.contains("LLM Prompt Injection"),
+            "{}",
+            node.label
+        );
+        // EXPLOITS anchor lands on the atlas node (same gate as ATT&CK).
+        assert!(
+            ingest.graph.edges.iter().any(|e| {
+                e.relation == Predicate::Exploits && e.to == "urn:mitred:atlas:AML.T0051"
+            }),
+            "exploit anchor to atlas node: {:?}",
+            ingest.graph.edges
+        );
+        // Consumer document carries atlas_ids; tested-by techniques too.
+        assert_eq!(ingest.consumer.findings[0].atlas_ids, vec!["AML.T0051"]);
+        assert!(
+            ingest
+                .consumer
+                .tested_by
+                .iter()
+                .any(|r| r.techniques.contains(&"AML.T0051".to_string())),
+            "atlas id in tested-by techniques"
+        );
+        // Rendered graph JSON contains the atlas node (emission proof).
+        assert!(
+            render_graph(&ingest)
+                .unwrap()
+                .contains("urn:mitred:atlas:AML.T0051")
+        );
     }
 
     #[test]

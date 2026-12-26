@@ -1,0 +1,15 @@
+[package]
+name = "mitred-calibrate"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+description = "Self-calibration through the eval loop: BSM Greeks + implied vol, outcome-driven parameter updates, Almgren-Chriss parameter calibration, Lean Six Sigma from measured confusion counts, and a held-out falsifiability harness. Plain data, no sibling-crate dependencies; calibration state explicit on every output."
+
+# Standalone crate: deliberately NOT a member of the mitred workspace
+# (own [workspace] table) so it builds/tests in isolation and cannot
+# perturb the workspace build. Integration is a later, separate decision.
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

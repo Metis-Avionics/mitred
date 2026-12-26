@@ -40,19 +40,26 @@ pub fn load(bundle_text: &str) -> Result<(OntologyCatalog, CatalogLoadStats), Mi
                 obj.id
             ))
         })?;
-        let mut related: Vec<String> = obj
-            .extra
-            .get("x_capec_related_weaknesses")
-            .and_then(|v| v.as_array())
-            .map(|arr| {
-                arr.iter()
-                    .filter_map(|x| x.as_str())
-                    .map(|s| s.to_string())
-                    .collect::<Vec<String>>()
-            })
-            .unwrap_or_default();
-        for w in &related {
-            assert!(w.starts_with("CWE-"), "related weaknesses are CWE ids");
+        let mut related: Vec<String> = Vec::new();
+        if let Some(raw) = obj.extra.get("x_capec_related_weaknesses") {
+            let arr = raw.as_array().ok_or_else(|| {
+                MitredError::InvalidInput(format!(
+                    "capec: pattern {id} x_capec_related_weaknesses is not an array"
+                ))
+            })?;
+            for entry in arr {
+                let weakness = entry.as_str().ok_or_else(|| {
+                    MitredError::InvalidInput(format!(
+                        "capec: pattern {id} related weakness is not a string"
+                    ))
+                })?;
+                if !weakness.starts_with("CWE-") {
+                    return Err(MitredError::InvalidInput(format!(
+                        "capec: pattern {id} related weakness {weakness:?} is not a CWE id"
+                    )));
+                }
+                related.push(weakness.to_string());
+            }
         }
         related.sort();
         related.dedup();

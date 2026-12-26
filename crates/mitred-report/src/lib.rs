@@ -15,16 +15,86 @@
 //!   with its risk case and (from §10) its executive summary.
 //! - `heatmaps/` — ATT&CK Navigator layers.
 //!
-//! Status: SCAFFOLD — not implemented. The report template
-//! (docs/report-template.md) is the design; the renderer is not.
+//! Status: the deterministic live-loop readout renderer
+//! ([`readout`]: markdown + JSON, all five framework sections always
+//! present, caller-supplied provenance, no wall clock) is
+//! implemented. The full REPORT.md/heatmap renderer below remains
+//! SCAFFOLD — the report template (docs/report-template.md) is its
+//! design; that renderer is not.
 
 #![forbid(unsafe_code)]
+
+pub mod readout;
 
 use mitred_core::MitredError;
 use mitred_economics::ExecutiveSummary;
 use mitred_quantify::RiskCase;
-use mitred_teams::FindingsRegister;
 use serde::{Deserialize, Serialize};
+
+// Findings-register types, relocated from the discarded
+// `mitred-teams` scaffold (disposition 2026-12-19): the five-lens
+// `synthesize` never implemented anything, but the register shape
+// is this crate's report input, so it lives with its consumer.
+
+/// Which team's lens produced a finding.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum TeamLens {
+    WhiteBox,
+    BlackBox,
+    Red,
+    Blue,
+    Purple,
+}
+
+/// One team finding: a lens, a claim, and its status.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TeamFinding {
+    /// Finding id.
+    pub id: String,
+    /// Which lens found it.
+    pub lens: TeamLens,
+    /// What was found, in one line.
+    pub summary: String,
+    /// Status in the purple-team loop.
+    pub status: FindingStatus,
+}
+
+/// Status of a finding in the purple-team loop.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum FindingStatus {
+    /// Found, fix not yet started.
+    Open,
+    /// Fix in progress.
+    Fixing,
+    /// Fixed, regression test written, awaiting re-test.
+    FixedAwaitingRetest,
+    /// Re-tested: the attack no longer works.
+    VerifiedFixed,
+    /// Accepted as a known limitation, recorded with a reason.
+    AcceptedRisk,
+}
+
+/// The purple-team findings register: every finding, its fix, its
+/// regression test, and its re-test result.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct FindingsRegister {
+    pub findings: Vec<TeamFinding>,
+}
+
+impl FindingsRegister {
+    /// Findings still open (not verified fixed, not accepted risk).
+    pub fn open_count(&self) -> usize {
+        self.findings
+            .iter()
+            .filter(|f| {
+                !matches!(
+                    f.status,
+                    FindingStatus::VerifiedFixed | FindingStatus::AcceptedRisk
+                )
+            })
+            .count()
+    }
+}
 
 /// One finding as it appears in `findings.json`.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -83,6 +153,33 @@ mod tests {
             proved: false,
         };
         assert!(finding.risk_case.is_none());
+    }
+
+    #[test]
+    fn register_open_count_excludes_verified_and_accepted() {
+        let register = FindingsRegister {
+            findings: vec![
+                TeamFinding {
+                    id: "F-1".into(),
+                    lens: TeamLens::Red,
+                    summary: "open".into(),
+                    status: FindingStatus::Open,
+                },
+                TeamFinding {
+                    id: "F-2".into(),
+                    lens: TeamLens::Blue,
+                    summary: "fixed".into(),
+                    status: FindingStatus::VerifiedFixed,
+                },
+                TeamFinding {
+                    id: "F-3".into(),
+                    lens: TeamLens::Purple,
+                    summary: "accepted".into(),
+                    status: FindingStatus::AcceptedRisk,
+                },
+            ],
+        };
+        assert_eq!(register.open_count(), 1);
     }
 
     #[test]

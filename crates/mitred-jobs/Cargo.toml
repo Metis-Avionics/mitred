@@ -1,0 +1,38 @@
+[package]
+name = "mitred-jobs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+description = "mitred daemonless Apalis job lanes — native scan, verify, quantify (Tokio workers, Rayon fan-out, optional wgpu)"
+
+[features]
+default = []
+# Durable CP queue. Optional: standalone core never requires Postgres.
+postgres = ["dep:apalis-postgres", "dep:sqlx"]
+# Optional GPU detection lane; CPU fallback identical verdicts.
+gpu = ["dep:wgpu"]
+
+[dependencies]
+apalis = { version = "=1.5.0", features = ["retry"] }
+tokio = { version = "=1.55.0", features = ["rt-multi-thread", "macros", "sync", "time"] }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.157"
+sha2 = "=0.10.9"
+futures-channel = "=0.3.34"
+futures-sink = "=0.3.34"
+futures-util = "=0.3.34"
+mitred-native = { path = "../mitred-native", version = "0.1.0" }
+# Verify lane gates: FindingPolicy / promote_validated / hard policy gate.
+mitred-verify = { path = "../mitred-verify", version = "0.1.0" }
+# Quantify lane: FAIR quantification inputs + antithetic MC engine.
+mitred-quantify = { path = "../mitred-quantify", version = "0.1.0" }
+mitred-mc = { path = "../mitred-mc", version = "0.1.0" }
+apalis-postgres = { version = "=1.3.0", optional = true }
+# Durable queue/evidence ledger (durable.rs): runtime queries only,
+# no compile-time DATABASE_URL requirement.
+sqlx = { version = "=0.8.6", optional = true, default-features = false, features = ["postgres", "runtime-tokio", "tls-rustls", "json"] }
+wgpu = { version = "=31.0.1", optional = true }
+
+[dev-dependencies]
+sqlx = { version = "=0.8.6", default-features = false, features = ["postgres", "runtime-tokio", "tls-rustls", "json"] }

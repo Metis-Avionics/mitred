@@ -558,7 +558,7 @@ mod tests {
     fn correlation_uses_the_capec_cwe_crosswalk() {
         let report = load_nvd(NVD_SAMPLE).expect("sample ingests");
         let (catalog, stats) = mitred_ingest::load_sample_catalog().expect("sample catalog loads");
-        assert_eq!(stats.len(), 4);
+        assert_eq!(stats.len(), 5);
         let (correlated, unresolved) = correlate(&report, &catalog);
         assert_eq!(correlated.len() + unresolved.len(), report.entries.len());
         let cwe22 = correlated

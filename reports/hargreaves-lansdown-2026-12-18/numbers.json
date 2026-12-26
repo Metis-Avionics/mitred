@@ -1,0 +1,235 @@
+{
+  "almgren_chriss": {
+    "cost_of_delay_30d_compression_component_gbp": -4936.6108547789045,
+    "cost_of_delay_30d_expected_loss_component_gbp": 1126529.9033682595,
+    "cost_of_delay_30d_gbp": 2937593.2925134804,
+    "cost_of_delay_30d_risk_penalty_component_gbp": 1815999.9999999998,
+    "cost_of_delay_60d_gbp": 5855374.302178869,
+    "cost_of_delay_90d_gbp": 8752926.216850102,
+    "delay_cost_at_execute_by_gbp": 2448343.1517748586,
+    "execute_by_date": "2026-11-15",
+    "execute_by_offset_days": 25,
+    "exposure_gbp": 75666666.66666666,
+    "hazard_per_day": 0.0005,
+    "horizon_days": 180,
+    "start_date": "2026-10-21",
+    "trajectory_cleared_offset_days": 46
+  },
+  "black_scholes_merton": {
+    "assumptions_disclosure": "assumptions (contracted, not implied): model = BSM/Black-76; horizon = quarter; risk-free proxy = 0.03 (config [economics] risk_free_rate placeholder pending treasury calibration (disclosed, not implied)); lognormal loss process",
+    "calibration": "UNCALIBRATED/ILLUSTRATIVE; pricing analogy with contracted assumptions, never a hedge instrument; self-calibration harness closed until the settled corpus grows (minimum settled outcomes not met)",
+    "lens_a_board": {
+      "execute_by_horizon": {
+        "delta": 1.0,
+        "gamma": 5.994921843487545e-83,
+        "intrinsic_gbp": 73670769.2293292,
+        "premium_gbp": 73670769.2293292,
+        "theta_gbp_per_day": -163.93408109547943,
+        "time_years": 0.06844626967830253,
+        "vega_gbp_per_vol_point": 1.770025469086201e-70
+      },
+      "quarter_horizon": {
+        "delta": 1.0,
+        "gamma": 1.1637669729070468e-29,
+        "premium_gbp": 73681610.55702838,
+        "theta_gbp_per_day": -163.0436229682363,
+        "time_years": 0.25,
+        "vega_gbp_per_vol_point": 1.2550246115204179e-16
+      },
+      "spot_single_event_exposure_gbp": 75666666.66666666,
+      "strike_programme_cost_gbp": 2000000.0
+    },
+    "lens_b_engine_convention": {
+      "pathwise_monte_carlo": {
+        "convergence": [
+          {
+            "mean_premium_gbp": 614190.1278204881,
+            "paths": 10000
+          },
+          {
+            "mean_premium_gbp": 609999.3253575305,
+            "paths": 50000
+          },
+          {
+            "mean_premium_gbp": 607977.7588732529,
+            "paths": 100000
+          },
+          {
+            "mean_premium_gbp": 612798.5144809411,
+            "paths": 200000
+          }
+        ],
+        "mean_delta": 0.3879722562445706,
+        "mean_premium_gbp": 612798.5144809411,
+        "mean_spot_gbp": 1931414.5445912299,
+        "mean_theta_gbp_per_day": -711.3515035355261,
+        "mean_vega_gbp_per_vol_point": 1595.70455675405,
+        "paths": 200000,
+        "premium_std_error_gbp": 3006.193846737067,
+        "seed": 20261218
+      },
+      "point_estimate": {
+        "black76_premium_gbp": 266506.74109496886,
+        "delta": 0.546028875202349,
+        "gamma": 5.446581615613398e-7,
+        "premium_gbp": 266506.7410949691,
+        "theta_gbp_per_day": -1643.5372074510942,
+        "theta_gbp_per_year": -600301.9650215121,
+        "vega_gbp_per_vol_point": 3826.943236574591
+      },
+      "residual_after_programme": {
+        "delta": 0.012707641132196856,
+        "premium_gbp": 1183.3569933185827,
+        "spot_expected_quarterly_loss_gbp": 796708.499643892,
+        "theta_gbp_per_day": -54.67628924796417
+      },
+      "spot_expected_quarterly_loss_gbp": 1931414.5445912299,
+      "strike_programme_cost_gbp": 2000000.0,
+      "time_years": 0.25
+    },
+    "risk_free_rate": 0.03,
+    "volatility_sigma": 0.7534197507859265,
+    "volatility_sigma_fits_from_mc_percentiles": [
+      0.7548416116982162,
+      0.7531844011660294,
+      0.7522332394935342
+    ]
+  },
+  "calibration": "UNCALIBRATED/ILLUSTRATIVE throughout; affected-client count undisclosed publicly",
+  "case_study": "Hargreaves Lansdown board case study, public data only, hypothetical advisory",
+  "loss_scenarios": [
+    {
+      "affected_clients": 100000.0,
+      "attrition_revenue_3yr_gbp": 14880000.0,
+      "fine_scenario_gbp": 8000000.0,
+      "fixed_response_gbp": 6000000.0,
+      "ibm_per_record_crosscheck_usd": 16000000.0,
+      "remediation_uplift_gbp": 4000000.0,
+      "total_gbp": 36080000.0,
+      "variable_gbp": 3200000.0
+    },
+    {
+      "affected_clients": 500000.0,
+      "attrition_revenue_3yr_gbp": 14880000.0,
+      "fine_scenario_gbp": 8000000.0,
+      "fixed_response_gbp": 6000000.0,
+      "ibm_per_record_crosscheck_usd": 80000000.0,
+      "remediation_uplift_gbp": 4000000.0,
+      "total_gbp": 48880000.0,
+      "variable_gbp": 16000000.0
+    },
+    {
+      "affected_clients": 1000000.0,
+      "attrition_revenue_3yr_gbp": 14880000.0,
+      "fine_scenario_gbp": 8000000.0,
+      "fixed_response_gbp": 6000000.0,
+      "ibm_per_record_crosscheck_usd": 160000000.0,
+      "remediation_uplift_gbp": 4000000.0,
+      "total_gbp": 64880000.0,
+      "variable_gbp": 32000000.0
+    },
+    {
+      "affected_clients": 2200000.0,
+      "attrition_revenue_3yr_gbp": 14880000.0,
+      "fine_scenario_gbp": 8000000.0,
+      "fixed_response_gbp": 6000000.0,
+      "ibm_per_record_crosscheck_usd": 352000000.0,
+      "remediation_uplift_gbp": 4000000.0,
+      "total_gbp": 103280000.0,
+      "variable_gbp": 70400000.0
+    }
+  ],
+  "mean_loss_magnitude_gbp": 75666666.66666666,
+  "monte_carlo": {
+    "expected_annual_loss_gbp": 7725658.1783649195,
+    "expected_annual_saving_gbp": 4538824.179789351,
+    "payback_years_at_expected_saving": 0.44064275697341965,
+    "percentiles_gbp": [
+      [
+        50,
+        5816525.577545734
+      ],
+      [
+        90,
+        15303346.850679563
+      ],
+      [
+        95,
+        20077126.815297157
+      ],
+      [
+        99,
+        33470327.536753956
+      ]
+    ],
+    "programme_cost_gbp": 2000000.0,
+    "residual_expected_annual_loss_gbp": 3186833.998575568,
+    "residual_percentiles_gbp": [
+      [
+        50,
+        2399316.8007376157
+      ],
+      [
+        90,
+        6312630.575905321
+      ],
+      [
+        95,
+        8281814.811310078
+      ],
+      [
+        99,
+        13806510.108911008
+      ]
+    ],
+    "runs": 200000,
+    "seed": 20261218
+  },
+  "scale": {
+    "aua_gbp": 204600000000.0,
+    "aua_per_client_gbp": 93000.0,
+    "clients": 2200000.0,
+    "ico_fine_ceiling_higher_tier_gbp": 39680000.0,
+    "ico_fine_ceiling_lower_tier_gbp": 19840000.0,
+    "revenue_gbp": 992000000.0,
+    "revenue_per_client_gbp": 450.90909090909093,
+    "revenue_yield_on_aua": 0.0048484848484848485
+  },
+  "sensitivity": [
+    {
+      "annual_probability": 0.02,
+      "expected_annual_loss_gbp": 1513333.3333333333,
+      "expected_saving_from_programme_gbp": 889083.3333333331
+    },
+    {
+      "annual_probability": 0.05,
+      "expected_annual_loss_gbp": 3783333.333333333,
+      "expected_saving_from_programme_gbp": 2222708.333333333
+    },
+    {
+      "annual_probability": 0.08,
+      "expected_annual_loss_gbp": 6053333.333333333,
+      "expected_saving_from_programme_gbp": 3556333.3333333326
+    },
+    {
+      "annual_probability": 0.15,
+      "expected_annual_loss_gbp": 11349999.999999998,
+      "expected_saving_from_programme_gbp": 6668124.999999998
+    }
+  ],
+  "three_engine_cross_checks": {
+    "ac_expected_loss_accrual_per_day_gbp": 37550.99677894198,
+    "ac_to_bsm_theta_ratio": 22.847670626926995,
+    "bsm_pathwise_premium_vs_ac_30d_expected_loss": 0.5439700381221207,
+    "bsm_point_premium_vs_mc_quarterly_expected_loss": 0.13798526154900287,
+    "bsm_theta_per_day_pathwise_gbp": -711.3515035355261,
+    "bsm_theta_per_day_point_gbp": -1643.5372074510942,
+    "lens_a_premium_vs_single_event_range_gbp": [
+      36080000.0,
+      103280000.0
+    ],
+    "mc_expected_loss_accrual_per_day_gbp": 21151.699324749952,
+    "mc_to_bsm_theta_ratio": 12.869620005471857,
+    "verdict": "BSM theta prices decay of the waiting option only and carries no hazard accrual, so it understates the cash cost of delay by more than an order of magnitude against both AC and MC accrual; the engines agree on direction (waiting destroys value) and on the decision (premium for waiting is small against one month of delay cost), and diverge on delay magnitude for a stated structural reason: cyber loss arrives by jump, BSM diffuses"
+  }
+}
