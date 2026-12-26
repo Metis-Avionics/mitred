@@ -1,0 +1,9 @@
+PASS test_bias_estimated
+PASS test_canonicalisation_recovers_entity_across_frames
+PASS test_determinism_same_seed_identical
+PASS test_double_cover_canonicalises_identically
+PASS test_eskf_beats_euler_near_gimbal
+PASS test_eskf_tracks_through_gimbal_region
+PASS test_euler_kinematics_singular_at_gimbal
+PASS test_geodesic_double_cover_zero
+8/8 passed, prototype-package scope

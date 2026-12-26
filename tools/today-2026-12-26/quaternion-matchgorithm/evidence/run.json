@@ -1,0 +1,146 @@
+{
+  "orientation_matters": {
+    "incumbent": {
+      "softmax": {
+        "nll": 0.6219,
+        "brier": 0.2159,
+        "auc": 0.7066,
+        "ece": 0.0354
+      },
+      "temperature": 1.0,
+      "gbdt": {
+        "nll": 0.6308,
+        "brier": 0.2193,
+        "auc": 0.6974,
+        "ece": 0.0344
+      },
+      "selection": {
+        "predicted_utility": 201.596,
+        "realised_tp": 196,
+        "selected": 280,
+        "cost": 647,
+        "pools": 28
+      },
+      "suppression_allowed": false
+    },
+    "incumbent+quaternion-ekf": {
+      "softmax": {
+        "nll": 0.6162,
+        "brier": 0.2136,
+        "auc": 0.7114,
+        "ece": 0.025
+      },
+      "temperature": 1.2,
+      "gbdt": {
+        "nll": 0.6304,
+        "brier": 0.2193,
+        "auc": 0.6954,
+        "ece": 0.0337
+      },
+      "selection": {
+        "predicted_utility": 193.885,
+        "realised_tp": 195,
+        "selected": 280,
+        "cost": 654,
+        "pools": 28
+      },
+      "suppression_allowed": false
+    },
+    "incumbent+shuffled-control": {
+      "softmax": {
+        "nll": 0.6228,
+        "brier": 0.2164,
+        "auc": 0.7057,
+        "ece": 0.0465
+      },
+      "temperature": 1.0,
+      "gbdt": {
+        "nll": 0.6302,
+        "brier": 0.2193,
+        "auc": 0.6959,
+        "ece": 0.0275
+      },
+      "selection": {
+        "predicted_utility": 201.169,
+        "realised_tp": 198,
+        "selected": 280,
+        "cost": 651,
+        "pools": 28
+      },
+      "suppression_allowed": false
+    }
+  },
+  "orientation_irrelevant": {
+    "incumbent": {
+      "softmax": {
+        "nll": 0.5867,
+        "brier": 0.201,
+        "auc": 0.7504,
+        "ece": 0.0406
+      },
+      "temperature": 1.0,
+      "gbdt": {
+        "nll": 0.5944,
+        "brier": 0.204,
+        "auc": 0.7428,
+        "ece": 0.0373
+      },
+      "selection": {
+        "predicted_utility": 206.149,
+        "realised_tp": 201,
+        "selected": 280,
+        "cost": 653,
+        "pools": 28
+      },
+      "suppression_allowed": false
+    },
+    "incumbent+quaternion-ekf": {
+      "softmax": {
+        "nll": 0.5855,
+        "brier": 0.2005,
+        "auc": 0.7531,
+        "ece": 0.0281
+      },
+      "temperature": 1.0,
+      "gbdt": {
+        "nll": 0.5924,
+        "brier": 0.2034,
+        "auc": 0.7455,
+        "ece": 0.0509
+      },
+      "selection": {
+        "predicted_utility": 205.531,
+        "realised_tp": 200,
+        "selected": 280,
+        "cost": 652,
+        "pools": 28
+      },
+      "suppression_allowed": false
+    },
+    "incumbent+shuffled-control": {
+      "softmax": {
+        "nll": 0.5887,
+        "brier": 0.2018,
+        "auc": 0.7472,
+        "ece": 0.0249
+      },
+      "temperature": 1.0,
+      "gbdt": {
+        "nll": 0.594,
+        "brier": 0.2039,
+        "auc": 0.7429,
+        "ece": 0.0259
+      },
+      "selection": {
+        "predicted_utility": 205.921,
+        "realised_tp": 198,
+        "selected": 280,
+        "cost": 660,
+        "pools": 28
+      },
+      "suppression_allowed": false
+    }
+  },
+  "calibration_state": "UNCALIBRATED_SYNTHETIC_FIXTURE",
+  "suppression_allowed": false
+}

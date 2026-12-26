@@ -1,0 +1,57 @@
+{
+  "benchmark": {
+    "clifford": {
+      "docs": 60,
+      "mrr": 0.8264,
+      "queries": 12,
+      "recall5": 0.9167
+    },
+    "clifford_product": {
+      "docs": 60,
+      "mrr": 0.8264,
+      "queries": 12,
+      "recall5": 0.9167
+    },
+    "octonion": {
+      "docs": 60,
+      "mrr": 1.0,
+      "queries": 12,
+      "recall5": 1.0
+    },
+    "plain": {
+      "docs": 60,
+      "mrr": 1.0,
+      "queries": 12,
+      "recall5": 1.0
+    },
+    "quaternion": {
+      "docs": 60,
+      "mrr": 0.7431,
+      "queries": 12,
+      "recall5": 0.9167
+    }
+  },
+  "collisions_fixture_60": {
+    "clifford": 0,
+    "clifford_product": 0,
+    "octonion": 0,
+    "plain": 0,
+    "quaternion": 0
+  },
+  "collisions_probe_3_records": {
+    "clifford": 0,
+    "clifford_product": 0,
+    "octonion": 0,
+    "plain": 0,
+    "quaternion": 2
+  },
+  "identity_example": "10f0424cbc9f1ca7",
+  "merge_spread_3_records": {
+    "clifford": 0.0,
+    "clifford_product": 3.548576,
+    "octonion": 5.877611,
+    "plain": 0.0,
+    "quaternion": 3.117445
+  },
+  "octonion_associator_norm_trio": 1.26969
+}

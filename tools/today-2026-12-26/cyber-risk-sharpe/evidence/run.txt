@@ -1,0 +1,203 @@
+{
+ "same_ale_diff_tail": {
+  "frequent": {
+   "name": "frequent-small",
+   "ale": 1440097.4,
+   "sd": 414189.73,
+   "var95": 2173134.7,
+   "cvar95": 2411873.9,
+   "var99": 2560279.4,
+   "cvar99": 2773608.29,
+   "ale_mc_se": 926.16,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  },
+  "rare": {
+   "name": "rare-catastrophic",
+   "ale": 1423661.05,
+   "sd": 10634390.02,
+   "var95": 6573784.4,
+   "cvar95": 20339890.98,
+   "var99": 23977491.5,
+   "cvar99": 54216596.59,
+   "ale_mc_se": 23779.22,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  },
+  "bcrs_frequent": 0.289,
+  "bcrs_rare": 0.2937,
+  "note": "BCRS similar if ALE similar; CVaR99 separates them"
+ },
+ "sector_refs": {
+  "finance": {
+   "name": "finance",
+   "ale": 2453451.85,
+   "sd": 3499027.13,
+   "var95": 8433564.6,
+   "cvar95": 13533668.01,
+   "var99": 16069524.99,
+   "cvar99": 23459937.01,
+   "ale_mc_se": 7824.06,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  },
+  "energy": {
+   "name": "energy",
+   "ale": 3649050.73,
+   "sd": 8609052.15,
+   "var95": 14860621.71,
+   "cvar95": 29067417.64,
+   "var99": 34805931.37,
+   "cvar99": 59717130.71,
+   "ale_mc_se": 19250.43,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  },
+  "healthcare": {
+   "name": "healthcare",
+   "ale": 1494171.29,
+   "sd": 1643378.0,
+   "var95": 4500000.73,
+   "cvar95": 6540464.86,
+   "var99": 7587747.22,
+   "cvar99": 10329039.31,
+   "ale_mc_se": 3674.7,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  },
+  "retail": {
+   "name": "retail",
+   "ale": 828976.11,
+   "sd": 731900.35,
+   "var95": 2200077.2,
+   "cvar95": 2984113.91,
+   "var99": 3415659.12,
+   "cvar99": 4374996.59,
+   "ale_mc_se": 1636.58,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  }
+ },
+ "org_vs_finance_ref": {
+  "org": {
+   "name": "org-finance",
+   "ale": 1281534.57,
+   "sd": 1857579.94,
+   "var95": 4596572.24,
+   "cvar95": 7187516.65,
+   "var99": 8473071.43,
+   "cvar99": 12087200.59,
+   "ale_mc_se": 4153.68,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  },
+  "ref": {
+   "name": "ref-finance-mid",
+   "ale": 2454873.22,
+   "sd": 3511616.39,
+   "var95": 8381777.66,
+   "cvar95": 13544956.27,
+   "var99": 16110240.12,
+   "cvar99": 23653867.17,
+   "ale_mc_se": 7852.21,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  },
+  "bcrs": 0.3341
+ },
+ "sector_mismatch_trap": {
+  "bcrs_vs_finance": 0.3341,
+  "bcrs_vs_retail": -0.6183
+ },
+ "intervention_consistent": {
+  "before": {
+   "name": "before",
+   "ale": 2448871.95,
+   "sd": 3496477.92,
+   "var95": 8392623.82,
+   "cvar95": 13534108.29,
+   "var99": 16019007.2,
+   "cvar99": 23631979.79,
+   "ale_mc_se": 7818.36,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  },
+  "after": {
+   "name": "consistent",
+   "ale": 1051457.15,
+   "sd": 1540804.91,
+   "var95": 3804378.8,
+   "cvar95": 5978223.88,
+   "var99": 7107140.49,
+   "cvar99": 10070201.81,
+   "ale_mc_se": 3445.34,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  },
+  "crrr_block": {
+   "crrr": 0.5834,
+   "delta_ale": 1397414.7993,
+   "sd_delta": 2395239.7076,
+   "sd_floor_applied": false,
+   "p_reduction": 0.8862,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  },
+  "spend": {
+   "delta_ale_per_eur": 1.746768499164252,
+   "payback_years": 0.5724857074526211,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  }
+ },
+ "intervention_volatile": {
+  "before": {
+   "name": "before",
+   "ale": 2448871.95,
+   "sd": 3496477.92,
+   "var95": 8392623.82,
+   "cvar95": 13534108.29,
+   "var99": 16019007.2,
+   "cvar99": 23631979.79,
+   "ale_mc_se": 7818.36,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  },
+  "after": {
+   "name": "volatile",
+   "ale": 2215098.1,
+   "sd": 6939722.53,
+   "var95": 9863625.37,
+   "cvar95": 22184314.92,
+   "var99": 26646765.61,
+   "cvar99": 49978255.51,
+   "ale_mc_se": 15517.69,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  },
+  "crrr_block": {
+   "crrr": 0.0424,
+   "delta_ale": 233773.857,
+   "sd_delta": 5514435.4109,
+   "sd_floor_applied": false,
+   "p_reduction": 0.5786,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  },
+  "spend": {
+   "delta_ale_per_eur": 0.29221732121474453,
+   "payback_years": 3.4221106258965412,
+   "calibration": "UNCALIBRATED_SYNTHETIC"
+  }
+ },
+ "gaming_tiny_deterministic": {
+  "crrr": 0.028866344104758565,
+  "delta_ale": 1000.0,
+  "sd_delta": 0.0,
+  "sd_floor_applied": true,
+  "p_reduction": 1.0,
+  "calibration": "UNCALIBRATED_SYNTHETIC"
+ },
+ "convergence": {
+  "10000": {
+   "ale": 2458230,
+   "mc_se": 33272,
+   "rel_se_pct": 1.353
+  },
+  "100000": {
+   "ale": 2449297,
+   "mc_se": 10967,
+   "rel_se_pct": 0.448
+  },
+  "1000000": {
+   "ale": 2448362,
+   "mc_se": 3495,
+   "rel_se_pct": 0.143
+  }
+ }
+}

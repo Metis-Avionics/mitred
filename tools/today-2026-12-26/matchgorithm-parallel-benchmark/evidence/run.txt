@@ -1,0 +1,19 @@
+ 15:04:03 up  7:54,  0 user,  load average: 2.70, 3.22, 1.90
+threads=4 chunk=4096
+ekf_features n=1000                    serial     0.355 ms  rayon     0.156 ms  speedup  2.27x  gpu-model     0.012 ms
+ekf_features n=10000                   serial     3.883 ms  rayon     1.444 ms  speedup  2.69x  gpu-model     0.015 ms
+ekf_features n=100000                  serial    39.866 ms  rayon     9.937 ms  speedup  4.01x  gpu-model     0.038 ms
+ekf_features n=1000000                 serial   408.830 ms  rayon   240.455 ms  speedup  1.70x  gpu-model     0.268 ms
+softmax_gd n=10000 ep=50               serial    24.140 ms  rayon    17.783 ms  speedup  1.36x  gpu-model     0.680 ms
+softmax_gd n=100000 ep=50              serial   240.791 ms  rayon   155.465 ms  speedup  1.55x  gpu-model     1.400 ms
+softmax_gd n=1000000 ep=50             serial  2391.246 ms  rayon  1914.552 ms  speedup  1.25x  gpu-model     8.600 ms
+boosting n=10000 rounds=200            serial  1400.650 ms  rayon  1085.799 ms  speedup  1.29x  gpu-model     2.720 ms
+boosting n=50000 rounds=200            serial  7500.128 ms  rayon  5598.732 ms  speedup  1.34x  gpu-model     4.000 ms
+cpsat_select pools=28x28               serial   649.269 ms  rayon   465.776 ms  speedup  1.39x  gpu-model     0.012 ms
+cpsat_select pools=140x28              serial  3196.714 ms  rayon  2438.114 ms  speedup  1.31x  gpu-model     0.012 ms
+mc_robustness paths=100000             serial    61.656 ms  rayon    15.527 ms  speedup  3.97x  gpu-model     0.023 ms
+mc_robustness paths=1000000            serial   483.815 ms  rayon   303.089 ms  speedup  1.60x  gpu-model     0.124 ms
+mc_robustness paths=10000000           serial  4635.989 ms  rayon  3155.435 ms  speedup  1.47x  gpu-model     1.132 ms
+pipeline_e2e n=50000                   serial  9322.951 ms  rayon  7061.852 ms  speedup  1.32x  gpu-model     0.000 ms
+evidence/run.json written
+ 15:06:43 up  7:57,  0 user,  load average: 1.93, 2.52, 1.84
