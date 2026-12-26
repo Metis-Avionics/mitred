@@ -36,6 +36,7 @@ members = [
     "crates/mitred-jobs",
     "crates/mitred-compute",
     "crates/mitred-events",
+    "crates/mitred-living",
 ]
 
 [workspace.package]
