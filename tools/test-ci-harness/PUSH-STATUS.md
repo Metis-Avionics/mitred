@@ -1,5 +1,81 @@
 # CI harness — assembly and push status (2026-12-30)
 
+## Update — run 6: prepare reaches the output write; fifth root cause is the multi-line `$GITHUB_OUTPUT` format (2026-12-30 evening)
+
+- **Run 6 — 52830730605:** with the `HARNESS_ROOT` path fix live,
+  `prepare` got further than any previous dispatch: **checkout
+  passed**, the generator was found and ran — `registry OK: 12
+  registrations, all scripts present` — and prepare then failed at
+  the step's last action, writing the matrix to `$GITHUB_OUTPUT`:
+  `Invalid format '  "include": ['`.
+
+**Root cause #5:** `generate-matrix.py` emits **multi-line pretty
+JSON** (indent-2) on stdout. The workflow captured it with the
+single-line output form —
+
+```bash
+echo "matrix=$(python3 …)" >> "$GITHUB_OUTPUT"
+```
+
+— but the `name=value` format carries exactly one line; the runner
+parsed `matrix={` as the value and rejected the continuation lines
+(`  "include": [` …) as invalid format lines. The generator, the
+registry and the matrix content were never at fault; only the
+transport into the step output was.
+
+**Fix (workflow only; the generator's stdout contract is
+unchanged):** the prepare step now emits the matrix with GitHub's
+multi-line delimiter syntax, passing the generator's stdout through
+verbatim:
+
+```bash
+{
+  echo "matrix<<HARNESS_MATRIX_EOF"
+  python3 "$HARNESS_ROOT/registry/generate-matrix.py" "${args[@]}"
+  echo "HARNESS_MATRIX_EOF"
+} >> "$GITHUB_OUTPUT"
+```
+
+`generate-matrix.py` is untouched: `--check` still passes and its
+stdout still **byte-matches** the committed
+`registry/matrix.generated.json` — the snapshot and the local-use
+contract are exactly as before. The factory job is unchanged: it
+still consumes `fromJSON(needs.prepare.outputs.matrix)`, which
+parses the round-tripped value.
+
+**Local simulation (mitred-shaped checkout in /tmp) — round-trip
+proven, not eyeballed:** the pack was laid out at
+`tools/test-ci-harness/` under a scratch repo root; the **exact**
+prepare-step `run:` block was extracted from the workflow YAML and
+executed under `bash --noprofile --norc -eo pipefail` with empty
+dispatch inputs, `HARNESS_ROOT=tools/test-ci-harness` and
+`GITHUB_OUTPUT` pointed at a temp file. The step exited 0
+(`--check` inside it: registry OK, 12 registrations). The
+resulting output file was then parsed back with an implementation
+of GitHub's documented output-file format (both `name=value` and
+`name<<delimiter` forms; any other line shape is an assertion
+failure — the run-6 failure mode):
+
+- the `matrix` value parses as JSON with **12 `include` entries**;
+- the round-tripped matrix is **semantically equal** to the
+  committed `registry/matrix.generated.json`;
+- the value carried through `$GITHUB_OUTPUT` equals the generator's
+  stdout **verbatim** (modulo the trailing newline);
+- the generator's stdout independently byte-matches the committed
+  snapshot (`cmp`-equivalent check in the simulation script).
+
+Workflow parses as valid YAML; the checkout steps' step-scoped
+`GIT_DEFAULT_HASH: sha256` env, the `ref:` blocks and the
+workflow-level `HARNESS_ROOT` are untouched by this fix.
+
+**Still owed:** both live copies of the workflow — on mitred's
+`main` and on branch `snapshot/finishing-2026-12-25` — must be
+replaced with this corrected text via the browser route before the
+next dispatch (a dispatch executes the dispatched branch's copy).
+No successful harness run has occurred yet and none is claimed; the
+17 execution-pending candidates remain pending until a dispatch
+gets through prepare **and** the factory legs actually run.
+
 ## Update — run 5: checkout PASSES; fourth root cause is the path layout (2026-12-30 evening)
 
 - **Run 5 — 52827374881:** with both live workflow copies carrying

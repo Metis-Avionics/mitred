@@ -121,7 +121,21 @@ jobs:
             args+=(--only-asset "$ONLY_ASSET" --only-programme "$ONLY_PROGRAMME" --only-scope "$ONLY_SCOPE")
           fi
           python3 "$HARNESS_ROOT/registry/generate-matrix.py" --check "${args[@]}"
-          echo "matrix=$(python3 "$HARNESS_ROOT/registry/generate-matrix.py" "${args[@]}")" >> "$GITHUB_OUTPUT"
+          # Emit the matrix with the multi-line delimiter syntax for
+          # $GITHUB_OUTPUT. The generator's stdout is multi-line pretty
+          # JSON (its contract — the committed snapshot
+          # registry/matrix.generated.json is byte-identical to it),
+          # and the plain `echo "matrix=$(...)"` form cannot carry a
+          # multi-line value: the runner rejected it with
+          # "Invalid format '  \"include\": ['" and prepare died
+          # (run 52830730605 — root cause #5). The delimiter form
+          # passes the generator's stdout through verbatim, so the
+          # generator and the snapshot stay untouched.
+          {
+            echo "matrix<<HARNESS_MATRIX_EOF"
+            python3 "$HARNESS_ROOT/registry/generate-matrix.py" "${args[@]}"
+            echo "HARNESS_MATRIX_EOF"
+          } >> "$GITHUB_OUTPUT"
 
   factory:
     name: factory (${{ matrix.asset_name }} · ${{ matrix.programme }} · ${{ matrix.scope }})
