@@ -1,0 +1,14 @@
+{
+ "counts": {
+  "bronze": 3,
+  "silver": 3,
+  "gold": 3,
+  "gold_accepted": 3,
+  "gold_quarantined": 0,
+  "silver_quarantined": 0,
+  "parent_resolution": {
+   "silver_parent_hash": 3
+  }
+ },
+ "quarantine_reasons": []
+}

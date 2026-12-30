@@ -1,0 +1,13 @@
+test_bronze_to_gold_direct_refused (test_gold_lineage_validator.GoldLineageTests.test_bronze_to_gold_direct_refused) ... ok
+test_ci_evidence_chain_passes_only_when_silver_distinctly_typed (test_gold_lineage_validator.GoldLineageTests.test_ci_evidence_chain_passes_only_when_silver_distinctly_typed) ... ok
+test_legacy_2026_12_29_shape_resolves_but_is_labelled (test_gold_lineage_validator.GoldLineageTests.test_legacy_2026_12_29_shape_resolves_but_is_labelled) ... ok
+test_legitimate_chain_passes (test_gold_lineage_validator.GoldLineageTests.test_legitimate_chain_passes) ... ok
+test_no_parent_named_refused (test_gold_lineage_validator.GoldLineageTests.test_no_parent_named_refused) ... ok
+test_orphan_gold_refused (test_gold_lineage_validator.GoldLineageTests.test_orphan_gold_refused) ... ok
+test_silver_without_bronze_parent_quarantined (test_gold_lineage_validator.GoldLineageTests.test_silver_without_bronze_parent_quarantined) ... ok
+test_tampered_parent_hash_refused (test_gold_lineage_validator.GoldLineageTests.test_tampered_parent_hash_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

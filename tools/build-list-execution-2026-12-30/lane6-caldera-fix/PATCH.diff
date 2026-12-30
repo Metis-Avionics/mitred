@@ -1,0 +1,218 @@
+--- caldera_adapter.py.orig	2026-12-30 08:39:27.896801629 +0000
++++ caldera_adapter.py	2026-12-30 08:40:24.907708577 +0000
+@@ -10,8 +10,13 @@
+     abilities refused by default; cleanup abilities mandatory in the
+     profile or the operation is refused.
+  3. Evidence intake: operation report + per-ability results hashed at
+-    the boundary (sha256), ingested as bronze records; facts redacted
+-    (credentials/tokens) before gold.
++    the boundary (sha256), ingested as bronze records, then passed
++    through a real SILVER stage (canonicalisation + validation/
++    quarantine gate) and only then to gold (facts redacted,
++    credentials/tokens). Medallion flow is bronze -> silver -> gold,
++    full stop (Leo ruling 2026-12-30; Lane 5 defect D4): gold is
++    constructed ONLY from a silver record and names its silver parent
++    hash. There is no bronze -> gold code path.
+  4. Verification bridge: each executed technique becomes a CANDIDATE,
+     never a finding. Promotion requires reproduction/control,
+     min-privilege gate, and framework mapping (ATT&CK + D3FEND, ATLAS
+@@ -76,6 +81,15 @@
+     """A candidate failed a verification gate and stays a candidate."""
+ 
+ 
++class GoldLineageError(AdapterError):
++    """Gold was requested without a valid silver parent — refused by name.
++
++    Raised when gold is requested from anything that is not a
++    SilverEvidence record, or when the silver record's stored hash no
++    longer matches its canonical payload (tampered silver blocks gold).
++    """
++
++
+ # ---------------------------------------------------------------- helpers
+ def _sha256(obj: Any) -> str:
+     canonical = json.dumps(obj, sort_keys=True, separators=(",", ":"), default=str)
+@@ -162,15 +176,135 @@
+     facts: dict = field(default_factory=dict)
+ 
+ 
++# ---------------------------------------------------------------- silver
++# Medallion silver stage (Lane 6 fix for Lane 5 defect D4, 2026-12-30).
++# Shape follows thedaf-medallion's medallion.py (canonicalise + validate
++# + quality, failures quarantined with reasons, never dropped) and
++# Lane 1's rebuilt run_cycles.py (gold only from silver, gold names its
++# silver_parent_hash). Silver does substantive work: it is NOT a copy
++# of bronze — keys are normalised, strings whitespace-canonicalised,
++# the payload is validated against the per-kind contract, and a quality
++# block is computed. A payload that fails validation is quarantined:
++# no silver record, and therefore no gold, is produced for it.
++TRANSFORM_VERSION = "caldera-medallion/v1"
++
++
++def _canonicalise(node: Any) -> Any:
++    """Canonical form: normalised keys, whitespace-collapsed strings."""
++    if isinstance(node, dict):
++        return {
++            str(k).strip().lower().replace(" ", "_"): _canonicalise(v)
++            for k, v in node.items()
++        }
++    if isinstance(node, list):
++        return [_canonicalise(v) for v in node]
++    if isinstance(node, str):
++        return re.sub(r"\s+", " ", node).strip()
++    return node
++
++
++@dataclass
++class SilverEvidence:
++    """Silver record: the ONLY admissible parent of a gold record."""
++
++    silver_id: str
++    kind: str  # "operation_report" | "ability_result"
++    canonical_payload: dict
++    silver_hash: str  # content hash of the canonical payload
++    lineage: dict  # {"bronze_hash": ..., "transform": ..., "schema_version": 1}
++    quality: dict  # {"completeness": float, "validity": 1.0}
++
++
++def silver_from_bronze(kind: str, bronze_payload: dict,
++                       bronze_hash: str) -> tuple[Optional[SilverEvidence], list[str]]:
++    """Bronze -> silver: canonicalise + validate.
++
++    Returns (silver, []) on success, (None, reasons) when the record is
++    quarantined by the validation gate. Quarantine is named, never a
++    silent drop, and a quarantined record can never reach gold.
++    """
++    if not isinstance(bronze_payload, dict):
++        return None, ["payload_not_object"]
++    canonical = _canonicalise(copy.deepcopy(bronze_payload))
++    reasons: list[str] = []
++    if not str(canonical.get("operation_id", "")).strip():
++        reasons.append("missing_operation_id")
++    if kind == "ability_result":
++        if not str(canonical.get("ability_id", "")).strip():
++            reasons.append("missing_ability_id")
++        if not str(canonical.get("technique_id", "")).strip():
++            reasons.append("missing_technique_id")
++        if canonical.get("status") not in ("success", "failure"):
++            reasons.append("bad_status")
++        if canonical.get("detected") not in (True, False, None):
++            reasons.append("bad_detected")
++    elif kind == "operation_report":
++        if not isinstance(canonical.get("facts", {}), dict):
++            reasons.append("facts_not_object")
++    else:
++        reasons.append(f"unknown_kind:{kind}")
++    if reasons:
++        return None, reasons
++    silver_hash = _sha256(canonical)
++    expected = ["operation_id"] + (
++        ["ability_id", "technique_id", "status", "detected", "facts"]
++        if kind == "ability_result" else ["facts"])
++    quality = {
++        "completeness": round(
++            sum(1 for f in expected if canonical.get(f) not in (None, ""))
++            / len(expected), 3),
++        "validity": 1.0,
++    }
++    silver_id = "slv-" + _sha256(
++        {"bronze_hash": bronze_hash, "silver_hash": silver_hash})[:12]
++    return SilverEvidence(
++        silver_id=silver_id, kind=kind, canonical_payload=canonical,
++        silver_hash=silver_hash,
++        lineage={"bronze_hash": bronze_hash, "transform": TRANSFORM_VERSION,
++                 "schema_version": 1},
++        quality=quality), []
++
++
++def gold_from_silver(silver: SilverEvidence) -> dict:
++    """Silver -> gold: the ONLY gold constructor in this module.
++
++    Gold is the credential-redacted form of the SILVER canonical
++    payload. Anything that is not a SilverEvidence record is refused
++    by name, and a silver record whose stored hash no longer matches
++    its canonical payload (tampered silver) blocks gold.
++    """
++    if not isinstance(silver, SilverEvidence):
++        raise GoldLineageError(
++            "refused: gold requires a SilverEvidence parent — bronze or "
++            "raw payloads cannot mint gold (bronze -> silver -> gold)"
++        )
++    if _sha256(silver.canonical_payload) != silver.silver_hash:
++        raise GoldLineageError(
++            f"refused: silver record {silver.silver_id} hash mismatch — "
++            "tampered silver blocks gold"
++        )
++    return redact_facts(silver.canonical_payload)
++
++
+ @dataclass
+ class EvidenceRecord:
+-    """Bronze record: raw payload hashed at the boundary; gold is redacted."""
++    """One evidence intake: bronze (raw), silver (canonical), gold (redacted).
++
++    `gold` is built only by gold_from_silver() from this record's silver
++    stage and names its parent via `silver_parent_hash`. A record whose
++    bronze payload fails the silver validation gate is quarantined
++    (silver/gold None, reasons named) — never promoted, never dropped.
++    """
+ 
+     record_id: str
+     kind: str  # "operation_report" | "ability_result"
+-    sha256: str
++    sha256: str  # bronze content hash, hashed at the boundary
+     bronze: dict
+-    gold: dict  # redacted copy; bronze never promoted unredacted
++    silver: Optional[dict] = None  # canonical silver payload
++    silver_parent_hash: Optional[str] = None  # hash of the silver parent
++    gold: Optional[dict] = None  # redacted copy of silver; None if quarantined
++    quarantined: bool = False
++    quarantine_reasons: list = field(default_factory=list)
+     suppression_allowed: bool = False
+ 
+ 
+@@ -297,6 +431,8 @@
+         self.client = client
+         self.receipts: list[Receipt] = []
+         self.evidence: list[EvidenceRecord] = []
++        self.silver: list[SilverEvidence] = []
++        self.quarantine: list[dict] = []
+         self.candidates: list[Candidate] = []
+         self.external_actions: list[ExternalAction] = []
+         self._deployed: list[Agent] = []
+@@ -409,10 +545,33 @@
+             for r in report.results
+         ]
+         for kind, payload in payloads:
++            bronze_hash = _sha256(payload)
++            # bronze -> silver (canonicalise + validation/quarantine gate)
++            silver, reasons = silver_from_bronze(kind, payload, bronze_hash)
++            if silver is None:
++                # Quarantined at the silver gate: bronze is retained and
++                # the refusal is named; no silver, therefore no gold.
++                rec = EvidenceRecord(
++                    record_id=f"ev-{uuid.uuid4().hex[:8]}", kind=kind,
++                    sha256=bronze_hash, bronze=copy.deepcopy(payload),
++                    silver=None, silver_parent_hash=None, gold=None,
++                    quarantined=True, quarantine_reasons=reasons,
++                    suppression_allowed=False)
++                self.quarantine.append({
++                    "record_id": rec.record_id, "kind": kind,
++                    "bronze_hash": bronze_hash, "reasons": reasons,
++                    "suppression_allowed": False})
++                self.evidence.append(rec)
++                records.append(rec)
++                continue
++            self.silver.append(silver)
++            # silver -> gold (the only gold path; names its silver parent)
+             rec = EvidenceRecord(
+                 record_id=f"ev-{uuid.uuid4().hex[:8]}", kind=kind,
+-                sha256=_sha256(payload), bronze=copy.deepcopy(payload),
+-                gold=redact_facts(payload), suppression_allowed=False)
++                sha256=bronze_hash, bronze=copy.deepcopy(payload),
++                silver=copy.deepcopy(silver.canonical_payload),
++                silver_parent_hash=silver.silver_hash,
++                gold=gold_from_silver(silver), suppression_allowed=False)
+             self.evidence.append(rec)
+             records.append(rec)
+         return records

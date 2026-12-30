@@ -1,0 +1,326 @@
+[
+ {
+  "from": "repo:mitred",
+  "to": "record:bronze:mitred:scope"
+ },
+ {
+  "from": "repo:mitred",
+  "to": "record:bronze:mitred:enumerate"
+ },
+ {
+  "from": "repo:mitred",
+  "to": "record:bronze:mitred:assess"
+ },
+ {
+  "from": "repo:mitred",
+  "to": "record:bronze:mitred:intel"
+ },
+ {
+  "from": "repo:mitred",
+  "to": "record:bronze:mitred:framework"
+ },
+ {
+  "from": "repo:mitred",
+  "to": "record:bronze:mitred:scan"
+ },
+ {
+  "from": "repo:mitred",
+  "to": "record:bronze:mitred:verify"
+ },
+ {
+  "from": "repo:mitred",
+  "to": "record:bronze:mitred:quantify"
+ },
+ {
+  "from": "repo:mitred",
+  "to": "record:bronze:mitred:report"
+ },
+ {
+  "from": "repo:theDAF",
+  "to": "record:bronze:theDAF:scope"
+ },
+ {
+  "from": "repo:theDAF",
+  "to": "record:bronze:theDAF:enumerate"
+ },
+ {
+  "from": "repo:theDAF",
+  "to": "record:bronze:theDAF:assess"
+ },
+ {
+  "from": "repo:theDAF",
+  "to": "record:bronze:theDAF:intel"
+ },
+ {
+  "from": "repo:theDAF",
+  "to": "record:bronze:theDAF:framework"
+ },
+ {
+  "from": "repo:theDAF",
+  "to": "record:bronze:theDAF:scan"
+ },
+ {
+  "from": "repo:theDAF",
+  "to": "record:bronze:theDAF:verify"
+ },
+ {
+  "from": "repo:theDAF",
+  "to": "record:bronze:theDAF:quantify"
+ },
+ {
+  "from": "repo:theDAF",
+  "to": "record:bronze:theDAF:report"
+ },
+ {
+  "from": "repo:theSix",
+  "to": "record:bronze:theSix:scope"
+ },
+ {
+  "from": "repo:theSix",
+  "to": "record:bronze:theSix:enumerate"
+ },
+ {
+  "from": "repo:theSix",
+  "to": "record:bronze:theSix:assess"
+ },
+ {
+  "from": "repo:theSix",
+  "to": "record:bronze:theSix:intel"
+ },
+ {
+  "from": "repo:theSix",
+  "to": "record:bronze:theSix:framework"
+ },
+ {
+  "from": "repo:theSix",
+  "to": "record:bronze:theSix:scan"
+ },
+ {
+  "from": "repo:theSix",
+  "to": "record:bronze:theSix:verify"
+ },
+ {
+  "from": "repo:theSix",
+  "to": "record:bronze:theSix:quantify"
+ },
+ {
+  "from": "repo:theSix",
+  "to": "record:bronze:theSix:report"
+ },
+ {
+  "from": "repo:economic-prv",
+  "to": "record:bronze:economic-prv:scope"
+ },
+ {
+  "from": "repo:economic-prv",
+  "to": "record:bronze:economic-prv:enumerate"
+ },
+ {
+  "from": "repo:economic-prv",
+  "to": "record:bronze:economic-prv:assess"
+ },
+ {
+  "from": "repo:economic-prv",
+  "to": "record:bronze:economic-prv:intel"
+ },
+ {
+  "from": "repo:economic-prv",
+  "to": "record:bronze:economic-prv:framework"
+ },
+ {
+  "from": "repo:economic-prv",
+  "to": "record:bronze:economic-prv:scan"
+ },
+ {
+  "from": "repo:economic-prv",
+  "to": "record:bronze:economic-prv:verify"
+ },
+ {
+  "from": "repo:economic-prv",
+  "to": "record:bronze:economic-prv:quantify"
+ },
+ {
+  "from": "repo:economic-prv",
+  "to": "record:bronze:economic-prv:report"
+ },
+ {
+  "from": "repo:directus-rs",
+  "to": "record:bronze:directus-rs:scope"
+ },
+ {
+  "from": "repo:directus-rs",
+  "to": "record:bronze:directus-rs:enumerate"
+ },
+ {
+  "from": "repo:directus-rs",
+  "to": "record:bronze:directus-rs:assess"
+ },
+ {
+  "from": "repo:directus-rs",
+  "to": "record:bronze:directus-rs:intel"
+ },
+ {
+  "from": "repo:directus-rs",
+  "to": "record:bronze:directus-rs:framework"
+ },
+ {
+  "from": "repo:directus-rs",
+  "to": "record:bronze:directus-rs:scan"
+ },
+ {
+  "from": "repo:directus-rs",
+  "to": "record:bronze:directus-rs:verify"
+ },
+ {
+  "from": "repo:directus-rs",
+  "to": "record:bronze:directus-rs:quantify"
+ },
+ {
+  "from": "repo:directus-rs",
+  "to": "record:bronze:directus-rs:report"
+ },
+ {
+  "from": "repo:theLiGI",
+  "to": "record:bronze:theLiGI:scope"
+ },
+ {
+  "from": "repo:theLiGI",
+  "to": "record:bronze:theLiGI:enumerate"
+ },
+ {
+  "from": "repo:theLiGI",
+  "to": "record:bronze:theLiGI:assess"
+ },
+ {
+  "from": "repo:theLiGI",
+  "to": "record:bronze:theLiGI:intel"
+ },
+ {
+  "from": "repo:theLiGI",
+  "to": "record:bronze:theLiGI:framework"
+ },
+ {
+  "from": "repo:theLiGI",
+  "to": "record:bronze:theLiGI:scan"
+ },
+ {
+  "from": "repo:theLiGI",
+  "to": "record:bronze:theLiGI:verify"
+ },
+ {
+  "from": "repo:theLiGI",
+  "to": "record:bronze:theLiGI:quantify"
+ },
+ {
+  "from": "repo:theLiGI",
+  "to": "record:bronze:theLiGI:report"
+ },
+ {
+  "from": "repo:theMQL",
+  "to": "record:bronze:theMQL:scope"
+ },
+ {
+  "from": "repo:theMQL",
+  "to": "record:bronze:theMQL:enumerate"
+ },
+ {
+  "from": "repo:theMQL",
+  "to": "record:bronze:theMQL:assess"
+ },
+ {
+  "from": "repo:theMQL",
+  "to": "record:bronze:theMQL:intel"
+ },
+ {
+  "from": "repo:theMQL",
+  "to": "record:bronze:theMQL:framework"
+ },
+ {
+  "from": "repo:theMQL",
+  "to": "record:bronze:theMQL:scan"
+ },
+ {
+  "from": "repo:theMQL",
+  "to": "record:bronze:theMQL:verify"
+ },
+ {
+  "from": "repo:theMQL",
+  "to": "record:bronze:theMQL:quantify"
+ },
+ {
+  "from": "repo:theMQL",
+  "to": "record:bronze:theMQL:report"
+ },
+ {
+  "from": "repo:seven",
+  "to": "record:bronze:seven:scope"
+ },
+ {
+  "from": "repo:seven",
+  "to": "record:bronze:seven:enumerate"
+ },
+ {
+  "from": "repo:seven",
+  "to": "record:bronze:seven:assess"
+ },
+ {
+  "from": "repo:seven",
+  "to": "record:bronze:seven:intel"
+ },
+ {
+  "from": "repo:seven",
+  "to": "record:bronze:seven:framework"
+ },
+ {
+  "from": "repo:seven",
+  "to": "record:bronze:seven:scan"
+ },
+ {
+  "from": "repo:seven",
+  "to": "record:bronze:seven:verify"
+ },
+ {
+  "from": "repo:seven",
+  "to": "record:bronze:seven:quantify"
+ },
+ {
+  "from": "repo:seven",
+  "to": "record:bronze:seven:report"
+ },
+ {
+  "from": "repo:Metis-Avionics",
+  "to": "record:bronze:Metis-Avionics:scope"
+ },
+ {
+  "from": "repo:Metis-Avionics",
+  "to": "record:bronze:Metis-Avionics:enumerate"
+ },
+ {
+  "from": "repo:Metis-Avionics",
+  "to": "record:bronze:Metis-Avionics:assess"
+ },
+ {
+  "from": "repo:Metis-Avionics",
+  "to": "record:bronze:Metis-Avionics:intel"
+ },
+ {
+  "from": "repo:Metis-Avionics",
+  "to": "record:bronze:Metis-Avionics:framework"
+ },
+ {
+  "from": "repo:Metis-Avionics",
+  "to": "record:bronze:Metis-Avionics:scan"
+ },
+ {
+  "from": "repo:Metis-Avionics",
+  "to": "record:bronze:Metis-Avionics:verify"
+ },
+ {
+  "from": "repo:Metis-Avionics",
+  "to": "record:bronze:Metis-Avionics:quantify"
+ },
+ {
+  "from": "repo:Metis-Avionics",
+  "to": "record:bronze:Metis-Avionics:report"
+ }
+]

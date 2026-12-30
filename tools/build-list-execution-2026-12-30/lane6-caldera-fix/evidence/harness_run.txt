@@ -1,0 +1,19 @@
+$ python3 export/export_triple.py export
+{"bronze": 3, "silver": 3, "gold": 3, "quarantined": 0}
+
+$ python3 lane5/gold_lineage_validator.py --bronze export/bronze.jsonl --silver export/silver.jsonl --gold export/gold.jsonl
+{
+ "counts": {
+  "bronze": 3,
+  "silver": 3,
+  "gold": 3,
+  "gold_accepted": 3,
+  "gold_quarantined": 0,
+  "silver_quarantined": 0,
+  "parent_resolution": {
+   "silver_parent_hash": 3
+  }
+ },
+ "quarantine_reasons": []
+}
+exit_code=0

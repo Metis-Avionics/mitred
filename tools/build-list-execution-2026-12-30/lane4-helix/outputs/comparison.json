@@ -1,0 +1,137 @@
+{
+ "comparison": [
+  {
+   "query": "Q1 betweenness",
+   "item": "assess",
+   "networkx": 0.089,
+   "helix": 0.089,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "query": "Q1 betweenness",
+   "item": "enumerate",
+   "networkx": 0.125,
+   "helix": 0.125,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "query": "Q1 betweenness",
+   "item": "framework",
+   "networkx": 0.071,
+   "helix": 0.071,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "query": "Q1 betweenness",
+   "item": "intel",
+   "networkx": 0.089,
+   "helix": 0.089,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "query": "Q1 betweenness",
+   "item": "quantify",
+   "networkx": 0.036,
+   "helix": 0.036,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "query": "Q1 betweenness",
+   "item": "report",
+   "networkx": 0.0,
+   "helix": 0.0,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "query": "Q1 betweenness",
+   "item": "scan",
+   "networkx": 0.143,
+   "helix": 0.143,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "query": "Q1 betweenness",
+   "item": "scope",
+   "networkx": 0.0,
+   "helix": 0.0,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "query": "Q1 betweenness",
+   "item": "verify",
+   "networkx": 0.107,
+   "helix": 0.107,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "query": "Q2 SPOF scope->report",
+   "item": "spof_list",
+   "networkx": [
+    "enumerate"
+   ],
+   "helix": [
+    "enumerate"
+   ],
+   "verdict": "CONFIRMED"
+  },
+  {
+   "query": "Q0 stage graph shape",
+   "item": "nodes/edges",
+   "networkx": "11 edges",
+   "helix": "9 nodes / 11 edges (NativeGraph)",
+   "verdict": "CONFIRMED"
+  },
+  {
+   "query": "Q3 rule PASS total (9 real repos)",
+   "item": "sum of per-rule pass counts",
+   "networkx": "SPARQL: 52",
+   "helix": 52,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "query": "Q3 per-repo PASS counts (Cypher)",
+   "item": "all 11 subjects",
+   "networkx": "n/a (SPARQL filed per-rule, not per-repo)",
+   "helix": {
+    "Metis-Avionics": 2,
+    "directus-rs": 6,
+    "economic-prv": 7,
+    "fixture-clean": 12,
+    "fixture-dirty": 9,
+    "mitred": 7,
+    "seven": 2,
+    "theDAF": 9,
+    "theLiGI": 8,
+    "theMQL": 2,
+    "theSix": 9
+   },
+   "verdict": "NEW (no substitute counterpart)"
+  },
+  {
+   "query": "Q4 report dependency closure",
+   "item": "stages report depends on",
+   "networkx": [
+    "assess",
+    "enumerate",
+    "framework",
+    "intel",
+    "quantify",
+    "scan",
+    "scope",
+    "verify"
+   ],
+   "helix": [
+    "assess",
+    "enumerate",
+    "framework",
+    "intel",
+    "quantify",
+    "scan",
+    "scope",
+    "verify"
+   ],
+   "verdict": "CONFIRMED"
+  }
+ ],
+ "all_confirmed": true
+}

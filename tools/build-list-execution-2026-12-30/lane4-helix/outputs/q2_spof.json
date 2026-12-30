@@ -1,0 +1,29 @@
+{
+ "single_points_of_failure_scope_to_report": [
+  "enumerate"
+ ],
+ "detail": {
+  "enumerate": {
+   "scope_to_report_path_after_removal": false
+  },
+  "assess": {
+   "scope_to_report_path_after_removal": true
+  },
+  "intel": {
+   "scope_to_report_path_after_removal": true
+  },
+  "framework": {
+   "scope_to_report_path_after_removal": true
+  },
+  "scan": {
+   "scope_to_report_path_after_removal": true
+  },
+  "verify": {
+   "scope_to_report_path_after_removal": true
+  },
+  "quantify": {
+   "scope_to_report_path_after_removal": true
+  }
+ },
+ "engine": "NativeGraph.induced_subgraph + shortest_path"
+}

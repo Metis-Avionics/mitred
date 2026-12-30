@@ -1,0 +1,38 @@
+[
+ {
+  "id": "stage:scope",
+  "name": "scope"
+ },
+ {
+  "id": "stage:enumerate",
+  "name": "enumerate"
+ },
+ {
+  "id": "stage:assess",
+  "name": "assess"
+ },
+ {
+  "id": "stage:intel",
+  "name": "intel"
+ },
+ {
+  "id": "stage:framework",
+  "name": "framework"
+ },
+ {
+  "id": "stage:scan",
+  "name": "scan"
+ },
+ {
+  "id": "stage:verify",
+  "name": "verify"
+ },
+ {
+  "id": "stage:quantify",
+  "name": "quantify"
+ },
+ {
+  "id": "stage:report",
+  "name": "report"
+ }
+]

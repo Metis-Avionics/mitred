@@ -1,0 +1,2 @@
+    Updating crates.io index
+error: could not find `helix-cli` in registry `crates-io` with version `*`

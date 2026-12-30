@@ -1,0 +1,326 @@
+[
+ {
+  "from": "record:bronze:mitred:scope",
+  "to": "stage:scope"
+ },
+ {
+  "from": "record:bronze:mitred:enumerate",
+  "to": "stage:enumerate"
+ },
+ {
+  "from": "record:bronze:mitred:assess",
+  "to": "stage:assess"
+ },
+ {
+  "from": "record:bronze:mitred:intel",
+  "to": "stage:intel"
+ },
+ {
+  "from": "record:bronze:mitred:framework",
+  "to": "stage:framework"
+ },
+ {
+  "from": "record:bronze:mitred:scan",
+  "to": "stage:scan"
+ },
+ {
+  "from": "record:bronze:mitred:verify",
+  "to": "stage:verify"
+ },
+ {
+  "from": "record:bronze:mitred:quantify",
+  "to": "stage:quantify"
+ },
+ {
+  "from": "record:bronze:mitred:report",
+  "to": "stage:report"
+ },
+ {
+  "from": "record:bronze:theDAF:scope",
+  "to": "stage:scope"
+ },
+ {
+  "from": "record:bronze:theDAF:enumerate",
+  "to": "stage:enumerate"
+ },
+ {
+  "from": "record:bronze:theDAF:assess",
+  "to": "stage:assess"
+ },
+ {
+  "from": "record:bronze:theDAF:intel",
+  "to": "stage:intel"
+ },
+ {
+  "from": "record:bronze:theDAF:framework",
+  "to": "stage:framework"
+ },
+ {
+  "from": "record:bronze:theDAF:scan",
+  "to": "stage:scan"
+ },
+ {
+  "from": "record:bronze:theDAF:verify",
+  "to": "stage:verify"
+ },
+ {
+  "from": "record:bronze:theDAF:quantify",
+  "to": "stage:quantify"
+ },
+ {
+  "from": "record:bronze:theDAF:report",
+  "to": "stage:report"
+ },
+ {
+  "from": "record:bronze:theSix:scope",
+  "to": "stage:scope"
+ },
+ {
+  "from": "record:bronze:theSix:enumerate",
+  "to": "stage:enumerate"
+ },
+ {
+  "from": "record:bronze:theSix:assess",
+  "to": "stage:assess"
+ },
+ {
+  "from": "record:bronze:theSix:intel",
+  "to": "stage:intel"
+ },
+ {
+  "from": "record:bronze:theSix:framework",
+  "to": "stage:framework"
+ },
+ {
+  "from": "record:bronze:theSix:scan",
+  "to": "stage:scan"
+ },
+ {
+  "from": "record:bronze:theSix:verify",
+  "to": "stage:verify"
+ },
+ {
+  "from": "record:bronze:theSix:quantify",
+  "to": "stage:quantify"
+ },
+ {
+  "from": "record:bronze:theSix:report",
+  "to": "stage:report"
+ },
+ {
+  "from": "record:bronze:economic-prv:scope",
+  "to": "stage:scope"
+ },
+ {
+  "from": "record:bronze:economic-prv:enumerate",
+  "to": "stage:enumerate"
+ },
+ {
+  "from": "record:bronze:economic-prv:assess",
+  "to": "stage:assess"
+ },
+ {
+  "from": "record:bronze:economic-prv:intel",
+  "to": "stage:intel"
+ },
+ {
+  "from": "record:bronze:economic-prv:framework",
+  "to": "stage:framework"
+ },
+ {
+  "from": "record:bronze:economic-prv:scan",
+  "to": "stage:scan"
+ },
+ {
+  "from": "record:bronze:economic-prv:verify",
+  "to": "stage:verify"
+ },
+ {
+  "from": "record:bronze:economic-prv:quantify",
+  "to": "stage:quantify"
+ },
+ {
+  "from": "record:bronze:economic-prv:report",
+  "to": "stage:report"
+ },
+ {
+  "from": "record:bronze:directus-rs:scope",
+  "to": "stage:scope"
+ },
+ {
+  "from": "record:bronze:directus-rs:enumerate",
+  "to": "stage:enumerate"
+ },
+ {
+  "from": "record:bronze:directus-rs:assess",
+  "to": "stage:assess"
+ },
+ {
+  "from": "record:bronze:directus-rs:intel",
+  "to": "stage:intel"
+ },
+ {
+  "from": "record:bronze:directus-rs:framework",
+  "to": "stage:framework"
+ },
+ {
+  "from": "record:bronze:directus-rs:scan",
+  "to": "stage:scan"
+ },
+ {
+  "from": "record:bronze:directus-rs:verify",
+  "to": "stage:verify"
+ },
+ {
+  "from": "record:bronze:directus-rs:quantify",
+  "to": "stage:quantify"
+ },
+ {
+  "from": "record:bronze:directus-rs:report",
+  "to": "stage:report"
+ },
+ {
+  "from": "record:bronze:theLiGI:scope",
+  "to": "stage:scope"
+ },
+ {
+  "from": "record:bronze:theLiGI:enumerate",
+  "to": "stage:enumerate"
+ },
+ {
+  "from": "record:bronze:theLiGI:assess",
+  "to": "stage:assess"
+ },
+ {
+  "from": "record:bronze:theLiGI:intel",
+  "to": "stage:intel"
+ },
+ {
+  "from": "record:bronze:theLiGI:framework",
+  "to": "stage:framework"
+ },
+ {
+  "from": "record:bronze:theLiGI:scan",
+  "to": "stage:scan"
+ },
+ {
+  "from": "record:bronze:theLiGI:verify",
+  "to": "stage:verify"
+ },
+ {
+  "from": "record:bronze:theLiGI:quantify",
+  "to": "stage:quantify"
+ },
+ {
+  "from": "record:bronze:theLiGI:report",
+  "to": "stage:report"
+ },
+ {
+  "from": "record:bronze:theMQL:scope",
+  "to": "stage:scope"
+ },
+ {
+  "from": "record:bronze:theMQL:enumerate",
+  "to": "stage:enumerate"
+ },
+ {
+  "from": "record:bronze:theMQL:assess",
+  "to": "stage:assess"
+ },
+ {
+  "from": "record:bronze:theMQL:intel",
+  "to": "stage:intel"
+ },
+ {
+  "from": "record:bronze:theMQL:framework",
+  "to": "stage:framework"
+ },
+ {
+  "from": "record:bronze:theMQL:scan",
+  "to": "stage:scan"
+ },
+ {
+  "from": "record:bronze:theMQL:verify",
+  "to": "stage:verify"
+ },
+ {
+  "from": "record:bronze:theMQL:quantify",
+  "to": "stage:quantify"
+ },
+ {
+  "from": "record:bronze:theMQL:report",
+  "to": "stage:report"
+ },
+ {
+  "from": "record:bronze:seven:scope",
+  "to": "stage:scope"
+ },
+ {
+  "from": "record:bronze:seven:enumerate",
+  "to": "stage:enumerate"
+ },
+ {
+  "from": "record:bronze:seven:assess",
+  "to": "stage:assess"
+ },
+ {
+  "from": "record:bronze:seven:intel",
+  "to": "stage:intel"
+ },
+ {
+  "from": "record:bronze:seven:framework",
+  "to": "stage:framework"
+ },
+ {
+  "from": "record:bronze:seven:scan",
+  "to": "stage:scan"
+ },
+ {
+  "from": "record:bronze:seven:verify",
+  "to": "stage:verify"
+ },
+ {
+  "from": "record:bronze:seven:quantify",
+  "to": "stage:quantify"
+ },
+ {
+  "from": "record:bronze:seven:report",
+  "to": "stage:report"
+ },
+ {
+  "from": "record:bronze:Metis-Avionics:scope",
+  "to": "stage:scope"
+ },
+ {
+  "from": "record:bronze:Metis-Avionics:enumerate",
+  "to": "stage:enumerate"
+ },
+ {
+  "from": "record:bronze:Metis-Avionics:assess",
+  "to": "stage:assess"
+ },
+ {
+  "from": "record:bronze:Metis-Avionics:intel",
+  "to": "stage:intel"
+ },
+ {
+  "from": "record:bronze:Metis-Avionics:framework",
+  "to": "stage:framework"
+ },
+ {
+  "from": "record:bronze:Metis-Avionics:scan",
+  "to": "stage:scan"
+ },
+ {
+  "from": "record:bronze:Metis-Avionics:verify",
+  "to": "stage:verify"
+ },
+ {
+  "from": "record:bronze:Metis-Avionics:quantify",
+  "to": "stage:quantify"
+ },
+ {
+  "from": "record:bronze:Metis-Avionics:report",
+  "to": "stage:report"
+ }
+]

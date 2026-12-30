@@ -1,0 +1,170 @@
+{
+ "item": "B10 \u2014 HelixDB real run",
+ "status": "DONE",
+ "mode_executed": "embedded (in-process) HelixDB engine, helix-db 0.5.0 + helix-db-embedded 0.4.0, Disk-backed at lane helixdb-data/",
+ "server_mode": "BLOCKED in sandbox: helix CLI 3.10.1 installed, image pulled, container start failed (fuse-overlayfs: no /dev/fuse). Not faked.",
+ "cargo_install_helix_cli": "FAILED: crate not on crates.io (evidence logs/cargo-install-helix-cli.log)",
+ "graph_loaded": {
+  "nodes": {
+   "Repo": 11,
+   "Stage": 9,
+   "Rule": 19,
+   "Record": 299
+  },
+  "edges": {
+   "HAS_RECORD": 81,
+   "AT_STAGE": 81,
+   "PRECEDES": 11,
+   "EVALUATED": 209,
+   "HAS_STATUS": 209,
+   "EVIDENCE_FROM": 3,
+   "HAS_GOLD": 9
+  },
+  "edges_note": "EVIDENCE_FROM 3/5 in-engine: pe-2/pe-5 point at stage:NONE sentinel (no producing stage) \u2014 the 2 missing edges are the finding, not a load error"
+ },
+ "queries": {
+  "Q1_betweenness": "NativeGraph.betweenness_centrality (in-engine) \u2014 CONFIRMED vs networkx, all 9 stages exact at 3dp",
+  "Q2_spof": "NativeGraph.induced_subgraph + shortest_path per removal \u2014 CONFIRMED: SPOF = [enumerate]",
+  "Q3_rule_status_counts": "Cypher via Client.cypher (embedded) \u2014 CONFIRMED: PASS total over 9 real repos matches SPARQL sum; per-repo counts are new data",
+  "Q4_report_closure": "NativeGraph.predecessors transitive walk \u2014 CONFIRMED: closure = all 8 other stages (DSL repeat() attempt failed on API shape, recorded)"
+ },
+ "comparison": {
+  "comparison": [
+   {
+    "query": "Q1 betweenness",
+    "item": "assess",
+    "networkx": 0.089,
+    "helix": 0.089,
+    "verdict": "CONFIRMED"
+   },
+   {
+    "query": "Q1 betweenness",
+    "item": "enumerate",
+    "networkx": 0.125,
+    "helix": 0.125,
+    "verdict": "CONFIRMED"
+   },
+   {
+    "query": "Q1 betweenness",
+    "item": "framework",
+    "networkx": 0.071,
+    "helix": 0.071,
+    "verdict": "CONFIRMED"
+   },
+   {
+    "query": "Q1 betweenness",
+    "item": "intel",
+    "networkx": 0.089,
+    "helix": 0.089,
+    "verdict": "CONFIRMED"
+   },
+   {
+    "query": "Q1 betweenness",
+    "item": "quantify",
+    "networkx": 0.036,
+    "helix": 0.036,
+    "verdict": "CONFIRMED"
+   },
+   {
+    "query": "Q1 betweenness",
+    "item": "report",
+    "networkx": 0.0,
+    "helix": 0.0,
+    "verdict": "CONFIRMED"
+   },
+   {
+    "query": "Q1 betweenness",
+    "item": "scan",
+    "networkx": 0.143,
+    "helix": 0.143,
+    "verdict": "CONFIRMED"
+   },
+   {
+    "query": "Q1 betweenness",
+    "item": "scope",
+    "networkx": 0.0,
+    "helix": 0.0,
+    "verdict": "CONFIRMED"
+   },
+   {
+    "query": "Q1 betweenness",
+    "item": "verify",
+    "networkx": 0.107,
+    "helix": 0.107,
+    "verdict": "CONFIRMED"
+   },
+   {
+    "query": "Q2 SPOF scope->report",
+    "item": "spof_list",
+    "networkx": [
+     "enumerate"
+    ],
+    "helix": [
+     "enumerate"
+    ],
+    "verdict": "CONFIRMED"
+   },
+   {
+    "query": "Q0 stage graph shape",
+    "item": "nodes/edges",
+    "networkx": "11 edges",
+    "helix": "9 nodes / 11 edges (NativeGraph)",
+    "verdict": "CONFIRMED"
+   },
+   {
+    "query": "Q3 rule PASS total (9 real repos)",
+    "item": "sum of per-rule pass counts",
+    "networkx": "SPARQL: 52",
+    "helix": 52,
+    "verdict": "CONFIRMED"
+   },
+   {
+    "query": "Q3 per-repo PASS counts (Cypher)",
+    "item": "all 11 subjects",
+    "networkx": "n/a (SPARQL filed per-rule, not per-repo)",
+    "helix": {
+     "Metis-Avionics": 2,
+     "directus-rs": 6,
+     "economic-prv": 7,
+     "fixture-clean": 12,
+     "fixture-dirty": 9,
+     "mitred": 7,
+     "seven": 2,
+     "theDAF": 9,
+     "theLiGI": 8,
+     "theMQL": 2,
+     "theSix": 9
+    },
+    "verdict": "NEW (no substitute counterpart)"
+   },
+   {
+    "query": "Q4 report dependency closure",
+    "item": "stages report depends on",
+    "networkx": [
+     "assess",
+     "enumerate",
+     "framework",
+     "intel",
+     "quantify",
+     "scan",
+     "scope",
+     "verify"
+    ],
+    "helix": [
+     "assess",
+     "enumerate",
+     "framework",
+     "intel",
+     "quantify",
+     "scan",
+     "scope",
+     "verify"
+    ],
+    "verdict": "CONFIRMED"
+   }
+  ],
+  "all_confirmed": true
+ },
+ "verdict_fit": "See README.md \u00a7Verdict",
+ "scope_label": "lane-local run, dataset scope = medallion-cycles-insights-2026-12-30 inputs (81 bronze / 81 receipts / 9 gold / 19 rules x 11 subjects)"
+}

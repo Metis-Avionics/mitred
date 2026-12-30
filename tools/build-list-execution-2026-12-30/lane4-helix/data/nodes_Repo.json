@@ -1,0 +1,46 @@
+[
+ {
+  "id": "repo:Metis-Avionics",
+  "name": "Metis-Avionics"
+ },
+ {
+  "id": "repo:directus-rs",
+  "name": "directus-rs"
+ },
+ {
+  "id": "repo:economic-prv",
+  "name": "economic-prv"
+ },
+ {
+  "id": "repo:fixture-clean",
+  "name": "fixture-clean"
+ },
+ {
+  "id": "repo:fixture-dirty",
+  "name": "fixture-dirty"
+ },
+ {
+  "id": "repo:mitred",
+  "name": "mitred"
+ },
+ {
+  "id": "repo:seven",
+  "name": "seven"
+ },
+ {
+  "id": "repo:theDAF",
+  "name": "theDAF"
+ },
+ {
+  "id": "repo:theLiGI",
+  "name": "theLiGI"
+ },
+ {
+  "id": "repo:theMQL",
+  "name": "theMQL"
+ },
+ {
+  "id": "repo:theSix",
+  "name": "theSix"
+ }
+]

@@ -1,0 +1,85 @@
+=== Lane4 HelixDB install log — 2026-12-30 ===
+2026-12-30T08:32:39+00:00
+cargo: cargo 1.101.0 (6b5fa4792 2026-12-16)
+rustc: rustc 1.101.0 (4fe83d837 2026-12-22)
+podman version 4.9.3
+[evidence] podman 4.9.3 binary present, but 'podman info' hung >75s and 'podman ps' never returned; killed. Container runtime unresponsive in this sandbox (no user session/dbus). Server/container mode therefore blocked here, same class of closure as 2026-12-25.
+
+=== Attempt 1: official CLI install script ===
+2026-12-30T08:33:00+00:00
+[0;34mINFO:[0m Helix CLI Installer
+[0;34mINFO:[0m Repository: HelixDB/helix-db
+[0;34mINFO:[0m Install directory: /home/hatch/.local/bin
+[0;34mINFO:[0m Platform: helix-x86_64-unknown-linux-gnu
+[0;34mINFO:[0m Latest version: v3.10.1
+[0;34mINFO:[0m Installed version: 3.10.0
+[0;34mINFO:[0m Latest version: 3.10.1
+[0;34mINFO:[0m Update available: 3.10.0 -> 3.10.1
+[0;34mINFO:[0m Downloading: https://github.com/HelixDB/helix-db/releases/download/v3.10.1/helix-x86_64-unknown-linux-gnu
+[0;32mSUCCESS:[0m Installed to: /home/hatch/.local/bin/helix
+[0;32mSUCCESS:[0m Installation verified: v3.10.1
+[0;32mSUCCESS:[0m Basic functionality test passed
+[0;32mSUCCESS:[0m Installation complete!
+[0;34mINFO:[0m 
+[0;34mINFO:[0m Next steps:
+[0;34mINFO:[0m 
+[0;34mINFO:[0m 1. Bootstrap your first HelixDB app:
+[0;34mINFO:[0m      helix chef           # interactive — pick your app, customize each step
+[0;34mINFO:[0m 
+[0;34mINFO:[0m    This installs the Helix agent skills, scaffolds a project at
+[0;34mINFO:[0m    ~/my-first-helix-project, starts a local DB, seeds example data,
+[0;34mINFO:[0m    and opens the dashboard at http://localhost:3000.
+[0;34mINFO:[0m 
+[0;34mINFO:[0m 2. Inspect your install:
+[0;34mINFO:[0m      helix --help        # all commands
+[0;34mINFO:[0m      helix --version     # installed version
+[0;34mINFO:[0m 
+[0;34mINFO:[0m 3. Keep current:
+[0;34mINFO:[0m      helix update        # pull the latest CLI
+[0;34mINFO:[0m 
+[0;34mINFO:[0m Anonymous metrics are enabled by default. To help us improve Helix,
+[0;34mINFO:[0m consider enabling full metrics: helix metrics full
+[0;34mINFO:[0m To disable: helix metrics off  |  To check status: helix metrics status
+install script exit: 0
+=== helix CLI ===
+Helix CLI 3.10.1
+T  Create a Helix project
+|
+▲  Podman is installed but `podman info` did not succeed. Check it is configured before 'helix start'.
+|  
+◇  Wrote /home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/helix-project/helix.toml
+|  
+o  Next steps ---------------------------------------------------------------------------------------+
+|                                                                                                    |
+|  1. helix start dev                                                                                |
+|  2. helix query dev --file examples/request.json                                                   |
+|  3. helix query dev -e 'readBatch().varAs("c", g().nWithLabel("User").count()).returning(["c"])'   |
++----------------------------------------------------------------------------------------------------+
+|
+—  Initialized helix-project
+init exit: 0
+=== helix start dev (podman runtime, timeout 90s) ===
+2026-12-30T08:33:26+00:00
+T  Starting dev
+|
+●  Image: ghcr.io/helixdb/helixdb:v0.0.23 (99bda01a4767)
+|  
+▲  Local HelixDB uses in-memory storage. Stopping or restarting wipes local data.
+|  
+■  Failed to start helix-helix-project-dev:
+time="2026-12-30T08:34:31Z" level=error msg="Unmounting /var/lib/containers/storage/overlay/9ae5cc56d29df0ae7563446eeecad20328417a2344cfb4a53fa5837a4f698d30/merged: invalid argument"
+time="2026-12-30T08:34:31Z" level=error msg="Preparing container 05988e28dd721faaa7015528859783b23168817226ecd935914f19f3901e2d5a: netavark: invalid version number"
+Error: mounting storage for container 05988e28dd721faaa7015528859783b23168817226ecd935914f19f3901e2d5a: creating overlay mount to /var/lib/containers/storage/overlay/9ae5cc56d29df0ae7563446eeecad20328417a2344cfb4a53fa5837a4f698d30/merged, mount_data="lowerdir=/var/lib/containers/storage/overlay/l/OQI2SJIUL5I2V5I2BO4W45NDSF:/var/lib/containers/storage/overlay/l/WCQV53VMBVN33OXBDHB7O6GVXR:/var/lib/containers/storage/overlay/l/EFBN34K5WJDEHZAWGVHGZXF7EK:/var/lib/containers/storage/overlay/l/2AIYKXQL77YYUPZRCDONPPQICV:/var/lib/containers/storage/overlay/l/FLMO6G6QOEUTNEJM5CPWBTYZTD:/var/lib/containers/storage/overlay/l/QPF2JGNHT6YEISH5FCPSQPGCGL:/var/lib/containers/storage/overlay/l/HNPYSLW4YX3BJIRRQAXSSP6EOQ:/var/lib/containers/storage/overlay/l/UEFM22WBZGSNDQS7CE3IBXWMVH:/var/lib/containers/storage/overlay/l/MZUPXFBQDLUVYTXVYXOGO7JKVT:/var/lib/containers/storage/overlay/l/LI37H3QCEAJ42RC3GZC4LVNWBU:/var/lib/containers/storage/overlay/l/ZYROMQKINDHHXCKHX6VSNNFGZV:/var/lib/containers/storage/overlay/l/RGCD4UHFX3T2FKX3LIRKDRSMDM:/var/lib/containers/storage/overlay/l/A24MY43W47MX6WEYKMT7UVZQZU:/var/lib/containers/storage/overlay/l/PMQIZ5RY7K3F2DIMZXURA4BBES:/var/lib/containers/storage/overlay/l/UQ6DHVQBQRHJON3MYKGW3VEDQJ:/var/lib/containers/storage/overlay/l/IGSNS4V23MZNSHJ25VRDGK3HIV:/var/lib/containers/storage/overlay/l/PSPDFSULDFU7JGZK5T25RHUDN6:/var/lib/containers/storage/overlay/l/P66PKS2H7EU633N4VUIWKIHELQ:/var/lib/containers/storage/overlay/l/WITKINIJMI4KFIPQSSVL77A7HG:/var/lib/containers/storage/overlay/l/4S24IPEWRBRMSDQ7PPVDQQG26K:/var/lib/containers/storage/overlay/l/JZFHGPWWO6WWRSBHOIQRJF4DHV,upperdir=/var/lib/containers/storage/overlay/9ae5cc56d29df0ae7563446eeecad20328417a2344cfb4a53fa5837a4f698d30/diff,workdir=/var/lib/containers/storage/overlay/9ae5cc56d29df0ae7563446eeecad20328417a2344cfb4a53fa5837a4f698d30/work": using mount program /usr/bin/fuse-overlayfs: unknown argument ignored: lazytime
+fuse: device not found, try 'modprobe fuse' first
+fuse-overlayfs: cannot mount: No such file or directory
+: exit status 1
+
+└
+start exit: 1
+
+=== Install summary (2026-12-30) ===
+1. Official script `curl -sSL https://install.helix-db.com | bash`: SUCCESS — Helix CLI 3.10.1 in ~/.local/bin/helix.
+2. `cargo install helix-cli`: FAILED — "error: could not find `helix-cli` in registry `crates-io`" (see logs/cargo-install-helix-cli.log). The CLI is not published on crates.io; documented routes are the install script or `cargo install --path crates/cli` from a git clone.
+3. `helix init local`: SUCCESS — helix.toml + examples/, NO .hx files (v3 CLI has no HelixQL compile step; queries are SDK operation trees / Cypher).
+4. `helix start dev` (container_runtime switched docker->podman): FAILED at container start — image ghcr.io/helixdb/helixdb:v0.0.23 pulled, then fuse-overlayfs mount failure: "fuse: device not found, try 'modprobe fuse' first" (no /dev/fuse in sandbox). Also `podman info` hangs >75s. Server/container mode blocked in sandbox; Kali route in README.
+5. Embedded engine: `pip install helix-db==0.5.0 helix-db-embedded==0.4.0` into lane .venv: SUCCESS. Real engine ran in-process (Disk-backed), all queries executed. Same route proven 2026-12-25 (helix-context-proof).

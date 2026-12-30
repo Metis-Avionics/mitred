@@ -1,0 +1,17 @@
+{
+ "nodes": {
+  "nodes_Repo": 11,
+  "nodes_Stage": 9,
+  "nodes_Rule": 19,
+  "nodes_Record": 299
+ },
+ "edges": {
+  "HAS_RECORD": 81,
+  "AT_STAGE": 81,
+  "PRECEDES": 11,
+  "EVALUATED": 209,
+  "HAS_STATUS": 209,
+  "EVIDENCE_FROM": 3,
+  "HAS_GOLD": 9
+ }
+}

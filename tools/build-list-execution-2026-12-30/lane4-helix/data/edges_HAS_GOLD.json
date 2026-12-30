@@ -1,0 +1,38 @@
+[
+ {
+  "from": "repo:mitred",
+  "to": "record:gold:mitred"
+ },
+ {
+  "from": "repo:theDAF",
+  "to": "record:gold:theDAF"
+ },
+ {
+  "from": "repo:theSix",
+  "to": "record:gold:theSix"
+ },
+ {
+  "from": "repo:economic-prv",
+  "to": "record:gold:economic-prv"
+ },
+ {
+  "from": "repo:directus-rs",
+  "to": "record:gold:directus-rs"
+ },
+ {
+  "from": "repo:theLiGI",
+  "to": "record:gold:theLiGI"
+ },
+ {
+  "from": "repo:theMQL",
+  "to": "record:gold:theMQL"
+ },
+ {
+  "from": "repo:seven",
+  "to": "record:gold:seven"
+ },
+ {
+  "from": "repo:Metis-Avionics",
+  "to": "record:gold:Metis-Avionics"
+ }
+]

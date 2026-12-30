@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/.venv/lib/python3.12/site-packages/helixdb/client.py", line 488, in _run_native
+    asyncio.get_running_loop()
+RuntimeError: no running event loop
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/.venv/lib/python3.12/site-packages/helixdb/client.py", line 61, in embedded
+    client._native = _run_native(
+                     ^^^^^^^^^^^^
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/.venv/lib/python3.12/site-packages/helixdb/client.py", line 490, in _run_native
+    return asyncio.run(awaitable)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/.venv/lib/python3.12/site-packages/helixdb_uniffi/helixdb.py", line 5675, in open
+    return await _uniffi_rust_call_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/.venv/lib/python3.12/site-packages/helixdb_uniffi/helixdb.py", line 1430, in _uniffi_rust_call_async
+    _uniffi_rust_call_with_error(error_ffi_converter, ffi_complete, rust_future)
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/.venv/lib/python3.12/site-packages/helixdb_uniffi/helixdb.py", line 295, in _uniffi_rust_call_with_error
+    _uniffi_check_call_status(error_ffi_converter, call_status)
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/.venv/lib/python3.12/site-packages/helixdb_uniffi/helixdb.py", line 306, in _uniffi_check_call_status
+    raise error_ffi_converter.lift(call_status.error_buf)
+helixdb_uniffi.helixdb.HelixError.Storage: error='storage_error', msg='Object store error: Generic LocalFileSystem error: Unable to canonicalize filesystem root: /home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/helixdb-data'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/run_helix_queries.py", line 29, in <module>
+    client = Client.embedded(Disk(str(DBROOT), "insights"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/.venv/lib/python3.12/site-packages/helixdb/client.py", line 72, in embedded
+    raise HelixError.from_embedded(exc) from exc
+helixdb._client_common.HelixError: embedded HelixDB error: Object store error: Generic LocalFileSystem error: Unable to canonicalize filesystem root: /home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/helixdb-data

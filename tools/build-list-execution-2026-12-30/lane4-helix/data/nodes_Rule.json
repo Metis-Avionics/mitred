@@ -1,0 +1,97 @@
+[
+ {
+  "id": "rule:mv-1",
+  "name": "mv-1",
+  "evidence_stage": "NONE"
+ },
+ {
+  "id": "rule:mv-2",
+  "name": "mv-2",
+  "evidence_stage": "NONE"
+ },
+ {
+  "id": "rule:mv-3",
+  "name": "mv-3",
+  "evidence_stage": "NONE"
+ },
+ {
+  "id": "rule:mv-4",
+  "name": "mv-4",
+  "evidence_stage": "NONE"
+ },
+ {
+  "id": "rule:pe-1",
+  "name": "pe-1",
+  "evidence_stage": "verify"
+ },
+ {
+  "id": "rule:pe-2",
+  "name": "pe-2",
+  "evidence_stage": "NONE"
+ },
+ {
+  "id": "rule:pe-3",
+  "name": "pe-3",
+  "evidence_stage": "quantify"
+ },
+ {
+  "id": "rule:pe-4",
+  "name": "pe-4",
+  "evidence_stage": "framework"
+ },
+ {
+  "id": "rule:pe-5",
+  "name": "pe-5",
+  "evidence_stage": "NONE"
+ },
+ {
+  "id": "rule:pot-1",
+  "name": "pot-1",
+  "evidence_stage": "NONE"
+ },
+ {
+  "id": "rule:pot-10",
+  "name": "pot-10",
+  "evidence_stage": "NONE"
+ },
+ {
+  "id": "rule:pot-2",
+  "name": "pot-2",
+  "evidence_stage": "NONE"
+ },
+ {
+  "id": "rule:pot-3",
+  "name": "pot-3",
+  "evidence_stage": "NONE"
+ },
+ {
+  "id": "rule:pot-4",
+  "name": "pot-4",
+  "evidence_stage": "NONE"
+ },
+ {
+  "id": "rule:pot-5",
+  "name": "pot-5",
+  "evidence_stage": "NONE"
+ },
+ {
+  "id": "rule:pot-6",
+  "name": "pot-6",
+  "evidence_stage": "NONE"
+ },
+ {
+  "id": "rule:pot-7",
+  "name": "pot-7",
+  "evidence_stage": "NONE"
+ },
+ {
+  "id": "rule:pot-8",
+  "name": "pot-8",
+  "evidence_stage": "NONE"
+ },
+ {
+  "id": "rule:pot-9",
+  "name": "pot-9",
+  "evidence_stage": "NONE"
+ }
+]

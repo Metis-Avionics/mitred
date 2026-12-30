@@ -1,0 +1,14 @@
+{
+ "betweenness": {
+  "scope": 0.0,
+  "enumerate": 0.125,
+  "assess": 0.089,
+  "intel": 0.089,
+  "framework": 0.071,
+  "scan": 0.143,
+  "verify": 0.107,
+  "quantify": 0.036,
+  "report": 0.0
+ },
+ "engine": "NativeGraph.betweenness_centrality"
+}

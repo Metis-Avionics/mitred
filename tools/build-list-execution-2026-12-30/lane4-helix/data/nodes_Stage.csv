@@ -1,0 +1,10 @@
+id,name
+stage:scope,scope
+stage:enumerate,enumerate
+stage:assess,assess
+stage:intel,intel
+stage:framework,framework
+stage:scan,scan
+stage:verify,verify
+stage:quantify,quantify
+stage:report,report

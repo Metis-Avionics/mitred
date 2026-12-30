@@ -1,0 +1,46 @@
+[
+ {
+  "from": "stage:assess",
+  "to": "stage:framework"
+ },
+ {
+  "from": "stage:assess",
+  "to": "stage:scan"
+ },
+ {
+  "from": "stage:enumerate",
+  "to": "stage:assess"
+ },
+ {
+  "from": "stage:enumerate",
+  "to": "stage:intel"
+ },
+ {
+  "from": "stage:framework",
+  "to": "stage:report"
+ },
+ {
+  "from": "stage:intel",
+  "to": "stage:framework"
+ },
+ {
+  "from": "stage:intel",
+  "to": "stage:scan"
+ },
+ {
+  "from": "stage:quantify",
+  "to": "stage:report"
+ },
+ {
+  "from": "stage:scan",
+  "to": "stage:verify"
+ },
+ {
+  "from": "stage:scope",
+  "to": "stage:enumerate"
+ },
+ {
+  "from": "stage:verify",
+  "to": "stage:quantify"
+ }
+]

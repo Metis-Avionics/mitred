@@ -1,0 +1,13 @@
+{
+ "report_dependency_closure": [
+  "assess",
+  "enumerate",
+  "framework",
+  "intel",
+  "quantify",
+  "scan",
+  "scope",
+  "verify"
+ ],
+ "engine": "NativeGraph.predecessors transitive walk (DSL repeat failed: TypeError: sub() takes 0 positional arguments but 1 was given)"
+}

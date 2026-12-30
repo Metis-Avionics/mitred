@@ -1,0 +1,486 @@
+{
+ "scope": "archived 2026-12-29 dataset only: mitred-cycles-medallion-polars-2026-12-29/dataset/{bronze,silver,gold}.jsonl",
+ "counts": {
+  "bronze": 81,
+  "silver": 81,
+  "gold": 9
+ },
+ "gold_total": 9,
+ "gold_with_silver_parent_same_repo_report_stage": 9,
+ "gold_orphaned": 0,
+ "gold_records_naming_silver_parent_hash_field": 0,
+ "silver_passthrough": {
+  "silver_payload_identical_to_bronze_payload": 81,
+  "of_silver": 81,
+  "note": "original to_silver (run_cycles_original_2026-12-29.py:226-242) copies payload unchanged; only secret-pattern + exact-duplicate filtering. No canonicalisation/transformation is applied."
+ },
+ "silver_content_hashes_shared_across_records": {
+  "7b0ee04151788352dad52b38b9701e2238d686fcefd9d30eb2bf4c262b980a63": [
+   [
+    "mitred",
+    "intel"
+   ],
+   [
+    "theDAF",
+    "intel"
+   ],
+   [
+    "theSix",
+    "intel"
+   ],
+   [
+    "economic-prv",
+    "intel"
+   ],
+   [
+    "directus-rs",
+    "intel"
+   ],
+   [
+    "theLiGI",
+    "intel"
+   ]
+  ],
+  "52bccd4fe1f9f3844a66efd06b839bd6d22174ea87c9974b23cb26331ad2b3fd": [
+   [
+    "mitred",
+    "framework"
+   ],
+   [
+    "theDAF",
+    "framework"
+   ],
+   [
+    "theSix",
+    "framework"
+   ],
+   [
+    "economic-prv",
+    "framework"
+   ],
+   [
+    "directus-rs",
+    "framework"
+   ],
+   [
+    "theLiGI",
+    "framework"
+   ]
+  ],
+  "cf59705a6f4e5e6c085b09e5e8b3d72b2685e623307954ecdf4b6738c5545161": [
+   [
+    "mitred",
+    "verify"
+   ],
+   [
+    "theDAF",
+    "verify"
+   ],
+   [
+    "theSix",
+    "verify"
+   ],
+   [
+    "economic-prv",
+    "verify"
+   ],
+   [
+    "directus-rs",
+    "verify"
+   ],
+   [
+    "theLiGI",
+    "verify"
+   ]
+  ],
+  "9e78142eeab1d70e04b0a46aa2d1cd160efc7009d0042e431dad539bb92b5861": [
+   [
+    "theMQL",
+    "scope"
+   ],
+   [
+    "seven",
+    "scope"
+   ],
+   [
+    "Metis-Avionics",
+    "scope"
+   ]
+  ],
+  "b999464a61ba06bd03de46217592a7c12b0d2096a9fbe76554e6c3765e9506c0": [
+   [
+    "theMQL",
+    "framework"
+   ],
+   [
+    "seven",
+    "framework"
+   ],
+   [
+    "Metis-Avionics",
+    "framework"
+   ]
+  ],
+  "0aa3029d3ea615c7a4990844d3552d5e81e8a476b189feabc424d5a8d7e2d5ff": [
+   [
+    "theMQL",
+    "scan"
+   ],
+   [
+    "seven",
+    "scan"
+   ],
+   [
+    "Metis-Avionics",
+    "scan"
+   ]
+  ],
+  "6ee4d7f9417c0c6757708b7c4eba89fc47fe7feea4a0708dd4011937d0fc534b": [
+   [
+    "theMQL",
+    "verify"
+   ],
+   [
+    "Metis-Avionics",
+    "verify"
+   ]
+  ],
+  "a08b1907dfb7713aa68c9b46bb51437209da545fd1480c18778dce60399bba8d": [
+   [
+    "theMQL",
+    "quantify"
+   ],
+   [
+    "seven",
+    "quantify"
+   ],
+   [
+    "Metis-Avionics",
+    "quantify"
+   ]
+  ],
+  "06e8b851e5af0b9c064a8d1c1347ef206181b9384a57949893b61573ea8d1e78": [
+   [
+    "theMQL",
+    "report"
+   ],
+   [
+    "Metis-Avionics",
+    "report"
+   ]
+  ]
+ },
+ "per_repo": {
+  "mitred": {
+   "gold": 1,
+   "with_silver_parent_hash_match_any_repo": 1,
+   "with_silver_parent_same_repo_report_stage": 1,
+   "lineage_bronze_hash_in_silver": 1,
+   "orphaned": 0,
+   "gold_mode": "full_local_static",
+   "gold_report_ready": true,
+   "gold_names_silver_parent_hash_field": false,
+   "silver_substance": {
+    "enumerate_file_count": 175,
+    "enumerate_lane_closed": null,
+    "scan_files_scanned": 171,
+    "scan_candidates": null,
+    "verify": {
+     "inventory_hash_match": true,
+     "reproduction": "deterministic re-enumeration",
+     "findings_validated": 0,
+     "candidates_are_leads_only": true
+    },
+    "report": {
+     "report_ready": true,
+     "summary": "mitred: 175 files, 21 commits, 171 scanned, 0 validated findings"
+    },
+    "has_substance": true
+   }
+  },
+  "theDAF": {
+   "gold": 1,
+   "with_silver_parent_hash_match_any_repo": 1,
+   "with_silver_parent_same_repo_report_stage": 1,
+   "lineage_bronze_hash_in_silver": 1,
+   "orphaned": 0,
+   "gold_mode": "full_local_static",
+   "gold_report_ready": true,
+   "gold_names_silver_parent_hash_field": false,
+   "silver_substance": {
+    "enumerate_file_count": 406,
+    "enumerate_lane_closed": null,
+    "scan_files_scanned": 257,
+    "scan_candidates": null,
+    "verify": {
+     "inventory_hash_match": true,
+     "reproduction": "deterministic re-enumeration",
+     "findings_validated": 0,
+     "candidates_are_leads_only": true
+    },
+    "report": {
+     "report_ready": true,
+     "summary": "theDAF: 406 files, 47 commits, 257 scanned, 0 validated findings"
+    },
+    "has_substance": true
+   }
+  },
+  "theSix": {
+   "gold": 1,
+   "with_silver_parent_hash_match_any_repo": 1,
+   "with_silver_parent_same_repo_report_stage": 1,
+   "lineage_bronze_hash_in_silver": 1,
+   "orphaned": 0,
+   "gold_mode": "full_local_static",
+   "gold_report_ready": true,
+   "gold_names_silver_parent_hash_field": false,
+   "silver_substance": {
+    "enumerate_file_count": 137,
+    "enumerate_lane_closed": null,
+    "scan_files_scanned": 123,
+    "scan_candidates": null,
+    "verify": {
+     "inventory_hash_match": true,
+     "reproduction": "deterministic re-enumeration",
+     "findings_validated": 0,
+     "candidates_are_leads_only": true
+    },
+    "report": {
+     "report_ready": true,
+     "summary": "theSix: 137 files, 95 commits, 123 scanned, 0 validated findings"
+    },
+    "has_substance": true
+   }
+  },
+  "economic-prv": {
+   "gold": 1,
+   "with_silver_parent_hash_match_any_repo": 1,
+   "with_silver_parent_same_repo_report_stage": 1,
+   "lineage_bronze_hash_in_silver": 1,
+   "orphaned": 0,
+   "gold_mode": "full_local_static",
+   "gold_report_ready": true,
+   "gold_names_silver_parent_hash_field": false,
+   "silver_substance": {
+    "enumerate_file_count": 208,
+    "enumerate_lane_closed": null,
+    "scan_files_scanned": 164,
+    "scan_candidates": null,
+    "verify": {
+     "inventory_hash_match": true,
+     "reproduction": "deterministic re-enumeration",
+     "findings_validated": 0,
+     "candidates_are_leads_only": true
+    },
+    "report": {
+     "report_ready": true,
+     "summary": "economic-prv: 208 files, 11 commits, 164 scanned, 0 validated findings"
+    },
+    "has_substance": true
+   }
+  },
+  "directus-rs": {
+   "gold": 1,
+   "with_silver_parent_hash_match_any_repo": 1,
+   "with_silver_parent_same_repo_report_stage": 1,
+   "lineage_bronze_hash_in_silver": 1,
+   "orphaned": 0,
+   "gold_mode": "full_local_static",
+   "gold_report_ready": true,
+   "gold_names_silver_parent_hash_field": false,
+   "silver_substance": {
+    "enumerate_file_count": 394,
+    "enumerate_lane_closed": null,
+    "scan_files_scanned": 373,
+    "scan_candidates": null,
+    "verify": {
+     "inventory_hash_match": true,
+     "reproduction": "deterministic re-enumeration",
+     "findings_validated": 0,
+     "candidates_are_leads_only": true
+    },
+    "report": {
+     "report_ready": true,
+     "summary": "directus-rs: 394 files, 129 commits, 373 scanned, 0 validated findings"
+    },
+    "has_substance": true
+   }
+  },
+  "theLiGI": {
+   "gold": 1,
+   "with_silver_parent_hash_match_any_repo": 1,
+   "with_silver_parent_same_repo_report_stage": 1,
+   "lineage_bronze_hash_in_silver": 1,
+   "orphaned": 0,
+   "gold_mode": "full_local_static",
+   "gold_report_ready": true,
+   "gold_names_silver_parent_hash_field": false,
+   "silver_substance": {
+    "enumerate_file_count": 133,
+    "enumerate_lane_closed": null,
+    "scan_files_scanned": 128,
+    "scan_candidates": null,
+    "verify": {
+     "inventory_hash_match": true,
+     "reproduction": "deterministic re-enumeration",
+     "findings_validated": 0,
+     "candidates_are_leads_only": true
+    },
+    "report": {
+     "report_ready": true,
+     "summary": "theLiGI: 133 files, 19 commits, 128 scanned, 0 validated findings"
+    },
+    "has_substance": true
+   }
+  },
+  "theMQL": {
+   "gold": 1,
+   "with_silver_parent_hash_match_any_repo": 1,
+   "with_silver_parent_same_repo_report_stage": 1,
+   "lineage_bronze_hash_in_silver": 1,
+   "orphaned": 0,
+   "gold_mode": "ci_evidence_only",
+   "gold_report_ready": true,
+   "gold_names_silver_parent_hash_field": false,
+   "silver_substance": {
+    "enumerate_file_count": null,
+    "enumerate_lane_closed": "local_clone_absent",
+    "scan_files_scanned": null,
+    "scan_candidates": 0,
+    "verify": {
+     "verified": "ci_evidence_present",
+     "findings_validated": 0
+    },
+    "report": {
+     "report_ready": true,
+     "mode": "ci_evidence_summary"
+    },
+    "has_substance": false
+   }
+  },
+  "seven": {
+   "gold": 1,
+   "with_silver_parent_hash_match_any_repo": 1,
+   "with_silver_parent_same_repo_report_stage": 1,
+   "lineage_bronze_hash_in_silver": 1,
+   "orphaned": 0,
+   "gold_mode": "ci_evidence_only",
+   "gold_report_ready": false,
+   "gold_names_silver_parent_hash_field": false,
+   "silver_substance": {
+    "enumerate_file_count": null,
+    "enumerate_lane_closed": "local_clone_absent",
+    "scan_files_scanned": null,
+    "scan_candidates": 0,
+    "verify": {
+     "verified": "no_evidence",
+     "findings_validated": 0
+    },
+    "report": {
+     "report_ready": false,
+     "mode": "ci_evidence_summary"
+    },
+    "has_substance": false
+   }
+  },
+  "Metis-Avionics": {
+   "gold": 1,
+   "with_silver_parent_hash_match_any_repo": 1,
+   "with_silver_parent_same_repo_report_stage": 1,
+   "lineage_bronze_hash_in_silver": 1,
+   "orphaned": 0,
+   "gold_mode": "ci_evidence_only",
+   "gold_report_ready": true,
+   "gold_names_silver_parent_hash_field": false,
+   "silver_substance": {
+    "enumerate_file_count": null,
+    "enumerate_lane_closed": "local_clone_absent",
+    "scan_files_scanned": null,
+    "scan_candidates": 0,
+    "verify": {
+     "verified": "ci_evidence_present",
+     "findings_validated": 0
+    },
+    "report": {
+     "report_ready": true,
+     "mode": "ci_evidence_summary"
+    },
+    "has_substance": false
+   }
+  }
+ },
+ "validator_on_archived_dataset": {
+  "bronze": 81,
+  "silver": 81,
+  "gold": 9,
+  "gold_accepted": 6,
+  "gold_quarantined": 3,
+  "silver_quarantined": 0,
+  "parent_resolution": {
+   "legacy_content_hash_eq_bronze_hash": 9
+  },
+  "quarantine_reasons": [
+   "gold:ci_evidence_gold_silver_parent_not_distinctly_typed",
+   "gold:ci_evidence_gold_silver_parent_not_distinctly_typed",
+   "gold:ci_evidence_gold_silver_parent_not_distinctly_typed"
+  ],
+  "verdict": "6 of 9 gold accepted (full-mode, legacy parent resolution); 3 of 9 quarantined (CI-evidence gold whose silver parent is not distinctly typed); 0 silver quarantined; exit code 1"
+ },
+ "producer_inventory": [
+  {
+   "site": "mitred-cycles-medallion-polars-2026-12-29/src/run_cycles.py:341 to_gold (Lane 1 rebuilt, 2026-12-30)",
+   "input": "silver list only; iterates silver report-stage records; mode read from typed silver parent",
+   "verdict": "THROUGH-SILVER"
+  },
+  {
+   "site": "medallion-quarantine-reinvestigation-2026-12-30/src/run_cycles_original_2026-12-29.py:245 to_gold (archived original producer of the 2026-12-29 dataset)",
+   "input": "silver list (report-stage records); mode taken from outcomes[repo] (in-memory producer state, not from silver)",
+   "verdict": "THROUGH-SILVER (mechanically) \u2014 with defects D1/D2/D3 below"
+  },
+  {
+   "site": "medallion-quarantine-reinvestigation-2026-12-30/src/quarantine.py validate_stream (whole file)",
+   "input": "bronze -> silver only; contains no gold construction",
+   "verdict": "NOT-A-PRODUCER"
+  },
+  {
+   "site": "thedaf-medallion-2026-12-25/src/medallion.py:171 to_gold",
+   "input": "list[SilverRecord] only; lineage carries silver_id; quality gate holds below-bar silver",
+   "verdict": "THROUGH-SILVER"
+  },
+  {
+   "site": "daf-medallion-rust-2026-12-25/wt/crates/daf-medallion/src/lib.rs:629 to_gold (publish_gold L830 is a cache projection of existing GoldRecords, not a producer)",
+   "input": "&[SilverRecord] only; lineage.silver_id set; quality gate holds below-bar silver",
+   "verdict": "THROUGH-SILVER"
+  },
+  {
+   "site": "medallion-gold-wiring-2026-12-25/src/gold_wiring.py:123 run_pipeline (gold at :136)",
+   "input": "medallion.to_gold(silver) \u2014 consumer/wiring of thedaf-medallion producer",
+   "verdict": "THROUGH-SILVER (delegates)"
+  },
+  {
+   "site": "mitred-medallion-benefit-2026-12-26/src/mitred_medallion.py benefit_run/evidence_annex",
+   "input": "gold produced by gold_wiring.run_pipeline; consumes/indexes/cites only",
+   "verdict": "NOT-A-PRODUCER (consumer)"
+  },
+  {
+   "site": "caldera-adapter-prototype-2026-12-29/src/caldera_adapter.py:399-415 ingest_evidence",
+   "input": "raw OperationReport payload (bronze field of the same record); gold=redact_facts(payload) constructed in the same expression as bronze, no silver stage exists in the module",
+   "verdict": "BYPASS \u2014 defect D4"
+  },
+  {
+   "site": "thesix-rig-context-cache-2026-12-25/src/context_cache.py:212 put / :226 item.medallion='gold'",
+   "input": "raw put() arguments (payload string); _silver() at :173 is whitespace-collapse only, then _gold_gate quality check promotes in-memory item to gold",
+   "verdict": "BYPASS-ADJACENT \u2014 silver-in-name-only in a separate context-cache taxonomy; defect D5 (lower severity, not a medallion dataset producer)"
+  },
+  {
+   "site": "medallion-oxigraph-live-2026-12-25/prototype/src/lib.rs ingest_gold_turtle; medallion-cycles-insights-2026-12-30/src/{polars_analytics,graph_sparql}.py; hypercomplex-context/octonion-canonical-data gold-shaped encodings",
+   "input": "pre-existing gold records/Turtle fixtures",
+   "verdict": "NOT-A-PRODUCER (consumers/encodings)"
+  },
+  {
+   "site": "toolmark-proof golden.rs / signatures/golden.rs",
+   "input": "'golden' = golden-file tests, unrelated to medallion gold",
+   "verdict": "NOT-A-PRODUCER (name collision, cleared)"
+  }
+ ]
+}

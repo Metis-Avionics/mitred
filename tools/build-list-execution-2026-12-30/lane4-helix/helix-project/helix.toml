@@ -1,0 +1,11 @@
+[project]
+name = "helix-project"
+queries = "db"
+container_runtime = "podman"
+
+[local.dev]
+port = 6969
+image = "ghcr.io/helixdb/helixdb"
+tag = "v0.0.23"
+
+[enterprise]

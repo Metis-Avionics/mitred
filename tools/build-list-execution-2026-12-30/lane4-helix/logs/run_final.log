@@ -1,0 +1,17 @@
+nodes Repo: 11
+nodes Stage: 9
+nodes Rule: 19
+nodes Record: 299
+edges HAS_RECORD: 81
+edges AT_STAGE: 81
+edges PRECEDES: 11
+edges EVALUATED: 209
+edges HAS_STATUS: 209
+edges EVIDENCE_FROM: 3
+edges HAS_GOLD: 9
+NativeGraph: <class 'helixdb.graph.NativeGraph'> nodes: 9 edges: 11
+Q1 {'betweenness': {'scope': 0.0, 'enumerate': 0.125, 'assess': 0.089, 'intel': 0.089, 'framework': 0.071, 'scan': 0.143, 'verify': 0.107, 'quantify': 0.036, 'report': 0.0}, 'engine': 'NativeGraph.betweenness_centrality'}
+Q2 {'single_points_of_failure_scope_to_report': ['enumerate'], 'detail': {'enumerate': {'scope_to_report_path_after_removal': False}, 'assess': {'scope_to_report_path_after_removal': True}, 'intel': {'scope_to_report_path_after_removal': True}, 'framework': {'scope_to_report_path_after_removal': True}, 'scan': {'scope_to_report_path_after_removal': True}, 'verify': {'scope_to_report_path_after_removal': True}, 'quantify': {'scope_to_report_path_after_removal': True}}, 'engine': 'NativeGraph.induced_subgraph + shortest_path'}
+Q3 engine: Cypher (embedded) error: None
+Q4 {'report_dependency_closure': ['assess', 'enumerate', 'framework', 'intel', 'quantify', 'scan', 'scope', 'verify'], 'engine': 'NativeGraph.predecessors transitive walk (DSL repeat failed: TypeError: sub() takes 0 positional arguments but 1 was given)'}
+DONE

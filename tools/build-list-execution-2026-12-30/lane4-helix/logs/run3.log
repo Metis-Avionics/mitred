@@ -1,0 +1,39 @@
+nodes Repo: 11
+nodes Stage: 9
+nodes Rule: 19
+nodes Record: 299
+edges HAS_RECORD: 81
+edges AT_STAGE: 81
+edges PRECEDES: 11
+edges EVALUATED: 209
+edges HAS_STATUS: 209
+edges EVIDENCE_FROM: 3
+edges HAS_GOLD: 9
+Traceback (most recent call last):
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/run_helix_queries.py", line 79, in <module>
+    attrs = ng.node(nid)
+            ^^^^^^^^^^^^
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/.venv/lib/python3.12/site-packages/helixdb/graph.py", line 511, in node
+    record = self._native.node(_native_external_id(self._module, node_id))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/.venv/lib/python3.12/site-packages/helixdb/graph.py", line 911, in _native_external_id
+    return native.NativeExternalId(encoded=_encode_external_id(value))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/.venv/lib/python3.12/site-packages/helixdb/graph.py", line 954, in _encode_external_id
+    external_id_to_json(value),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/.venv/lib/python3.12/site-packages/helixdb/graph.py", line 966, in external_id_to_json
+    return _tagged_identity(value, 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/.venv/lib/python3.12/site-packages/helixdb/graph.py", line 1005, in _tagged_identity
+    raise TypeError(f"unsupported external identity type: {type(value).__name__}")
+TypeError: unsupported external identity type: GraphNode
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/run_helix_queries.py", line 82, in <module>
+    native_name[nid] = str(nid)
+    ~~~~~~~~~~~^^^^^
+  File "<string>", line 3, in __hash__
+TypeError: unhashable type: 'dict'

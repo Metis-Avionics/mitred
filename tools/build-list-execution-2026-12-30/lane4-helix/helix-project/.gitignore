@@ -1,0 +1,4 @@
+.helix/
+.env
+target/
+*.log

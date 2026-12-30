@@ -1,0 +1,12 @@
+from,to
+stage:assess,stage:framework
+stage:assess,stage:scan
+stage:enumerate,stage:assess
+stage:enumerate,stage:intel
+stage:framework,stage:report
+stage:intel,stage:framework
+stage:intel,stage:scan
+stage:quantify,stage:report
+stage:scan,stage:verify
+stage:scope,stage:enumerate
+stage:verify,stage:quantify

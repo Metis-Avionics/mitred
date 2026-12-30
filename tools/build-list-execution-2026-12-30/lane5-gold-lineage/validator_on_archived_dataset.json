@@ -1,0 +1,18 @@
+{
+ "counts": {
+  "bronze": 81,
+  "silver": 81,
+  "gold": 9,
+  "gold_accepted": 6,
+  "gold_quarantined": 3,
+  "silver_quarantined": 0,
+  "parent_resolution": {
+   "legacy_content_hash_eq_bronze_hash": 9
+  }
+ },
+ "quarantine_reasons": [
+  "gold:ci_evidence_gold_silver_parent_not_distinctly_typed",
+  "gold:ci_evidence_gold_silver_parent_not_distinctly_typed",
+  "gold:ci_evidence_gold_silver_parent_not_distinctly_typed"
+ ]
+}

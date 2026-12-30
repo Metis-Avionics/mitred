@@ -1,0 +1,19 @@
+{
+ "counts": {
+  "bronze": 81,
+  "silver": 81,
+  "gold": 9
+ },
+ "gold_with_silver_parent_same_repo_report_stage": 9,
+ "gold_orphaned": 0,
+ "gold_records_naming_silver_parent_hash_field": 0
+}
+mitred substance: True | report: {'report_ready': True, 'summary': 'mitred: 175 files, 21 commits, 171 scanned, 0 validated findings'}
+theDAF substance: True | report: {'report_ready': True, 'summary': 'theDAF: 406 files, 47 commits, 257 scanned, 0 validated findings'}
+theSix substance: True | report: {'report_ready': True, 'summary': 'theSix: 137 files, 95 commits, 123 scanned, 0 validated findings'}
+economic-prv substance: True | report: {'report_ready': True, 'summary': 'economic-prv: 208 files, 11 commits, 164 scanned, 0 validated findings'}
+directus-rs substance: True | report: {'report_ready': True, 'summary': 'directus-rs: 394 files, 129 commits, 373 scanned, 0 validated findings'}
+theLiGI substance: True | report: {'report_ready': True, 'summary': 'theLiGI: 133 files, 19 commits, 128 scanned, 0 validated findings'}
+theMQL substance: False | report: {'report_ready': True, 'mode': 'ci_evidence_summary'}
+seven substance: False | report: {'report_ready': False, 'mode': 'ci_evidence_summary'}
+Metis-Avionics substance: False | report: {'report_ready': True, 'mode': 'ci_evidence_summary'}

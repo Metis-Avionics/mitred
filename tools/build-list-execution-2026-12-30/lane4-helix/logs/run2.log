@@ -1,0 +1,22 @@
+nodes Repo: 11
+nodes Stage: 9
+nodes Rule: 19
+nodes Record: 299
+edges HAS_RECORD: 81
+edges AT_STAGE: 81
+edges PRECEDES: 11
+edges EVALUATED: 209
+edges HAS_STATUS: 209
+edges EVIDENCE_FROM: 3
+edges HAS_GOLD: 9
+Traceback (most recent call last):
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/run_helix_queries.py", line 74, in <module>
+    ng = client.graph(req)
+         ^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/.venv/lib/python3.12/site-packages/helixdb/client.py", line 156, in graph
+    return load_graph(self, selection)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane4-helix/.venv/lib/python3.12/site-packages/helixdb/graph.py", line 834, in load_graph
+    kind=kinds[selection.kind],
+               ^^^^^^^^^^^^^^
+AttributeError: 'QueryRequest' object has no attribute 'kind'

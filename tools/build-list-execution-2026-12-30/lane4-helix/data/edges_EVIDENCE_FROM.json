@@ -1,0 +1,22 @@
+[
+ {
+  "from": "rule:pe-1",
+  "to": "stage:verify"
+ },
+ {
+  "from": "rule:pe-2",
+  "to": "stage:NONE"
+ },
+ {
+  "from": "rule:pe-3",
+  "to": "stage:quantify"
+ },
+ {
+  "from": "rule:pe-4",
+  "to": "stage:framework"
+ },
+ {
+  "from": "rule:pe-5",
+  "to": "stage:NONE"
+ }
+]
