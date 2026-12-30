@@ -24,11 +24,11 @@ name: blocked-handover-harness
 #     scope) exactly as registered — the prepare job then emits a
 #     one-leg matrix. A partial or unmatched triple fails the prepare
 #     job closed; nothing runs.
+#
 # Each harness script clones its programme's PINNED public repository
 # only, runs locally on the runner, and writes results to
 # out/<handle>/. Nothing is submitted anywhere; outputs return as
 # artefacts for Gate D/C adjudication in the bounty pack.
-
 
 on:
   workflow_dispatch:
@@ -58,6 +58,17 @@ jobs:
     steps:
       - name: Checkout harness repo
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          # Check out the dispatched branch BY REF NAME. With no explicit
+          # ref, actions/checkout derives the fetch from the event SHA and
+          # fetches "+<commit-sha>:refs/remotes/origin/<branch>"; a bare SHA
+          # is not a remote ref and this repo's server rejects it
+          # ("fatal: couldn't find remote ref <sha>") — dispatches
+          # 52821867463 and 52822640982 both died in prepare on exactly
+          # that, the second with the branch tip stable and equal to the
+          # SHA. Naming the branch makes checkout fetch
+          # "+refs/heads/<branch>:refs/remotes/origin/<branch>" instead.
+          ref: ${{ github.ref_name }}
 
       - name: Generate matrix from registry triples
         id: gen
@@ -84,6 +95,10 @@ jobs:
     steps:
       - name: Checkout harness repo
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          # Same fix as the prepare job: check out the dispatched branch
+          # BY REF NAME, never by the event SHA (see prepare above).
+          ref: ${{ github.ref_name }}
 
       - name: EXAMPLE registration — not executed
         if: ${{ matrix.example }}
