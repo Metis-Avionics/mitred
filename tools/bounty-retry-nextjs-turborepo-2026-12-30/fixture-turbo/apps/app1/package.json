@@ -1,0 +1,1 @@
+{"name":"app1","version":"0.0.0","scripts":{"probe":"node -e \"console.log('NC_CONTROL_SECRET seen by task:', process.env.NC_CONTROL_SECRET ? 'YES' : 'no'); console.log('SIGNATURE_KEY seen by task:', process.env.TURBO_REMOTE_CACHE_SIGNATURE_KEY ? 'YES' : 'no'); console.log('GITHUB_TOKEN seen by task:', process.env.GITHUB_TOKEN ? 'YES' : 'no')\""}}

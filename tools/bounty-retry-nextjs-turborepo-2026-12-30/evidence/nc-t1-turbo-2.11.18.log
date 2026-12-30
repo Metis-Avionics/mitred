@@ -1,0 +1,48 @@
+=== NC-T1 run: strict mode default, credentials set in shell env, NOT declared in turbo.json ===
+ WARNING  An issue occurred while attempting to parse /home/hatch/workspace/metis/finish/bounty-retry-nextjs-turborepo-2026-12-30/fixture-turbo/package-lock.json. Turborepo will still function, but some features may not be available:
+   x Lockfile not found at /home/hatch/workspace/metis/finish/bounty-retry-
+  | nextjs-turborepo-2026-12-30/fixture-turbo/package-lock.json
+
+
+   • turbo 2.11.18
+   • Packages in scope: app1
+   • Running probe in 1 package
+   • Remote caching disabled (TURBO_TOKEN set without TURBO_TEAM)
+
+app1:probe: cache bypass, force executing b00a81854052145c
+app1:probe: 
+app1:probe: > app1@0.0.0 probe
+app1:probe: > node -e "console.log('TURBO_TOKEN seen by task:', process.env.TURBO_TOKEN ? 'YES' : 'no'); console.log('SIGNATURE_KEY seen by task:', process.env.TURBO_REMOTE_CACHE_SIGNATURE_KEY ? 'YES' : 'no'); console.log('GITHUB_TOKEN seen by task:', process.env.GITHUB_TOKEN ? 'YES' : 'no')"
+app1:probe: 
+app1:probe: TURBO_TOKEN seen by task: YES
+app1:probe: SIGNATURE_KEY seen by task: YES
+app1:probe: GITHUB_TOKEN seen by task: YES
+
+ Tasks:    1 successful, 1 total
+Cached:    0 cached, 1 total
+  Time:    801ms 
+
+=== control: loose mode comparison not needed; strict is default. Control = var NOT matching builtin wildcards ===
+ WARNING  An issue occurred while attempting to parse /home/hatch/workspace/metis/finish/bounty-retry-nextjs-turborepo-2026-12-30/fixture-turbo/package-lock.json. Turborepo will still function, but some features may not be available:
+   x Lockfile not found at /home/hatch/workspace/metis/finish/bounty-retry-
+  | nextjs-turborepo-2026-12-30/fixture-turbo/package-lock.json
+
+
+   • turbo 2.11.18
+   • Packages in scope: app1
+   • Running probe in 1 package
+   • Remote caching disabled
+
+app1:probe: cache bypass, force executing a75ffa937a4bcc56
+app1:probe: 
+app1:probe: > app1@0.0.0 probe
+app1:probe: > node -e "console.log('NC_CONTROL_SECRET seen by task:', process.env.NC_CONTROL_SECRET ? 'YES' : 'no'); console.log('SIGNATURE_KEY seen by task:', process.env.TURBO_REMOTE_CACHE_SIGNATURE_KEY ? 'YES' : 'no'); console.log('GITHUB_TOKEN seen by task:', process.env.GITHUB_TOKEN ? 'YES' : 'no')"
+app1:probe: 
+app1:probe: NC_CONTROL_SECRET seen by task: no
+app1:probe: SIGNATURE_KEY seen by task: no
+app1:probe: GITHUB_TOKEN seen by task: no
+
+ Tasks:    1 successful, 1 total
+Cached:    0 cached, 1 total
+  Time:    585ms 
+
