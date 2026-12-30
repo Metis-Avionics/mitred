@@ -1,0 +1,367 @@
+{
+ "synthetic": true,
+ "warning": "SYNTHETIC PLACEHOLDER LABELS \u2014 pipeline proof only, NOT a measurement",
+ "overall": {
+  "tp": 54,
+  "fp": 117,
+  "uncertain": 9,
+  "unlabelled": 0,
+  "n": 180,
+  "precision": 0.3157894736842105
+ },
+ "per_pattern_class": [
+  {
+   "pattern_class": "expect",
+   "tp": 14,
+   "fp": 38,
+   "uncertain": 4,
+   "unlabelled": 0,
+   "n": 56,
+   "precision": 0.2692307692307692
+  },
+  {
+   "pattern_class": "test_attr",
+   "tp": 15,
+   "fp": 37,
+   "uncertain": 2,
+   "unlabelled": 0,
+   "n": 54,
+   "precision": 0.28846153846153844
+  },
+  {
+   "pattern_class": "todo",
+   "tp": 1,
+   "fp": 2,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 3,
+   "precision": 0.3333333333333333
+  },
+  {
+   "pattern_class": "unsafe",
+   "tp": 5,
+   "fp": 17,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 22,
+   "precision": 0.22727272727272727
+  },
+  {
+   "pattern_class": "unwrap",
+   "tp": 19,
+   "fp": 23,
+   "uncertain": 3,
+   "unlabelled": 0,
+   "n": 45,
+   "precision": 0.4523809523809524
+  }
+ ],
+ "per_repo": [
+  {
+   "repo": "directus-rs",
+   "tp": 6,
+   "fp": 22,
+   "uncertain": 2,
+   "unlabelled": 0,
+   "n": 30,
+   "precision": 0.21428571428571427
+  },
+  {
+   "repo": "economic-prv",
+   "tp": 10,
+   "fp": 18,
+   "uncertain": 2,
+   "unlabelled": 0,
+   "n": 30,
+   "precision": 0.35714285714285715
+  },
+  {
+   "repo": "mitred",
+   "tp": 9,
+   "fp": 18,
+   "uncertain": 3,
+   "unlabelled": 0,
+   "n": 30,
+   "precision": 0.3333333333333333
+  },
+  {
+   "repo": "theDAF",
+   "tp": 12,
+   "fp": 17,
+   "uncertain": 1,
+   "unlabelled": 0,
+   "n": 30,
+   "precision": 0.41379310344827586
+  },
+  {
+   "repo": "theLiGI",
+   "tp": 5,
+   "fp": 25,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 30,
+   "precision": 0.16666666666666666
+  },
+  {
+   "repo": "theSix",
+   "tp": 12,
+   "fp": 17,
+   "uncertain": 1,
+   "unlabelled": 0,
+   "n": 30,
+   "precision": 0.41379310344827586
+  }
+ ],
+ "per_repo_per_pattern_class": [
+  {
+   "repo": "directus-rs",
+   "pattern_class": "expect",
+   "tp": 3,
+   "fp": 9,
+   "uncertain": 1,
+   "unlabelled": 0,
+   "n": 13,
+   "precision": 0.25
+  },
+  {
+   "repo": "directus-rs",
+   "pattern_class": "test_attr",
+   "tp": 2,
+   "fp": 4,
+   "uncertain": 1,
+   "unlabelled": 0,
+   "n": 7,
+   "precision": 0.3333333333333333
+  },
+  {
+   "repo": "directus-rs",
+   "pattern_class": "todo",
+   "tp": 1,
+   "fp": 2,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 3,
+   "precision": 0.3333333333333333
+  },
+  {
+   "repo": "directus-rs",
+   "pattern_class": "unsafe",
+   "tp": 0,
+   "fp": 3,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 3,
+   "precision": 0.0
+  },
+  {
+   "repo": "directus-rs",
+   "pattern_class": "unwrap",
+   "tp": 0,
+   "fp": 4,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 4,
+   "precision": 0.0
+  },
+  {
+   "repo": "economic-prv",
+   "pattern_class": "expect",
+   "tp": 2,
+   "fp": 6,
+   "uncertain": 1,
+   "unlabelled": 0,
+   "n": 9,
+   "precision": 0.25
+  },
+  {
+   "repo": "economic-prv",
+   "pattern_class": "test_attr",
+   "tp": 3,
+   "fp": 8,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 11,
+   "precision": 0.2727272727272727
+  },
+  {
+   "repo": "economic-prv",
+   "pattern_class": "unsafe",
+   "tp": 2,
+   "fp": 1,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 3,
+   "precision": 0.6666666666666666
+  },
+  {
+   "repo": "economic-prv",
+   "pattern_class": "unwrap",
+   "tp": 3,
+   "fp": 3,
+   "uncertain": 1,
+   "unlabelled": 0,
+   "n": 7,
+   "precision": 0.5
+  },
+  {
+   "repo": "mitred",
+   "pattern_class": "expect",
+   "tp": 1,
+   "fp": 5,
+   "uncertain": 2,
+   "unlabelled": 0,
+   "n": 8,
+   "precision": 0.16666666666666666
+  },
+  {
+   "repo": "mitred",
+   "pattern_class": "test_attr",
+   "tp": 3,
+   "fp": 6,
+   "uncertain": 1,
+   "unlabelled": 0,
+   "n": 10,
+   "precision": 0.3333333333333333
+  },
+  {
+   "repo": "mitred",
+   "pattern_class": "unsafe",
+   "tp": 1,
+   "fp": 2,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 3,
+   "precision": 0.3333333333333333
+  },
+  {
+   "repo": "mitred",
+   "pattern_class": "unwrap",
+   "tp": 4,
+   "fp": 5,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 9,
+   "precision": 0.4444444444444444
+  },
+  {
+   "repo": "theDAF",
+   "pattern_class": "expect",
+   "tp": 3,
+   "fp": 3,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 6,
+   "precision": 0.5
+  },
+  {
+   "repo": "theDAF",
+   "pattern_class": "test_attr",
+   "tp": 1,
+   "fp": 5,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 6,
+   "precision": 0.16666666666666666
+  },
+  {
+   "repo": "theDAF",
+   "pattern_class": "unsafe",
+   "tp": 0,
+   "fp": 4,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 4,
+   "precision": 0.0
+  },
+  {
+   "repo": "theDAF",
+   "pattern_class": "unwrap",
+   "tp": 8,
+   "fp": 5,
+   "uncertain": 1,
+   "unlabelled": 0,
+   "n": 14,
+   "precision": 0.6153846153846154
+  },
+  {
+   "repo": "theLiGI",
+   "pattern_class": "expect",
+   "tp": 1,
+   "fp": 5,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 6,
+   "precision": 0.16666666666666666
+  },
+  {
+   "repo": "theLiGI",
+   "pattern_class": "test_attr",
+   "tp": 2,
+   "fp": 11,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 13,
+   "precision": 0.15384615384615385
+  },
+  {
+   "repo": "theLiGI",
+   "pattern_class": "unsafe",
+   "tp": 0,
+   "fp": 5,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 5,
+   "precision": 0.0
+  },
+  {
+   "repo": "theLiGI",
+   "pattern_class": "unwrap",
+   "tp": 2,
+   "fp": 4,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 6,
+   "precision": 0.3333333333333333
+  },
+  {
+   "repo": "theSix",
+   "pattern_class": "expect",
+   "tp": 4,
+   "fp": 10,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 14,
+   "precision": 0.2857142857142857
+  },
+  {
+   "repo": "theSix",
+   "pattern_class": "test_attr",
+   "tp": 4,
+   "fp": 3,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 7,
+   "precision": 0.5714285714285714
+  },
+  {
+   "repo": "theSix",
+   "pattern_class": "unsafe",
+   "tp": 2,
+   "fp": 2,
+   "uncertain": 0,
+   "unlabelled": 0,
+   "n": 4,
+   "precision": 0.5
+  },
+  {
+   "repo": "theSix",
+   "pattern_class": "unwrap",
+   "tp": 2,
+   "fp": 2,
+   "uncertain": 1,
+   "unlabelled": 0,
+   "n": 5,
+   "precision": 0.5
+  }
+ ]
+}

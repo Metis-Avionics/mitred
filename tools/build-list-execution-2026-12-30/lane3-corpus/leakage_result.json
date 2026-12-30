@@ -1,0 +1,8 @@
+{
+ "classifier": "majority primary_label per provenance.source (in-sample, source-only)",
+ "scope": "corpus v8 / v8.1, 325 rows each",
+ "v8": {"correct": 300, "rows": 325, "accuracy": 0.9231, "distinct_sources": 29},
+ "v81": {"correct": 300, "rows": 325, "accuracy": 0.9231, "distinct_sources": 29},
+ "interpretation": "Unchanged by the hygiene fix, as expected: normalisation preserves the original string as provenance.source, so the leakage surface is identical. Schema hygiene is not leakage remediation. Learner STILL PARKED.",
+ "script": "src/leakage.py"
+}

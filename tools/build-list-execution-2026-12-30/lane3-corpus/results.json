@@ -1,0 +1,33 @@
+{
+ "lane": "lane3-corpus",
+ "date": "2026-12-30",
+ "B7_corpus_v81": {
+  "status": "DONE",
+  "scope": "corpus v8, 325 rows (dec-streams-corpus-v8-2026-12-29/corpus-v8.jsonl, sha256 ae79d2cbce0bdfe9c6b1b8b17b4ddd0a872f7faa647dac0182e51775fb030512, matches pack README)",
+  "validator": "src/validate_corpus.py (9 rules)",
+  "v8_failures_per_rule": {"R1_id": 0, "R2_id_unique": 0, "R3_primary_label": 0, "R4_provenance_dict": 35, "R5_provenance_source": 35, "R6_provenance_shape": 35, "R7_training_dict": 3, "R8_training_eligible": 257, "R9_suppression": 0},
+  "v8_rows_passing_all_rules": 33,
+  "v81_changes": {"provenance_normalised": 35, "training_eligible_backfilled_false": 257, "training_dict_created_from_null": 3, "eligible_true_preserved": 8, "eligible_false_preserved": 60, "primary_labels_changed": 0},
+  "eligibility_criteria_documented_in_v8_pack": false,
+  "eligibility_note": "No per-row eligibility criteria are documented in the v8 pack (only learner-gate targets), so no row was promoted: only the original 8 True rows remain eligible in v8.1 (317 False / 8 True, corpus v8.1 scope).",
+  "v81_validation": "325/325 rows pass all 9 rules (validation_report_v81.json)",
+  "v81_file": "corpus-v8.1.jsonl",
+  "v81_sha256": "856ee131dbf7afb9fb8b29b3204af819eced6b715ffa309b1f0ff8fe90bed296",
+  "leakage_source_only": {"v8_accuracy": 0.9231, "v81_accuracy": 0.9231, "correct": "300/325", "distinct_sources": 29, "script": "src/leakage.py", "result_file": "leakage_result.json"},
+  "learner_status": "STILL PARKED — hygiene fix does not change leakage (normalisation preserves the original string as provenance.source)"
+ },
+ "B6_lead_labelling_sample": {
+  "status": "DONE (prepare-only; labelling itself is a human gate, not executed)",
+  "scope": "6 full cycle repos; cycle frame 5,074 pattern leads (bronze scan pattern_counts)",
+  "sample": {"total": 180, "per_repo": 30, "repos": ["mitred", "theDAF", "theSix", "economic-prv", "directus-rs", "theLiGI"], "seed": 20261230, "min_per_nonempty_class_per_repo": 3, "allocation": "proportional to cycle pattern_counts, largest-remainder"},
+  "sampled_by_class_total": {"unwrap": 45, "expect": 56, "test_attr": 54, "unsafe": 22, "todo": 3, "fixme": 0},
+  "fixme_note": "fixme has 0 leads in all 6 repos in the cycle frame, so no fixme stratum exists to sample.",
+  "reenumeration_check": "Re-enumerated per-lead totals match cycle pattern_counts exactly per repo (953/773/1041/300/1922/85 = 5,074) and all 6 clone HEADs match cycle scope heads; dirty worktree lines (mitred 20, theDAF 1, theSix 2) did not affect lead counts.",
+  "worksheet": "labelling_worksheet.jsonl + labelling_worksheet.csv (labels BLANK, verified programmatically: 180/180 human_label/second_label/adjudicated_label empty)",
+  "protocol": "LABELLING_PROTOCOL.md",
+  "precision_pipeline": "src/precision_pipeline.py (Polars 2.2.0, insights pack .venv)",
+  "synthetic_run": {"labels_file": "synthetic_labels_SYNTHETIC.jsonl", "output_file": "synthetic_precision_output.json", "synthetic_overall_precision_placeholder": 0.3158, "warning": "SYNTHETIC placeholder labels — pipeline execution proof ONLY, not a measurement; per-lead precision remains UNMEASURED until a human labels the worksheet."}
+ },
+ "suppression_allowed": false,
+ "pushed": false
+}

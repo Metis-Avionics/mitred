@@ -1,0 +1,240 @@
+{
+ "seed": 20261230,
+ "per_repo_target": 30,
+ "total_sampled": 180,
+ "classes": [
+  "unwrap",
+  "expect",
+  "unsafe",
+  "todo",
+  "fixme",
+  "test_attr"
+ ],
+ "per_repo": {
+  "mitred": {
+   "cycle_pattern_counts": {
+    "unwrap": 309,
+    "expect": 276,
+    "unsafe": 18,
+    "todo": 0,
+    "fixme": 0,
+    "test_attr": 350
+   },
+   "cycle_total": 953,
+   "reenumerated_counts": {
+    "unwrap": 309,
+    "expect": 276,
+    "unsafe": 18,
+    "todo": 0,
+    "fixme": 0,
+    "test_attr": 350
+   },
+   "reenumerated_total": 953,
+   "allocation": {
+    "unwrap": 9,
+    "expect": 8,
+    "unsafe": 3,
+    "test_attr": 10
+   },
+   "sampled": 30,
+   "sampled_by_class": {
+    "unwrap": 9,
+    "expect": 8,
+    "unsafe": 3,
+    "test_attr": 10
+   },
+   "head": "d439eeaadc24863c697d02650c86f96a472d7017",
+   "cycle_head": "d439eeaadc24863c697d02650c86f96a472d7017",
+   "head_matches_cycle": true,
+   "dirty_worktree_lines": 20
+  },
+  "theDAF": {
+   "cycle_pattern_counts": {
+    "unwrap": 483,
+    "expect": 114,
+    "unsafe": 59,
+    "todo": 0,
+    "fixme": 0,
+    "test_attr": 117
+   },
+   "cycle_total": 773,
+   "reenumerated_counts": {
+    "unwrap": 483,
+    "expect": 114,
+    "unsafe": 59,
+    "todo": 0,
+    "fixme": 0,
+    "test_attr": 117
+   },
+   "reenumerated_total": 773,
+   "allocation": {
+    "unwrap": 14,
+    "expect": 6,
+    "unsafe": 4,
+    "test_attr": 6
+   },
+   "sampled": 30,
+   "sampled_by_class": {
+    "unwrap": 14,
+    "expect": 6,
+    "unsafe": 4,
+    "test_attr": 6
+   },
+   "head": "b12a3b23c8fd65486ef5df5e09d6e190fbf68387",
+   "cycle_head": "b12a3b23c8fd65486ef5df5e09d6e190fbf68387",
+   "head_matches_cycle": true,
+   "dirty_worktree_lines": 1
+  },
+  "theSix": {
+   "cycle_pattern_counts": {
+    "unwrap": 106,
+    "expect": 647,
+    "unsafe": 35,
+    "todo": 0,
+    "fixme": 0,
+    "test_attr": 253
+   },
+   "cycle_total": 1041,
+   "reenumerated_counts": {
+    "unwrap": 106,
+    "expect": 647,
+    "unsafe": 35,
+    "todo": 0,
+    "fixme": 0,
+    "test_attr": 253
+   },
+   "reenumerated_total": 1041,
+   "allocation": {
+    "unwrap": 5,
+    "expect": 14,
+    "unsafe": 4,
+    "test_attr": 7
+   },
+   "sampled": 30,
+   "sampled_by_class": {
+    "unwrap": 5,
+    "expect": 14,
+    "unsafe": 4,
+    "test_attr": 7
+   },
+   "head": "a6b30a0f1c2c040962389f4bf6448819a97393c6",
+   "cycle_head": "a6b30a0f1c2c040962389f4bf6448819a97393c6",
+   "head_matches_cycle": true,
+   "dirty_worktree_lines": 2
+  },
+  "economic-prv": {
+   "cycle_pattern_counts": {
+    "unwrap": 67,
+    "expect": 94,
+    "unsafe": 3,
+    "todo": 0,
+    "fixme": 0,
+    "test_attr": 136
+   },
+   "cycle_total": 300,
+   "reenumerated_counts": {
+    "unwrap": 67,
+    "expect": 94,
+    "unsafe": 3,
+    "todo": 0,
+    "fixme": 0,
+    "test_attr": 136
+   },
+   "reenumerated_total": 300,
+   "allocation": {
+    "unwrap": 7,
+    "expect": 9,
+    "unsafe": 3,
+    "test_attr": 11
+   },
+   "sampled": 30,
+   "sampled_by_class": {
+    "unwrap": 7,
+    "expect": 9,
+    "unsafe": 3,
+    "test_attr": 11
+   },
+   "head": "3970707df1a4636a3617baa8ad7c938f7ca4fa37",
+   "cycle_head": "3970707df1a4636a3617baa8ad7c938f7ca4fa37",
+   "head_matches_cycle": true,
+   "dirty_worktree_lines": 0
+  },
+  "directus-rs": {
+   "cycle_pattern_counts": {
+    "unwrap": 98,
+    "expect": 1220,
+    "unsafe": 39,
+    "todo": 5,
+    "fixme": 0,
+    "test_attr": 560
+   },
+   "cycle_total": 1922,
+   "reenumerated_counts": {
+    "unwrap": 98,
+    "expect": 1220,
+    "unsafe": 39,
+    "todo": 5,
+    "fixme": 0,
+    "test_attr": 560
+   },
+   "reenumerated_total": 1922,
+   "allocation": {
+    "unwrap": 4,
+    "expect": 13,
+    "unsafe": 3,
+    "todo": 3,
+    "test_attr": 7
+   },
+   "sampled": 30,
+   "sampled_by_class": {
+    "unwrap": 4,
+    "expect": 13,
+    "unsafe": 3,
+    "todo": 3,
+    "test_attr": 7
+   },
+   "head": "0ae9b29027d8d1989e6b58d2bf53737847f9ae6f",
+   "cycle_head": "0ae9b29027d8d1989e6b58d2bf53737847f9ae6f",
+   "head_matches_cycle": true,
+   "dirty_worktree_lines": 0
+  },
+  "theLiGI": {
+   "cycle_pattern_counts": {
+    "unwrap": 16,
+    "expect": 13,
+    "unsafe": 8,
+    "todo": 0,
+    "fixme": 0,
+    "test_attr": 48
+   },
+   "cycle_total": 85,
+   "reenumerated_counts": {
+    "unwrap": 16,
+    "expect": 13,
+    "unsafe": 8,
+    "todo": 0,
+    "fixme": 0,
+    "test_attr": 48
+   },
+   "reenumerated_total": 85,
+   "allocation": {
+    "unwrap": 6,
+    "expect": 6,
+    "unsafe": 5,
+    "test_attr": 13
+   },
+   "sampled": 30,
+   "sampled_by_class": {
+    "unwrap": 6,
+    "expect": 6,
+    "unsafe": 5,
+    "test_attr": 13
+   },
+   "head": "921df35a0d171dfc3aacaa04ffc12dbb2dad6e26",
+   "cycle_head": "921df35a0d171dfc3aacaa04ffc12dbb2dad6e26",
+   "head_matches_cycle": true,
+   "dirty_worktree_lines": 0
+  }
+ },
+ "note": "Re-enumeration uses the cycle scanner's exact patterns/rules; bronze/silver carry only aggregate pattern_counts, not per-lead locations. Labels are BLANK by design."
+}

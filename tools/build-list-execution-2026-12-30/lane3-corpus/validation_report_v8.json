@@ -1,0 +1,83 @@
+{
+ "corpus": "/home/hatch/workspace/metis/finish/dec-streams-corpus-v8-2026-12-29/corpus-v8.jsonl",
+ "scope_rows": 325,
+ "rules": {
+  "R4_provenance_dict": {
+   "failures": 35,
+   "example_ids": [
+    "SI-SI-01",
+    "SI-SI-02",
+    "SI-SI-03",
+    "SI-SI-04",
+    "SI-SI-05"
+   ]
+  },
+  "R5_provenance_source": {
+   "failures": 35,
+   "example_ids": [
+    "SI-SI-01",
+    "SI-SI-02",
+    "SI-SI-03",
+    "SI-SI-04",
+    "SI-SI-05"
+   ]
+  },
+  "R6_provenance_shape": {
+   "failures": 35,
+   "example_ids": [
+    "SI-SI-01",
+    "SI-SI-02",
+    "SI-SI-03",
+    "SI-SI-04",
+    "SI-SI-05"
+   ]
+  },
+  "R7_training_dict": {
+   "failures": 3,
+   "example_ids": [
+    "MIG-C1-AGGREGATE-COUNT-LEAK-2026-12-25",
+    "MIG-G1-AUTH-POSTGRES-2026-12-25",
+    "MIG-G4-POLICIES-PERMISSIONS-PG-2026-12-25"
+   ]
+  },
+  "R8_training_eligible": {
+   "failures": 257,
+   "example_ids": [
+    "CVE-2018-10723",
+    "CVE-2019-13979",
+    "CVE-2019-13980",
+    "CVE-2019-13981",
+    "CVE-2019-13982"
+   ]
+  },
+  "R1_id": {
+   "failures": 0,
+   "example_ids": []
+  },
+  "R2_id_unique": {
+   "failures": 0,
+   "example_ids": []
+  },
+  "R3_primary_label": {
+   "failures": 0,
+   "example_ids": []
+  },
+  "R9_suppression": {
+   "failures": 0,
+   "example_ids": []
+  }
+ },
+ "all_rules": [
+  "R1_id",
+  "R2_id_unique",
+  "R3_primary_label",
+  "R4_provenance_dict",
+  "R5_provenance_source",
+  "R6_provenance_shape",
+  "R7_training_dict",
+  "R8_training_eligible",
+  "R9_suppression"
+ ],
+ "rows_passing_all_rules": 33,
+ "rows_failing_any_rule": 292
+}
