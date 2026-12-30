@@ -1,5 +1,79 @@
 # CI harness — assembly and push status (2026-12-30)
 
+## Update — run 5: checkout PASSES; fourth root cause is the path layout (2026-12-30 evening)
+
+- **Run 5 — 52827374881:** with both live workflow copies carrying
+  the ref-name and SHA-256 fixes, `prepare`'s **Checkout harness
+  repo step PASSED** — root causes #1–#3 are confirmed dead. The run
+  then failed one step later, at **Generate matrix from registry
+  triples**: the workflow invoked `python3 registry/generate-matrix.py`
+  at mitred's repo root, where no `registry/` exists.
+
+**Root cause #4:** the workflow was authored for a standalone
+harness-repo layout (harness root = repo root). Inside mitred the
+pack lives under `tools/test-ci-harness/` — `registry/`,
+`scripts/` and the scripts' `out/` all sit under that prefix, so
+every repo-relative path in the workflow resolved one level too
+shallow.
+
+**Fix (applied to this pack's `.github/workflows/harness.yml`):** a
+single workflow-level env var names the layout once —
+
+```yaml
+env:
+  HARNESS_ROOT: tools/test-ci-harness
+```
+
+— and every repo-relative path is built from it:
+
+- prepare: `python3 "$HARNESS_ROOT/registry/generate-matrix.py" …`
+  (both the `--check` and the matrix-emitting invocation);
+- factory run step: `bash "$HARNESS_ROOT/${{ matrix.script }}"`;
+- artefact upload: `path: ${{ env.HARNESS_ROOT }}/out/${{ matrix.handle }}/`.
+
+**Registrations were NOT edited.** Each `.ci` embeds
+`script = scripts/<name>.sh` — a **harness-root-relative** path, not
+a repo-root-relative one. The generator resolves it against its own
+file location (`registry/`'s parent), so it validates and runs
+unchanged from any checkout layout, and the matrix keeps emitting
+exactly that registered value — which is why the prefix is applied
+in the workflow (generator/matrix contract untouched) rather than in
+the registrations. The scripts themselves need no path fix either:
+each self-locates its root from its own path
+(`ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"`) and writes
+`$ROOT/out/$HANDLE`, so once invoked by its prefixed path its output
+lands exactly where the prefixed upload path looks. Every script's
+`HANDLE` was checked against its matrix `handle` — all 11 match.
+
+**Local simulation (mitred-shaped checkout in /tmp):** the pack was
+laid out at `tools/test-ci-harness/` under a scratch repo root and
+the workflow's exact commands were run from that root with
+`HARNESS_ROOT=tools/test-ci-harness`:
+
+- `python3 "$HARNESS_ROOT/registry/generate-matrix.py" --check`
+  passes — 12 registrations, all scripts present;
+- the generator's stdout **byte-matches** the committed
+  `registry/matrix.generated.json` (`cmp` clean) — the committed
+  snapshot is unchanged by this fix;
+- all 12 matrix script paths resolve to real files under
+  `"$HARNESS_ROOT/<script>"`;
+- single-triple mode via the prefixed invocation emits exactly one
+  leg; unmatched triple exit 1, partial triple exit 1 (fail-closed
+  preserved).
+
+Workflow parses as valid YAML; both checkout steps keep their
+step-scoped `GIT_DEFAULT_HASH: sha256` env and `ref:` blocks (the
+workflow-level `HARNESS_ROOT` is a layout string only and is not
+read by the harness scripts).
+
+**Still owed:** both live copies of the workflow — on mitred's
+`main` and on branch `snapshot/finishing-2026-12-25` — must be
+replaced with this corrected text via the browser route before the
+next dispatch (a dispatch executes the dispatched branch's copy).
+No successful harness run has occurred yet and none is claimed; the
+17 execution-pending candidates remain pending until a dispatch gets
+through prepare **and** the factory legs actually run.
+
 ## Update — third checkout root cause: SHA-1 init vs SHA-256 repo (2026-12-30 evening)
 
 Two further dispatches, two distinct failure points — progress, of a sort:
