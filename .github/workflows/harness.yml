@@ -135,7 +135,7 @@ jobs:
             echo "matrix<<HARNESS_MATRIX_EOF"
             python3 "$HARNESS_ROOT/registry/generate-matrix.py" "${args[@]}"
             echo "HARNESS_MATRIX_EOF"
-    } >> "$GITHUB_OUTPUT"
+          } >> "$GITHUB_OUTPUT"
 
   factory:
     name: factory (${{ matrix.asset_name }} · ${{ matrix.programme }} · ${{ matrix.scope }})
