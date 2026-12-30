@@ -1,0 +1,1 @@
+{"blocking": ["pe-5"], "checker_version": "0.2.0-lane2-prototype", "commit": "29b635f4cb9a1cb92137737a9365043af35cf6eb", "cost_centre": "leo-self-funded", "entry_hash": "1406e11aed44d50c8aefb719025ae3c85889674f48e50047f5b4c5fd61d3a62d", "prev_ledger_hash": "", "repo": "fx-pe-5-dirty", "ts": "2026-12-30T08:40:50.698182+00:00", "verdict": "REFUSED"}

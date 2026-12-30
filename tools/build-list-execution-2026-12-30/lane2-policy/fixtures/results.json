@@ -1,0 +1,245 @@
+{
+  "rows": [
+    {
+      "classification": "TP",
+      "clean_detail": "unsafe blocks outside ffi: 0; direct-recursion suspects (heuristic): 0",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "unsafe blocks outside ffi: 1; direct-recursion suspects (heuristic): 0",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pot-1"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "bare `loop {` blocks (bound not mechanically provable for each): 0",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "bare `loop {` blocks (bound not mechanically provable for each): 1",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pot-2"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "Box::leak/mem::forget/Box::into_raw outside ffi: 0 (named patterns only; general post-init allocation is attestation)",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "Box::leak/mem::forget/Box::into_raw outside ffi: 1 (named patterns only; general post-init allocation is attestation)",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pot-3"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "functions > 60 lines: 0",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "functions > 60 lines: 1; worst: ('src/lib.rs', 'long_fn', 68)",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pot-4"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "assertion density 3.00/function over 1 functions (threshold 2.0)",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "assertion density 0.00/function over 3 functions (threshold 2.0)",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pot-5"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "valid attestation by lane2-fixture-signer (prototype HMAC, NOT-PRODUCTION), expires 2027-01-29",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "attestation signature invalid (forged or tampered)",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pot-6"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "unwrap/expect in non-test code: 0 (0.0/kloc, threshold 5.0)",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "unwrap/expect in non-test code: 10 (370.4/kloc, threshold 5.0)",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pot-7"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "macro_rules! definitions: 0 (threshold 40)",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "macro_rules! definitions: 41 (threshold 40)",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pot-8"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "raw-pointer deref patterns outside ffi: 0 (heuristic)",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "raw-pointer deref patterns outside ffi: 1 (heuristic)",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pot-9"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "code leg pot-10c=PASS; evidence leg pot-10e=PASS (parent = worse leg)",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [
+        "pot-10c"
+      ],
+      "dirty_detail": "code leg pot-10c=FAIL; evidence leg pot-10e=PASS (parent = worse leg)",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pot-10"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "deny(warnings)/forbid present in 1/1 crate roots",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "deny(warnings)/forbid present in only 0/1 crate roots",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pot-10c"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "clean gate bound to the checked commit in evidence",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "gate evidence bound to checked commit but no gate conclusion=pass",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pot-10e"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "1 gate(s), all scope-labelled, bound to checked commit",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [
+        "pot-10",
+        "pot-10e"
+      ],
+      "dirty_detail": "1 gate(s) recorded but bound to 0000000stale, not the checked commit 7b3119313a \u2014 stale evidence",
+      "dirty_status": "UNPROVABLE",
+      "expected_dirty": "UNPROVABLE",
+      "rule": "pe-1"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "structured policy record consistent: per-quantity rates recorded; privilege/performance contexts separate",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "structured policy record inconsistent: performance context not recorded; privilege/performance contexts not recorded separately",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pe-2"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "suppression_allowed=false in policy records",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [
+        "pe-2",
+        "pe-4",
+        "pe-5"
+      ],
+      "dirty_detail": "suppression_allowed not false in policy records",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pe-3"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "structured policy record consistent: ",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "structured policy record inconsistent: complexity matrix not part of candidate identity",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pe-4"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "structured policy record consistent: corpus v8 fixture slice, internally consistent",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "structured policy record inconsistent: settled negatives deduped 5 > raw 1",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "pe-5"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "version 0.1.0 from package",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "no semver version found at repo root (found: 0.1)",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "mv-1"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "certificate (if issued) binds repo+commit+spec+checker+version+evidence hashes; staleness rule enforced at issuance/refusal",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "presented certificate binding mismatch (cert commit deadbeef00, checker 0.2.0-lane2-prototype) vs checked head 032bb51300, checker 0.2.0-lane2-prototype \u2014 certificate is STALE",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "mv-2"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "bootstrap baseline set: first-ever verification run for this repo (no prior ledger entry); cadence clock starts now",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "last re-verification 200d ago exceeds cadence window (92d) \u2014 STALE (same-commit does not exempt the quarterly floor, mv-3(c))",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "mv-3"
+    },
+    {
+      "classification": "TP",
+      "clean_detail": "this run appends a hash-chained entry to the maintenance ledger with cost_centre=leo-self-funded; all pre-existing ledger entry hashes recompute",
+      "clean_status": "PASS",
+      "detail": "TP+TN",
+      "dirty_cross_talk_blocking_rules": [],
+      "dirty_detail": "ledger entry 0 entry_hash mismatch (tampered)",
+      "dirty_status": "FAIL",
+      "expected_dirty": "FAIL",
+      "rule": "mv-4"
+    }
+  ],
+  "scope": "fixture programme scope: 21 rows (19 rules, pot-10 split into pot-10c/pot-10e legs + parent), 1 clean twin + 1 planted twin per row, synthetic single-crate Rust fixtures, checker 0.2.0-lane2-prototype"
+}

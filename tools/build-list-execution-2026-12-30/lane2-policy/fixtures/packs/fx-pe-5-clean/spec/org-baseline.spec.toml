@@ -1,0 +1,45 @@
+# Metis Avionics — org-level release specification baseline (schema v1)
+# Law for every Metis-Avionics repo. Per-repo <repo>.spec.toml files may tighten,
+# never loosen. Checker: policy_check.py (checker_version in each run manifest).
+spec_version = "1.0"
+org = "Metis-Avionics"
+
+[maintenance]
+cost_centre = "leo-self-funded"   # Leo / Metis Avionics, at his own cost (stated commitment, 2026-12-30; no figures recorded)
+reverify_on_release = true
+reverify_on_dependency_or_security_event = true
+reverify_max_age_days = 92        # quarterly floor, mv-3(c)
+
+[thresholds]
+pot4_max_function_lines = 60
+pot5_min_assert_density = 2.0     # average assertions per function
+pot7_max_unwrap_per_kloc = 5.0    # non-test application code
+pot8_max_macro_rules = 40         # per repo, non-test
+
+[rules]
+# Power of Ten (Holzmann), Rust-adapted. Decidability is part of the law:
+# a rule may not claim more than its label allows.
+pot-1  = { applies = true, decidability = "PARTIAL" }        # control flow / unsafe placement
+pot-2  = { applies = true, decidability = "PARTIAL" }        # bounded loops
+pot-3  = { applies = true, decidability = "PARTIAL" }        # allocation after init
+pot-4  = { applies = true, decidability = "MECHANICAL" }     # function length <= 60
+pot-5  = { applies = true, decidability = "MECHANICAL" }     # assertion density
+pot-6  = { applies = true, decidability = "ATTESTATION-ONLY" } # smallest scope
+pot-7  = { applies = true, decidability = "PARTIAL" }        # checked returns / unwrap discipline
+pot-8  = { applies = true, decidability = "PARTIAL" }        # macro limits
+pot-9  = { applies = true, decidability = "PARTIAL" }        # pointer discipline
+pot-10 = { applies = true, decidability = "MECHANICAL" }     # deny(warnings) + clean gate evidence
+# Policy engine <- complexity engine evidence
+pe-1 = { applies = true,  decidability = "MECHANICAL" }      # gate evidence present/current/scope-labelled
+pe-2 = { applies = false, decidability = "MECHANICAL", reason = "Baseline: applies only to repos carrying a finding-policy surface (mitred). Repos opt in per-repo with reason recorded." }
+pe-3 = { applies = true,  decidability = "MECHANICAL" }      # fail-closed / suppression_allowed=false where policy records exist; DAG/gate evidence otherwise
+pe-4 = { applies = false, decidability = "MECHANICAL", reason = "Baseline: complexity-identity applies to mitred-bearing repos only." }
+pe-5 = { applies = false, decidability = "MECHANICAL", reason = "Baseline: corpus consistency applies to mitred-bearing repos only." }
+# Maintenance & versioning
+mv-1 = { applies = true, decidability = "MECHANICAL" }       # semver present & consistent
+mv-2 = { applies = true, decidability = "MECHANICAL" }       # certificate binding (checked at issuance)
+mv-3 = { applies = true, decidability = "MECHANICAL" }       # re-verification cadence / staleness
+mv-4 = { applies = true, decidability = "MECHANICAL" }       # maintenance ledger entry exists for this run
+
+# No waivers exist at org level. Waivers live per-repo, expire, and are never silent.
+waivers = []

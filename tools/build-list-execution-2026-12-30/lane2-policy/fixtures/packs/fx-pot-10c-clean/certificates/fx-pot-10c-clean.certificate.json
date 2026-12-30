@@ -1,0 +1,16 @@
+{
+  "cert_hash": "ab662d51258613dbaafcf1125d77d85dda4970543e35f40db96ed14e71f6bbec",
+  "certificate": "ISSUED",
+  "checker_version": "0.2.0-lane2-prototype",
+  "commit": "7d8cc4388ba933165feea829eae3f3282ba12333",
+  "evidence_hash": "764e62876ae73a2c96d621e4880c05bbc3f7d9ad6d7644b5965f6fbc16a4fead",
+  "issued_utc": "2026-12-30T08:39:24.618712+00:00",
+  "prev_cert_hash": "",
+  "repo": "fx-pot-10c-clean",
+  "signature": "03f948e6460ecc30f254e94b83381252b8c0c4a62af9898a9fb149bd66614b42",
+  "signer": "HMAC-SHA256 PROTOTYPE (not production; ML-DSA-65 owed)",
+  "spec_hash": "fe538d56c7cfb4355d4e0ef7bb61f419ef191c118c2c9fd5ae13296f8c2b852f",
+  "spec_version": "1.0",
+  "version": "0.1.0",
+  "waived_rules": []
+}

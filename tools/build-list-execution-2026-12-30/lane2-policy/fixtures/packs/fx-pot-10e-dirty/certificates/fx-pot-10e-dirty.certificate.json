@@ -1,0 +1,18 @@
+{
+  "cert_hash": "569d89ca12a1a3c8c608b7b46a0cb55251ed885d453f303a94060914cf060c75",
+  "certificate": "REFUSED",
+  "checker_version": "0.2.0-lane2-prototype",
+  "commit": "2b9d82da944fe8c52b0abbd82729362205de8f88",
+  "evidence_hash": "25ac1822827b6ca611a5f7f00c5f74312a19663efe7130bbe8d21a7d84887035",
+  "issued_utc": "2026-12-30T08:39:52.524623+00:00",
+  "prev_cert_hash": "",
+  "refusal_reasons": [
+    "pot-10"
+  ],
+  "repo": "fx-pot-10e-dirty",
+  "signature": "fb6be410e973c872b0a1c1b24b0ba632b13d62e5dc3ca8f12915a0684c4075fe",
+  "signer": "HMAC-SHA256 PROTOTYPE (not production; ML-DSA-65 owed)",
+  "spec_hash": "fe538d56c7cfb4355d4e0ef7bb61f419ef191c118c2c9fd5ae13296f8c2b852f",
+  "spec_version": "1.0",
+  "version": "0.1.0"
+}

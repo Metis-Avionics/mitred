@@ -1,0 +1,16 @@
+{
+  "cert_hash": "77172b7b7a8f0c3b0a9f1a5fadfc6e66f12bb373776ab766deab037f0965bfaf",
+  "certificate": "ISSUED",
+  "checker_version": "0.2.0-lane2-prototype",
+  "commit": "68ac1707999151a93212d0cf3f1b38b440b5bac3",
+  "evidence_hash": "76a7ac548d259c07c3cda3e92748392ca65e3e1a1ea280698d8292c94424bee2",
+  "issued_utc": "2026-12-30T08:42:36.100441+00:00",
+  "prev_cert_hash": "",
+  "repo": "fx-mv-3-clean",
+  "signature": "7a95b0599801d097c51ed261ee9c7c61eaee66bdabc2e0397d0301f7fa56f7f2",
+  "signer": "HMAC-SHA256 PROTOTYPE (not production; ML-DSA-65 owed)",
+  "spec_hash": "fe538d56c7cfb4355d4e0ef7bb61f419ef191c118c2c9fd5ae13296f8c2b852f",
+  "spec_version": "1.0",
+  "version": "0.1.0",
+  "waived_rules": []
+}

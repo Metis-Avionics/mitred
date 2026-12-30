@@ -1,0 +1,126 @@
+{
+  "blocking": [
+    "mv-2"
+  ],
+  "certificate": "REFUSED",
+  "checker_version": "0.2.0-lane2-prototype",
+  "commit": "032bb51300adc083e3171979620be3da4d8a5127",
+  "evidence_hash": "c8bc4ceafab870b00104a39ce76f598396a72f91401e6f1b478a7fe27bfc2679",
+  "ledger_entry": "2f290cdc27c4cabe64df0692792d826638f2bc337f0e9ab439896e648c2e4511",
+  "repo": "fx-mv-2-dirty",
+  "rules": {
+    "mv-1": {
+      "decidability": "MECHANICAL",
+      "detail": "version 0.1.0 from package",
+      "status": "PASS"
+    },
+    "mv-2": {
+      "decidability": "MECHANICAL",
+      "detail": "presented certificate binding mismatch (cert commit deadbeef00, checker 0.2.0-lane2-prototype) vs checked head 032bb51300, checker 0.2.0-lane2-prototype \u2014 certificate is STALE",
+      "status": "FAIL"
+    },
+    "mv-3": {
+      "decidability": "MECHANICAL",
+      "detail": "bootstrap baseline set: first-ever verification run for this repo (no prior ledger entry); cadence clock starts now",
+      "status": "PASS"
+    },
+    "mv-4": {
+      "decidability": "MECHANICAL",
+      "detail": "this run appends a hash-chained entry to the maintenance ledger with cost_centre=leo-self-funded; all pre-existing ledger entry hashes recompute",
+      "status": "PASS"
+    },
+    "pe-1": {
+      "decidability": "MECHANICAL",
+      "detail": "1 gate(s), all scope-labelled, bound to checked commit",
+      "status": "PASS"
+    },
+    "pe-2": {
+      "decidability": "MECHANICAL",
+      "detail": "structured policy record consistent: per-quantity rates recorded; privilege/performance contexts separate",
+      "status": "PASS"
+    },
+    "pe-3": {
+      "decidability": "MECHANICAL",
+      "detail": "suppression_allowed=false in policy records",
+      "status": "PASS"
+    },
+    "pe-4": {
+      "decidability": "MECHANICAL",
+      "detail": "structured policy record consistent: ",
+      "status": "PASS"
+    },
+    "pe-5": {
+      "decidability": "MECHANICAL",
+      "detail": "structured policy record consistent: corpus v8 fixture slice, internally consistent",
+      "status": "PASS"
+    },
+    "pot-1": {
+      "decidability": "PARTIAL",
+      "detail": "unsafe blocks outside ffi: 0; direct-recursion suspects (heuristic): 0",
+      "status": "PASS"
+    },
+    "pot-10": {
+      "decidability": "MECHANICAL",
+      "detail": "code leg pot-10c=PASS; evidence leg pot-10e=PASS (parent = worse leg)",
+      "status": "PASS"
+    },
+    "pot-10c": {
+      "decidability": "?",
+      "detail": "deny(warnings)/forbid present in 1/1 crate roots",
+      "status": "PASS"
+    },
+    "pot-10e": {
+      "decidability": "?",
+      "detail": "clean gate bound to the checked commit in evidence",
+      "status": "PASS"
+    },
+    "pot-2": {
+      "decidability": "PARTIAL",
+      "detail": "bare `loop {` blocks (bound not mechanically provable for each): 0",
+      "status": "PASS"
+    },
+    "pot-3": {
+      "decidability": "PARTIAL",
+      "detail": "Box::leak/mem::forget/Box::into_raw outside ffi: 0 (named patterns only; general post-init allocation is attestation)",
+      "status": "PASS"
+    },
+    "pot-4": {
+      "decidability": "MECHANICAL",
+      "detail": "functions > 60 lines: 0",
+      "status": "PASS"
+    },
+    "pot-5": {
+      "decidability": "MECHANICAL",
+      "detail": "assertion density 3.00/function over 1 functions (threshold 2.0)",
+      "status": "PASS"
+    },
+    "pot-6": {
+      "decidability": "ATTESTATION-ONLY",
+      "detail": "valid attestation by lane2-fixture-signer (prototype HMAC, NOT-PRODUCTION), expires 2027-01-29",
+      "status": "PASS"
+    },
+    "pot-7": {
+      "decidability": "PARTIAL",
+      "detail": "unwrap/expect in non-test code: 0 (0.0/kloc, threshold 5.0)",
+      "status": "PASS"
+    },
+    "pot-8": {
+      "decidability": "PARTIAL",
+      "detail": "macro_rules! definitions: 0 (threshold 40)",
+      "status": "PASS"
+    },
+    "pot-9": {
+      "decidability": "PARTIAL",
+      "detail": "raw-pointer deref patterns outside ffi: 0 (heuristic)",
+      "status": "PASS"
+    }
+  },
+  "scan": {
+    "functions": 1,
+    "loc": 12,
+    "rs_files": 1
+  },
+  "spec_version": "1.0",
+  "verdict": "REFUSED",
+  "version": "0.1.0"
+}

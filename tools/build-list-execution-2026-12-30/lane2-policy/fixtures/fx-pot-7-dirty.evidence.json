@@ -1,0 +1,86 @@
+{
+  "attestations": [
+    {
+      "claim": "data is declared at the smallest scope (pot-6 review)",
+      "evidence_hash": "14b96f0b8d7561ba568494eb147ea932b6e90d23f6c518a8fae5a9d63541eceb",
+      "expires": "2027-01-29",
+      "issued_at": "2026-12-30",
+      "rule": "pot-6",
+      "signature": "84f71601ba3cb914ee3680fa10391bcee3c2d8b5de0172a5ba9b739fee007f96",
+      "signer": "lane2-fixture-signer",
+      "signer_class": "HMAC-SHA256 PROTOTYPE \u2014 NOT-PRODUCTION",
+      "subject": "fx-pot-7-dirty"
+    }
+  ],
+  "commit": "6e9b9054afe24201297961a660fe0ff66d487da3",
+  "fail_closed_attested": true,
+  "gates": [
+    {
+      "conclusion": "pass",
+      "name": "cargo test (fixture)",
+      "scope": "fixture scope: single-crate synthetic repo, cargo test",
+      "source": "lane2 harness"
+    }
+  ],
+  "policy_applies": true,
+  "policy_records": {
+    "consistent": true,
+    "pe2": {
+      "contexts_recorded_separately": true,
+      "corpus_total": 6,
+      "label_counts": {
+        "SECURITY_FALSE_POSITIVE": 1,
+        "SECURITY_TRUE_POSITIVE": 3,
+        "TRUE_NEGATIVE": 2
+      },
+      "per_quantity_rates": {
+        "fn": {
+          "calibration_state": "counted_uncalibrated",
+          "count": 0
+        },
+        "fp": {
+          "calibration_state": "counted_uncalibrated",
+          "count": 1
+        },
+        "tn": {
+          "calibration_state": "counted_uncalibrated",
+          "count": 2
+        },
+        "tp": {
+          "calibration_state": "counted_uncalibrated",
+          "count": 3
+        }
+      },
+      "performance_context": {
+        "fp_with_performance_context": "1/1",
+        "recorded": true
+      },
+      "privilege_context": {
+        "fp_with_privilege_known": "1/1",
+        "recorded": true
+      },
+      "summary": "per-quantity rates recorded; privilege/performance contexts separate"
+    },
+    "pe4": {
+      "complexity_identity_in_candidate": true,
+      "complexity_matrix_hash": "fixture-matrix-hash-0001"
+    },
+    "pe5": {
+      "corpus_total": 6,
+      "corpus_version": "v8-fixture",
+      "label_counts": {
+        "SECURITY_FALSE_POSITIVE": 1,
+        "SECURITY_TRUE_POSITIVE": 3,
+        "TRUE_NEGATIVE": 2
+      },
+      "learner_state": "parked",
+      "settled_negatives": {
+        "deduped": 1,
+        "raw": 1
+      },
+      "summary": "corpus v8 fixture slice, internally consistent"
+    },
+    "summary": "fixture policy records: structured pe2/pe5 consistent, pe4 complexity identity present",
+    "suppression_allowed": false
+  }
+}
