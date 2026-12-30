@@ -1,0 +1,10 @@
+{
+ "rows": 325,
+ "provenance_normalised": 35,
+ "eligible_backfilled": 257,
+ "training_dict_created": 3,
+ "eligible_true_preserved": 8,
+ "eligible_false_preserved": 60,
+ "v81_sha256": "856ee131dbf7afb9fb8b29b3204af819eced6b715ffa309b1f0ff8fe90bed296",
+ "v8_sha256": "ae79d2cbce0bdfe9c6b1b8b17b4ddd0a872f7faa647dac0182e51775fb030512"
+}

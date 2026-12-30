@@ -1,0 +1,23 @@
+PASS  rust build (cargo build --offline)
+PASS  python build_v81.py run
+PASS  rust build-v81 run
+sha256 recorded v8.1 : 856ee131dbf7afb9fb8b29b3204af819eced6b715ffa309b1f0ff8fe90bed296
+sha256 python-built   : 856ee131dbf7afb9fb8b29b3204af819eced6b715ffa309b1f0ff8fe90bed296
+sha256 rust-built     : 856ee131dbf7afb9fb8b29b3204af819eced6b715ffa309b1f0ff8fe90bed296
+PASS  rust v8.1 sha256 == recorded sha256
+PASS  rust v8.1 byte-identical to recorded corpus-v8.1.jsonl
+PASS  rust v8.1 byte-identical to fresh python build
+PASS  build stats field-identity (python vs rust)
+PASS  python validate v8
+PASS  python validate v8.1 (recorded)
+PASS  rust validate v8
+PASS  rust validate v8.1 (recorded)
+PASS  rust validate rust-built v8.1
+PASS  rust v8 report byte-identical to recorded validation_report_v8.json
+PASS  rust v8.1 report byte-identical to recorded validation_report_v81.json
+PASS  rust v8 report byte-identical to fresh python report
+PASS  rust v8.1 report byte-identical to fresh python report
+PASS  validator reports field-identity vs recorded (v8 and v8.1)
+PASS  rust-built v8.1 eligibility census 317 False / 8 True, 325 rows
+
+DIFFERENTIAL VERDICT: ALL CHECKS PASS

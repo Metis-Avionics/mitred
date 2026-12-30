@@ -1,0 +1,55 @@
+{
+ "corpus": "/home/hatch/workspace/metis/finish/rust-port-no-python-2026-12-30/differential-corpus/rust/corpus-v8.1.jsonl",
+ "scope_rows": 325,
+ "rules": {
+  "R1_id": {
+   "failures": 0,
+   "example_ids": []
+  },
+  "R2_id_unique": {
+   "failures": 0,
+   "example_ids": []
+  },
+  "R3_primary_label": {
+   "failures": 0,
+   "example_ids": []
+  },
+  "R4_provenance_dict": {
+   "failures": 0,
+   "example_ids": []
+  },
+  "R5_provenance_source": {
+   "failures": 0,
+   "example_ids": []
+  },
+  "R6_provenance_shape": {
+   "failures": 0,
+   "example_ids": []
+  },
+  "R7_training_dict": {
+   "failures": 0,
+   "example_ids": []
+  },
+  "R8_training_eligible": {
+   "failures": 0,
+   "example_ids": []
+  },
+  "R9_suppression": {
+   "failures": 0,
+   "example_ids": []
+  }
+ },
+ "all_rules": [
+  "R1_id",
+  "R2_id_unique",
+  "R3_primary_label",
+  "R4_provenance_dict",
+  "R5_provenance_source",
+  "R6_provenance_shape",
+  "R7_training_dict",
+  "R8_training_eligible",
+  "R9_suppression"
+ ],
+ "rows_passing_all_rules": 325,
+ "rows_failing_any_rule": 0
+}
