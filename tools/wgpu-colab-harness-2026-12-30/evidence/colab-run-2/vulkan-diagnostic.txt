@@ -1,0 +1,1 @@
+VULKAN_DIAGNOSTIC: NO_NVIDIA_VULKAN_DEVICE - vulkaninfo shows no NVIDIA device; the proof run will return NO_GPU and this diagnostic is attached to the results. Nothing is forced.

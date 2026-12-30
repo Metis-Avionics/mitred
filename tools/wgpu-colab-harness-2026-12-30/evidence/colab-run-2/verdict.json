@@ -1,0 +1,14 @@
+{
+  "verdict": "NO_GPU",
+  "adapters_enumerated": [{"name": "llvmpipe (LLVM 20.1.2, 256 bits)", "backend": "Gl", "device_type": "Cpu"}],
+  "adapter_name": "",
+  "adapter_backend": "",
+  "adapter_device_type": "",
+  "no_gpu_reason": "no real GPU adapter among 1 enumerated adapter(s): [llvmpipe (LLVM 20.1.2, 256 bits) (Gl, Cpu)]; CPU/software adapters are not GPU evidence",
+  "cpu_mc_ms": 38.928,
+  "gpu_mc_ms": null,
+  "gpu_hyper_ms": null,
+  "mc": null,
+  "hypergraph": null,
+  "scope": "wgpu-proof crate scope: two kernels, synthetic fixtures, UNCALIBRATED"
+}

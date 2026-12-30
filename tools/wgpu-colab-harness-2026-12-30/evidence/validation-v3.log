@@ -1,0 +1,27 @@
+wgpu Colab harness v3 - sandbox validation (2026-12-30)
+
+cells: 18
+bash cells: [4, 7, 9, 11, 13] python cells: [2, 5, 15, 17]
+bash -n cell 4: OK
+bash -n cell 7: OK
+bash -n cell 9: OK
+bash -n cell 11: OK
+bash -n cell 13: OK
+py_compile cell 2: OK
+py_compile cell 5: OK
+py_compile cell 15: OK
+py_compile cell 17: OK
+bash -n colab-cells.sh: OK
+extraction diff cell1_preflight.sh (notebook cell 4): MATCH
+extraction diff cell2_rustup.sh (notebook cell 7): MATCH
+extraction diff cell3_acquire.sh (notebook cell 9): MATCH
+extraction diff cell4_test.sh (notebook cell 11): MATCH
+extraction diff cell5_run.sh (notebook cell 13): MATCH
+credential scan hits: {'ghp_/github_pat': 0, 'sk- key': 0, 'aws key': 0, 'private key header': 0, 'key assignment': 0, 'bearer': 0}
+word 'secret' occurrences: 1
+FAILURES: 0
+
+--- preflight parsing simulations ---
+resolve_deb awk (exact cell code) on live noble/main index, pkg=libvulkan1:
+pool/main/v/vulkan-loader/libvulkan1_1.3.275.0-1build1_amd64.deb
+synthetic icd-hunt.log extraction: ICD=/usr/lib64-nvidia/vulkan/icd.d/nvidia_icd.json, GL_EVIDENCE=1, EGL candidates extracted (see build notes)

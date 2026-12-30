@@ -1,0 +1,9 @@
+    Finished `release` profile [optimized] target(s) in 0.06s
+     Running `target/release/wgpu-proof --out ../results`
+CPU oracle: mc_mean=3.3808917687 over 1048576 paths (128 chunks), hypergraph closure reached 2888/4096 nodes in 4 passes
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+wgpu enumerated 1 adapter(s):
+  adapter[0]: llvmpipe (LLVM 20.1.2, 256 bits) (backend Gl, device_type Cpu)
+ERROR [NO_GPU_ADAPTER]: no real GPU adapter among 1 enumerated adapter(s): [llvmpipe (LLVM 20.1.2, 256 bits) (Gl, Cpu)]; CPU/software adapters are not GPU evidence
+VERDICT: NO_GPU — the GPU lane remains INCONCLUSIVE on this host. No CPU result has been substituted.
+verdict written to ../results/verdict.json

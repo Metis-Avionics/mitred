@@ -1,7 +1,7 @@
 # wgpu Colab harness — the owed GPU proof, keyless — 2026-12-30
 
-**Notebook version: v2** (v1 was the first shipped notebook; run 1
-below is its result, and v2 exists because of it).
+**Notebook version: v3** (v1 was the first shipped notebook; runs 1
+and 2 below are the v1/v2 results, and v3 exists because of them).
 
 ## KEYLESS — the answer to Leo's question, by construction
 
@@ -130,6 +130,62 @@ setup and diagnostics only:
    file is self-explaining — a NO_GPU shows exactly what wgpu
    could and could not see.
 
+**Run 2 — first Colab run of v2 (2026-12-30): NO_GPU again, exit 3
+— and the v2 diagnostics did their job: the failure is fully
+explained from the returned tarball** (archived at
+`evidence/colab-run-2/`). `verdict.json` shows wgpu enumerated only
+llvmpipe (Gl, Cpu). The v2 setup cell's `apt-get update` was
+poisoned by a **broken third-party apt source in the Colab image —
+the CRAN mirror `r2u.stat.illinois.edu`, whose noble `InRelease`
+does not validate**; the install limped through from cached lists
+(`vulkan-tools` landed) but the driver hunt never stood a chance:
+no NVIDIA ICD existed anywhere the v2 cell searched,
+`VK_ICD_FILENAMES` stayed unset (empty `vulkan-env.sh`),
+`vulkaninfo` failed at instance creation
+(`ERROR_INCOMPATIBLE_DRIVER`), and the diagnostic correctly read
+NO_NVIDIA_VULKAN_DEVICE. The full Rust build and oracle tests ran
+*before* any of this could stop them — minutes spent proving a
+session was hopeless only at the end.
+
+**Notebook v3 — diagnostics-first (this version).** Same kernels,
+same tolerance, same exit codes, still keyless. The v2 setup cell is
+replaced by a **hard pre-flight gate** that runs before rustup,
+before the crate is even fetched:
+
+1. **Package step, hardened.** Any apt source mentioning the broken
+   r2u mirror is disabled *before* `apt-get update` (original
+   backed up into `results/`, renamed in place, never deleted).
+   Packages (`libvulkan1`, `vulkan-tools`, `mesa-utils`) install
+   one-by-one so one failure cannot mask another; if the apt route
+   still leaves no working `vulkaninfo`, the cell downloads the
+   exact `.deb`s from the Ubuntu archive, resolving pool paths from
+   the noble package indexes at runtime (no hardcoded versions —
+   pools prune superseded files). The route that worked is logged
+   (`results/package-route.txt`: `apt` / `deb-fallback` / `FAILED`).
+2. **Exhaustive NVIDIA hunt, before any conclusion.** Driver mounts
+   (`/usr/lib64-nvidia`, `/usr/local/nvidia`, `/opt/nvidia`) listed;
+   the **whole filesystem** searched for `*nvidia*icd*.json` and for
+   `libGLX_nvidia` / `libEGL_nvidia` / `libVkLayer*` / the nvidia
+   GL/EGL core libraries; glvnd EGL vendor jsons collected; all of
+   it recorded in `results/icd-hunt.log`.
+3. **Pre-flight verdict, inside the first minutes.** One of
+   **VULKAN_NVIDIA_OK** (ICD selected, `vulkaninfo` shows an NVIDIA
+   device), **GL_NVIDIA_OK** (no working Vulkan ICD, but NVIDIA
+   EGL/GL libraries exist → the proof run uses wgpu's GL backend
+   against the NVIDIA EGL vendor, `WGPU_BACKEND=gl` +
+   `__EGL_VENDOR_LIBRARY_FILENAMES`; an NVIDIA adapter with
+   `device_type != Cpu` is real GPU evidence, llvmpipe never
+   counts), or **NO_GPU_PATH** — printed with its evidence lines in
+   `results/preflight-verdict.txt`, with the chosen environment
+   persisted to `results/gpu-env.sh` / `results/preflight.env`.
+4. **The gate.** A following cell reads the verdict: on
+   `NO_GPU_PATH` it packages the diagnostics, downloads the
+   tarball, and **stops Run-all before any Rust build**. If the
+   primary proof run still returns NO_GPU and pre-flight recorded
+   NVIDIA GL evidence the primary did not use, a **labelled
+   secondary GL attempt** runs into `results/gl-attempt/` (own
+   verdict + exit code; never overwrites the primary).
+
 ## Verified in this sandbox (2026-12-30, rustc/cargo 1.101.0)
 
 - `cargo build --release` — clean (evidence/build-final.log).
@@ -171,6 +227,20 @@ setup and diagnostics only:
   sandbox has neither the T4 nor the Colab driver mounts) — it is
   validated as shell + notebook structure, NOT as a proven Colab
   run. Run 2 on the T4 remains the test.
+- **v3 validation (2026-12-30, sandbox):** notebook JSON validates
+  (18 cells); all 5 bash cells pass `bash -n` and are byte-identical
+  to the regenerated `colab-cells.sh` (extraction diff); all 4
+  Python cells pass `py_compile`; credential-pattern scan zero hits
+  (evidence/validation-v3.log). The pre-flight's parsing logic was
+  exercised locally: the `.deb` resolver's exact awk, run against
+  the live noble/main package index, resolves
+  `pool/main/v/vulkan-loader/libvulkan1_1.3.275.0-1build1_amd64.deb`,
+  and the hunt-log extractions (ICD path, GL evidence flag, EGL
+  vendor candidates) verified against a synthetic log. The crate is
+  **unchanged** in v3, so the v2 build/test evidence above stands.
+  The pre-flight cell itself can only be exercised on Colab — it is
+  validated as shell + notebook structure + parsing simulations,
+  NOT as a proven Colab run. Run 3 on the T4 is the test.
 - **The GPU leg itself is NOT claimed.** No PROVEN or REFUTED
   verdict exists until Leo runs the notebook on the T4. Sandbox
   build times were contention-dominated (shared 1.5 vCPU); Colab's
@@ -185,15 +255,20 @@ setup and diagnostics only:
 3. Optional primary path: drag `wgpu-proof.tar.gz` from this pack
    into the Colab Files panel. Skipping this is fine — the notebook
    falls back to anonymous clone of the public repo.
-4. Runtime > Run all. Cells: GPU check (nvidia-smi) → rustup →
-   crate acquisition → **Vulkan setup (NVIDIA ICD) + hard
-   diagnostic** → CPU oracle tests → proof run → verdict →
-   results packaging + download.
+4. Runtime > Run all. Cells: GPU check (nvidia-smi) → **pre-flight
+   gate (packages, NVIDIA hunt, verdict)** → gate check → rustup →
+   crate acquisition → CPU oracle tests → proof run → verdict →
+   results packaging + download. On a session with no real GPU
+   path, Run-all stops at the gate check with the diagnostics
+   tarball — that is the designed outcome, not an error to retry
+   blindly.
 5. Return `wgpu-proof-results.tar.gz` (contains `results/verdict.json`,
    `proof-run.log`, `cpu-oracle-tests.log`, `proof-exit-code.txt`,
-   and the Vulkan evidence: `vulkan-setup.log`,
-   `vulkaninfo-summary.txt`, `vulkan-diagnostic.txt`,
-   `vulkan-env.sh`).
+   and the pre-flight evidence: `preflight.log`,
+   `preflight-verdict.txt`, `preflight.env`, `gpu-env.sh`,
+   `package-route.txt`, `icd-hunt.log`, `vulkaninfo-summary.txt`,
+   `vulkan-diagnostic.txt`, any `apt-source-backup-*`, and
+   `gl-attempt/` if the secondary GL attempt ran).
 
 Expected outcomes: on a T4, `verdict.json` should show
 `"verdict": "PROVEN"` with the adapter named as the T4, an MC
@@ -206,9 +281,10 @@ and the logs say which differential failed and by how much.
 
 - `wgpu-proof/` — the proof crate (src, shaders, tests, Cargo.lock)
 - `wgpu-proof.tar.gz` — crate source tarball for the upload path
-- `wgpu-proof-colab.ipynb` — the notebook (**v2**, 17 cells, Run-all)
+- `wgpu-proof-colab.ipynb` — the notebook (**v3**, 18 cells, Run-all)
 - `colab-cells.sh` — the notebook's bash cells, concatenated for audit
 - `evidence/` — sandbox build/clippy/test logs + the NO_GPU sandbox run
+  + the returned Colab run tarballs' contents (`colab-run-2/`)
 
 ## Push record
 
