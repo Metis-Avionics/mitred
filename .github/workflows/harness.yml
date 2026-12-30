@@ -1,0 +1,102 @@
+name: blocked-handover-harness
+run-name: "blocked-handover-harness: ${{ inputs.asset_name || 'all' }} (${{ inputs.programme || 'all' }} / ${{ inputs.scope || 'all' }})"
+on:
+  workflow_dispatch:
+    inputs:
+      asset_name:
+        description: "Asset name (e.g. 10E-NB001-EA or EAM-1001-EA). Leave blank to run the full registry."
+        required: false
+        type: string
+      programme:
+        description: "Programme (e.g. EAM, ETM). Leave blank for all programmes."
+        required: false
+        type: string
+      scope:
+        description: "Scope (e.g. PDR, CDR, qualification). Leave blank for all scopes."
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  prepare:
+    name: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      count: ${{ steps.matrix.outputs.count }}
+      assets: ${{ steps.matrix.outputs.assets }}
+      mode: ${{ steps.matrix.outputs.mode }}
+      summary: ${{ steps.matrix.outputs.summary }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Build leg matrix
+        id: matrix
+        run: bash tools/test-ci-harness/prepare-matrix.sh
+        env:
+          ASSET_NAME: ${{ inputs.asset_name }}
+          PROGRAMME: ${{ inputs.programme }}
+          SCOPE: ${{ inputs.scope }}
+      - name: Show selection
+        run: |
+          echo "Mode: ${{ steps.matrix.outputs.mode }}"
+          echo "Legs: ${{ steps.matrix.outputs.count }}"
+          echo "Assets: ${{ steps.matrix.outputs.assets }}"
+          echo "${{ steps.matrix.outputs.summary }}"
+  factory:
+    name: "factory: ${{ matrix.leg }}"
+    needs: prepare
+    if: ${{ needs.prepare.outputs.count != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        leg: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Run one factory leg
+        run: bash tools/test-ci-harness/run-factory-leg.sh "${{ matrix.leg }}"
+      - name: Upload leg logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "leg-${{ matrix.leg }}-${{ github.run_id }}"
+          path: |
+            .factory-logs/${{ matrix.leg }}.log
+            .factory-logs/${{ matrix.leg }}.summary.json
+          if-no-files-found: ignore
+          retention-days: 30
+  report:
+    name: report
+    needs: [prepare, factory]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Summarise legs
+        run: bash tools/test-ci-harness/report.sh
+        env:
+          MODE: ${{ needs.prepare.outputs.mode }}
+          COUNT: ${{ needs.prepare.outputs.count }}
+          ASSETS: ${{ needs.prepare.outputs.assets }}
+          SUMMARY: ${{ needs.prepare.outputs.summary }}
+          FACTORY_RESULT: ${{ needs.factory.result }}
+      - name: Upload harness report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "harness-report-${{ github.run_id }}"
+          path: .factory-logs/harness-report.md
+          if-no-files-found: ignore
+          retention-days: 30
