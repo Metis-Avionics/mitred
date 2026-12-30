@@ -1,0 +1,1 @@
+{"asset":"https://github.com/vercel/turborepo","candidate_id":"NC-T1-regression","lead_source":"crossfyre:engine-unspecified","programme_handle":"vercel","title":"Turborepo Strict Mode credential passthrough — cached credentials leak to untrusted tasks when cache is enabled","weakness":"Improper Verification of Cryptographic Signature"}

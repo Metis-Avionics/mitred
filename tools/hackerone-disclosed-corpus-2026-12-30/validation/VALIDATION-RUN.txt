@@ -1,0 +1,42 @@
+=== nextjs_dup ===
+candidate_title=Next.js image optimizer cache-key ambiguity allows two different remote images to collide on one cache entry — cross-user image cache poisoning
+lead_source=mitred-cycle
+gate_d_matching=identical-regardless-of-lead-source
+nearest_1 id=3884838 similarity=0.843 weakness="" title="Next.js self-hosted image optimizer builds a delimiter-free cache key, so two different remote images collide on one entry — cross-user image cache poisoning"
+nearest_1_shared_tokens=cache,collide,cross,different,entry,image,images,js,key,next,one,optimizer,poisoning,remote,two,user
+nearest_1_candidate_only_tokens=ambiguity,authenticity,data,insufficient,verification
+nearest_2 id=3750161 similarity=0.172 weakness="" title="Turborepo leaks cached credentials to untrusted tasks — Strict Mode fails to filter env vars when cache is enabled"
+nearest_2_shared_tokens=cache
+nearest_2_candidate_only_tokens=ambiguity,authenticity,collide,cross,data,different,entry,image,images,insufficient,js,key,next,one,optimizer,poisoning,remote,two,user,verification
+nearest_3 id=630235 similarity=0.080 weakness="Information Disclosure" title="User personal data disclosure via API"
+nearest_3_shared_tokens=data,user
+nearest_3_candidate_only_tokens=ambiguity,authenticity,cache,collide,cross,different,entry,image,images,insufficient,js,key,next,one,optimizer,poisoning,remote,two,verification
+top_match id=3884838 similarity=0.843 verdict=DUPLICATE-CANDIDATE (human confirms differing points)
+=== turbo_dup ===
+candidate_title=Turborepo Strict Mode credential passthrough — cached credentials leak to untrusted tasks when cache is enabled
+lead_source=crossfyre:engine-unspecified
+gate_d_matching=identical-regardless-of-lead-source
+nearest_1 id=3750161 similarity=0.679 weakness="" title="Turborepo leaks cached credentials to untrusted tasks — Strict Mode fails to filter env vars when cache is enabled"
+nearest_1_shared_tokens=cache,cached,credentials,enabled,mode,strict,tasks,turborepo,untrusted
+nearest_1_candidate_only_tokens=credential,cryptographic,improper,leak,passthrough,signature,verification
+nearest_2 id=3884838 similarity=0.170 weakness="" title="Next.js self-hosted image optimizer builds a delimiter-free cache key, so two different remote images collide on one entry — cross-user image cache poisoning"
+nearest_2_shared_tokens=cache
+nearest_2_candidate_only_tokens=cached,credential,credentials,cryptographic,enabled,improper,leak,mode,passthrough,signature,strict,tasks,turborepo,untrusted,verification
+nearest_3 id=681882 similarity=0.042 weakness="Improper Authentication - Generic" title="Unauthorized admission to any team in zeit.co"
+nearest_3_shared_tokens=improper
+nearest_3_candidate_only_tokens=cache,cached,credential,credentials,cryptographic,enabled,leak,mode,passthrough,signature,strict,tasks,turborepo,untrusted,verification
+top_match id=3750161 similarity=0.679 verdict=DUPLICATE-CANDIDATE (human confirms differing points)
+=== negative_control ===
+candidate_title=Hypothetical novel candidate: quaternion frame drift in telemetry ingestion causes unbounded memory growth in the ground-station replay buffer
+lead_source=manual
+gate_d_matching=identical-regardless-of-lead-source
+nearest_1 id=3884838 similarity=0.250 weakness="" title="Next.js self-hosted image optimizer builds a delimiter-free cache key, so two different remote images collide on one entry — cross-user image cache poisoning"
+nearest_1_shared_tokens=
+nearest_1_candidate_only_tokens=buffer,candidate,causes,consumption,drift,frame,ground,growth,hypothetical,ingestion,memory,novel,quaternion,replay,resource,station,telemetry,unbounded,uncontrolled
+nearest_2 id=3750161 similarity=0.143 weakness="" title="Turborepo leaks cached credentials to untrusted tasks — Strict Mode fails to filter env vars when cache is enabled"
+nearest_2_shared_tokens=
+nearest_2_candidate_only_tokens=buffer,candidate,causes,consumption,drift,frame,ground,growth,hypothetical,ingestion,memory,novel,quaternion,replay,resource,station,telemetry,unbounded,uncontrolled
+nearest_3 id=3852102 similarity=0.000 weakness="Access Control Check Implemented After Asset is Accessed" title="Revoked deployment collaborator regains access to private comments after active collaborator interaction"
+nearest_3_shared_tokens=
+nearest_3_candidate_only_tokens=buffer,candidate,causes,consumption,drift,frame,ground,growth,hypothetical,ingestion,memory,novel,quaternion,replay,resource,station,telemetry,unbounded,uncontrolled
+top_match id=3884838 similarity=0.250 verdict=NO-MATCH-IN-CORPUS (lower bound only — not proof of non-duplication)

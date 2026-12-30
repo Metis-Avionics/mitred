@@ -1,0 +1,58 @@
+programme,handle,in_scope,gold_rows,coverage
+"8x8",8x8-bounty,true,91,feed-covered
+"airtable",airtable,true,0,no-feed-rows (absence is NOT zero attention)
+"anthropic",anthropic,true,0,no-feed-rows (absence is NOT zero attention)
+"Arc",arc-bbp,true,1,feed-covered
+"Automattic",automattic,true,166,feed-covered
+"AWS VDP",aws_vdp,true,63,feed-covered
+"Basecamp",basecamp,true,60,feed-covered
+"Central Security Project",central-security-project,true,8,feed-covered
+"Chainlink",chainlink,true,2,feed-covered
+"chia network",chia_network,true,0,no-feed-rows (absence is NOT zero attention)
+"circle",circle-bbp,true,0,no-feed-rows (absence is NOT zero attention)
+"Cloudflare Public Bug Bounty",cloudflare,true,44,feed-covered
+"Coinbase",coinbase,true,80,feed-covered
+"Concrete CMS",concretecms,true,87,feed-covered
+"curl",curl,true,693,feed-covered
+"dailypay vdp",dailypay_vdp,true,0,no-feed-rows (absence is NOT zero attention)
+"databricks",databricks,true,0,no-feed-rows (absence is NOT zero attention)
+"defectdojo",defectdojo,true,0,no-feed-rows (absence is NOT zero attention)
+"Deriv.com",deriv,true,12,feed-covered
+"Discourse",discourse,true,22,feed-covered
+"Doppler",doppler,true,12,feed-covered
+"DuckDuckGo",duckduckgo,true,16,feed-covered
+"epic games vdp",epicgames-vdp,true,0,no-feed-rows (absence is NOT zero attention)
+"Equifax-vdp",equifax,true,7,feed-covered
+"Exodus",exodus,true,3,feed-covered
+"GitHub",github,true,48,feed-covered
+"GitLab",gitlab,true,257,feed-covered
+"HackerOne",security,true,608,feed-covered
+"Kubernetes",kubernetes,true,77,feed-covered
+"moonpay ",moonpay,true,0,no-feed-rows (absence is NOT zero attention)
+"nebius ai vulnerability disclosure",nebius_ai_vdp,true,0,no-feed-rows (absence is NOT zero attention)
+"netflix",netflix,true,0,no-feed-rows (absence is NOT zero attention)
+"Nextcloud",nextcloud,true,616,feed-covered
+"Node.js",nodejs,true,160,feed-covered
+"okg",okg,true,0,no-feed-rows (absence is NOT zero attention)
+"omarchy",omarchy,true,0,no-feed-rows (absence is NOT zero attention)
+"OpenMage",openmage,true,5,feed-covered
+"pagerduty",pagerduty,true,0,no-feed-rows (absence is NOT zero attention)
+"plaid",plaid,true,0,no-feed-rows (absence is NOT zero attention)
+"privy (bounty)",privy-bbp,true,0,no-feed-rows (absence is NOT zero attention)
+"redis vdp",redis-vdp,true,0,no-feed-rows (absence is NOT zero attention)
+"Revive Adserver",revive_adserver,true,85,feed-covered
+"Ruby",ruby,true,73,feed-covered
+"Ruby on Rails",rails,true,73,feed-covered
+"RubyGems",rubygems,true,31,feed-covered
+"Snapchat",snapchat,true,37,feed-covered
+"spotify",spotify,true,0,no-feed-rows (absence is NOT zero attention)
+"supabase",supabase,true,0,no-feed-rows (absence is NOT zero attention)
+"TomTom",tomtom,true,8,feed-covered
+"Tools for Humanity",toolsforhumanity,true,4,feed-covered
+"tron dao",tron_dao,true,0,no-feed-rows (absence is NOT zero attention)
+"U.S. Department of State",us-department-of-state,true,9,feed-covered
+"Valve",valve,true,82,feed-covered
+"Vercel",vercel,true,16,feed-covered
+"version cake",versioncake,true,0,no-feed-rows (absence is NOT zero attention)
+"WHO COVID-19 Mobile App",who-covid-19-mobile-app,true,7,feed-covered
+"WordPress",wordpress,true,103,feed-covered

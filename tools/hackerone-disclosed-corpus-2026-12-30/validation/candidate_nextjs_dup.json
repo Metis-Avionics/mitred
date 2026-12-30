@@ -1,0 +1,1 @@
+{"asset":"https://github.com/vercel/next.js","candidate_id":"NC-N1-regression","lead_source":"mitred-cycle","programme_handle":"vercel","title":"Next.js image optimizer cache-key ambiguity allows two different remote images to collide on one cache entry — cross-user image cache poisoning","weakness":"Insufficient Verification of Data Authenticity"}
