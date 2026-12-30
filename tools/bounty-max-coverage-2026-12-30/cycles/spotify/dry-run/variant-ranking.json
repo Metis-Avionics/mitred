@@ -1,0 +1,1331 @@
+{
+  "candidate": "C6-proxy-method-auth-wrapper",
+  "dry_run": true,
+  "gate_verdict_unchanged": "Gate C UNRESOLVED / not submittable",
+  "graph": {
+    "bfs_reach_from_V01": 49,
+    "edges": 172,
+    "nodes": 52
+  },
+  "ranking_features": [
+    "triage_clarity",
+    "impact_legibility",
+    "reproduction_completeness",
+    "duplicate_differentiation"
+  ],
+  "rows": [
+    {
+      "base_score": 0.8863,
+      "id": "V28",
+      "initial_rank": 3,
+      "peer_variants": 45,
+      "reranked_rank": 1,
+      "reranked_score": 1.05,
+      "strong_features": 4.0,
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.8952,
+      "id": "V39",
+      "initial_rank": 1,
+      "peer_variants": 45,
+      "reranked_rank": 2,
+      "reranked_score": 1.05,
+      "strong_features": 4.0,
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.8855,
+      "id": "V44",
+      "initial_rank": 4,
+      "peer_variants": 45,
+      "reranked_rank": 3,
+      "reranked_score": 1.05,
+      "strong_features": 4.0,
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.888,
+      "id": "V30",
+      "initial_rank": 2,
+      "peer_variants": 38,
+      "reranked_rank": 4,
+      "reranked_score": 1.0439,
+      "strong_features": 3.0,
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.8675,
+      "id": "V09",
+      "initial_rank": 5,
+      "peer_variants": 38,
+      "reranked_rank": 5,
+      "reranked_score": 1.0216,
+      "strong_features": 3.0,
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.8581,
+      "id": "V06",
+      "initial_rank": 7,
+      "peer_variants": 41,
+      "reranked_rank": 6,
+      "reranked_score": 1.0173,
+      "strong_features": 3.0,
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.8609,
+      "id": "V31",
+      "initial_rank": 6,
+      "peer_variants": 38,
+      "reranked_rank": 7,
+      "reranked_score": 1.0144,
+      "strong_features": 3.0,
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.8436,
+      "id": "V18",
+      "initial_rank": 8,
+      "peer_variants": 45,
+      "reranked_rank": 8,
+      "reranked_score": 1.0095,
+      "strong_features": 3.0,
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.8273,
+      "id": "V10",
+      "initial_rank": 13,
+      "peer_variants": 41,
+      "reranked_rank": 9,
+      "reranked_score": 0.9838,
+      "strong_features": 3.0,
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.8287,
+      "id": "V01",
+      "initial_rank": 11,
+      "peer_variants": 32,
+      "reranked_rank": 10,
+      "reranked_score": 0.9424,
+      "strong_features": 2.0,
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.8283,
+      "id": "V03",
+      "initial_rank": 12,
+      "peer_variants": 32,
+      "reranked_rank": 11,
+      "reranked_score": 0.942,
+      "strong_features": 2.0,
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.8241,
+      "id": "V48",
+      "initial_rank": 14,
+      "peer_variants": 32,
+      "reranked_rank": 12,
+      "reranked_score": 0.9375,
+      "strong_features": 2.0,
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.82,
+      "id": "V33",
+      "initial_rank": 16,
+      "peer_variants": 34,
+      "reranked_rank": 13,
+      "reranked_score": 0.9372,
+      "strong_features": 2.0,
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.8236,
+      "id": "V11",
+      "initial_rank": 15,
+      "peer_variants": 32,
+      "reranked_rank": 14,
+      "reranked_score": 0.937,
+      "strong_features": 2.0,
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.8322,
+      "id": "V38",
+      "initial_rank": 9,
+      "peer_variants": 27,
+      "reranked_rank": 15,
+      "reranked_score": 0.9361,
+      "strong_features": 2.0,
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.8316,
+      "id": "V26",
+      "initial_rank": 10,
+      "peer_variants": 27,
+      "reranked_rank": 16,
+      "reranked_score": 0.9355,
+      "strong_features": 2.0,
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.8124,
+      "id": "V42",
+      "initial_rank": 18,
+      "peer_variants": 35,
+      "reranked_rank": 17,
+      "reranked_score": 0.9311,
+      "strong_features": 2.0,
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.8131,
+      "id": "V24",
+      "initial_rank": 17,
+      "peer_variants": 27,
+      "reranked_rank": 18,
+      "reranked_score": 0.9159,
+      "strong_features": 2.0,
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.7937,
+      "id": "V41",
+      "initial_rank": 19,
+      "peer_variants": 35,
+      "reranked_rank": 19,
+      "reranked_score": 0.9113,
+      "strong_features": 2.0,
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.7739,
+      "id": "V07",
+      "initial_rank": 25,
+      "peer_variants": 38,
+      "reranked_rank": 20,
+      "reranked_score": 0.8963,
+      "strong_features": 2.0,
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.7699,
+      "id": "V46",
+      "initial_rank": 26,
+      "peer_variants": 38,
+      "reranked_rank": 21,
+      "reranked_score": 0.8921,
+      "strong_features": 2.0,
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.775,
+      "id": "V16",
+      "initial_rank": 24,
+      "peer_variants": 34,
+      "reranked_rank": 22,
+      "reranked_score": 0.8895,
+      "strong_features": 2.0,
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.7687,
+      "id": "V08",
+      "initial_rank": 28,
+      "peer_variants": 34,
+      "reranked_rank": 23,
+      "reranked_score": 0.8828,
+      "strong_features": 2.0,
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.7545,
+      "id": "V22",
+      "initial_rank": 30,
+      "peer_variants": 36,
+      "reranked_rank": 24,
+      "reranked_score": 0.8718,
+      "strong_features": 2.0,
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.7454,
+      "id": "V40",
+      "initial_rank": 32,
+      "peer_variants": 36,
+      "reranked_rank": 25,
+      "reranked_score": 0.8621,
+      "strong_features": 2.0,
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.738,
+      "id": "V37",
+      "initial_rank": 33,
+      "peer_variants": 38,
+      "reranked_rank": 26,
+      "reranked_score": 0.8583,
+      "strong_features": 2.0,
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.735,
+      "id": "V45",
+      "initial_rank": 35,
+      "peer_variants": 38,
+      "reranked_rank": 27,
+      "reranked_score": 0.8551,
+      "strong_features": 2.0,
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.7338,
+      "id": "V23",
+      "initial_rank": 37,
+      "peer_variants": 38,
+      "reranked_rank": 28,
+      "reranked_score": 0.8538,
+      "strong_features": 2.0,
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.7773,
+      "id": "V43",
+      "initial_rank": 23,
+      "peer_variants": 26,
+      "reranked_rank": 29,
+      "reranked_score": 0.8526,
+      "strong_features": 1.0,
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.7324,
+      "id": "V21",
+      "initial_rank": 38,
+      "peer_variants": 38,
+      "reranked_rank": 30,
+      "reranked_score": 0.8523,
+      "strong_features": 2.0,
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.7895,
+      "id": "V04",
+      "initial_rank": 20,
+      "peer_variants": 18,
+      "reranked_rank": 31,
+      "reranked_score": 0.8492,
+      "strong_features": 1.0,
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.7873,
+      "id": "V05",
+      "initial_rank": 21,
+      "peer_variants": 18,
+      "reranked_rank": 32,
+      "reranked_score": 0.8469,
+      "strong_features": 1.0,
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.7852,
+      "id": "V13",
+      "initial_rank": 22,
+      "peer_variants": 18,
+      "reranked_rank": 33,
+      "reranked_score": 0.8448,
+      "strong_features": 1.0,
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.7683,
+      "id": "V35",
+      "initial_rank": 29,
+      "peer_variants": 26,
+      "reranked_rank": 34,
+      "reranked_score": 0.8433,
+      "strong_features": 1.0,
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.7695,
+      "id": "V15",
+      "initial_rank": 27,
+      "peer_variants": 24,
+      "reranked_rank": 35,
+      "reranked_score": 0.8406,
+      "strong_features": 1.0,
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.747,
+      "id": "V36",
+      "initial_rank": 31,
+      "peer_variants": 26,
+      "reranked_rank": 36,
+      "reranked_score": 0.8214,
+      "strong_features": 1.0,
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.7362,
+      "id": "V29",
+      "initial_rank": 34,
+      "peer_variants": 26,
+      "reranked_rank": 37,
+      "reranked_score": 0.8103,
+      "strong_features": 1.0,
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.7292,
+      "id": "V47",
+      "initial_rank": 40,
+      "peer_variants": 26,
+      "reranked_rank": 38,
+      "reranked_score": 0.8031,
+      "strong_features": 1.0,
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.7291,
+      "id": "V32",
+      "initial_rank": 41,
+      "peer_variants": 24,
+      "reranked_rank": 39,
+      "reranked_score": 0.799,
+      "strong_features": 1.0,
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.7277,
+      "id": "V17",
+      "initial_rank": 42,
+      "peer_variants": 24,
+      "reranked_rank": 40,
+      "reranked_score": 0.7975,
+      "strong_features": 1.0,
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.7269,
+      "id": "V19",
+      "initial_rank": 43,
+      "peer_variants": 24,
+      "reranked_rank": 41,
+      "reranked_score": 0.7967,
+      "strong_features": 1.0,
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.7251,
+      "id": "V34",
+      "initial_rank": 44,
+      "peer_variants": 24,
+      "reranked_rank": 42,
+      "reranked_score": 0.7949,
+      "strong_features": 1.0,
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.7201,
+      "id": "V27",
+      "initial_rank": 45,
+      "peer_variants": 24,
+      "reranked_rank": 43,
+      "reranked_score": 0.7897,
+      "strong_features": 1.0,
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.73,
+      "id": "V20",
+      "initial_rank": 39,
+      "peer_variants": 18,
+      "reranked_rank": 44,
+      "reranked_score": 0.7879,
+      "strong_features": 1.0,
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.7158,
+      "id": "V25",
+      "initial_rank": 46,
+      "peer_variants": 24,
+      "reranked_rank": 45,
+      "reranked_score": 0.7853,
+      "strong_features": 1.0,
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.7339,
+      "id": "V12",
+      "initial_rank": 36,
+      "peer_variants": 0,
+      "reranked_rank": 46,
+      "reranked_score": 0.7339,
+      "strong_features": 0.0,
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.6954,
+      "id": "V02",
+      "initial_rank": 47,
+      "peer_variants": 0,
+      "reranked_rank": 47,
+      "reranked_score": 0.6954,
+      "strong_features": 0.0,
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.6813,
+      "id": "V14",
+      "initial_rank": 48,
+      "peer_variants": 0,
+      "reranked_rank": 48,
+      "reranked_score": 0.6813,
+      "strong_features": 0.0,
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    }
+  ],
+  "seed": 20261230,
+  "survivorship_caveat": "Performance model features are hand-scored from disclosed-report patterns only; disclosed outcomes are a survivorship-biased sample (paid/surviving reports visible, most duplicates/informatives not fully public). Scores rank presentation, never truth.",
+  "unique_combos": 30,
+  "variant_count": 48,
+  "variants": [
+    {
+      "base_score": 0.8287,
+      "combo": "3-1-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.7
+      },
+      "id": "V01",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "summary>trace>control>limits",
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.6954,
+      "combo": "3-2-0-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.7
+      },
+      "id": "V02",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "summary>trace>control>limits",
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.8283,
+      "combo": "3-1-0-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.7
+      },
+      "id": "V03",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "summary>trace>control>limits",
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.7895,
+      "combo": "1-0-0-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.95
+      },
+      "id": "V04",
+      "impact_phrasing": "Impact first: unauthenticated reachability is NOT proven; this is a differentiation-first trace.",
+      "structure": "summary>trace>control>limits",
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.7873,
+      "combo": "1-0-0-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.95
+      },
+      "id": "V05",
+      "impact_phrasing": "Impact first: unauthenticated reachability is NOT proven; this is a differentiation-first trace.",
+      "structure": "summary>trace>control>limits",
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.8581,
+      "combo": "0-1-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.75
+      },
+      "id": "V06",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "trace>summary>limits>control",
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.7739,
+      "combo": "0-2-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.75
+      },
+      "id": "V07",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "trace>summary>limits>control",
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.7687,
+      "combo": "2-1-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.75,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.6
+      },
+      "id": "V08",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "trace>summary>limits>control",
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.8675,
+      "combo": "0-1-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.85
+      },
+      "id": "V09",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "summary>trace>control>limits",
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.8273,
+      "combo": "2-1-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.6
+      },
+      "id": "V10",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "trace>summary>limits>control",
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.8236,
+      "combo": "2-1-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.7
+      },
+      "id": "V11",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "summary>trace>control>limits",
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.7339,
+      "combo": "2-0-0-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.7
+      },
+      "id": "V12",
+      "impact_phrasing": "Impact first: unauthenticated reachability is NOT proven; this is a differentiation-first trace.",
+      "structure": "summary>trace>control>limits",
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.7852,
+      "combo": "1-0-0-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.95
+      },
+      "id": "V13",
+      "impact_phrasing": "Impact first: unauthenticated reachability is NOT proven; this is a differentiation-first trace.",
+      "structure": "summary>trace>control>limits",
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.6813,
+      "combo": "3-2-0-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.7
+      },
+      "id": "V14",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "summary>trace>control>limits",
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.7695,
+      "combo": "0-0-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.75
+      },
+      "id": "V15",
+      "impact_phrasing": "Impact first: unauthenticated reachability is NOT proven; this is a differentiation-first trace.",
+      "structure": "trace>summary>limits>control",
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.775,
+      "combo": "3-1-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.75,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.6
+      },
+      "id": "V16",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "trace>summary>limits>control",
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.7277,
+      "combo": "0-2-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.75
+      },
+      "id": "V17",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "trace>summary>limits>control",
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.8436,
+      "combo": "1-0-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.85
+      },
+      "id": "V18",
+      "impact_phrasing": "Impact first: unauthenticated reachability is NOT proven; this is a differentiation-first trace.",
+      "structure": "trace>summary>limits>control",
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.7269,
+      "combo": "3-0-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.6
+      },
+      "id": "V19",
+      "impact_phrasing": "Impact first: unauthenticated reachability is NOT proven; this is a differentiation-first trace.",
+      "structure": "trace>summary>limits>control",
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.73,
+      "combo": "0-2-0-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.85
+      },
+      "id": "V20",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "summary>trace>control>limits",
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.7324,
+      "combo": "2-2-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.6
+      },
+      "id": "V21",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "trace>summary>limits>control",
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.7545,
+      "combo": "1-2-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.85
+      },
+      "id": "V22",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "trace>summary>limits>control",
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.7338,
+      "combo": "3-2-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.6
+      },
+      "id": "V23",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "trace>summary>limits>control",
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.8131,
+      "combo": "0-1-0-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.75,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.85
+      },
+      "id": "V24",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "summary>trace>control>limits",
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.7158,
+      "combo": "2-0-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.6
+      },
+      "id": "V25",
+      "impact_phrasing": "Impact first: unauthenticated reachability is NOT proven; this is a differentiation-first trace.",
+      "structure": "trace>summary>limits>control",
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.8316,
+      "combo": "1-1-0-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.75,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.95
+      },
+      "id": "V26",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "summary>trace>control>limits",
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.7201,
+      "combo": "0-2-1-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.75
+      },
+      "id": "V27",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "trace>summary>limits>control",
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.8863,
+      "combo": "1-1-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.85
+      },
+      "id": "V28",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "trace>summary>limits>control",
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.7362,
+      "combo": "2-2-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.7
+      },
+      "id": "V29",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "summary>trace>control>limits",
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.888,
+      "combo": "1-1-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.95
+      },
+      "id": "V30",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "summary>trace>control>limits",
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.8609,
+      "combo": "0-1-0-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.85
+      },
+      "id": "V31",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "summary>trace>control>limits",
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.7291,
+      "combo": "3-0-1-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.6
+      },
+      "id": "V32",
+      "impact_phrasing": "Impact first: unauthenticated reachability is NOT proven; this is a differentiation-first trace.",
+      "structure": "trace>summary>limits>control",
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.82,
+      "combo": "0-1-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.75,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.75
+      },
+      "id": "V33",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "trace>summary>limits>control",
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.7251,
+      "combo": "0-2-1-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.75
+      },
+      "id": "V34",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "trace>summary>limits>control",
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.7683,
+      "combo": "3-0-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.7
+      },
+      "id": "V35",
+      "impact_phrasing": "Impact first: unauthenticated reachability is NOT proven; this is a differentiation-first trace.",
+      "structure": "summary>trace>control>limits",
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.747,
+      "combo": "2-2-0-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.7
+      },
+      "id": "V36",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "summary>trace>control>limits",
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.738,
+      "combo": "2-2-1-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.6
+      },
+      "id": "V37",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "trace>summary>limits>control",
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.8322,
+      "combo": "1-1-0-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.75,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.95
+      },
+      "id": "V38",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "summary>trace>control>limits",
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.8952,
+      "combo": "1-1-1-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.85
+      },
+      "id": "V39",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "trace>summary>limits>control",
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.7454,
+      "combo": "1-2-1-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.85
+      },
+      "id": "V40",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "trace>summary>limits>control",
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.7937,
+      "combo": "1-2-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.95
+      },
+      "id": "V41",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "summary>trace>control>limits",
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.8124,
+      "combo": "0-0-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.85
+      },
+      "id": "V42",
+      "impact_phrasing": "Impact first: unauthenticated reachability is NOT proven; this is a differentiation-first trace.",
+      "structure": "summary>trace>control>limits",
+      "title": "Proxy route skips credential check for disallowed methods (code-traced)"
+    },
+    {
+      "base_score": 0.7773,
+      "combo": "3-0-0-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.7
+      },
+      "id": "V43",
+      "impact_phrasing": "Impact first: unauthenticated reachability is NOT proven; this is a differentiation-first trace.",
+      "structure": "summary>trace>control>limits",
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.8855,
+      "combo": "1-1-1-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.85
+      },
+      "id": "V44",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "trace>summary>limits>control",
+      "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+    },
+    {
+      "base_score": 0.735,
+      "combo": "3-2-1-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.6
+      },
+      "id": "V45",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "trace>summary>limits>control",
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    },
+    {
+      "base_score": 0.7699,
+      "combo": "2-0-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.85,
+        "triage_clarity": 0.6
+      },
+      "id": "V46",
+      "impact_phrasing": "Impact first: unauthenticated reachability is NOT proven; this is a differentiation-first trace.",
+      "structure": "trace>summary>limits>control",
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.7292,
+      "combo": "2-2-0-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.7
+      },
+      "id": "V47",
+      "impact_phrasing": "Impact last: after reproduction trace, state plainly that impact is unproven.",
+      "structure": "summary>trace>control>limits",
+      "title": "[Proxy] Auth wrapper branch depends on allowedMethods — fall-through unproven"
+    },
+    {
+      "base_score": 0.8241,
+      "combo": "3-1-0-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.75,
+        "triage_clarity": 0.7
+      },
+      "id": "V48",
+      "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+      "structure": "summary>trace>control>limits",
+      "title": "plugin-proxy-backend: method-filter branch returns middleware without credentials() call"
+    }
+  ],
+  "winner": {
+    "base_score": 0.8863,
+    "id": "V28",
+    "initial_rank": 3,
+    "peer_variants": 45,
+    "reranked_rank": 1,
+    "reranked_score": 1.05,
+    "strong_features": 4.0,
+    "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+  },
+  "winner_margin_over_runner_up": 0.0
+}

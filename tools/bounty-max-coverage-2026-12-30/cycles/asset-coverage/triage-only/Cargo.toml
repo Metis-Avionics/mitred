@@ -1,0 +1,8 @@
+[package]
+name = "triage-only-classifier"
+version = "0.1.0"
+edition = "2021"
+description = "Non-code asset triage classifier for the bounty max-coverage pack. Dataset-only: reads asset-inventory.jsonl, emits triage-results.jsonl + TRIAGE.md. No network, no live testing. Pipeline machinery per P3 (Rust only)."
+
+[dependencies]
+serde_json = "1"

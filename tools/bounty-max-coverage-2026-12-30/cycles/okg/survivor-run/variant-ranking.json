@@ -1,0 +1,1331 @@
+{
+  "candidate": "C1-tron-verify-panic",
+  "dry_run": false,
+  "gate_verdict": "SURVIVOR — Gate D NON-DUPLICATE (2026-12-30 retry) + Gate C CONFIRMED_SECURITY (low) + reproduction EXECUTED; draft local only, Leo submits",
+  "graph": {
+    "bfs_reach_from_V01": 52,
+    "edges": 220,
+    "nodes": 52
+  },
+  "ranking_features": [
+    "triage_clarity",
+    "impact_legibility",
+    "reproduction_completeness",
+    "duplicate_differentiation"
+  ],
+  "rows": [
+    {
+      "base_score": 0.8956,
+      "id": "V06",
+      "initial_rank": 7,
+      "peer_variants": 48,
+      "reranked_rank": 1,
+      "reranked_score": 1.05,
+      "strong_features": 3.0,
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.905,
+      "id": "V09",
+      "initial_rank": 5,
+      "peer_variants": 48,
+      "reranked_rank": 2,
+      "reranked_score": 1.05,
+      "strong_features": 4.0,
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.8811,
+      "id": "V18",
+      "initial_rank": 8,
+      "peer_variants": 48,
+      "reranked_rank": 3,
+      "reranked_score": 1.05,
+      "strong_features": 3.0,
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.9238,
+      "id": "V28",
+      "initial_rank": 3,
+      "peer_variants": 48,
+      "reranked_rank": 4,
+      "reranked_score": 1.05,
+      "strong_features": 4.0,
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.9255,
+      "id": "V30",
+      "initial_rank": 2,
+      "peer_variants": 48,
+      "reranked_rank": 5,
+      "reranked_score": 1.05,
+      "strong_features": 4.0,
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.8984,
+      "id": "V31",
+      "initial_rank": 6,
+      "peer_variants": 48,
+      "reranked_rank": 6,
+      "reranked_score": 1.05,
+      "strong_features": 4.0,
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.9327,
+      "id": "V39",
+      "initial_rank": 1,
+      "peer_variants": 48,
+      "reranked_rank": 7,
+      "reranked_score": 1.05,
+      "strong_features": 4.0,
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.923,
+      "id": "V44",
+      "initial_rank": 4,
+      "peer_variants": 48,
+      "reranked_rank": 8,
+      "reranked_score": 1.05,
+      "strong_features": 4.0,
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.8697,
+      "id": "V38",
+      "initial_rank": 9,
+      "peer_variants": 48,
+      "reranked_rank": 9,
+      "reranked_score": 1.044,
+      "strong_features": 3.0,
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.8691,
+      "id": "V26",
+      "initial_rank": 10,
+      "peer_variants": 48,
+      "reranked_rank": 10,
+      "reranked_score": 1.0433,
+      "strong_features": 3.0,
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.8662,
+      "id": "V01",
+      "initial_rank": 11,
+      "peer_variants": 48,
+      "reranked_rank": 11,
+      "reranked_score": 1.0402,
+      "strong_features": 3.0,
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.8658,
+      "id": "V03",
+      "initial_rank": 12,
+      "peer_variants": 48,
+      "reranked_rank": 12,
+      "reranked_score": 1.0397,
+      "strong_features": 3.0,
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.8648,
+      "id": "V10",
+      "initial_rank": 13,
+      "peer_variants": 48,
+      "reranked_rank": 13,
+      "reranked_score": 1.0386,
+      "strong_features": 3.0,
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.8616,
+      "id": "V48",
+      "initial_rank": 14,
+      "peer_variants": 48,
+      "reranked_rank": 14,
+      "reranked_score": 1.0351,
+      "strong_features": 3.0,
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.8611,
+      "id": "V11",
+      "initial_rank": 15,
+      "peer_variants": 48,
+      "reranked_rank": 15,
+      "reranked_score": 1.0346,
+      "strong_features": 3.0,
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.8506,
+      "id": "V24",
+      "initial_rank": 17,
+      "peer_variants": 48,
+      "reranked_rank": 16,
+      "reranked_score": 1.0232,
+      "strong_features": 3.0,
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.8499,
+      "id": "V42",
+      "initial_rank": 18,
+      "peer_variants": 48,
+      "reranked_rank": 17,
+      "reranked_score": 1.0224,
+      "strong_features": 3.0,
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.8575,
+      "id": "V33",
+      "initial_rank": 16,
+      "peer_variants": 48,
+      "reranked_rank": 18,
+      "reranked_score": 1.005,
+      "strong_features": 2.0,
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.8312,
+      "id": "V41",
+      "initial_rank": 19,
+      "peer_variants": 48,
+      "reranked_rank": 19,
+      "reranked_score": 1.002,
+      "strong_features": 3.0,
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.827,
+      "id": "V04",
+      "initial_rank": 20,
+      "peer_variants": 48,
+      "reranked_rank": 20,
+      "reranked_score": 0.9726,
+      "strong_features": 2.0,
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.8248,
+      "id": "V05",
+      "initial_rank": 21,
+      "peer_variants": 48,
+      "reranked_rank": 21,
+      "reranked_score": 0.9703,
+      "strong_features": 2.0,
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.8227,
+      "id": "V13",
+      "initial_rank": 22,
+      "peer_variants": 48,
+      "reranked_rank": 22,
+      "reranked_score": 0.9681,
+      "strong_features": 2.0,
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.8148,
+      "id": "V43",
+      "initial_rank": 23,
+      "peer_variants": 48,
+      "reranked_rank": 23,
+      "reranked_score": 0.9597,
+      "strong_features": 2.0,
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.8125,
+      "id": "V16",
+      "initial_rank": 24,
+      "peer_variants": 48,
+      "reranked_rank": 24,
+      "reranked_score": 0.9573,
+      "strong_features": 2.0,
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.8114,
+      "id": "V07",
+      "initial_rank": 25,
+      "peer_variants": 48,
+      "reranked_rank": 25,
+      "reranked_score": 0.9561,
+      "strong_features": 2.0,
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.8074,
+      "id": "V46",
+      "initial_rank": 26,
+      "peer_variants": 48,
+      "reranked_rank": 26,
+      "reranked_score": 0.9518,
+      "strong_features": 2.0,
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.8062,
+      "id": "V08",
+      "initial_rank": 28,
+      "peer_variants": 48,
+      "reranked_rank": 27,
+      "reranked_score": 0.9506,
+      "strong_features": 2.0,
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.8058,
+      "id": "V35",
+      "initial_rank": 29,
+      "peer_variants": 48,
+      "reranked_rank": 28,
+      "reranked_score": 0.9501,
+      "strong_features": 2.0,
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.792,
+      "id": "V22",
+      "initial_rank": 30,
+      "peer_variants": 48,
+      "reranked_rank": 29,
+      "reranked_score": 0.9355,
+      "strong_features": 2.0,
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.7845,
+      "id": "V36",
+      "initial_rank": 31,
+      "peer_variants": 48,
+      "reranked_rank": 30,
+      "reranked_score": 0.9276,
+      "strong_features": 2.0,
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.807,
+      "id": "V15",
+      "initial_rank": 27,
+      "peer_variants": 48,
+      "reranked_rank": 31,
+      "reranked_score": 0.9272,
+      "strong_features": 1.0,
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.7829,
+      "id": "V40",
+      "initial_rank": 32,
+      "peer_variants": 48,
+      "reranked_rank": 32,
+      "reranked_score": 0.9259,
+      "strong_features": 2.0,
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.7755,
+      "id": "V37",
+      "initial_rank": 33,
+      "peer_variants": 48,
+      "reranked_rank": 33,
+      "reranked_score": 0.918,
+      "strong_features": 2.0,
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.7737,
+      "id": "V29",
+      "initial_rank": 34,
+      "peer_variants": 48,
+      "reranked_rank": 34,
+      "reranked_score": 0.9161,
+      "strong_features": 2.0,
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.7725,
+      "id": "V45",
+      "initial_rank": 35,
+      "peer_variants": 48,
+      "reranked_rank": 35,
+      "reranked_score": 0.9149,
+      "strong_features": 2.0,
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.7713,
+      "id": "V23",
+      "initial_rank": 37,
+      "peer_variants": 48,
+      "reranked_rank": 36,
+      "reranked_score": 0.9136,
+      "strong_features": 2.0,
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.7699,
+      "id": "V21",
+      "initial_rank": 38,
+      "peer_variants": 48,
+      "reranked_rank": 37,
+      "reranked_score": 0.9121,
+      "strong_features": 2.0,
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.7675,
+      "id": "V20",
+      "initial_rank": 39,
+      "peer_variants": 48,
+      "reranked_rank": 38,
+      "reranked_score": 0.9096,
+      "strong_features": 2.0,
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.7667,
+      "id": "V47",
+      "initial_rank": 40,
+      "peer_variants": 48,
+      "reranked_rank": 39,
+      "reranked_score": 0.9087,
+      "strong_features": 2.0,
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.7714,
+      "id": "V12",
+      "initial_rank": 36,
+      "peer_variants": 48,
+      "reranked_rank": 40,
+      "reranked_score": 0.8905,
+      "strong_features": 1.0,
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.7666,
+      "id": "V32",
+      "initial_rank": 41,
+      "peer_variants": 48,
+      "reranked_rank": 41,
+      "reranked_score": 0.8856,
+      "strong_features": 1.0,
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.7652,
+      "id": "V17",
+      "initial_rank": 42,
+      "peer_variants": 48,
+      "reranked_rank": 42,
+      "reranked_score": 0.8842,
+      "strong_features": 1.0,
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.7644,
+      "id": "V19",
+      "initial_rank": 43,
+      "peer_variants": 48,
+      "reranked_rank": 43,
+      "reranked_score": 0.8833,
+      "strong_features": 1.0,
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.7626,
+      "id": "V34",
+      "initial_rank": 44,
+      "peer_variants": 48,
+      "reranked_rank": 44,
+      "reranked_score": 0.8815,
+      "strong_features": 1.0,
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.7576,
+      "id": "V27",
+      "initial_rank": 45,
+      "peer_variants": 48,
+      "reranked_rank": 45,
+      "reranked_score": 0.8763,
+      "strong_features": 1.0,
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.7533,
+      "id": "V25",
+      "initial_rank": 46,
+      "peer_variants": 48,
+      "reranked_rank": 46,
+      "reranked_score": 0.8719,
+      "strong_features": 1.0,
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.7329,
+      "id": "V02",
+      "initial_rank": 47,
+      "peer_variants": 48,
+      "reranked_rank": 47,
+      "reranked_score": 0.8509,
+      "strong_features": 1.0,
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.7188,
+      "id": "V14",
+      "initial_rank": 48,
+      "peer_variants": 48,
+      "reranked_rank": 48,
+      "reranked_score": 0.8364,
+      "strong_features": 1.0,
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    }
+  ],
+  "seed": 20261230,
+  "survivorship_caveat": "Performance model features are hand-scored from disclosed-report patterns only; disclosed outcomes are a survivorship-biased sample (paid/surviving reports visible, most duplicates/informatives not fully public). Scores rank presentation, never truth.",
+  "unique_combos": 30,
+  "variant_count": 48,
+  "variants": [
+    {
+      "base_score": 0.8662,
+      "combo": "3-1-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.7
+      },
+      "id": "V01",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "summary>trace>control>limits",
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.7329,
+      "combo": "3-2-0-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.7
+      },
+      "id": "V02",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "summary>trace>control>limits",
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.8658,
+      "combo": "3-1-0-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.7
+      },
+      "id": "V03",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "summary>trace>control>limits",
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.827,
+      "combo": "1-0-0-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.95
+      },
+      "id": "V04",
+      "impact_phrasing": "Impact first: any integrator verifying an attacker-supplied Tron signature can be crashed (panic, process DoS); no key/funds loss claimed.",
+      "structure": "summary>trace>control>limits",
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.8248,
+      "combo": "1-0-0-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.95
+      },
+      "id": "V05",
+      "impact_phrasing": "Impact first: any integrator verifying an attacker-supplied Tron signature can be crashed (panic, process DoS); no key/funds loss claimed.",
+      "structure": "summary>trace>control>limits",
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.8956,
+      "combo": "0-1-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.75
+      },
+      "id": "V06",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "trace>summary>limits>control",
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.8114,
+      "combo": "0-2-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.75
+      },
+      "id": "V07",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "trace>summary>limits>control",
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.8062,
+      "combo": "2-1-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.75,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.6
+      },
+      "id": "V08",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "trace>summary>limits>control",
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.905,
+      "combo": "0-1-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.85
+      },
+      "id": "V09",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "summary>trace>control>limits",
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.8648,
+      "combo": "2-1-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.6
+      },
+      "id": "V10",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "trace>summary>limits>control",
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.8611,
+      "combo": "2-1-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.7
+      },
+      "id": "V11",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "summary>trace>control>limits",
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.7714,
+      "combo": "2-0-0-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.7
+      },
+      "id": "V12",
+      "impact_phrasing": "Impact first: any integrator verifying an attacker-supplied Tron signature can be crashed (panic, process DoS); no key/funds loss claimed.",
+      "structure": "summary>trace>control>limits",
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.8227,
+      "combo": "1-0-0-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.95
+      },
+      "id": "V13",
+      "impact_phrasing": "Impact first: any integrator verifying an attacker-supplied Tron signature can be crashed (panic, process DoS); no key/funds loss claimed.",
+      "structure": "summary>trace>control>limits",
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.7188,
+      "combo": "3-2-0-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.7
+      },
+      "id": "V14",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "summary>trace>control>limits",
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.807,
+      "combo": "0-0-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.75
+      },
+      "id": "V15",
+      "impact_phrasing": "Impact first: any integrator verifying an attacker-supplied Tron signature can be crashed (panic, process DoS); no key/funds loss claimed.",
+      "structure": "trace>summary>limits>control",
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.8125,
+      "combo": "3-1-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.75,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.6
+      },
+      "id": "V16",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "trace>summary>limits>control",
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.7652,
+      "combo": "0-2-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.75
+      },
+      "id": "V17",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "trace>summary>limits>control",
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.8811,
+      "combo": "1-0-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.85
+      },
+      "id": "V18",
+      "impact_phrasing": "Impact first: any integrator verifying an attacker-supplied Tron signature can be crashed (panic, process DoS); no key/funds loss claimed.",
+      "structure": "trace>summary>limits>control",
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.7644,
+      "combo": "3-0-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.6
+      },
+      "id": "V19",
+      "impact_phrasing": "Impact first: any integrator verifying an attacker-supplied Tron signature can be crashed (panic, process DoS); no key/funds loss claimed.",
+      "structure": "trace>summary>limits>control",
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.7675,
+      "combo": "0-2-0-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.85
+      },
+      "id": "V20",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "summary>trace>control>limits",
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.7699,
+      "combo": "2-2-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.6
+      },
+      "id": "V21",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "trace>summary>limits>control",
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.792,
+      "combo": "1-2-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.85
+      },
+      "id": "V22",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "trace>summary>limits>control",
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.7713,
+      "combo": "3-2-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.6
+      },
+      "id": "V23",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "trace>summary>limits>control",
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.8506,
+      "combo": "0-1-0-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.75,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.85
+      },
+      "id": "V24",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "summary>trace>control>limits",
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.7533,
+      "combo": "2-0-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.6
+      },
+      "id": "V25",
+      "impact_phrasing": "Impact first: any integrator verifying an attacker-supplied Tron signature can be crashed (panic, process DoS); no key/funds loss claimed.",
+      "structure": "trace>summary>limits>control",
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.8691,
+      "combo": "1-1-0-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.75,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.95
+      },
+      "id": "V26",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "summary>trace>control>limits",
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.7576,
+      "combo": "0-2-1-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.75
+      },
+      "id": "V27",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "trace>summary>limits>control",
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.9238,
+      "combo": "1-1-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.85
+      },
+      "id": "V28",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "trace>summary>limits>control",
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.7737,
+      "combo": "2-2-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.7
+      },
+      "id": "V29",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "summary>trace>control>limits",
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.9255,
+      "combo": "1-1-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.95
+      },
+      "id": "V30",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "summary>trace>control>limits",
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.8984,
+      "combo": "0-1-0-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.85
+      },
+      "id": "V31",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "summary>trace>control>limits",
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.7666,
+      "combo": "3-0-1-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.6
+      },
+      "id": "V32",
+      "impact_phrasing": "Impact first: any integrator verifying an attacker-supplied Tron signature can be crashed (panic, process DoS); no key/funds loss claimed.",
+      "structure": "trace>summary>limits>control",
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.8575,
+      "combo": "0-1-1-0",
+      "duplicate_sample": false,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.75,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.75
+      },
+      "id": "V33",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "trace>summary>limits>control",
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.7626,
+      "combo": "0-2-1-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.75
+      },
+      "id": "V34",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "trace>summary>limits>control",
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.8058,
+      "combo": "3-0-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.7
+      },
+      "id": "V35",
+      "impact_phrasing": "Impact first: any integrator verifying an attacker-supplied Tron signature can be crashed (panic, process DoS); no key/funds loss claimed.",
+      "structure": "summary>trace>control>limits",
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.7845,
+      "combo": "2-2-0-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.7
+      },
+      "id": "V36",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "summary>trace>control>limits",
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.7755,
+      "combo": "2-2-1-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.6
+      },
+      "id": "V37",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "trace>summary>limits>control",
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.8697,
+      "combo": "1-1-0-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.75,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.95
+      },
+      "id": "V38",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "summary>trace>control>limits",
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.9327,
+      "combo": "1-1-1-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.85
+      },
+      "id": "V39",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "trace>summary>limits>control",
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.7829,
+      "combo": "1-2-1-0",
+      "duplicate_sample": true,
+      "evidence_order": "code-path first, advisory-difference second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.65,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.85
+      },
+      "id": "V40",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "trace>summary>limits>control",
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.8312,
+      "combo": "1-2-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.95
+      },
+      "id": "V41",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "summary>trace>control>limits",
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.8499,
+      "combo": "0-0-0-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.85
+      },
+      "id": "V42",
+      "impact_phrasing": "Impact first: any integrator verifying an attacker-supplied Tron signature can be crashed (panic, process DoS); no key/funds loss claimed.",
+      "structure": "summary>trace>control>limits",
+      "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+    },
+    {
+      "base_score": 0.8148,
+      "combo": "3-0-0-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.7
+      },
+      "id": "V43",
+      "impact_phrasing": "Impact first: any integrator verifying an attacker-supplied Tron signature can be crashed (panic, process DoS); no key/funds loss claimed.",
+      "structure": "summary>trace>control>limits",
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.923,
+      "combo": "1-1-1-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.85
+      },
+      "id": "V44",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "trace>summary>limits>control",
+      "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+    },
+    {
+      "base_score": 0.7725,
+      "combo": "3-2-1-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.6
+      },
+      "id": "V45",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "trace>summary>limits>control",
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    },
+    {
+      "base_score": 0.8074,
+      "combo": "2-0-1-1",
+      "duplicate_sample": false,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.8,
+        "reproduction_completeness": 1.0,
+        "triage_clarity": 0.6
+      },
+      "id": "V46",
+      "impact_phrasing": "Impact first: any integrator verifying an attacker-supplied Tron signature can be crashed (panic, process DoS); no key/funds loss claimed.",
+      "structure": "trace>summary>limits>control",
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.7667,
+      "combo": "2-2-0-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.85,
+        "impact_legibility": 0.65,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.7
+      },
+      "id": "V47",
+      "impact_phrasing": "Impact last: after the executed reproduction output, state plainly that impact is a library-level panic/DoS, reproduced by the harness.",
+      "structure": "summary>trace>control>limits",
+      "title": "[Tron] Signature-verification functions crash on malformed (<65-byte) signatures"
+    },
+    {
+      "base_score": 0.8616,
+      "combo": "3-1-0-1",
+      "duplicate_sample": true,
+      "evidence_order": "advisory-difference first, code-path second",
+      "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+      "features": {
+        "duplicate_differentiation": 0.95,
+        "impact_legibility": 0.9,
+        "reproduction_completeness": 0.9,
+        "triage_clarity": 0.7
+      },
+      "id": "V48",
+      "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+      "structure": "summary>trace>control>limits",
+      "title": "go-wallet-sdk Tron verify trio lacks the length check its Ethereum/Solana/Bitcoin siblings have"
+    }
+  ],
+  "winner": {
+    "base_score": 0.8956,
+    "id": "V06",
+    "initial_rank": 7,
+    "peer_variants": 48,
+    "reranked_rank": 1,
+    "reranked_score": 1.05,
+    "strong_features": 3.0,
+    "title": "Tron VerifyMessage panics on short signature — no length check (reproduced)"
+  },
+  "winner_margin_over_runner_up": 0.0
+}
