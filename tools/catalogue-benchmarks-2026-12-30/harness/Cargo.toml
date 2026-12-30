@@ -1,0 +1,34 @@
+[package]
+name = "catalogue-bench"
+version = "0.0.1-prototype"
+edition = "2024"
+license = "MIT"
+description = "Catalogue-wide benchmark harness (2026-12-30): every daf-<repo> shim measured against its direct-call equivalent in one session, plus factory/DataAccess, ligi graph scaling, mql GNC step, mitred MC/seal/verify. Prototype scope; sandbox host numbers only."
+
+[dependencies]
+daf-core = { path = "../../../theDAF/crates/daf-core", version = "0.3.2" }
+daf-application = { path = "../../../theDAF/crates/daf-application", version = "0.3.2" }
+daf-repository = { path = "../../../theDAF/crates/daf-repository", version = "0.3.2" }
+daf-six = { path = "../../../theDAF/crates/daf-six", version = "0.3.2" }
+daf-cache = { path = "../../../theDAF/crates/daf-cache", version = "0.3.2" }
+daf-prv = { path = "../../thedaf-big-daddy-composition-2026-12-30/proto/daf-prv" }
+daf-mitred = { path = "../../thedaf-big-daddy-composition-2026-12-30/proto/daf-mitred" }
+daf-ligi = { path = "../../thedaf-big-daddy-composition-2026-12-30/proto/daf-ligi" }
+daf-mql = { path = "../../thedaf-big-daddy-composition-2026-12-30/proto/daf-mql" }
+prv-monte-carlo = { path = "../../../economic-prv/crates/monte_carlo", version = "0.2.3" }
+prv-core = { path = "../../../economic-prv/crates/core", version = "0.2.3" }
+mitred-quantify = { path = "../../../mitred/crates/mitred-quantify", version = "0.1.0" }
+mitred-evidence = { path = "../../../mitred/crates/mitred-evidence", version = "0.1.0" }
+theligi-graph = { path = "../../theLiGI/crates/graph", version = "0.1.1" }
+themql-gnc = "=0.2.0"
+themql-estimation = "=0.2.0"
+tokio = { version = "1", features = ["full"] }
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hex = "0.4"
+nalgebra = { version = "0.35", default-features = false, features = ["libm"] }
+
+[profile.release]
+debug = false

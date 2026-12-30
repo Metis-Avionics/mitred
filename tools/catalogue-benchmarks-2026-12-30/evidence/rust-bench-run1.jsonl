@@ -1,0 +1,26 @@
+{"bench":"sixcache_in_memory_create","iters":20,"note":"daf-six: SixCache::in_memory (L0-L2 stub tiers)","per_op_ns":275264.45,"per_op_us":275.26445}
+{"bench":"factory_create_six_inlet","iters":200,"note":"DataAccessFactory::with_six_cache(...).create()","per_op_ns":112.62,"per_op_us":0.11262}
+{"bench":"factory_create_plain_cache","iters":200,"note":"DataAccessFactory::new(MemoryCache).create()","per_op_ns":112.515,"per_op_us":0.112515}
+{"bench":"dataaccess_post_six","iters":2000,"note":"post per op, MemoryRepository","per_op_ns":30112.8355,"per_op_us":30.112835500000003}
+{"bench":"dataaccess_query_six","iters":2000,"note":"query per op (cache-hot after post)","per_op_ns":51334.462,"per_op_us":51.334462}
+{"bench":"dataaccess_post_plain","iters":2000,"note":"post per op, MemoryRepository","per_op_ns":56885.4295,"per_op_us":56.8854295}
+{"bench":"dataaccess_query_plain","iters":2000,"note":"query per op (cache-hot after post)","per_op_ns":146596.1735,"per_op_us":146.5961735}
+{"bench":"daf_prv_regime_stress_64paths","iters":20,"note":"SHIM: daf_prv::regime_stress, 64 paths x 12 steps","per_op_ns":50749.7,"per_op_us":50.7497}
+{"bench":"direct_prv_simulator_64paths","iters":20,"note":"DIRECT: prv_monte_carlo::Simulator loop, same reduction","per_op_ns":61466.3,"per_op_us":61.466300000000004}
+{"bench":"mitred_mc_1m_paths","iters":1000000,"note":"single run; per-path ns; ALE eval via run_monte_carlo","per_op_ns":790.140705,"per_op_us":0.790140705}
+{"bench":"daf_mitred_quantify_and_seal_5k","iters":10,"note":"SHIM: daf_mitred::quantify_and_seal, 5k MC runs + Merkle seal","per_op_ns":915335.8,"per_op_us":915.3358000000001}
+{"bench":"direct_mitred_quantify_and_seal_5k","iters":10,"note":"DIRECT: run_monte_carlo + sha256 + EvidenceTree, same steps hand-written","per_op_ns":857964.7,"per_op_us":857.9647}
+{"bench":"daf_mitred_verify_sealed","iters":50,"note":"SHIM: daf_mitred::verify_sealed (hash + tree rebuild + proof)","per_op_ns":7527.32,"per_op_us":7.52732}
+{"bench":"direct_mitred_verify","iters":50,"note":"DIRECT: same verify steps hand-written on mitred-evidence","per_op_ns":13783.7,"per_op_us":13.783700000000001}
+{"bench":"daf_ligi_build_graph_100","iters":20,"note":"SHIM: daf_ligi::build_graph per record","per_op_ns":535577.45,"per_op_us":535.57745}
+{"bench":"direct_ligi_build_graph_100","iters":20,"note":"DIRECT: theligi_graph manual two-pass build per record","per_op_ns":633309.25,"per_op_us":633.30925}
+{"bench":"daf_ligi_build_graph_1000","iters":20,"note":"SHIM: daf_ligi::build_graph per record","per_op_ns":15149650.4,"per_op_us":15149.6504}
+{"bench":"direct_ligi_build_graph_1000","iters":20,"note":"DIRECT: theligi_graph manual two-pass build per record","per_op_ns":10824961.55,"per_op_us":10824.96155}
+{"bench":"daf_ligi_build_graph_5000","iters":5,"note":"SHIM: daf_ligi::build_graph per record","per_op_ns":63239466.4,"per_op_us":63239.4664}
+{"bench":"direct_ligi_build_graph_5000","iters":5,"note":"DIRECT: theligi_graph manual two-pass build per record","per_op_ns":64920835.8,"per_op_us":64920.83579999999}
+{"bench":"daf_ligi_bfs_5000_chain","iters":10,"note":"SHIM: daf_ligi::reachable (BFS full chain, 5000 nodes)","per_op_ns":1294851.0,"per_op_us":1294.851}
+{"bench":"direct_ligi_bfs_5000_chain","iters":10,"note":"DIRECT: theligi_graph::traversal::bfs, same graph","per_op_ns":1293407.8,"per_op_us":1293.4078}
+{"bench":"daf_mql_step_persistent","iters":20000,"note":"SHIM: daf_mql::step on persistent EKF, gps+baro every call","per_op_ns":91205.9212,"per_op_us":91.20592119999999}
+{"bench":"direct_mql_step_persistent","iters":20000,"note":"DIRECT: Ekf predict/update + hand translation + PidController + health","per_op_ns":153562.66165,"per_op_us":153.56266165}
+{"bench":"direct_ekf_predict_only","iters":20000,"note":"DIRECT: Ekf::predict alone (estimation-step floor)","per_op_ns":34554.2209,"per_op_us":34.5542209}
+{"bench":"daf_mql_gate_judge","iters":100000,"note":"SHIM-ONLY: AuthorityGate::judge (no direct counterpart; new functionality)","per_op_ns":3.97117,"per_op_us":0.0039711699999999996}

@@ -1,0 +1,26 @@
+{"bench":"sixcache_in_memory_create","iters":20,"note":"daf-six: SixCache::in_memory (L0-L2 stub tiers)","per_op_ns":111480.95,"per_op_us":111.48094999999999}
+{"bench":"factory_create_six_inlet","iters":200,"note":"DataAccessFactory::with_six_cache(...).create()","per_op_ns":113.62,"per_op_us":0.11362}
+{"bench":"factory_create_plain_cache","iters":200,"note":"DataAccessFactory::new(MemoryCache).create()","per_op_ns":113.12,"per_op_us":0.11312}
+{"bench":"dataaccess_post_six","iters":2000,"note":"post per op, MemoryRepository","per_op_ns":30444.419,"per_op_us":30.444419000000003}
+{"bench":"dataaccess_query_six","iters":2000,"note":"query per op (cache-hot after post)","per_op_ns":44333.421,"per_op_us":44.333421}
+{"bench":"dataaccess_post_plain","iters":2000,"note":"post per op, MemoryRepository","per_op_ns":54804.3385,"per_op_us":54.8043385}
+{"bench":"dataaccess_query_plain","iters":2000,"note":"query per op (cache-hot after post)","per_op_ns":145793.1675,"per_op_us":145.7931675}
+{"bench":"daf_prv_regime_stress_64paths","iters":20,"note":"SHIM: daf_prv::regime_stress, 64 paths x 12 steps","per_op_ns":38801.8,"per_op_us":38.8018}
+{"bench":"direct_prv_simulator_64paths","iters":20,"note":"DIRECT: prv_monte_carlo::Simulator loop, same reduction","per_op_ns":41472.3,"per_op_us":41.472300000000004}
+{"bench":"mitred_mc_1m_paths","iters":1000000,"note":"single run; per-path ns; ALE eval via run_monte_carlo","per_op_ns":681.169836,"per_op_us":0.681169836}
+{"bench":"daf_mitred_quantify_and_seal_5k","iters":10,"note":"SHIM: daf_mitred::quantify_and_seal, 5k MC runs + Merkle seal","per_op_ns":830944.1,"per_op_us":830.9440999999999}
+{"bench":"direct_mitred_quantify_and_seal_5k","iters":10,"note":"DIRECT: run_monte_carlo + sha256 + EvidenceTree, same steps hand-written","per_op_ns":1217282.4,"per_op_us":1217.2823999999998}
+{"bench":"daf_mitred_verify_sealed","iters":50,"note":"SHIM: daf_mitred::verify_sealed (hash + tree rebuild + proof)","per_op_ns":12865.12,"per_op_us":12.865120000000001}
+{"bench":"direct_mitred_verify","iters":50,"note":"DIRECT: same verify steps hand-written on mitred-evidence","per_op_ns":11782.9,"per_op_us":11.7829}
+{"bench":"daf_ligi_build_graph_100","iters":20,"note":"SHIM: daf_ligi::build_graph per record","per_op_ns":532891.45,"per_op_us":532.89145}
+{"bench":"direct_ligi_build_graph_100","iters":20,"note":"DIRECT: theligi_graph manual two-pass build per record","per_op_ns":627044.35,"per_op_us":627.04435}
+{"bench":"daf_ligi_build_graph_1000","iters":20,"note":"SHIM: daf_ligi::build_graph per record","per_op_ns":11455439.05,"per_op_us":11455.43905}
+{"bench":"direct_ligi_build_graph_1000","iters":20,"note":"DIRECT: theligi_graph manual two-pass build per record","per_op_ns":13682213.75,"per_op_us":13682.21375}
+{"bench":"daf_ligi_build_graph_5000","iters":5,"note":"SHIM: daf_ligi::build_graph per record","per_op_ns":81875610.6,"per_op_us":81875.6106}
+{"bench":"direct_ligi_build_graph_5000","iters":5,"note":"DIRECT: theligi_graph manual two-pass build per record","per_op_ns":79260933.4,"per_op_us":79260.93340000001}
+{"bench":"daf_ligi_bfs_5000_chain","iters":10,"note":"SHIM: daf_ligi::reachable (BFS full chain, 5000 nodes)","per_op_ns":1337730.4,"per_op_us":1337.7304}
+{"bench":"direct_ligi_bfs_5000_chain","iters":10,"note":"DIRECT: theligi_graph::traversal::bfs, same graph","per_op_ns":1339077.4,"per_op_us":1339.0774}
+{"bench":"daf_mql_step_persistent","iters":20000,"note":"SHIM: daf_mql::step on persistent EKF, gps+baro every call","per_op_ns":150881.58105,"per_op_us":150.88158105}
+{"bench":"direct_mql_step_persistent","iters":20000,"note":"DIRECT: Ekf predict/update + hand translation + PidController + health","per_op_ns":145635.19325,"per_op_us":145.63519325000001}
+{"bench":"direct_ekf_predict_only","iters":20000,"note":"DIRECT: Ekf::predict alone (estimation-step floor)","per_op_ns":34494.94135,"per_op_us":34.49494135}
+{"bench":"daf_mql_gate_judge","iters":100000,"note":"SHIM-ONLY: AuthorityGate::judge (no direct counterpart; new functionality)","per_op_ns":8.83587,"per_op_us":0.00883587}

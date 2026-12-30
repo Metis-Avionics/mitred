@@ -1,0 +1,1 @@
+{"bench":"polars_validation_9repo_dataset","wall_s_median":3.13,"runs_s":[3.271,2.2,3.127],"all_pass":true,"polars":"2.2.0","note":"wall incl interpreter+import, dataset copied to /tmp; counts bronze=81 silver=81 quarantine=0 gold=9"}

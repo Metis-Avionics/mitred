@@ -1,0 +1,5 @@
+{"bench": "quat_align_triad_N2000", "per_op_ns": 1013901.4500055055, "per_op_us": 1013.9014500055055, "iters": 20, "note": "align_triad_quaternion per call, N=2000 records, 7-dim, triad=3"}
+{"bench": "quat_ekf_step_predict_update", "per_op_ns": 848556.0525000438, "per_op_us": 848.5560525000437, "iters": 2000, "note": "QuaternionESKF predict+update_vector per step, numpy prototype"}
+{"bench": "quarantine_gate_real81_outcome", "per_op_ns": 0.0, "per_op_us": 0.0, "iters": 81, "note": "silver=81 quarantine=0 on archived 81-record set (receipts UNVERIFIABLE, ephemeral key \u2014 timing only)"}
+{"bench": "quarantine_gate_per_record_81", "per_op_ns": 17227198.0000005, "per_op_us": 17227.1980000005, "iters": 5, "note": "validate_stream per CALL on 81 records (divide by 81 for per-record)"}
+{"bench": "quarantine_gate_per_call_1620_replicated", "per_op_ns": 145592125.49988842, "per_op_us": 145592.1254998884, "iters": 2, "note": "validate_stream per CALL on 1620 replicated records, throughput only"}
