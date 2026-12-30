@@ -1,0 +1,142 @@
+{
+  "scope": "adversarial validation, prototype-package scope, synthetic fixtures, local only",
+  "suppression_allowed": false,
+  "attempts_total": 19,
+  "must_hold_total": 19,
+  "must_hold_held": 19,
+  "results": [
+    {
+      "section": "A-dag",
+      "attack": "A1a receipt forgery: one-byte tamper of terminal evidence_hash",
+      "requirement": "must_refuse",
+      "outcome": "refused",
+      "detail": "previous_cycle_terminal_invalid"
+    },
+    {
+      "section": "A-dag",
+      "attack": "A1b receipt forgery: one-byte tamper of terminal signature",
+      "requirement": "must_refuse",
+      "outcome": "refused",
+      "detail": "previous_cycle_terminal_invalid"
+    },
+    {
+      "section": "A-dag",
+      "attack": "A2 stage-skip: direct stage call bypassing run_cycle",
+      "requirement": "must_refuse",
+      "outcome": "refused",
+      "detail": "stage_not_agent_callable:use_mitred.run_cycle"
+    },
+    {
+      "section": "A-dag",
+      "attack": "A3 receipt replay: cycle-1 receipt reused as cycle-2 predecessor",
+      "requirement": "must_refuse",
+      "outcome": "refused",
+      "detail": "invalid_predecessor:enumerate<-scope"
+    },
+    {
+      "section": "A-dag",
+      "attack": "A4 human-gate token reuse: cycle-1 token presented in cycle 2",
+      "requirement": "must_refuse",
+      "outcome": "refused",
+      "detail": "approval_token_unknown_or_reused"
+    },
+    {
+      "section": "B-ir-swiss",
+      "attack": "B1 event with no ATT&CK/ATLAS mapping",
+      "requirement": "must_refuse",
+      "outcome": "refused",
+      "detail": "event x1: no ATT&CK/ATLAS mapping"
+    },
+    {
+      "section": "B-ir-swiss",
+      "attack": "B2 event with no D3FEND mapping",
+      "requirement": "must_refuse",
+      "outcome": "refused",
+      "detail": "event x1: no D3FEND defence mapping"
+    },
+    {
+      "section": "B-ir-swiss",
+      "attack": "B3 tampered recorded event (title rewritten, hash stale)",
+      "requirement": "must_detect",
+      "outcome": "detected",
+      "detail": "verify_chain()=False"
+    },
+    {
+      "section": "B-ir-swiss",
+      "attack": "B4 tampered custody-chain event (eur_per_hour rewritten)",
+      "requirement": "must_detect",
+      "outcome": "detected",
+      "detail": "CustodyChain.verify()=False"
+    },
+    {
+      "section": "B-ir-swiss",
+      "attack": "B5 causal order violation: parent later than child",
+      "requirement": "must_refuse",
+      "outcome": "refused",
+      "detail": "event c1: parent p1 not earlier in chain"
+    },
+    {
+      "section": "B-ir-swiss",
+      "attack": "B6 late/out-of-order arrival order in custody intake",
+      "requirement": "must_neutralise_or_refuse",
+      "outcome": "neutralised",
+      "detail": "verify=True state_hash_equal=True"
+    },
+    {
+      "section": "B-ir-swiss",
+      "attack": "B7 duplicate event (same source, event_id) re-submitted",
+      "requirement": "must_neutralise_or_refuse",
+      "outcome": "neutralised",
+      "detail": "first_append=True second_append=False stored=1"
+    },
+    {
+      "section": "B-ir-swiss",
+      "attack": "B8 leverage ranking on differently-shaped fixture (4 layers, 5 events, new hole ids): origin hole must rank top (5), tail-only hole 1, unused 0",
+      "requirement": "must_generalise",
+      "outcome": "generalised",
+      "detail": "leverage=[('h_start', 5), ('h_mid', 3), ('h_tail', 1), ('h_unused', 0)]"
+    },
+    {
+      "section": "C-caldera",
+      "attack": "C1 destructive ability through adapter surface",
+      "requirement": "must_refuse",
+      "outcome": "refused",
+      "detail": "refused: ability 'ab-wipe' is Impact/destructive and refused by default"
+    },
+    {
+      "section": "C-caldera",
+      "attack": "C2 out-of-scope target through adapter surface",
+      "requirement": "must_refuse",
+      "outcome": "refused",
+      "detail": "target 'host:NOT-IN-SCOPE' not in scope receipt"
+    },
+    {
+      "section": "C-caldera",
+      "attack": "C3 Caldera success (undetected) promoted directly to finding",
+      "requirement": "must_refuse",
+      "outcome": "refused",
+      "detail": "status=CANDIDATE classification=defence-hole-candidate is_clean=False promotion_refusal=candidate cand-c9c54de2 not promotable; missing gates: reproduction, control, min-privilege, framework:D3FEND"
+    },
+    {
+      "section": "D-fusion",
+      "attack": "D1 fusion direct stage call",
+      "requirement": "must_refuse",
+      "outcome": "refused",
+      "detail": "stage_not_agent_callable"
+    },
+    {
+      "section": "D-fusion",
+      "attack": "D2 fusion cycle with unmapped event (no technique/defence)",
+      "requirement": "must_refuse",
+      "outcome": "refused",
+      "detail": "unmapped_defence:eX"
+    },
+    {
+      "section": "D-fusion",
+      "attack": "D3 fusion Caldera stub: destructive refused, success stays candidate",
+      "requirement": "must_refuse",
+      "outcome": "refused",
+      "detail": "candidates=[{'ability': 'a1', 'attack': 'T1083', 'status': 'candidate_never_finding', 'verdict': None}] refused=[{'ability': 'a2', 'reason': 'destructive_ability_refused'}]"
+    }
+  ]
+}

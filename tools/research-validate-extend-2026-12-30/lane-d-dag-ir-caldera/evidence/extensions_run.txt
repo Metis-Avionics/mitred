@@ -1,0 +1,7 @@
+ok test_caldera_allowlist_diff_default_deny
+ok test_dag_reiteration_ledger_verifies_and_detects_tamper
+ok test_fusion_exported_chain_verifier_and_graft_detection
+ok test_replay_intake_order_invariance
+ok test_swiss_no_reroute_on_original_fixture_honest_prevention
+ok test_swiss_rerouting_adversary_finds_alternate_route
+6/6 passed (extension tests, lane-d scope)

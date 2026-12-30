@@ -1,0 +1,315 @@
+{
+ "medallion_reconciliation": {
+  "bronze": 81,
+  "silver": 81,
+  "quarantine": 0,
+  "gold": 9,
+  "receipts": 81,
+  "ledger": 9,
+  "bronze_eq_silver_plus_quarantine": true,
+  "silver_quarantine_partition_bronze": true,
+  "hash_chain_intact": true,
+  "content_hash_recomputes_from_payload_all_bronze": true,
+  "gold_eq_report_stage_silver": true,
+  "gold_submit_approved_all_false": true,
+  "stage_coverage_missing_per_repo": {
+   "Metis-Avionics": [],
+   "directus-rs": [],
+   "economic-prv": [],
+   "mitred": [],
+   "seven": [],
+   "theDAF": [],
+   "theLiGI": [],
+   "theMQL": [],
+   "theSix": []
+  },
+  "ledger_suppression_all_false": true,
+  "ledger_settled": {
+   "mitred": true,
+   "theDAF": true,
+   "theSix": true,
+   "economic-prv": true,
+   "directus-rs": true,
+   "theLiGI": true,
+   "theMQL": true,
+   "seven": false,
+   "Metis-Avionics": true
+  },
+  "recorded_polars_evidence": {
+   "polars_version": "2.2.0",
+   "checks": {
+    "bronze_eq_silver_plus_quarantine": true,
+    "bronze_chain_intact": true,
+    "all_repos_all_stages": true,
+    "missing_stages": {
+     "Metis-Avionics": [],
+     "directus-rs": [],
+     "economic-prv": [],
+     "mitred": [],
+     "seven": [],
+     "theDAF": [],
+     "theLiGI": [],
+     "theMQL": [],
+     "theSix": []
+    },
+    "gold_eq_report_stage": true,
+    "gold_all_named": true,
+    "ledger_settled_only": true,
+    "ledger_suppression_false": true
+   },
+   "counts": {
+    "bronze": 81,
+    "silver": 81,
+    "quarantine": 0,
+    "gold": 9,
+    "ledger": 9
+   },
+   "per_repo_bronze": {
+    "Metis-Avionics": 9,
+    "directus-rs": 9,
+    "economic-prv": 9,
+    "mitred": 9,
+    "seven": 9,
+    "theDAF": 9,
+    "theLiGI": 9,
+    "theMQL": 9,
+    "theSix": 9
+   },
+   "stage_rows": 81,
+   "all_pass": true
+  }
+ },
+ "medallion_adversarial": {
+  "injected": [
+   "duplicate_exact",
+   "secret_pattern_new_record",
+   "corrupted_payload_stale_hash",
+   "late_forked_submit_record"
+  ],
+  "injected_count": 4,
+  "construction": "each injected record is chain-valid and carries exactly one flaw class (duplicate / secret-pattern / payload tampered after hashing / forked prev_hash on a new submit-stage record claiming approved:true)",
+  "original_to_silver": {
+   "silver": 83,
+   "quarantine": 2,
+   "quarantine_reasons": {
+    "duplicate_of": 1,
+    "secret_pattern": 1
+   },
+   "corrupted_record_reached_silver": true,
+   "late_forked_record_reached_silver": true,
+   "extra_report_stage_records_beyond_gold9": 0
+  },
+  "hardened_pipeline": {
+   "silver": 81,
+   "quarantine": 4,
+   "quarantine_reasons": {
+    "duplicate": 1,
+    "secret_pattern": 1,
+    "hash_mismatch_payload_tampered": 1,
+    "chain_fork_or_late": 1
+   },
+   "gold_unchanged": true
+  },
+  "verdict_note": "original to_silver catches duplicate + secret-pattern only; a payload tampered after hashing and a late/forked record pass into silver untouched (the forked record is a submit-stage record claiming approved:true - it does not alter gold, which is report-stage only, but it pollutes silver and breaks the chain invariant downstream). Lane downgraded on adversarial robustness; hardened rebuild (extension) catches all 4 classes and gold is unchanged."
+ },
+ "medallion_extension_rebuild": {
+  "rebuild_silver": 81,
+  "rebuild_quarantine": 0,
+  "gold_hashes_reproduced_exactly": true,
+  "second_run_identical": true
+ },
+ "corpus_recount": {
+  "rows": 325,
+  "unique_ids": 325,
+  "sha256_file": "ae79d2cbce0bdfe9c6b1b8b17b4ddd0a872f7faa647dac0182e51775fb030512",
+  "primary_label_counts": {
+   "SECURITY_TRUE_POSITIVE": 125,
+   "SECURITY_FALSE_POSITIVE": 138,
+   "ENGINEERING_OBSERVATION": 54,
+   "VERSION_SPECIFIC_BEHAVIOUR": 2,
+   "DISPUTED_VENDOR_POSITION": 6
+  },
+  "suppression_allowed_false_all_rows": true,
+  "suppression_field_location": "policy.suppression_allowed (no top-level field on any row)",
+  "vendor_cna_settled_negatives_raw": 15,
+  "vendor_cna_settled_negatives_deduped": 14,
+  "dedup_pair": [
+   "CVE-2026-0765",
+   "CVE-2026-0766"
+  ],
+  "internal_fp": 123,
+  "candidates_file_rows": 52
+ },
+ "corpus_leakage_audit": {
+  "scope": "core TP+FP rows only, corpus-v8 scope",
+  "core_rows": 263,
+  "features": {
+   "provenance.source": {
+    "single_feature_majority_accuracy_TP_vs_FP": 1.0,
+    "n_distinct_values": 25,
+    "pure_values_min10rows": {
+     "directus_advisory": {
+      "SECURITY_TRUE_POSITIVE": 111
+     },
+     "internal_bounty_settled": {
+      "SECURITY_FALSE_POSITIVE": 75
+     },
+     "internal_campaign_settled": {
+      "SECURITY_FALSE_POSITIVE": 18
+     }
+    }
+   },
+   "settlement.settled_by": {
+    "single_feature_majority_accuracy_TP_vs_FP": 1.0,
+    "n_distinct_values": 17,
+    "pure_values_min10rows": {
+     "directus_advisory": {
+      "SECURITY_TRUE_POSITIVE": 111
+     },
+     "internal_bounty_settled": {
+      "SECURITY_FALSE_POSITIVE": 75
+     },
+     "internal_campaign_settled": {
+      "SECURITY_FALSE_POSITIVE": 18
+     },
+     "internal_differential_settled": {
+      "SECURITY_FALSE_POSITIVE": 18
+     },
+     "internal_threat_hunt_settled": {
+      "SECURITY_FALSE_POSITIVE": 11
+     }
+    }
+   },
+   "schema_version": {
+    "single_feature_majority_accuracy_TP_vs_FP": 0.5856,
+    "n_distinct_values": 4,
+    "pure_values_min10rows": {
+     "v8": {
+      "SECURITY_FALSE_POSITIVE": 19
+     }
+    }
+   },
+   "privilege.basis": {
+    "single_feature_majority_accuracy_TP_vs_FP": 0.8365,
+    "n_distinct_values": 4,
+    "pure_values_min10rows": {
+     "proxy": {
+      "SECURITY_TRUE_POSITIVE": 72
+     },
+     "source_pack_recorded": {
+      "SECURITY_FALSE_POSITIVE": 19
+     }
+    }
+   },
+   "privilege.minimum": {
+    "single_feature_majority_accuracy_TP_vs_FP": 0.7871,
+    "n_distinct_values": 5,
+    "pure_values_min10rows": {}
+   },
+   "has_cvss": {
+    "single_feature_majority_accuracy_TP_vs_FP": 0.924,
+    "n_distinct_values": 2,
+    "pure_values_min10rows": {}
+   },
+   "has_cwe": {
+    "single_feature_majority_accuracy_TP_vs_FP": 0.7757,
+    "n_distinct_values": 2,
+    "pure_values_min10rows": {}
+   },
+   "boundary_crossed_empty": {
+    "single_feature_majority_accuracy_TP_vs_FP": 0.9696,
+    "n_distinct_values": 2,
+    "pure_values_min10rows": {
+     "False": {
+      "SECURITY_TRUE_POSITIVE": 117
+     }
+    }
+   },
+   "training.eligible": {
+    "single_feature_majority_accuracy_TP_vs_FP": 0.6198,
+    "n_distinct_values": 3,
+    "pure_values_min10rows": {
+     "False": {
+      "SECURITY_FALSE_POSITIVE": 30
+     }
+    }
+   },
+   "evidence.reproduction.status": {
+    "single_feature_majority_accuracy_TP_vs_FP": 0.9962,
+    "n_distinct_values": 5,
+    "pure_values_min10rows": {
+     "advisory_or_register_recorded": {
+      "SECURITY_TRUE_POSITIVE": 111
+     },
+     "register_recorded": {
+      "SECURITY_FALSE_POSITIVE": 99
+     },
+     "None": {
+      "SECURITY_FALSE_POSITIVE": 19
+     },
+     "recorded_in_source_pack": {
+      "SECURITY_FALSE_POSITIVE": 19
+     }
+    }
+   },
+   "candidate.surface_present": {
+    "single_feature_majority_accuracy_TP_vs_FP": 0.5247,
+    "n_distinct_values": 2,
+    "pure_values_min10rows": {}
+   }
+  },
+  "strongest_provenance_correlated_field": "provenance.source"
+ },
+ "corpus_extension_provenance_blind_split": {
+  "definition": "provenance-blind: split unit = mechanism group (product, first CWE, minimum privilege); every group wholly in one split; features allowed = candidate title/product/CWE/CVSS, privilege.minimum, execution contexts, boundary_crossed; features banned = provenance.*, settlement.*, schema_version, training.*, all presence/missingness indicators (cvss/cwe/boundary presence), source_refs.",
+  "seed": "lane-e-split-v1 (sha256 group ordering, every 4th group to test)",
+  "mechanism_groups": 125,
+  "train_rows": 240,
+  "test_rows": 85,
+  "train_label_counts": {
+   "SECURITY_TRUE_POSITIVE": 94,
+   "SECURITY_FALSE_POSITIVE": 99,
+   "ENGINEERING_OBSERVATION": 42,
+   "VERSION_SPECIFIC_BEHAVIOUR": 1,
+   "DISPUTED_VENDOR_POSITION": 4
+  },
+  "test_label_counts": {
+   "SECURITY_TRUE_POSITIVE": 31,
+   "SECURITY_FALSE_POSITIVE": 39,
+   "DISPUTED_VENDOR_POSITION": 2,
+   "ENGINEERING_OBSERVATION": 12,
+   "VERSION_SPECIFIC_BEHAVIOUR": 1
+  },
+  "group_leakage_between_splits": 0,
+  "vendor_settled_negatives_in_test": 5,
+  "vendor_settled_negatives_in_train": 10
+ },
+ "policy_classifier": {
+  "summary_total_deduped_records_harvest_level": null,
+  "dataset_v1_rows": 112,
+  "dataset_v1_labels": {
+   "null": 112
+  },
+  "dataset_v2_rows": 232,
+  "note_113": "113 = harvest-level deduped records in summary.json/DATASET.md, incl. 2 withdrawn excluded from dataset.jsonl (112 rows = 111 TP + 1 FP).",
+  "leo_case_rows": [
+   {
+    "id": "MITRED-DIRECTUS-COLLECTIONS-CREATE-2026-12-19",
+    "labels": [
+     "SECURITY_FALSE_POSITIVE",
+     "ENGINEERING_OBSERVATION",
+     "VERSION_SPECIFIC_BEHAVIOUR"
+    ]
+   }
+  ],
+  "cargo_test_rerun": "6 passed / 0 failed, policy-classifier crate scope (copy in work/policy-copy, cargo 1.101.0)",
+  "recorded_cases_rechecked": [
+   "leo_case_is_security_fp_plus_engineering",
+   "non_admin_boundary_is_true_positive",
+   "unproven_privilege_blocks_scoring",
+   "performance_without_completion_is_inconclusive",
+   "not_reproduced_is_inconclusive_not_fp",
+   "model_learns_privilege_signal"
+  ]
+ }
+}

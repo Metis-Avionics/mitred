@@ -1,0 +1,96 @@
+{
+  "alignment": {
+    "k=20,sigma=0.4": {
+      "quat_rmse_mean": 0.0694,
+      "plain_rmse_mean": 0.6548,
+      "quat_mrr_mean": 1.0,
+      "plain_mrr_mean": 0.2672,
+      "anchor_residual_mean": 0.5381
+    },
+    "k=20,sigma=0.6": {
+      "quat_rmse_mean": 0.1078,
+      "plain_rmse_mean": 0.6548,
+      "quat_mrr_mean": 0.992,
+      "plain_mrr_mean": 0.2672,
+      "anchor_residual_mean": 0.8051
+    },
+    "k=50,sigma=0.6": {
+      "quat_rmse_mean": 0.0804,
+      "plain_rmse_mean": 0.6548,
+      "quat_mrr_mean": 1.0,
+      "plain_mrr_mean": 0.2672,
+      "anchor_residual_mean": 0.8127
+    },
+    "k=10,sigma=0.4": {
+      "quat_rmse_mean": 0.1054,
+      "plain_rmse_mean": 0.6548,
+      "quat_mrr_mean": 0.993,
+      "plain_mrr_mean": 0.2672,
+      "anchor_residual_mean": 0.5582
+    },
+    "shuffled_anchor_control": {
+      "residual_shuffled": 1.2379,
+      "residual_good_sigma0.2": 0.2794,
+      "gate_refuses_shuffled": true,
+      "gate_refuses_good": false,
+      "gate_thresh": 0.85
+    }
+  },
+  "filters": {
+    "n_trials": 30,
+    "seconds": 24.0,
+    "dt": 0.04,
+    "min_abs_cos_pitch": 0.0028,
+    "eskf_rmse_deg": {
+      "mean": 0.3684,
+      "median": 0.3687,
+      "p90": 0.3836,
+      "max": 0.3873,
+      "min": 0.3454
+    },
+    "euler_rmse_deg": {
+      "mean": 1.2478,
+      "median": 0.6066,
+      "p90": 2.6662,
+      "max": 6.9739,
+      "min": 0.4602
+    },
+    "comp_rmse_deg": {
+      "mean": 1.1361,
+      "median": 1.1377,
+      "p90": 1.1601,
+      "max": 1.1775,
+      "min": 1.1064
+    },
+    "eskf_worst_max_deg": 1.993,
+    "euler_worst_max_deg": 123.915,
+    "comp_worst_max_deg": 3.604,
+    "euler_trials_max_gt10deg": 6,
+    "eskf_trials_max_gt10deg": 0,
+    "comp_trials_max_gt10deg": 0
+  },
+  "octonion": {
+    "n_pairs": 200,
+    "octonion_composition_gap": {
+      "mean": 3.1281,
+      "median": 3.2315,
+      "min": 1.5231,
+      "max": 3.9691
+    },
+    "quaternion_composition_gap_max": 1.2750205747584098e-15,
+    "frac_octonion_gap_gt0.5": 1.0
+  },
+  "checks": {
+    "align_beats_plain_all_scenarios": true,
+    "align_mrr_ge_0.9_at_sigma0.6_k50": true,
+    "gate_refuses_shuffled": true,
+    "gate_admits_good_sigma0.2": true,
+    "eskf_mean_rmse_lt_euler": true,
+    "eskf_mean_rmse_lt_comp": true,
+    "eskf_no_divergence": true,
+    "trajectory_crosses_gimbal": true,
+    "octonion_gap_median_gt0.5": true,
+    "quaternion_gap_zero": true
+  },
+  "all_checks_pass": true
+}

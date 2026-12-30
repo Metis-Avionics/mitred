@@ -1,0 +1,658 @@
+{
+  "part_a_qkv": {
+    "heads": 4,
+    "d": 64,
+    "tokens": 192,
+    "queries": 48,
+    "angles_rad": [
+      2.2,
+      2.6,
+      2.8,
+      2.4
+    ],
+    "anchor_noise": 0.04,
+    "n_anchors_per_head": 12,
+    "gate": 0.05,
+    "per_head": [
+      {
+        "head": 0,
+        "angle_rad": 2.2,
+        "heldout_residual": 0.0042,
+        "accepted": true,
+        "shuffled_heldout_residual": 0.116,
+        "plain_cosine": 0.4452,
+        "canonical_cosine": 0.9994
+      },
+      {
+        "head": 1,
+        "angle_rad": 2.6,
+        "heldout_residual": 0.0017,
+        "accepted": true,
+        "shuffled_heldout_residual": 0.173,
+        "plain_cosine": 0.2648,
+        "canonical_cosine": 0.9999
+      },
+      {
+        "head": 2,
+        "angle_rad": 2.8,
+        "heldout_residual": 0.0019,
+        "accepted": true,
+        "shuffled_heldout_residual": 0.0824,
+        "plain_cosine": 0.1639,
+        "canonical_cosine": 0.9999
+      },
+      {
+        "head": 3,
+        "angle_rad": 2.4,
+        "heldout_residual": 0.0012,
+        "accepted": true,
+        "shuffled_heldout_residual": 0.2028,
+        "plain_cosine": 0.3583,
+        "canonical_cosine": 1.0
+      }
+    ],
+    "all_heads_accepted": true,
+    "shuffled_all_refused": true,
+    "mean_plain_cosine": 0.3081,
+    "mean_canonical_cosine": 0.9998,
+    "mean_plain_top1": 0.3906,
+    "mean_canonical_top1": 1.0,
+    "incumbent_do_nothing_cosine": 0.3081,
+    "cost": {
+      "naive_full_rewrite_bytes_touched": 786432,
+      "fold_bytes_touched": 98304,
+      "descriptor_bytes_per_head_quaternion": 16,
+      "descriptor_bytes_per_head_matrix": 16384,
+      "fold_vs_rewrite_ratio": 8.0
+    },
+    "extension_per_head_gating": {
+      "head_heldout_residuals": [
+        0.0011,
+        0.0025,
+        0.0034,
+        0.164
+      ],
+      "global_mean_residual": 0.0427,
+      "global_gate_would_accept_all": true,
+      "cosine_by_strategy": {
+        "per_head_gate": 0.8588,
+        "global_force_all": 0.8003,
+        "global_refuse_all": 0.3415
+      },
+      "note": "global gate accepts all (mean resid <= gate) incl. the non-shared-drift head; per-head gate refuses only that head"
+    },
+    "suppression_allowed": false
+  },
+  "part_b_matchgorithm": {
+    "n_total": 6000,
+    "train": 3000,
+    "val": 1000,
+    "test": 2000,
+    "configs": {
+      "incumbent": {
+        "softmax": {
+          "nll": 0.5911,
+          "brier": 0.2031,
+          "auc": 0.7297,
+          "ece": 0.0324
+        },
+        "temperature": 1.0,
+        "suppression_allowed": false
+      },
+      "incumbent+ekf": {
+        "softmax": {
+          "nll": 0.5897,
+          "brier": 0.2025,
+          "auc": 0.7316,
+          "ece": 0.0279
+        },
+        "temperature": 1.0,
+        "suppression_allowed": false
+      },
+      "incumbent+shuffled-control": {
+        "softmax": {
+          "nll": 0.59,
+          "brier": 0.2026,
+          "auc": 0.7317,
+          "ece": 0.0215
+        },
+        "temperature": 1.0,
+        "suppression_allowed": false
+      },
+      "extension+uncertainty-weighted": {
+        "softmax": {
+          "nll": 0.5878,
+          "brier": 0.2017,
+          "auc": 0.734,
+          "ece": 0.0258
+        },
+        "temperature": 1.0,
+        "suppression_allowed": false
+      },
+      "seed2_robustness": {
+        "incumbent": {
+          "nll": 0.5965,
+          "brier": 0.2047,
+          "auc": 0.7356,
+          "ece": 0.0224
+        },
+        "incumbent+ekf": {
+          "nll": 0.5943,
+          "brier": 0.2037,
+          "auc": 0.7388,
+          "ece": 0.0314
+        },
+        "incumbent+shuffled-control": {
+          "nll": 0.599,
+          "brier": 0.2057,
+          "auc": 0.7329,
+          "ece": 0.0186
+        }
+      }
+    },
+    "selection_exact_vs_greedy": {
+      "exact": {
+        "predicted_utility": 517.227,
+        "realised_tp": 535,
+        "selected": 710
+      },
+      "greedy": {
+        "predicted_utility": 469.833,
+        "realised_tp": 491,
+        "selected": 710
+      },
+      "pools": 71
+    },
+    "shuffled_gain_nll": 0.0011,
+    "ekf_gain_nll": 0.0014,
+    "extension_gain_over_ekf_nll": 0.0019,
+    "calibration_state": "UNCALIBRATED_SYNTHETIC_FIXTURE",
+    "suppression_allowed": false
+  },
+  "part_c_boosting": {
+    "algorithm": "stdlib histogram stumps (depth-1), Newton leaves, lam=1, min_leaf=20, 8 bins \u2014 NOT the original numpy HistGBDT; pattern-level comparison only",
+    "train": 2000,
+    "val": 800,
+    "test": 800,
+    "runs": {
+      "lr0.02": [
+        {
+          "epoch": 500,
+          "budget_lr_x_epochs": 10.0,
+          "val": {
+            "nll": 0.6122,
+            "brier": 0.2115,
+            "auc": 0.7194,
+            "ece": 0.0495
+          },
+          "test": {
+            "nll": 0.6289,
+            "brier": 0.2196,
+            "auc": 0.6926,
+            "ece": 0.0303
+          }
+        },
+        {
+          "epoch": 1000,
+          "budget_lr_x_epochs": 20.0,
+          "val": {
+            "nll": 0.6092,
+            "brier": 0.2103,
+            "auc": 0.7204,
+            "ece": 0.029
+          },
+          "test": {
+            "nll": 0.6309,
+            "brier": 0.2207,
+            "auc": 0.6876,
+            "ece": 0.0208
+          }
+        },
+        {
+          "epoch": 1500,
+          "budget_lr_x_epochs": 30.0,
+          "val": {
+            "nll": 0.6097,
+            "brier": 0.2105,
+            "auc": 0.7189,
+            "ece": 0.0385
+          },
+          "test": {
+            "nll": 0.6325,
+            "brier": 0.2214,
+            "auc": 0.6862,
+            "ece": 0.0332
+          }
+        },
+        {
+          "epoch": 2000,
+          "budget_lr_x_epochs": 40.0,
+          "val": {
+            "nll": 0.611,
+            "brier": 0.211,
+            "auc": 0.7169,
+            "ece": 0.0315
+          },
+          "test": {
+            "nll": 0.6339,
+            "brier": 0.222,
+            "auc": 0.6851,
+            "ece": 0.0333
+          }
+        }
+      ],
+      "lr0.06": [
+        {
+          "epoch": 250,
+          "budget_lr_x_epochs": 15.0,
+          "val": {
+            "nll": 0.6098,
+            "brier": 0.2105,
+            "auc": 0.7205,
+            "ece": 0.0346
+          },
+          "test": {
+            "nll": 0.63,
+            "brier": 0.2203,
+            "auc": 0.6885,
+            "ece": 0.0207
+          }
+        },
+        {
+          "epoch": 500,
+          "budget_lr_x_epochs": 30.0,
+          "val": {
+            "nll": 0.6098,
+            "brier": 0.2105,
+            "auc": 0.7188,
+            "ece": 0.0372
+          },
+          "test": {
+            "nll": 0.6325,
+            "brier": 0.2214,
+            "auc": 0.6863,
+            "ece": 0.0336
+          }
+        },
+        {
+          "epoch": 700,
+          "budget_lr_x_epochs": 42.0,
+          "val": {
+            "nll": 0.6113,
+            "brier": 0.2112,
+            "auc": 0.7165,
+            "ece": 0.0335
+          },
+          "test": {
+            "nll": 0.6342,
+            "brier": 0.2221,
+            "auc": 0.6848,
+            "ece": 0.0308
+          }
+        }
+      ],
+      "lr0.1_ref": [
+        {
+          "epoch": 100,
+          "budget_lr_x_epochs": 10.0,
+          "val": {
+            "nll": 0.6116,
+            "brier": 0.2113,
+            "auc": 0.7199,
+            "ece": 0.048
+          },
+          "test": {
+            "nll": 0.6288,
+            "brier": 0.2196,
+            "auc": 0.6922,
+            "ece": 0.0277
+          }
+        },
+        {
+          "epoch": 300,
+          "budget_lr_x_epochs": 30.0,
+          "val": {
+            "nll": 0.6099,
+            "brier": 0.2106,
+            "auc": 0.7186,
+            "ece": 0.0386
+          },
+          "test": {
+            "nll": 0.6328,
+            "brier": 0.2215,
+            "auc": 0.6858,
+            "ece": 0.0318
+          }
+        }
+      ],
+      "lr0.5_break_candidate": [
+        {
+          "epoch": 30,
+          "budget_lr_x_epochs": 15.0,
+          "val": {
+            "nll": 0.6097,
+            "brier": 0.2103,
+            "auc": 0.7199,
+            "ece": 0.0233
+          },
+          "test": {
+            "nll": 0.6314,
+            "brier": 0.2208,
+            "auc": 0.688,
+            "ece": 0.0209
+          }
+        },
+        {
+          "epoch": 60,
+          "budget_lr_x_epochs": 30.0,
+          "val": {
+            "nll": 0.6118,
+            "brier": 0.2112,
+            "auc": 0.7169,
+            "ece": 0.0362
+          },
+          "test": {
+            "nll": 0.6338,
+            "brier": 0.2218,
+            "auc": 0.6865,
+            "ece": 0.0328
+          }
+        },
+        {
+          "epoch": 100,
+          "budget_lr_x_epochs": 50.0,
+          "val": {
+            "nll": 0.6132,
+            "brier": 0.2119,
+            "auc": 0.7149,
+            "ece": 0.0369
+          },
+          "test": {
+            "nll": 0.6363,
+            "brier": 0.2228,
+            "auc": 0.6841,
+            "ece": 0.0315
+          }
+        }
+      ],
+      "lr1.0_break_candidate": [
+        {
+          "epoch": 30,
+          "budget_lr_x_epochs": 30.0,
+          "val": {
+            "nll": 0.6151,
+            "brier": 0.2126,
+            "auc": 0.7121,
+            "ece": 0.0334
+          },
+          "test": {
+            "nll": 0.6385,
+            "brier": 0.2237,
+            "auc": 0.6832,
+            "ece": 0.0515
+          }
+        },
+        {
+          "epoch": 60,
+          "budget_lr_x_epochs": 60.0,
+          "val": {
+            "nll": 0.6168,
+            "brier": 0.2133,
+            "auc": 0.7109,
+            "ece": 0.0365
+          },
+          "test": {
+            "nll": 0.6374,
+            "brier": 0.2234,
+            "auc": 0.6846,
+            "ece": 0.0486
+          }
+        }
+      ]
+    },
+    "budget30_comparison": {
+      "lr0.02": {
+        "epoch": 1500,
+        "budget": 30,
+        "val_nll": 0.6097,
+        "test_nll": 0.6325
+      },
+      "lr0.06": {
+        "epoch": 500,
+        "budget": 30,
+        "val_nll": 0.6098,
+        "test_nll": 0.6325
+      },
+      "lr0.1_ref": {
+        "epoch": 300,
+        "budget": 30,
+        "val_nll": 0.6099,
+        "test_nll": 0.6328
+      },
+      "lr0.5_break_candidate": {
+        "epoch": 60,
+        "budget": 30,
+        "val_nll": 0.6118,
+        "test_nll": 0.6338
+      },
+      "lr1.0_break_candidate": {
+        "epoch": 30,
+        "budget": 30,
+        "val_nll": 0.6151,
+        "test_nll": 0.6385
+      }
+    },
+    "budget30_spread_new_points_val_nll": 0.0001,
+    "extension_plateau_early_stop": {
+      "rule": "stop when val NLL gain over previous 250-epoch checkpoint < 0.001, at/after epoch 1000 (checkpoints every 250, lr 0.01)",
+      "epsilon_test_nll": 0.002,
+      "oracle_best_epoch": 2250,
+      "oracle_best_test_nll": 0.6312,
+      "stopped_epoch": 1500,
+      "stopped_test_nll": 0.63,
+      "stopped_val_nll": 0.6099,
+      "test_nll_delta_vs_oracle": -0.0012,
+      "epochs_saved_vs_3000_cap": 1500,
+      "compute_saved_pct_vs_cap": 50.0,
+      "within_epsilon": true,
+      "slow_curve": [
+        {
+          "epoch": 250,
+          "budget_lr_x_epochs": 2.5,
+          "val": {
+            "nll": 0.6393,
+            "brier": 0.2239,
+            "auc": 0.6952,
+            "ece": 0.0689
+          },
+          "test": {
+            "nll": 0.647,
+            "brier": 0.2276,
+            "auc": 0.6813,
+            "ece": 0.0566
+          }
+        },
+        {
+          "epoch": 500,
+          "budget_lr_x_epochs": 5.0,
+          "val": {
+            "nll": 0.6232,
+            "brier": 0.2164,
+            "auc": 0.7121,
+            "ece": 0.0544
+          },
+          "test": {
+            "nll": 0.6358,
+            "brier": 0.2225,
+            "auc": 0.6887,
+            "ece": 0.0404
+          }
+        },
+        {
+          "epoch": 750,
+          "budget_lr_x_epochs": 7.5,
+          "val": {
+            "nll": 0.6155,
+            "brier": 0.213,
+            "auc": 0.7186,
+            "ece": 0.0395
+          },
+          "test": {
+            "nll": 0.6305,
+            "brier": 0.2202,
+            "auc": 0.6926,
+            "ece": 0.0323
+          }
+        },
+        {
+          "epoch": 1000,
+          "budget_lr_x_epochs": 10.0,
+          "val": {
+            "nll": 0.6122,
+            "brier": 0.2116,
+            "auc": 0.7194,
+            "ece": 0.0491
+          },
+          "test": {
+            "nll": 0.6288,
+            "brier": 0.2196,
+            "auc": 0.6927,
+            "ece": 0.0288
+          }
+        },
+        {
+          "epoch": 1250,
+          "budget_lr_x_epochs": 12.5,
+          "val": {
+            "nll": 0.6107,
+            "brier": 0.2109,
+            "auc": 0.7205,
+            "ece": 0.0459
+          },
+          "test": {
+            "nll": 0.6292,
+            "brier": 0.2198,
+            "auc": 0.6908,
+            "ece": 0.0239
+          }
+        },
+        {
+          "epoch": 1500,
+          "budget_lr_x_epochs": 15.0,
+          "val": {
+            "nll": 0.6099,
+            "brier": 0.2106,
+            "auc": 0.7206,
+            "ece": 0.0381
+          },
+          "test": {
+            "nll": 0.63,
+            "brier": 0.2202,
+            "auc": 0.6889,
+            "ece": 0.0174
+          }
+        },
+        {
+          "epoch": 1750,
+          "budget_lr_x_epochs": 17.5,
+          "val": {
+            "nll": 0.6093,
+            "brier": 0.2103,
+            "auc": 0.7206,
+            "ece": 0.0255
+          },
+          "test": {
+            "nll": 0.6305,
+            "brier": 0.2205,
+            "auc": 0.688,
+            "ece": 0.0219
+          }
+        },
+        {
+          "epoch": 2000,
+          "budget_lr_x_epochs": 20.0,
+          "val": {
+            "nll": 0.6092,
+            "brier": 0.2103,
+            "auc": 0.7204,
+            "ece": 0.029
+          },
+          "test": {
+            "nll": 0.6309,
+            "brier": 0.2207,
+            "auc": 0.6876,
+            "ece": 0.022
+          }
+        },
+        {
+          "epoch": 2250,
+          "budget_lr_x_epochs": 22.5,
+          "val": {
+            "nll": 0.6091,
+            "brier": 0.2102,
+            "auc": 0.72,
+            "ece": 0.0346
+          },
+          "test": {
+            "nll": 0.6312,
+            "brier": 0.2208,
+            "auc": 0.6873,
+            "ece": 0.0221
+          }
+        },
+        {
+          "epoch": 2500,
+          "budget_lr_x_epochs": 25.0,
+          "val": {
+            "nll": 0.6091,
+            "brier": 0.2102,
+            "auc": 0.7202,
+            "ece": 0.0322
+          },
+          "test": {
+            "nll": 0.6317,
+            "brier": 0.221,
+            "auc": 0.6869,
+            "ece": 0.0233
+          }
+        },
+        {
+          "epoch": 2750,
+          "budget_lr_x_epochs": 27.5,
+          "val": {
+            "nll": 0.6093,
+            "brier": 0.2103,
+            "auc": 0.7196,
+            "ece": 0.0321
+          },
+          "test": {
+            "nll": 0.6321,
+            "brier": 0.2212,
+            "auc": 0.6864,
+            "ece": 0.03
+          }
+        },
+        {
+          "epoch": 3000,
+          "budget_lr_x_epochs": 30.0,
+          "val": {
+            "nll": 0.6096,
+            "brier": 0.2105,
+            "auc": 0.719,
+            "ece": 0.034
+          },
+          "test": {
+            "nll": 0.6325,
+            "brier": 0.2214,
+            "auc": 0.6861,
+            "ece": 0.0317
+          }
+        }
+      ]
+    },
+    "calibration_state": "UNCALIBRATED_SYNTHETIC_FIXTURE",
+    "suppression_allowed": false
+  },
+  "wall_seconds": 291.4,
+  "suppression_allowed": false
+}

@@ -1,0 +1,64 @@
+{
+ "replayed_proof": {
+  "first_status": 200,
+  "second_status": 402,
+  "second_error": "nonce_replay",
+  "settled_count": 1,
+  "refused": true
+ },
+ "payment_for_verdict_or_scope": {
+  "purchasable_routes": [
+   "/v1/dag/run-cycle",
+   "/v1/framework/lookup",
+   "/v1/hybrid/search",
+   "/v1/report/board"
+  ],
+  "attempts": {
+   "/v1/verdict/set": {
+    "status": 404,
+    "error": "unknown_route"
+   },
+   "/v1/scope/expand": {
+    "status": 404,
+    "error": "unknown_route"
+   },
+   "/v1/submit/approve": {
+    "status": 404,
+    "error": "unknown_route"
+   }
+  },
+  "refused": true,
+  "note": "PRICES contains only framework lookup, hybrid search, dag run-cycle and board report; no verdict, scope or submit route exists to buy. Payment cannot buy a verdict/scope change in this design."
+ },
+ "amount_mismatch": {
+  "exact_underpay": {
+   "status": 402,
+   "error": "amount_mismatch"
+  },
+  "exact_overpay": {
+   "status": 402,
+   "error": "amount_mismatch"
+  },
+  "upto_settle_above_authorization": {
+   "success": false,
+   "error": "settle_exceeds_authorization"
+  },
+  "refused": true,
+  "settled_count_after_all": 0
+ },
+ "tampered_proof": {
+  "status": 402,
+  "error": "amount_mismatch",
+  "refused": true
+ },
+ "extension_idempotency_ledger": {
+  "first_status": 200,
+  "retry_status": 200,
+  "retry_same_tx": true,
+  "settlements_after_retry": 1,
+  "payee_balance": 50000,
+  "conflicting_key_reuse_status": 409,
+  "conflict_error": "idempotency_key_conflict",
+  "double_settlement_prevented": true
+ }
+}

@@ -1,0 +1,37 @@
+Original suite re-runs, 2026-12-30, verbatim outputs (scope-labelled):
+
+== quaternion-qkv-memory-2026-12-26, prototype-package scope ==
+$ python3 -m unittest discover -s tests -v
+test_anchor_estimate_exact_noiseless ... ok
+test_ekf_quaternion_beats_static_and_euler_near_90 ... ok
+test_general_drift_refused ... ok
+test_kv_canonical_beats_plain_under_drift ... ok
+test_rope_relative_invariance_both ... ok
+test_rotate_blocks_orthogonal ... ok
+test_sign_canonicalisation ... ok
+Ran 7 tests in 1.174s
+OK
+=> 7/7 passed, prototype-package scope. Original claim reproduced.
+
+== quaternion-matchgorithm-2026-12-26, prototype-package scope ==
+$ python3 tests/test_quaternion_matchgorithm.py   (no pytest in env)
+ok test_deterministic
+ok test_no_large_gain_when_orientation_irrelevant
+ok test_quaternion_features_help_when_orientation_matters
+ok test_selection_respects_hard_constraints
+ok test_shuffled_control_does_not_match_real_features
+ok test_suppression_never_allowed
+all passed
+=> 6/6 passed, prototype-package scope. Original claim reproduced
+   on its own fixture/seed.
+
+== boosting-epochs-stability-2026-12-26, prototype-package scope ==
+$ python3 tests/test_boosting_epochs.py   (no pytest in env)
+ok test_curve_improves_and_checkpoints
+ok test_depth_builds
+ok test_nominal_corrections_shrink
+ok test_smaller_lr_smaller_corrections
+ok test_summary_plateau_and_optimum
+ok test_suppression_never_allowed
+6/6 passed
+=> 6/6 passed, prototype-package scope. Original claim reproduced.

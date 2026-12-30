@@ -1,0 +1,6 @@
+[package]
+name = "mitred-policy-classifier"
+version = "0.1.0"
+edition = "2024"
+description = "Directus CVE policy classifier: hard privilege/performance gate + advisory naive-Bayes privilege model. Standalone, no dependencies."
+license = "MIT"

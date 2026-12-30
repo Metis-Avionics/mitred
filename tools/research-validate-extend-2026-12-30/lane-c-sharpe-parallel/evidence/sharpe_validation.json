@@ -1,0 +1,122 @@
+{
+ "adversarial_exact": {
+  "A_concentrated": {
+   "ale": 1499999.99996,
+   "sd": 2005912.313774878,
+   "cvar95": 8000000.0,
+   "cvar99": 20000000.0,
+   "bcrs": 0.2724905565507862,
+   "bcrs_tail_adj": 0.1466849000052512,
+   "skew": 8.052526747072703,
+   "var99": 20000000.0,
+   "var999": 20000000.0,
+   "cvar999": 20000000.0,
+   "max": 20000000.0,
+   "tcr_cvar999_over_cvar99": 1.0
+  },
+  "B_barbelled": {
+   "ale": 1499999.99996,
+   "sd": 2693950.3375131786,
+   "cvar95": 8000000.0,
+   "cvar99": 20000000.0,
+   "bcrs": 0.2724905565507862,
+   "bcrs_tail_adj": 0.1466849000052512,
+   "skew": 8.821344092329005,
+   "var99": 6000000.0,
+   "var999": 34000000.0,
+   "cvar999": 34000000.0,
+   "max": 34000000.0,
+   "tcr_cvar999_over_cvar99": 1.7
+  },
+  "rel_diff_bcrs_tail_adj": 0.0,
+  "rel_diff_bcrs": 0.0,
+  "rel_diff_cvar99": 0.0,
+  "skew_ratio_B_over_A": 1.0954752923404802,
+  "cvar999_ratio_B_over_A": 1.7
+ },
+ "adversarial_smoothed_jitter5pct": {
+  "A": {
+   "ale": 1500011.0026328268,
+   "sd": 2010881.561054555,
+   "cvar95": 7999863.804006325,
+   "cvar99": 20013580.241932493,
+   "bcrs": 0.27248741205592575,
+   "bcrs_tail_adj": 0.1466865291419676,
+   "skew": 8.082361169538443,
+   "var99": 17150585.83742409,
+   "var999": 21374150.19129178,
+   "cvar999": 21840435.60668063,
+   "max": 23334765.160994932,
+   "tcr_cvar999_over_cvar99": 1.0912807874785195
+  },
+  "B": {
+   "ale": 1499683.6736929528,
+   "sd": 2694675.845822814,
+   "cvar95": 7993889.88907713,
+   "cvar99": 19974398.026916157,
+   "bcrs": 0.27258096061319975,
+   "bcrs_tail_adj": 0.14686447345137552,
+   "skew": 8.842814267766718,
+   "var99": 5622727.555577488,
+   "var999": 35312622.70399304,
+   "cvar999": 36414245.61896022,
+   "max": 39484570.75962286,
+   "tcr_cvar999_over_cvar99": 1.8230459596274604
+  },
+  "rel_diff_bcrs_tail_adj": 0.0012130923708455147,
+  "tcr_A": 1.0912807874785195,
+  "tcr_B": 1.8230459596274604
+ },
+ "reference_flip_named_sectors": {
+  "org_ale": 1281534.57,
+  "signs": {
+   "retail": -1,
+   "healthcare": 1,
+   "finance": 1,
+   "energy": 1
+  },
+  "negative_fraction": 0.25,
+  "pairwise_disagreement_rate": 0.5
+ },
+ "reference_flip_random_ensemble": {
+  "trials": 2000,
+  "jitter_log_sigma": 0.3,
+  "bcrs_positive_fraction": 0.696,
+  "bcrs_negative_fraction": 0.30400000000000005,
+  "note": "BCRS sign = sign(ref_ALE - org_ALE); sd scales magnitude only. Ensemble is an analytic parameter draw, not simulated loss paths.",
+  "two_random_refs_disagree_prob": 0.42316800000000004
+ },
+ "negative_control_pooled_shuffle_split": {
+  "half1": {
+   "ale": 1496615.3682084521,
+   "sd": 2356240.3727331553,
+   "cvar95": 7957341.897777838,
+   "cvar99": 19746551.600995116,
+   "bcrs": 0.2734578630693692,
+   "bcrs_tail_adj": 0.14810044619785542,
+   "skew": 8.830977241955194,
+   "var99": 5677639.882801289,
+   "var999": 34250144.55073714,
+   "cvar999": 35560111.16570916,
+   "max": 38586870.21398348,
+   "tcr_cvar999_over_cvar99": 1.8008263865128293
+  },
+  "half2": {
+   "ale": 1503079.3081173275,
+   "sd": 2398548.1097666076,
+   "cvar95": 8018558.623606314,
+   "cvar99": 20244129.132375654,
+   "bcrs": 0.27161050959975624,
+   "bcrs_tail_adj": 0.14586379541155017,
+   "skew": 8.929624387344447,
+   "var99": 5645777.753890423,
+   "var999": 34446419.848010726,
+   "cvar999": 35670784.68546186,
+   "max": 39484570.75962286,
+   "tcr_cvar999_over_cvar99": 1.7620310783542152
+  },
+  "rel_diff_bcrs_tail_adj": 0.01510225555510607,
+  "rel_diff_tcr": 0.02154305848091132,
+  "note": "Distributional metrics are permutation-invariant, so shuffling one sample alone destroys nothing; the valid control pools both portfolios, shuffles, and re-splits."
+ }
+}

@@ -1,0 +1,9 @@
+{"repo": "mitred", "outcome": "cycle_completed", "settled": true, "suppression_allowed": false, "mode": "full_local_static", "validated_findings": 0, "lesson": "deterministic re-enumeration held"}
+{"repo": "theDAF", "outcome": "cycle_completed", "settled": true, "suppression_allowed": false, "mode": "full_local_static", "validated_findings": 0, "lesson": "deterministic re-enumeration held"}
+{"repo": "theSix", "outcome": "cycle_completed", "settled": true, "suppression_allowed": false, "mode": "full_local_static", "validated_findings": 0, "lesson": "deterministic re-enumeration held"}
+{"repo": "economic-prv", "outcome": "cycle_completed", "settled": true, "suppression_allowed": false, "mode": "full_local_static", "validated_findings": 0, "lesson": "deterministic re-enumeration held"}
+{"repo": "directus-rs", "outcome": "cycle_completed", "settled": true, "suppression_allowed": false, "mode": "full_local_static", "validated_findings": 0, "lesson": "deterministic re-enumeration held"}
+{"repo": "theLiGI", "outcome": "cycle_completed", "settled": true, "suppression_allowed": false, "mode": "full_local_static", "validated_findings": 0, "lesson": "deterministic re-enumeration held"}
+{"repo": "theMQL", "outcome": "cycle_completed", "settled": true, "suppression_allowed": false, "mode": "ci_evidence_only", "validated_findings": 0, "lesson": "local clone absent; CI-evidence cycle only"}
+{"repo": "seven", "outcome": "cycle_inconclusive", "settled": false, "suppression_allowed": false, "mode": "ci_evidence_only", "validated_findings": 0, "lesson": "local clone absent; CI-evidence cycle only"}
+{"repo": "Metis-Avionics", "outcome": "cycle_completed", "settled": true, "suppression_allowed": false, "mode": "ci_evidence_only", "validated_findings": 0, "lesson": "local clone absent; CI-evidence cycle only"}

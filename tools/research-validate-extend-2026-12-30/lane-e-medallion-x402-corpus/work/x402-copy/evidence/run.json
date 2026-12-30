@@ -1,0 +1,9 @@
+{
+  "tests": 8,
+  "benchmark_calls": 2000,
+  "seconds": 0.4,
+  "calls_per_sec": 5004,
+  "gross_usd": 100.0,
+  "facilitator_fee_usd_after_free_tier": 1.0,
+  "note": "mock in-process; excludes chain/facilitator latency and gas"
+}

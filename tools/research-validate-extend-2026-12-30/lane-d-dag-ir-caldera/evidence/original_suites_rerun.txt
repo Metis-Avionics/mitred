@@ -1,0 +1,60 @@
+=== unified-dag-enforced (prototype-package scope) ===
+ok test_approval_token_single_use_and_context_bound
+ok test_closed_lane_refuses_by_name_no_partial_promotion
+ok test_cross_target_isolated_cycles
+ok test_cycle_reiterates_from_terminal
+ok test_expired_receipts_refuse
+ok test_forged_predecessor_refused
+ok test_one_call_triggers_entire_dag_with_human_gates
+ok test_one_tool_surface
+ok test_parallel_makespan_beats_serial
+9/9 passed
+=== dec-streams-ir-fusion (prototype-package scope) ===
+PASS test_board_report_no_technique_names
+PASS test_caldera_candidate_never_finding_and_destructive_refused
+PASS test_caldera_no_scope_receipt_refused
+PASS test_counterfactual_labelled_and_prevents
+PASS test_direct_stage_call_refused
+PASS test_full_cycle_stages_in_order
+PASS test_human_gate_blocks_without_approval
+PASS test_missing_evidence_refused
+PASS test_no_scope_refused
+PASS test_quantify_interval_labelled_no_bare_point
+PASS test_receipt_chain_valid_and_tamper_detected
+PASS test_replay_deterministic
+PASS test_replay_reaches_orders_and_exposure_positive
+PASS test_swiss_alignment_full_and_latent
+PASS test_unmapped_event_refused
+15/15 prototype-package scope
+=== mitred-ir-replay (prototype-package scope) ===
+PASS test_board_view_no_technique_names_and_labels
+PASS test_chain_verify_and_dedupe_and_tamper
+PASS test_counterfactual_containment_prevents_downstream
+PASS test_counterfactual_late_containment_saves_less
+PASS test_exposure_integration
+PASS test_frame_canonicalisation_aligns_sources
+PASS test_frame_ekf_tracks_through_pitch_90
+PASS test_hypergraph_blast_radius
+PASS test_quaternion_double_cover_and_rotation
+PASS test_replay_is_deterministic_and_rewindable
+PASS test_vector_view_nearest_and_drift
+11/11 prototype-package scope
+=== mitred-swiss-cheese (prototype-package scope) ===
+PASS test_alignment_all_layers_at_exploit
+PASS test_board_view_has_no_technique_names
+PASS test_chain_valid_and_tamper_detected
+PASS test_closing_one_layer_breaks_alignment
+PASS test_counterfactual_close_identity_prevents_downstream
+PASS test_framework_coverage_complete
+PASS test_hole_leverage_ranks_latent_holes_first
+PASS test_late_closure_saves_strictly_less
+PASS test_replay_deterministic_and_time_scoped
+PASS test_trace_impact_back_to_bug
+PASS test_unmapped_event_refused_fail_closed
+11/11 passed
+=== caldera-adapter (prototype-package scope) ===
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.067s
+
+OK
