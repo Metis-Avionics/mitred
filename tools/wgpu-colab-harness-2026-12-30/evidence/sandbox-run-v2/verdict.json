@@ -1,0 +1,14 @@
+{
+  "verdict": "NO_GPU",
+  "adapters_enumerated": [],
+  "adapter_name": "",
+  "adapter_backend": "",
+  "adapter_device_type": "",
+  "no_gpu_reason": "no real GPU adapter among 0 enumerated adapter(s): []; CPU/software adapters are not GPU evidence",
+  "cpu_mc_ms": 200.681,
+  "gpu_mc_ms": null,
+  "gpu_hyper_ms": null,
+  "mc": null,
+  "hypergraph": null,
+  "scope": "wgpu-proof crate scope: two kernels, synthetic fixtures, UNCALIBRATED"
+}

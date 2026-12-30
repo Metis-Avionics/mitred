@@ -299,9 +299,23 @@ pub struct HyperComparison {
     pub pass: bool,
 }
 
+/// One enumerated wgpu adapter, as seen by the proof run. Recorded
+/// for EVERY adapter (selected or not) so the verdict file explains
+/// itself: a NO_GPU verdict shows exactly what wgpu could see —
+/// e.g. only llvmpipe (Gl, Cpu) on a host whose nvidia-smi shows a
+/// real GPU, which is the fingerprint of a missing Vulkan ICD.
+#[derive(Clone, Debug)]
+pub struct AdapterDiag {
+    pub name: String,
+    pub backend: String,
+    pub device_type: String,
+}
+
 #[derive(Clone, Debug)]
 pub struct ProofReport {
     pub verdict: Verdict,
+    /// Every adapter wgpu enumerated, in enumeration order.
+    pub adapters: Vec<AdapterDiag>,
     pub adapter_name: String,
     pub adapter_backend: String,
     pub adapter_device_type: String,
@@ -333,6 +347,19 @@ impl ProofReport {
         let mut s = String::new();
         s.push_str("{\n");
         s.push_str(&format!("  \"verdict\": \"{}\",\n", self.verdict.as_str()));
+        s.push_str("  \"adapters_enumerated\": [");
+        for (i, a) in self.adapters.iter().enumerate() {
+            if i > 0 {
+                s.push_str(", ");
+            }
+            s.push_str(&format!(
+                "{{\"name\": \"{}\", \"backend\": \"{}\", \"device_type\": \"{}\"}}",
+                json_escape(&a.name),
+                json_escape(&a.backend),
+                json_escape(&a.device_type)
+            ));
+        }
+        s.push_str("],\n");
         s.push_str(&format!(
             "  \"adapter_name\": \"{}\",\n",
             json_escape(&self.adapter_name)

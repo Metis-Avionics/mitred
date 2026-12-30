@@ -1,5 +1,8 @@
 # wgpu Colab harness — the owed GPU proof, keyless — 2026-12-30
 
+**Notebook version: v2** (v1 was the first shipped notebook; run 1
+below is its result, and v2 exists because of it).
+
 ## KEYLESS — the answer to Leo's question, by construction
 
 **This harness requires no API keys and no tokens, anywhere.** No cell,
@@ -87,6 +90,46 @@ Toolchain: Rust edition 2024, `#![deny(warnings)]`,
 `#![forbid(unsafe_code)]`, fat LTO (Leo's speed-first publishing
 ruling), deps `wgpu 24` + `pollster 0.4` only, `Cargo.lock` pinned.
 
+## Run record
+
+**Run 1 — first real Colab run (2026-12-30, notebook v1): NO_GPU,
+exit 3, no substitution — the harness behaved correctly; the
+environment was incomplete.** Adapter evidence from the run:
+`nvidia-smi` saw the **Tesla T4**, but wgpu enumerated **only
+llvmpipe (Gl, Cpu)**. Cause: the session had **no Vulkan ICD**
+available (`vulkaninfo` missing), so wgpu's Vulkan backend could
+not see the NVIDIA driver at all, and the only backend left was GL
+over the CPU software rasteriser — which the proof correctly
+refuses to count as GPU evidence. The v1 notebook's Vulkan cell was
+best-effort diagnostics (`|| true`, output truncated to 40 lines,
+nothing persisted), so it neither installed the ICD path nor
+recorded why the GPU was invisible.
+
+**Notebook v2 — the fix (this version).** Same kernels, same
+tolerances, same exit codes, still keyless. Changes are environment
+setup and diagnostics only:
+
+1. The Vulkan cell is now a **setup cell** (still before the proof
+   run): installs `vulkan-tools` + `libvulkan1` via apt, locates
+   the NVIDIA Vulkan ICD (`/usr/share/vulkan/icd.d/nvidia_icd.json`,
+   `/etc/vulkan/icd.d/`, the Colab driver mount paths, then a
+   filesystem search), and exports `VK_ICD_FILENAMES`. Because each
+   `%%bash` cell is a fresh shell, the export is also persisted to
+   `results/vulkan-env.sh`, which the proof-run cell sources before
+   invoking cargo. `vulkaninfo --summary` runs as a **hard
+   diagnostic**: its full output lands in
+   `results/vulkaninfo-summary.txt` and a one-line verdict in
+   `results/vulkan-diagnostic.txt`, both inside the results
+   tarball. If vulkaninfo still shows no NVIDIA device, the
+   notebook says so in the results and the proof returns NO_GPU
+   with the diagnostic attached — nothing is forced.
+2. The proof binary now prints and records **adapter enumeration
+   diagnostics**: every adapter wgpu sees (name, backend,
+   device_type) is printed in the proof run output and carried in
+   `verdict.json` as `adapters_enumerated`, so the next verdict
+   file is self-explaining — a NO_GPU shows exactly what wgpu
+   could and could not see.
+
 ## Verified in this sandbox (2026-12-30, rustc/cargo 1.101.0)
 
 - `cargo build --release` — clean (evidence/build-final.log).
@@ -109,6 +152,25 @@ ruling), deps `wgpu 24` + `pollster 0.4` only, `Cargo.lock` pinned.
   byte-identical to the shipped `colab-cells.sh` (extraction diff
   run), and `colab-cells.sh` passes `bash -n`; Python cells pass
   `py_compile`.
+- **v2 re-verification (2026-12-30, after the adapter-diagnostics
+  change):** `cargo build --release` clean, `cargo fmt --check`
+  clean, `cargo clippy --release --all-targets` clean,
+  `cargo test --release` **6/6 passed, crate scope**
+  (evidence/test-v2.log). v2 binary run on this host —
+  **NO_GPU, exit 3** (evidence/sandbox-run-v2/): the enumeration
+  diagnostic printed "wgpu enumerated 0 adapter(s)" and
+  `verdict.json` carries `"adapters_enumerated": []` — on this
+  occasion the GL/llvmpipe adapter the v1 run saw did not even
+  enumerate, and the verdict file now shows that plainly instead of
+  hiding it in a reason string. CPU oracle numbers unchanged
+  (mc_mean = 3.3808917687; closure 2,888/4,096 in 4 passes).
+  Notebook v2: JSON validates (17 cells), all 5 bash cells
+  byte-identical to the regenerated `colab-cells.sh` (extraction
+  diff run), `bash -n` clean, Python cells pass `py_compile`. The
+  Vulkan setup cell itself can only be exercised on Colab (this
+  sandbox has neither the T4 nor the Colab driver mounts) — it is
+  validated as shell + notebook structure, NOT as a proven Colab
+  run. Run 2 on the T4 remains the test.
 - **The GPU leg itself is NOT claimed.** No PROVEN or REFUTED
   verdict exists until Leo runs the notebook on the T4. Sandbox
   build times were contention-dominated (shared 1.5 vCPU); Colab's
@@ -124,10 +186,14 @@ ruling), deps `wgpu 24` + `pollster 0.4` only, `Cargo.lock` pinned.
    into the Colab Files panel. Skipping this is fine — the notebook
    falls back to anonymous clone of the public repo.
 4. Runtime > Run all. Cells: GPU check (nvidia-smi) → rustup →
-   crate acquisition → Vulkan diagnostics → CPU oracle tests →
-   proof run → verdict → results packaging + download.
+   crate acquisition → **Vulkan setup (NVIDIA ICD) + hard
+   diagnostic** → CPU oracle tests → proof run → verdict →
+   results packaging + download.
 5. Return `wgpu-proof-results.tar.gz` (contains `results/verdict.json`,
-   `proof-run.log`, `cpu-oracle-tests.log`, `proof-exit-code.txt`).
+   `proof-run.log`, `cpu-oracle-tests.log`, `proof-exit-code.txt`,
+   and the Vulkan evidence: `vulkan-setup.log`,
+   `vulkaninfo-summary.txt`, `vulkan-diagnostic.txt`,
+   `vulkan-env.sh`).
 
 Expected outcomes: on a T4, `verdict.json` should show
 `"verdict": "PROVEN"` with the adapter named as the T4, an MC
@@ -140,7 +206,7 @@ and the logs say which differential failed and by how much.
 
 - `wgpu-proof/` — the proof crate (src, shaders, tests, Cargo.lock)
 - `wgpu-proof.tar.gz` — crate source tarball for the upload path
-- `wgpu-proof-colab.ipynb` — the notebook (17 cells, Run-all)
+- `wgpu-proof-colab.ipynb` — the notebook (**v2**, 17 cells, Run-all)
 - `colab-cells.sh` — the notebook's bash cells, concatenated for audit
 - `evidence/` — sandbox build/clippy/test logs + the NO_GPU sandbox run
 
@@ -155,6 +221,13 @@ build artefacts, regenerable) and the binary tarball's own listing
 is regenerated from the pushed crate source with the one command in
 the staging record). PR #5 stays open/draft/unmerged for Leo's
 judgment, per its own text.
+
+**v2 push (2026-12-30):** the v2 notebook, regenerated
+`colab-cells.sh`, the adapter-diagnostics source changes
+(`src/lib.rs`, `src/gpu.rs`, `src/main.rs`), this README, and the
+v2 evidence (`evidence/test-v2.log`, `evidence/sandbox-run-v2/`)
+pushed on the same branch/PR as a second lossy snapshot — see the
+newest entry in the sync record beside the staging dir.
 
 Scope label: everything above is **wgpu-proof crate scope, synthetic
 fixtures, UNCALIBRATED**. A PROVEN verdict proves these two shaders

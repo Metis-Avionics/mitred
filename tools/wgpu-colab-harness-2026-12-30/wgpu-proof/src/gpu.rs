@@ -12,12 +12,14 @@ use std::time::Instant;
 
 use wgpu::util::DeviceExt;
 
-use crate::{Hypergraph, MC_CHUNK_PATHS, MC_SEED_BASE, MC_SEED_XOR, MC_TOTAL_PATHS};
+use crate::{AdapterDiag, Hypergraph, MC_CHUNK_PATHS, MC_SEED_BASE, MC_SEED_XOR, MC_TOTAL_PATHS};
 
 const MC_SHADER: &str = include_str!("shaders/mc.wgsl");
 const HYPER_SHADER: &str = include_str!("shaders/hypergraph.wgsl");
 
 pub struct GpuResults {
+    /// Every adapter wgpu enumerated, selected or not.
+    pub adapters: Vec<AdapterDiag>,
     pub adapter_name: String,
     pub adapter_backend: String,
     pub adapter_device_type: String,
@@ -30,7 +32,12 @@ pub struct GpuResults {
 
 pub enum GpuAttempt {
     Ran(Box<GpuResults>),
-    NoGpu(String),
+    NoGpu {
+        reason: String,
+        /// Every adapter wgpu enumerated before giving up — the
+        /// verdict file carries this so a NO_GPU is self-explaining.
+        adapters: Vec<AdapterDiag>,
+    },
 }
 
 /// Byte encoding for buffer uploads, built with safe `to_le_bytes`
@@ -165,25 +172,48 @@ async fn run_gpu_async(util: &[f64], graph: &Hypergraph, seeds: &[u32]) -> GpuAt
     // considered; CPU/software adapters are only ever a NO_GPU
     // reason, never a selection.
     let all = instance.enumerate_adapters(wgpu::Backends::all());
+    // Adapter enumeration diagnostics: print and record EVERY
+    // adapter wgpu sees (name, backend, device type) so the proof
+    // log and the verdict file explain themselves — in particular a
+    // NO_GPU verdict shows whether a real GPU was invisible to wgpu
+    // (e.g. Vulkan ICD missing) or simply absent.
+    let adapters: Vec<AdapterDiag> = all
+        .iter()
+        .map(|a| {
+            let i = a.get_info();
+            AdapterDiag {
+                name: i.name.clone(),
+                backend: format!("{:?}", i.backend),
+                device_type: format!("{:?}", i.device_type),
+            }
+        })
+        .collect();
+    println!("wgpu enumerated {} adapter(s):", adapters.len());
+    for (idx, a) in adapters.iter().enumerate() {
+        println!(
+            "  adapter[{idx}]: {} (backend {}, device_type {})",
+            a.name, a.backend, a.device_type
+        );
+    }
     let adapter = match all
         .iter()
         .find(|a| a.get_info().device_type != wgpu::DeviceType::Cpu)
     {
         Some(a) => (*a).clone(),
         None => {
-            let names: Vec<String> = all
+            let names: Vec<String> = adapters
                 .iter()
-                .map(|a| {
-                    let i = a.get_info();
-                    format!("{} ({:?}, {:?})", i.name, i.backend, i.device_type)
-                })
+                .map(|a| format!("{} ({}, {})", a.name, a.backend, a.device_type))
                 .collect();
-            return GpuAttempt::NoGpu(format!(
-                "no real GPU adapter among {} enumerated adapter(s): [{}]; \
-                 CPU/software adapters are not GPU evidence",
-                all.len(),
-                names.join("; ")
-            ));
+            return GpuAttempt::NoGpu {
+                reason: format!(
+                    "no real GPU adapter among {} enumerated adapter(s): [{}]; \
+                     CPU/software adapters are not GPU evidence",
+                    all.len(),
+                    names.join("; ")
+                ),
+                adapters,
+            };
         }
     };
     let info = adapter.get_info();
@@ -191,10 +221,13 @@ async fn run_gpu_async(util: &[f64], graph: &Hypergraph, seeds: &[u32]) -> GpuAt
     let adapter_backend = format!("{:?}", info.backend);
     let adapter_device_type = format!("{:?}", info.device_type);
     if info.device_type == wgpu::DeviceType::Cpu {
-        return GpuAttempt::NoGpu(format!(
-            "only adapter is a CPU/software adapter ({adapter_name}, {adapter_backend}); \
-             a software rasteriser is not GPU evidence"
-        ));
+        return GpuAttempt::NoGpu {
+            reason: format!(
+                "only adapter is a CPU/software adapter ({adapter_name}, {adapter_backend}); \
+                 a software rasteriser is not GPU evidence"
+            ),
+            adapters,
+        };
     }
     let (device, queue) = match adapter
         .request_device(
@@ -210,9 +243,10 @@ async fn run_gpu_async(util: &[f64], graph: &Hypergraph, seeds: &[u32]) -> GpuAt
     {
         Ok(pair) => pair,
         Err(e) => {
-            return GpuAttempt::NoGpu(format!(
-                "adapter {adapter_name} present but request_device failed: {e}"
-            ));
+            return GpuAttempt::NoGpu {
+                reason: format!("adapter {adapter_name} present but request_device failed: {e}"),
+                adapters,
+            };
         }
     };
 
@@ -425,6 +459,7 @@ async fn run_gpu_async(util: &[f64], graph: &Hypergraph, seeds: &[u32]) -> GpuAt
     let hyper_reached: Vec<bool> = final_flags.iter().map(|&f| f == 1).collect();
 
     GpuAttempt::Ran(Box::new(GpuResults {
+        adapters,
         adapter_name,
         adapter_backend,
         adapter_device_type,

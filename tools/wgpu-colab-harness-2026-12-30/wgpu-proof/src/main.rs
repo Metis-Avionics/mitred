@@ -53,7 +53,7 @@ fn main() {
 
     // ---- GPU attempt ----
     let report = match run_gpu(&util, &graph, &HYPER_SEEDS) {
-        GpuAttempt::NoGpu(reason) => {
+        GpuAttempt::NoGpu { reason, adapters } => {
             eprintln!("ERROR [NO_GPU_ADAPTER]: {reason}");
             eprintln!(
                 "VERDICT: NO_GPU — the GPU lane remains INCONCLUSIVE on this host. \
@@ -61,6 +61,7 @@ fn main() {
             );
             ProofReport {
                 verdict: Verdict::NoGpu,
+                adapters,
                 adapter_name: String::new(),
                 adapter_backend: String::new(),
                 adapter_device_type: String::new(),
@@ -124,6 +125,7 @@ fn main() {
             println!("VERDICT: {}", verdict.as_str());
             ProofReport {
                 verdict,
+                adapters: gpu.adapters.clone(),
                 adapter_name: gpu.adapter_name,
                 adapter_backend: gpu.adapter_backend,
                 adapter_device_type: gpu.adapter_device_type,
