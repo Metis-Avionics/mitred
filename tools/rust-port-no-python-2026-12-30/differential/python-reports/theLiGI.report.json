@@ -1,0 +1,123 @@
+{
+  "blocking": [
+    "pe-3",
+    "pot-1",
+    "pot-10",
+    "pot-2",
+    "pot-4",
+    "pot-5",
+    "pot-6",
+    "pot-9"
+  ],
+  "certificate": "REFUSED",
+  "checker_version": "0.1.0-prototype",
+  "commit": "921df35a0d171dfc3aacaa04ffc12dbb2dad6e26",
+  "evidence_hash": "c9e8b6ff8d6ce2e025fa6e0c3a0dd763cc8bf2a75c83da62928a792a0104c5b1",
+  "ledger_entry": "02fa2faf3908b845fedfbc37547de04f765d7a05c8d776019eb01b31464a0b27",
+  "repo": "theLiGI",
+  "rules": {
+    "mv-1": {
+      "decidability": "MECHANICAL",
+      "detail": "version 0.1.1 from workspace members (41 crates)",
+      "status": "PASS"
+    },
+    "mv-2": {
+      "decidability": "MECHANICAL",
+      "detail": "certificate (if issued) binds repo+commit+spec+checker+version+evidence hashes; staleness rule enforced at issuance/refusal",
+      "status": "PASS"
+    },
+    "mv-3": {
+      "decidability": "MECHANICAL",
+      "detail": "re-verification for this commit in ledger at 2026-12-30T07:16:34.571878+00:00",
+      "status": "PASS"
+    },
+    "mv-4": {
+      "decidability": "MECHANICAL",
+      "detail": "this run appends a hash-chained entry to the maintenance ledger with cost_centre=leo-self-funded",
+      "status": "PASS"
+    },
+    "pe-1": {
+      "decidability": "MECHANICAL",
+      "detail": "1 gate(s), all scope-labelled, bound to checked commit",
+      "status": "PASS"
+    },
+    "pe-2": {
+      "decidability": "MECHANICAL",
+      "detail": "Baseline: applies only to repos carrying a finding-policy surface (mitred). Repos opt in per-repo with reason recorded.",
+      "status": "NOT-APPLICABLE"
+    },
+    "pe-3": {
+      "decidability": "MECHANICAL",
+      "detail": "no policy records and no fail-closed attestation in evidence",
+      "status": "UNPROVABLE"
+    },
+    "pe-4": {
+      "decidability": "MECHANICAL",
+      "detail": "Baseline: complexity-identity applies to mitred-bearing repos only.",
+      "status": "NOT-APPLICABLE"
+    },
+    "pe-5": {
+      "decidability": "MECHANICAL",
+      "detail": "Baseline: corpus consistency applies to mitred-bearing repos only.",
+      "status": "NOT-APPLICABLE"
+    },
+    "pot-1": {
+      "decidability": "PARTIAL",
+      "detail": "unsafe blocks outside ffi: 0; direct-recursion suspects (heuristic): 28",
+      "status": "FAIL"
+    },
+    "pot-10": {
+      "decidability": "MECHANICAL",
+      "detail": "deny(warnings) in 9/45 crate roots; gate on commit not clean",
+      "status": "FAIL"
+    },
+    "pot-2": {
+      "decidability": "PARTIAL",
+      "detail": "bare `loop {` blocks (bound not mechanically provable for each): 1",
+      "status": "FAIL"
+    },
+    "pot-3": {
+      "decidability": "PARTIAL",
+      "detail": "Box::leak/mem::forget/Box::into_raw outside ffi: 0 (named patterns only; general post-init allocation is attestation)",
+      "status": "PASS"
+    },
+    "pot-4": {
+      "decidability": "MECHANICAL",
+      "detail": "functions > 60 lines: 9; worst: ('crates/security/src/compliance.rs', 'evaluate', 188)",
+      "status": "FAIL"
+    },
+    "pot-5": {
+      "decidability": "MECHANICAL",
+      "detail": "assertion density 0.24/function over 399 functions (threshold 2.0)",
+      "status": "FAIL"
+    },
+    "pot-6": {
+      "decidability": "ATTESTATION-ONLY",
+      "detail": "smallest-scope is ATTESTATION-ONLY in the spec; no signed attestation in evidence",
+      "status": "UNPROVABLE"
+    },
+    "pot-7": {
+      "decidability": "PARTIAL",
+      "detail": "unwrap/expect in non-test code: 27 (3.2/kloc, threshold 5.0)",
+      "status": "PASS"
+    },
+    "pot-8": {
+      "decidability": "PARTIAL",
+      "detail": "macro_rules! definitions: 1 (threshold 40)",
+      "status": "PASS"
+    },
+    "pot-9": {
+      "decidability": "PARTIAL",
+      "detail": "raw-pointer deref patterns outside ffi: 2 (heuristic)",
+      "status": "FAIL"
+    }
+  },
+  "scan": {
+    "functions": 399,
+    "loc": 8317,
+    "rs_files": 72
+  },
+  "spec_version": "1.1",
+  "verdict": "REFUSED",
+  "version": "0.1.1"
+}

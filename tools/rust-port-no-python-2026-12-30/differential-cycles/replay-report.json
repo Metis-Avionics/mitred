@@ -1,0 +1,46 @@
+{
+  "gold_refused_replayed": 0,
+  "scope": "replay differential over the recorded lane1 dataset (parsed-JSON record identity, positional)",
+  "streams": [
+    {
+      "compared": 81,
+      "divergences": [],
+      "identical": 81,
+      "recorded_records": 81,
+      "replayed_records": 81,
+      "stream": "silver"
+    },
+    {
+      "compared": 0,
+      "divergences": [],
+      "identical": 0,
+      "recorded_records": 0,
+      "replayed_records": 0,
+      "stream": "quarantine"
+    },
+    {
+      "compared": 9,
+      "divergences": [],
+      "identical": 9,
+      "recorded_records": 9,
+      "replayed_records": 9,
+      "stream": "gold"
+    }
+  ],
+  "verifications": {
+    "bronze_chain_ok": true,
+    "bronze_records": 81,
+    "cycle_id_present_bronze": 81,
+    "cycle_id_repos": 9,
+    "cycle_id_total_bronze": 81,
+    "cycle_ids_recomputed_match_repos": 9,
+    "gate_meta": {
+      "receipts_supplied": true,
+      "records_with_unverifiable_signature": 0,
+      "signature_leg": "verified"
+    },
+    "gold_subset_of_silver_violations": 0,
+    "receipts_total": 81,
+    "receipts_verified": 81
+  }
+}

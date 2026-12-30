@@ -1,0 +1,1 @@
+{"submission_candidate":{"candidate_id":"fixture-missing-gate-d-001","gate_c":{"basis":"Reproduced with control.","classification":"CONFIRMED_SECURITY","classified_at":"2026-12-30"},"known_cve_corpus":{"match_result":"NO_MATCH","matched_ids":[],"records_pulled":512,"snapshot_date":"2026-12-30","sources":["NVD API 2.0"]},"target":"example/programme-target"}}

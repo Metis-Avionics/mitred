@@ -1,0 +1,25 @@
+{
+  "cert_hash": "d15c1f88e3c1d864aa44bce008428e3bcb78853141db32552091d2ca544ec5cf",
+  "certificate": "REFUSED",
+  "checker_version": "0.1.0-prototype",
+  "commit": "921df35a0d171dfc3aacaa04ffc12dbb2dad6e26",
+  "evidence_hash": "c9e8b6ff8d6ce2e025fa6e0c3a0dd763cc8bf2a75c83da62928a792a0104c5b1",
+  "issued_utc": "2026-12-30T11:53:56.117605+00:00",
+  "prev_cert_hash": "",
+  "refusal_reasons": [
+    "pe-3",
+    "pot-1",
+    "pot-10",
+    "pot-2",
+    "pot-4",
+    "pot-5",
+    "pot-6",
+    "pot-9"
+  ],
+  "repo": "theLiGI",
+  "signature": "c1cc7e46a741b79e034ab72091aa7fe7b9f8bce3b69fff26bff93a047cfa6cc3",
+  "signer": "HMAC-SHA256 PROTOTYPE (not production; ML-DSA-65 owed)",
+  "spec_hash": "fc955b3ca7684ead25b900be85c20cab4eb11c14b4c2f3365e2c70afa35f837a",
+  "spec_version": "1.1",
+  "version": "0.1.1"
+}

@@ -1,0 +1,31 @@
+{
+  "cert_hash": "8ec6c7c391de97bd7f76c8dd6c43d063ea49aa6dffd3269552b80f548a631313",
+  "certificate": "REFUSED",
+  "checker_version": "0.1.0-prototype",
+  "commit": "",
+  "evidence_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "issued_utc": "2026-12-30T11:53:56.683261+00:00",
+  "prev_cert_hash": "",
+  "refusal_reasons": [
+    "mv-1",
+    "mv-3",
+    "pe-1",
+    "pe-3",
+    "pot-1",
+    "pot-10",
+    "pot-2",
+    "pot-3",
+    "pot-4",
+    "pot-5",
+    "pot-6",
+    "pot-7",
+    "pot-8",
+    "pot-9"
+  ],
+  "repo": "theMQL",
+  "signature": "250504a456b21dddb58175155aed5abba032951092d8ae57a14797cc6674a404",
+  "signer": "HMAC-SHA256 PROTOTYPE (not production; ML-DSA-65 owed)",
+  "spec_hash": "fc955b3ca7684ead25b900be85c20cab4eb11c14b4c2f3365e2c70afa35f837a",
+  "spec_version": "1.1",
+  "version": null
+}

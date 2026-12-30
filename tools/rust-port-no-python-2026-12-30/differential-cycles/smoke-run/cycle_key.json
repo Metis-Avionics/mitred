@@ -1,0 +1,7 @@
+{
+  "algorithm": "HMAC-SHA256 (prototype signer; production: ML-DSA-65, custody = Leo gate)",
+  "key_hex": "f54fea6fbfdafca3cf05305e4d993b76948acbef6f0d97747a2b1df43798034c",
+  "label": "PROTOTYPE HMAC — NOT production",
+  "run_started": "2026-12-30T12:07:39+00:00",
+  "scope": "this dataset only"
+}

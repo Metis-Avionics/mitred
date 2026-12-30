@@ -1,0 +1,2 @@
+{"cycle_id":"5552cfd9-ed11-5c64-a461-6be134cf8c23","lesson":"deterministic re-enumeration held","mode":"full_local_static","outcome":"cycle_completed","repo":"smoke-repo","settled":true,"substance":true,"suppression_allowed":false,"validated_findings":0}
+{"cycle_id":"0a770276-9152-5e61-98ec-65f9b9d2de3f","lesson":"local clone absent; CI-evidence cycle only","mode":"ci_evidence_only","outcome":"cycle_completed","repo":"ci-only-repo","settled":true,"substance":null,"suppression_allowed":false,"validated_findings":0}

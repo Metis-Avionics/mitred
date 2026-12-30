@@ -1,0 +1,15 @@
+[package]
+name = "quaternion-ekf-rs"
+version = "0.1.0"
+edition = "2024"
+
+# Rust port of quaternion_ekf.py (quaternion error-state EKF + Euler EKF
+# baseline). Hand-rolled fixed-size matrix ops: no external linalg
+# dependency. serde/serde_json are used only for fixture/output JSON.
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+opt-level = 3

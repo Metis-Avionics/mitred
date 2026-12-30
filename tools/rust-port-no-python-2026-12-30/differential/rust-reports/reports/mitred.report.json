@@ -1,0 +1,142 @@
+{
+  "blocking": [
+    "pe-1",
+    "pe-2",
+    "pe-4",
+    "pe-5",
+    "pot-1",
+    "pot-10",
+    "pot-2",
+    "pot-4",
+    "pot-5",
+    "pot-6",
+    "pot-7",
+    "pot-9"
+  ],
+  "certificate": "REFUSED",
+  "checker_version": "0.1.0-prototype",
+  "commit": "d439eeaadc24863c697d02650c86f96a472d7017",
+  "evidence_hash": "dac71da9e11d59e1aaf00e98135e8a236619838a0f4cb5e0dba0972074828245",
+  "ledger_entry": "51e4bb162bb2217c31fbf30533b0d0d3ec58e7deb5a6f0daf3b4d34222c646ac",
+  "repo": "mitred",
+  "rules": {
+    "be-1": {
+      "decidability": "MECHANICAL",
+      "detail": "no submission candidate in evidence; bounty-enforcement rules govern submission candidates only",
+      "status": "NOT-APPLICABLE"
+    },
+    "be-2": {
+      "decidability": "MECHANICAL",
+      "detail": "no submission candidate in evidence; bounty-enforcement rules govern submission candidates only",
+      "status": "NOT-APPLICABLE"
+    },
+    "be-3": {
+      "decidability": "MECHANICAL",
+      "detail": "no submission candidate in evidence; bounty-enforcement rules govern submission candidates only",
+      "status": "NOT-APPLICABLE"
+    },
+    "mv-1": {
+      "decidability": "MECHANICAL",
+      "detail": "version 0.1.0 from workspace.package",
+      "status": "PASS"
+    },
+    "mv-2": {
+      "decidability": "MECHANICAL",
+      "detail": "certificate (if issued) binds repo+commit+spec+checker+version+evidence hashes; staleness rule enforced at issuance/refusal",
+      "status": "PASS"
+    },
+    "mv-3": {
+      "decidability": "MECHANICAL",
+      "detail": "re-verification for this commit in ledger at 2026-12-30T07:16:33.146066+00:00",
+      "status": "PASS"
+    },
+    "mv-4": {
+      "decidability": "MECHANICAL",
+      "detail": "this run appends a hash-chained entry to the maintenance ledger with cost_centre=leo-self-funded",
+      "status": "PASS"
+    },
+    "pe-1": {
+      "decidability": "MECHANICAL",
+      "detail": "no gate evidence in manifest",
+      "status": "UNPROVABLE"
+    },
+    "pe-2": {
+      "decidability": "MECHANICAL",
+      "detail": "FindingPolicy + complexity-identity built 2026-12-25; corpus v8 = 325 records, vendor-settled negatives 15 raw / 14 deduped vs ~50 needed; per-quantity TP/FP rates NOT fully calibrated and learner parked -> pe-2/pe-4/pe-5 cannot pass on current evidence",
+      "status": "FAIL"
+    },
+    "pe-3": {
+      "decidability": "MECHANICAL",
+      "detail": "suppression_allowed=false in policy records",
+      "status": "PASS"
+    },
+    "pe-4": {
+      "decidability": "MECHANICAL",
+      "detail": "FindingPolicy + complexity-identity built 2026-12-25; corpus v8 = 325 records, vendor-settled negatives 15 raw / 14 deduped vs ~50 needed; per-quantity TP/FP rates NOT fully calibrated and learner parked -> pe-2/pe-4/pe-5 cannot pass on current evidence",
+      "status": "FAIL"
+    },
+    "pe-5": {
+      "decidability": "MECHANICAL",
+      "detail": "FindingPolicy + complexity-identity built 2026-12-25; corpus v8 = 325 records, vendor-settled negatives 15 raw / 14 deduped vs ~50 needed; per-quantity TP/FP rates NOT fully calibrated and learner parked -> pe-2/pe-4/pe-5 cannot pass on current evidence",
+      "status": "FAIL"
+    },
+    "pot-1": {
+      "decidability": "PARTIAL",
+      "detail": "unsafe blocks outside ffi: 1; direct-recursion suspects (heuristic): 12",
+      "status": "FAIL"
+    },
+    "pot-10": {
+      "decidability": "MECHANICAL",
+      "detail": "deny(warnings) in 21/22 crate roots; gate on commit not clean",
+      "status": "FAIL"
+    },
+    "pot-2": {
+      "decidability": "PARTIAL",
+      "detail": "bare `loop {` blocks (bound not mechanically provable for each): 14",
+      "status": "FAIL"
+    },
+    "pot-3": {
+      "decidability": "PARTIAL",
+      "detail": "Box::leak/mem::forget/Box::into_raw outside ffi: 0 (named patterns only; general post-init allocation is attestation)",
+      "status": "PASS"
+    },
+    "pot-4": {
+      "decidability": "MECHANICAL",
+      "detail": "functions > 60 lines: 60; worst: ('crates/mitred-graph/src/lib.rs', 'build_graph_in', 318)",
+      "status": "FAIL"
+    },
+    "pot-5": {
+      "decidability": "MECHANICAL",
+      "detail": "assertion density 1.00/function over 1102 functions (threshold 2.0)",
+      "status": "FAIL"
+    },
+    "pot-6": {
+      "decidability": "ATTESTATION-ONLY",
+      "detail": "smallest-scope is ATTESTATION-ONLY in the spec; no signed attestation in evidence",
+      "status": "UNPROVABLE"
+    },
+    "pot-7": {
+      "decidability": "PARTIAL",
+      "detail": "unwrap/expect in non-test code: 474 (14.3/kloc, threshold 5.0)",
+      "status": "FAIL"
+    },
+    "pot-8": {
+      "decidability": "PARTIAL",
+      "detail": "macro_rules! definitions: 2 (threshold 40)",
+      "status": "PASS"
+    },
+    "pot-9": {
+      "decidability": "PARTIAL",
+      "detail": "raw-pointer deref patterns outside ffi: 2 (heuristic)",
+      "status": "FAIL"
+    }
+  },
+  "scan": {
+    "functions": 1102,
+    "loc": 34153,
+    "rs_files": 103
+  },
+  "spec_version": "1.1",
+  "verdict": "REFUSED",
+  "version": "0.1.0"
+}

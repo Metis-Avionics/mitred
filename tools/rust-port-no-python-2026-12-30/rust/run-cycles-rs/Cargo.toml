@@ -1,0 +1,14 @@
+[package]
+name = "run-cycles-rs"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Rust port of mitred run_cycles.py (lane1 B1/B2/B3/B8): cycle runner + medallion pipeline, quarantine gate reused from daf-medallion (PR #76)."
+
+[dependencies]
+daf-medallion = { path = "../../../thedaf-build-list-pr-2026-12-30/stage/crates/daf-medallion" }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+sha1 = "0.10"
+hex = "0.4"
+regex = "1"

@@ -1,0 +1,24 @@
+{
+  "cert_hash": "6a3b223c294f51f27bb6496804673521ae4303df18f734e0331fb3cba8f8fe88",
+  "certificate": "REFUSED",
+  "checker_version": "0.1.0-prototype",
+  "commit": "e22f1f852635d281eb4ac9eaa66f94440f75ac8f",
+  "evidence_hash": "ed4f3a9077750a959dd5b572ad90c029555568143e35f41b08c81f9ed2a5fd51",
+  "issued_utc": "2026-12-30T11:59:29.616442+00:00",
+  "prev_cert_hash": "",
+  "refusal_reasons": [
+    "pot-1",
+    "pot-10",
+    "pot-2",
+    "pot-4",
+    "pot-5",
+    "pot-6",
+    "pot-9"
+  ],
+  "repo": "theDAF",
+  "signature": "97a355cee30dc10d9a8be96dc940afe1c01d41efc9334d3ad73d9d2d931695eb",
+  "signer": "HMAC-SHA256 PROTOTYPE (not production; ML-DSA-65 owed)",
+  "spec_hash": "fc955b3ca7684ead25b900be85c20cab4eb11c14b4c2f3365e2c70afa35f837a",
+  "spec_version": "1.1",
+  "version": "1.0.0"
+}
