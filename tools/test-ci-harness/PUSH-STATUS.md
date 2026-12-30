@@ -1,5 +1,163 @@
 # CI harness — assembly and push status (2026-12-30)
 
+## Update — third checkout root cause: SHA-1 init vs SHA-256 repo (2026-12-30 evening)
+
+Two further dispatches, two distinct failure points — progress, of a sort:
+
+- **Run 3 — 52824443924:** dispatched after `main` received the ref-name
+  fix, but GitHub executes the workflow copy on the **dispatched
+  branch**, whose own `.github/workflows/harness.yml` was still the
+  defective 104-line version — failed at checkout with
+  `fatal: couldn't find remote ref 5ab26e4a…` (root cause #1 again).
+  The corrected file was then installed on the snapshot branch itself
+  via the browser route.
+- **Run 4 — 52826007089:** the ref-name fix **worked** — checkout
+  fetched `+refs/heads/snapshot/finishing-2026-12-25` — and then died
+  one step later: `fatal: mismatched algorithms: client sha1; server
+  sha256`.
+
+**Root cause #3:** mitred is a **SHA-256 object-format** repository.
+`actions/checkout` v4.2.2 does not clone; it runs a plain `git init`
+(SHA-1 default) and then fetches. Git has no SHA-1↔SHA-256
+interoperability, so the fetch is refused on algorithm mismatch.
+Runs 1–2 never reached the fetch, which is why this only surfaced now.
+
+**Fix (applied to this pack's `.github/workflows/harness.yml` and
+pushed to mitred PR #5 as the corrected
+`tools/test-ci-harness/workflow/harness.yml.txt`):** both the
+`prepare` and `factory` checkout steps now carry a **step-scoped**
+
+```yaml
+        env:
+          GIT_DEFAULT_HASH: sha256
+```
+
+Route chosen: keep the pinned `actions/checkout` v4.2.2 + env, over a
+manual clone step. Evidence it genuinely works:
+
+- git-init documentation: `GIT_DEFAULT_HASH` is honoured by
+  `git init` and takes precedence over `init.defaultObjectFormat`.
+  Checkout spawns `git init` as a child process, so the step env
+  reaches it. (Note: `GIT_DEFAULT_OBJECT_FORMAT` is **not** a git
+  variable for this; `GIT_DEFAULT_HASH` is the correct name.)
+- Local verification in the sandbox: `GIT_DEFAULT_HASH=sha256
+  git init` writes `extensions.objectformat = sha256` to
+  `.git/config`; a plain `git init` writes no such line (SHA-1).
+- A public field report of this exact error on a SHA-256 GitHub repo
+  (0xPulse issue #14) records `actions/checkout`'s fetch command
+  succeeding once `GIT_DEFAULT_HASH=sha256` is set on the step.
+- Corroborating diagnosis: `actions/checkout` ≥ 6.0.3 fixed SHA-256
+  repos natively by asking the API for the object format and passing
+  `--object-format=sha256` to `git init` — the same init-format
+  mechanism, confirming the root cause. The v4.2.2 pin is kept
+  deliberately; the env supplies what the pin lacks.
+
+Step-scoping matters: the variable is set on the checkout steps only,
+never at job/workflow level, so it cannot leak into the harness
+scripts' own git operations against ordinary SHA-1 programme repos.
+
+Everything else is preserved and re-verified after the fix: the
+ref-name `with:` block on both steps, the checkout pin,
+`permissions: contents: read`, the three dispatch inputs, the
+360-minute factory timeout, matrix generation
+(`generate-matrix.py --check` passes, 12 registrations; regenerated
+matrix byte-matches `registry/matrix.generated.json`), and fail-closed
+triple matching (unmatched triple exit 1, partial triple exit 1,
+exact triple emits exactly one leg). Workflow parses as valid YAML;
+both checkout steps show the `env:` and `with:` blocks.
+
+**Still owed:** both live copies of the workflow — on mitred's `main`
+and on branch `snapshot/finishing-2026-12-25` — still carry the
+SHA-1-init defect and must be replaced with this corrected text via
+the browser route before the next dispatch (a dispatch executes the
+dispatched branch's copy). No successful harness run has occurred
+yet and none is claimed; the 17 execution-pending candidates remain
+pending until a dispatch gets past checkout **and** fetch.
+
+## Update — checkout defect found and fixed (2026-12-30 evening)
+
+The workflow was installed on mitred's `main` via the browser route and
+dispatched twice against branch `snapshot/finishing-2026-12-25`. Both
+runs failed in the `prepare` job at the **Checkout harness repo** step,
+before any registry or script code ran:
+
+- **Run 1 — 52821867463:** checkout fetch failed with
+  `fatal: couldn't find remote ref f5afee5a087a6840ba925b01a8817b6a11f5a0f54a441453f11fad380ee8c681`
+  (the wgpu-harness commit). At the time this was attributed to the
+  branch tip moving under the dispatch; that explanation is now
+  superseded by run 2.
+- **Run 2 — 52822640982:** same failure, same step, with the branch tip
+  **stable and equal to the SHA in the refspec**. The moving-tip theory
+  is therefore refuted: the defect is systematic.
+
+**Root cause:** both checkout steps used `actions/checkout` v4.2.2 with
+no explicit `ref`. In that configuration checkout derives the fetch
+from the dispatch event's commit SHA and fetches with the refspec
+`+<commit-sha>:refs/remotes/origin/<branch>`. A bare commit SHA is not
+a remote ref, and this repository's server rejects it as a fetch
+source — hence `couldn't find remote ref <sha>` regardless of where
+the branch tip sits.
+
+**Fix (applied to this pack's `.github/workflows/harness.yml` and
+pushed to mitred PR #5 as the corrected
+`tools/test-ci-harness/workflow/harness.yml.txt`):** both the
+`prepare` and `factory` checkout steps now carry
+
+```yaml
+        with:
+          ref: ${{ github.ref_name }}
+```
+
+so checkout fetches the dispatched branch by ref name
+(`+refs/heads/<branch>:refs/remotes/origin/<branch>`). Everything else
+is unchanged: the checkout pin stays at v4.2.2
+(`11bd71901bbe5b1630ceea73d27597364c9af683` — the pin was not the
+problem), `permissions: contents: read`, the three dispatch inputs,
+matrix generation from registry triples, and fail-closed triple
+matching (re-verified: unmatched triple exit 1, partial triple
+exit 1). Validation after the fix: workflow parses as valid YAML with
+the `with:` block present on both checkout steps;
+`generate-matrix.py --check` passes (12 registrations) and the
+regenerated matrix byte-matches the committed
+`registry/matrix.generated.json`.
+
+**Still owed:** the copy of the workflow installed on mitred's `main`
+(`.github/workflows/harness.yml`, via the browser route) still carries
+the defect — it must be updated with this corrected text via the
+browser before the next dispatch. No successful run has occurred yet
+and none is claimed; the 17 execution-pending candidates remain
+pending until a dispatch gets past checkout.
+
+## Update — real-path workflow push attempted (2026-12-30 19:33 CET, Leo's direct ask)
+
+Leo asked whether the factory workflow file itself could be pushed into
+place. Attempted once, result observed (not assumed):
+
+- **Attempt:** `push_files` via the GitHub connector, single file —
+  `ci-harness/.github/workflows/harness.yml` (4,271 B) → 
+  `Metis-Avionics/mitred`, branch `snapshot/finishing-2026-12-25`
+  (PR #5's branch), at the real path `.github/workflows/harness.yml`.
+- **Result: 403.** Exact error: `failed to create tree: POST
+  https://api.github.com/repos/Metis-Avionics/mitred/git/trees: 403
+  Resource not accessible by integration`. The write was rejected at
+  tree creation — the Muse GitHub App lacks the `workflows`
+  permission, as the write-access amendment records. The identical
+  write was not retried.
+- **Verification after the attempt:** `get_file_contents` for
+  `.github/workflows/harness.yml` on that branch returns "path does
+  not point to a file / does not exist" — nothing landed, no commit
+  was created, branch and PR #5 unchanged.
+- **Conclusion:** the connector cannot place a workflow file at its
+  real path in mitred (or any repo) until the App is granted the
+  `workflows` permission. The one-step alternatives stand:
+  (1) Leo pushes the workflow file with his own git credentials
+  (the `mitred-harness-ci` route in this file, or the same file into
+  mitred's `.github/workflows/` on a branch he pushes), or
+  (2) Leo grants the Muse GitHub App the `workflows` permission in
+  the installation settings, after which this exact push lands as-is.
+  No run has occurred; the first dispatch remains Leo's call either way.
+
+
 ## Update — factory workflow over registry triples (2026-12-30, Leo's shape directive)
 
 - The workflow is now a **factory**: each `.ci` registration IS a

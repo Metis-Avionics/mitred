@@ -58,6 +58,20 @@ jobs:
     steps:
       - name: Checkout harness repo
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        env:
+          # mitred is a SHA-256 object-format repository; actions/checkout
+          # v4.2.2 runs a plain `git init` (SHA-1) and its fetch then dies
+          # with "fatal: mismatched algorithms: client sha1; server
+          # sha256" — dispatch 52826007089 died in prepare on exactly
+          # that, once the ref-name fix below got checkout as far as the
+          # fetch. GIT_DEFAULT_HASH is honoured by `git init` (git-init
+          # docs: it takes precedence over init.defaultObjectFormat), so
+          # the checkout action's own init creates a SHA-256 workspace
+          # and the fetch negotiates. Scoped to THIS step only, so the
+          # variable cannot leak into the harness scripts' git work
+          # against ordinary SHA-1 programme repos. (checkout >= 6.0.3
+          # handles this natively via the API; the v4.2.2 pin is kept.)
+          GIT_DEFAULT_HASH: sha256
         with:
           # Check out the dispatched branch BY REF NAME. With no explicit
           # ref, actions/checkout derives the fetch from the event SHA and
@@ -95,6 +109,11 @@ jobs:
     steps:
       - name: Checkout harness repo
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        env:
+          # Same SHA-256 fix as the prepare job: step-scoped
+          # GIT_DEFAULT_HASH so checkout's `git init` creates a SHA-256
+          # workspace for this SHA-256 repo (see prepare above).
+          GIT_DEFAULT_HASH: sha256
         with:
           # Same fix as the prepare job: check out the dispatched branch
           # BY REF NAME, never by the event SHA (see prepare above).
