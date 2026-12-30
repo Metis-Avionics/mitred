@@ -1,0 +1,32 @@
+   Compiling wgpu-proof v0.1.0 (/home/hatch/workspace/metis/finish/wgpu-colab-harness-2026-12-30/wgpu-proof)
+    Finished `release` profile [optimized] target(s) in 7m 19s
+     Running unittests src/lib.rs (target/release/build/wgpu-proof/3495ea178dd1035b/out/wgpu_proof-3495ea178dd1035b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/build/wgpu-proof/cc68dfd3c2433ac2/out/wgpu_proof-cc68dfd3c2433ac2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/oracle.rs (target/release/build/wgpu-proof/36efe29abc20bf34/out/oracle-36efe29abc20bf34)
+
+running 6 tests
+test hyper_closure_small_graph_hand_computed ... ok
+test hyper_fixture_is_well_formed_and_closure_nontrivial ... ok
+test verdict_exit_codes_are_the_documented_ones ... ok
+test xorshift_sequence_is_the_estate_sequence ... ok
+test gpu_reduction_of_cpu_partials_is_exact ... ok
+test mc_mean_matches_chunked_reduction ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.81s
+
+   Doc-tests wgpu_proof
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

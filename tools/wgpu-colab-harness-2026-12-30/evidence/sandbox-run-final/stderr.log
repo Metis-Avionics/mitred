@@ -1,0 +1,3 @@
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+ERROR [NO_GPU_ADAPTER]: no real GPU adapter among 1 enumerated adapter(s): [llvmpipe (LLVM 20.1.2, 256 bits) (Gl, Cpu)]; CPU/software adapters are not GPU evidence
+VERDICT: NO_GPU — the GPU lane remains INCONCLUSIVE on this host. No CPU result has been substituted.

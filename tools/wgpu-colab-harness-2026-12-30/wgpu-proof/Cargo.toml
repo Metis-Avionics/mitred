@@ -1,0 +1,15 @@
+[package]
+name = "wgpu-proof"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "wgpu shader-vs-CPU-oracle differential proof for mitred's GPU lanes (Monte Carlo path batching + hypergraph traversal closure). Keyless Colab harness."
+
+# Leo's publishing ruling (2026-12-26): fat LTO, optimise for speed.
+[profile.release]
+opt-level = 3
+lto = "fat"
+
+[dependencies]
+wgpu = "24"
+pollster = "0.4"

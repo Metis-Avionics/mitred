@@ -1,0 +1,2 @@
+CPU oracle: mc_mean=3.3808917687 over 1048576 paths (128 chunks), hypergraph closure reached 2888/4096 nodes in 4 passes
+verdict written to ../evidence/sandbox-run-final/verdict.json
