@@ -1,102 +1,104 @@
 name: blocked-handover-harness
-run-name: "blocked-handover-harness: ${{ inputs.asset_name || 'all' }} (${{ inputs.programme || 'all' }} / ${{ inputs.scope || 'all' }})"
+
+# mitred test CI — FACTORY workflow.
+#
+# The workflow runs according to asset name, programme and scope.
+# Each registry/*.ci file (<asset-name>-<scope>.ci) IS a triple —
+# (asset-name, programme, scope) — and is the source of truth. The
+# `prepare` job runs registry/generate-matrix.py, which derives from
+# each triple the leg's identity, script and artefact name
+# (<asset-name>-<scope>); the `factory` job manufactures one job per
+# triple from that matrix. There is no hand-maintained programme list
+# in this file: adding a programme = dropping a new .ci file into
+# registry/, zero workflow edits. (registry/example-source-code.ci is
+# a synthetic EXAMPLE registration demonstrating exactly that; it is
+# flagged "example": true in the matrix and is never executed.)
+#
+# The generated snapshot is committed at registry/matrix.generated.json
+# for review; regenerate it with:
+#   python3 registry/generate-matrix.py --check --out registry/matrix.generated.json
+#
+# Dispatch modes:
+#   - Full registry: leave all three inputs blank.
+#   - Single triple: fill ALL THREE inputs (asset name, programme,
+#     scope) exactly as registered — the prepare job then emits a
+#     one-leg matrix. A partial or unmatched triple fails the prepare
+#     job closed; nothing runs.
+# Each harness script clones its programme's PINNED public repository
+# only, runs locally on the runner, and writes results to
+# out/<handle>/. Nothing is submitted anywhere; outputs return as
+# artefacts for Gate D/C adjudication in the bounty pack.
+
+
 on:
   workflow_dispatch:
     inputs:
       asset_name:
-        description: "Asset name (e.g. 10E-NB001-EA or EAM-1001-EA). Leave blank to run the full registry."
+        description: "Single-triple run: asset name as registered (e.g. files). Leave all three inputs blank for the full registry."
         required: false
         type: string
       programme:
-        description: "Programme (e.g. EAM, ETM). Leave blank for all programmes."
+        description: "Single-triple run: programme exactly as registered (e.g. Files.com)."
         required: false
         type: string
       scope:
-        description: "Scope (e.g. PDR, CDR, qualification). Leave blank for all scopes."
+        description: "Single-triple run: scope as registered (e.g. source-code)."
         required: false
         type: string
+
 permissions:
   contents: read
+
 jobs:
   prepare:
-    name: prepare
+    name: prepare (factory — matrix from registry triples)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     outputs:
-      matrix: ${{ steps.matrix.outputs.matrix }}
-      count: ${{ steps.matrix.outputs.count }}
-      assets: ${{ steps.matrix.outputs.assets }}
-      mode: ${{ steps.matrix.outputs.mode }}
-      summary: ${{ steps.matrix.outputs.summary }}
+      matrix: ${{ steps.gen.outputs.matrix }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
-      - name: Build leg matrix
-        id: matrix
-        run: bash tools/test-ci-harness/prepare-matrix.sh
+      - name: Checkout harness repo
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Generate matrix from registry triples
+        id: gen
         env:
-          ASSET_NAME: ${{ inputs.asset_name }}
-          PROGRAMME: ${{ inputs.programme }}
-          SCOPE: ${{ inputs.scope }}
-      - name: Show selection
+          ONLY_ASSET: ${{ inputs.asset_name }}
+          ONLY_PROGRAMME: ${{ inputs.programme }}
+          ONLY_SCOPE: ${{ inputs.scope }}
         run: |
-          echo "Mode: ${{ steps.matrix.outputs.mode }}"
-          echo "Legs: ${{ steps.matrix.outputs.count }}"
-          echo "Assets: ${{ steps.matrix.outputs.assets }}"
-          echo "${{ steps.matrix.outputs.summary }}"
+          args=()
+          if [ -n "$ONLY_ASSET" ] || [ -n "$ONLY_PROGRAMME" ] || [ -n "$ONLY_SCOPE" ]; then
+            args+=(--only-asset "$ONLY_ASSET" --only-programme "$ONLY_PROGRAMME" --only-scope "$ONLY_SCOPE")
+          fi
+          python3 registry/generate-matrix.py --check "${args[@]}"
+          echo "matrix=$(python3 registry/generate-matrix.py "${args[@]}")" >> "$GITHUB_OUTPUT"
+
   factory:
-    name: "factory: ${{ matrix.leg }}"
+    name: factory (${{ matrix.asset_name }} · ${{ matrix.programme }} · ${{ matrix.scope }})
     needs: prepare
-    if: ${{ needs.prepare.outputs.count != '0' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 360
     strategy:
       fail-fast: false
-      matrix:
-        leg: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Checkout harness repo
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: EXAMPLE registration — not executed
+        if: ${{ matrix.example }}
+        run: echo "EXAMPLE registration ${{ matrix.registration }} (triple ${{ matrix.asset_name }} / ${{ matrix.programme }} / ${{ matrix.scope }}) — synthetic, never executed."
+
+      - name: Run harness for triple (${{ matrix.asset_name }} · ${{ matrix.programme }} · ${{ matrix.scope }})
+        if: ${{ !matrix.example }}
+        continue-on-error: true
+        run: bash ${{ matrix.script }}
+
+      - name: Upload artefact ${{ matrix.artefact }}
+        if: ${{ always() && !matrix.example }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          ref: ${{ github.ref }}
-      - name: Run one factory leg
-        run: bash tools/test-ci-harness/run-factory-leg.sh "${{ matrix.leg }}"
-      - name: Upload leg logs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: "leg-${{ matrix.leg }}-${{ github.run_id }}"
-          path: |
-            .factory-logs/${{ matrix.leg }}.log
-            .factory-logs/${{ matrix.leg }}.summary.json
-          if-no-files-found: ignore
-          retention-days: 30
-  report:
-    name: report
-    needs: [prepare, factory]
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
-      - name: Summarise legs
-        run: bash tools/test-ci-harness/report.sh
-        env:
-          MODE: ${{ needs.prepare.outputs.mode }}
-          COUNT: ${{ needs.prepare.outputs.count }}
-          ASSETS: ${{ needs.prepare.outputs.assets }}
-          SUMMARY: ${{ needs.prepare.outputs.summary }}
-          FACTORY_RESULT: ${{ needs.factory.result }}
-      - name: Upload harness report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: "harness-report-${{ github.run_id }}"
-          path: .factory-logs/harness-report.md
-          if-no-files-found: ignore
+          name: ${{ matrix.artefact }}
+          path: out/${{ matrix.handle }}/
+          if-no-files-found: warn
           retention-days: 30
