@@ -1,0 +1,6390 @@
+{
+ "repos": {
+  "theDAF": {
+   "rs_files": 80,
+   "rs_lines": 20366,
+   "orphan_files": [
+    "crates/daf-ffi/src/bin/parity.rs"
+   ],
+   "orphan_uncertain": [],
+   "no_consumer_internal": [],
+   "no_consumer_public_api": [
+    {
+     "file": "crates/daf-agents/src/signed.rs",
+     "kind": "fn",
+     "item": "signing_bytes",
+     "crate": "daf-agents",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-cache/src/lib.rs",
+     "kind": "fn",
+     "item": "_dfs_collect",
+     "crate": "daf-cache",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-cache/src/lib.rs",
+     "kind": "fn",
+     "item": "_bfs_collect",
+     "crate": "daf-cache",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-cache/src/lib.rs",
+     "kind": "fn",
+     "item": "_astar_collect",
+     "crate": "daf-cache",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-cache/src/lib.rs",
+     "kind": "fn",
+     "item": "_trie_delete_prefix",
+     "crate": "daf-cache",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-cache/src/rls.rs",
+     "kind": "fn",
+     "item": "set_tenant_on_pool",
+     "crate": "daf-cache",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/src/audit.rs",
+     "kind": "const",
+     "item": "MAX_FIELD_LEN",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/src/audit.rs",
+     "kind": "fn",
+     "item": "record_tls_failure",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/src/generic/authorized.rs",
+     "kind": "fn",
+     "item": "with_policy",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/src/generic/security.rs",
+     "kind": "fn",
+     "item": "is_mutation",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/src/generic/security.rs",
+     "kind": "fn",
+     "item": "for_tenant",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/src/generic/security.rs",
+     "kind": "fn",
+     "item": "with_mutation_allowlist",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/src/generic/types.rs",
+     "kind": "fn",
+     "item": "subject_from_legacy_user",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/src/lib.rs",
+     "kind": "struct",
+     "item": "ConflictError",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/src/lib.rs",
+     "kind": "enum",
+     "item": "QueryError",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/tests/generic_tests.rs",
+     "kind": "struct",
+     "item": "WriteInput",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/tests/generic_tests.rs",
+     "kind": "struct",
+     "item": "WriteOutput",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/tests/macro_tests.rs",
+     "kind": "struct",
+     "item": "MacroInput",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/tests/macro_tests.rs",
+     "kind": "struct",
+     "item": "MacroOutput",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-crypto/src/at_rest.rs",
+     "kind": "fn",
+     "item": "store_mut",
+     "crate": "daf-crypto",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-crypto/src/envelope.rs",
+     "kind": "const",
+     "item": "NONCE_LEN",
+     "crate": "daf-crypto",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-crypto/src/envelope.rs",
+     "kind": "const",
+     "item": "KEY_LEN",
+     "crate": "daf-crypto",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-crypto/src/envelope.rs",
+     "kind": "const",
+     "item": "TAG_LEN",
+     "crate": "daf-crypto",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-http/src/auth.rs",
+     "kind": "const",
+     "item": "SECRET_ENV_VAR",
+     "crate": "daf-http",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-http/src/auth.rs",
+     "kind": "const",
+     "item": "BASE_URL_ENV_VAR",
+     "crate": "daf-http",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-http/src/auth.rs",
+     "kind": "const",
+     "item": "TENANT_ENV_VAR",
+     "crate": "daf-http",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-http/src/lib.rs",
+     "kind": "struct",
+     "item": "SecurityHeaders",
+     "crate": "daf-http",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-http/tests/auth_backends.rs",
+     "kind": "fn",
+     "item": "verified_session_reaches_data",
+     "crate": "daf-http",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-http/tests/auth_backends.rs",
+     "kind": "fn",
+     "item": "unauthenticated_data_request_is_forbidden",
+     "crate": "daf-http",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-http/tests/auth_backends.rs",
+     "kind": "fn",
+     "item": "expired_session_is_forbidden",
+     "crate": "daf-http",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-http/tests/auth_backends.rs",
+     "kind": "fn",
+     "item": "revoked_session_is_forbidden",
+     "crate": "daf-http",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-http/tests/auth_backends.rs",
+     "kind": "fn",
+     "item": "tampered_session_cookie_is_forbidden",
+     "crate": "daf-http",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-http/tests/auth_backends.rs",
+     "kind": "fn",
+     "item": "wrong_password_and_duplicate_signup_rejected",
+     "crate": "daf-http",
+     "published_crate": true
+    }
+   ],
+   "uncertain_items": [
+    {
+     "file": "crates/daf-agents/src/gateway.rs",
+     "kind": "fn",
+     "item": "with_replay_capacity",
+     "crate": "daf-agents",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-cache/src/hierarchical.rs",
+     "kind": "fn",
+     "item": "with_l6",
+     "crate": "daf-cache",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/tests/generic_tests.rs",
+     "kind": "struct",
+     "item": "EchoOutput",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/tests/generic_tests.rs",
+     "kind": "struct",
+     "item": "EchoQueryDomain",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/tests/generic_tests.rs",
+     "kind": "struct",
+     "item": "EchoMutationDomain",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-core/tests/generic_tests.rs",
+     "kind": "fn",
+     "item": "query_rows",
+     "crate": "daf-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-http/src/lib.rs",
+     "kind": "struct",
+     "item": "AppError",
+     "crate": "daf-http",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-http/tests/auth_backends.rs",
+     "kind": "fn",
+     "item": "signup_signin_session_cookie_roundtrip",
+     "crate": "daf-http",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-six/src/l6.rs",
+     "kind": "type",
+     "item": "L6Backend",
+     "crate": "daf-six",
+     "published_crate": true
+    },
+    {
+     "file": "crates/daf-six/src/l6.rs",
+     "kind": "fn",
+     "item": "l6_tier",
+     "crate": "daf-six",
+     "published_crate": true
+    }
+   ],
+   "commented_blocks": [
+    {
+     "file": "crates/daf-crypto/src/at_rest.rs",
+     "start_line": 8,
+     "lines": 6
+    }
+   ],
+   "commented_lines": 6,
+   "unused_deps": [
+    {
+     "crate": "ast-extract",
+     "manifest": "tools/mitred-threat-graph/tools/ast-extract/Cargo.toml",
+     "dep": "proc_macro2",
+     "section": "dependencies"
+    },
+    {
+     "crate": "daf-test-server",
+     "manifest": "tools/mitred-security-gates/test-server/Cargo.toml",
+     "dep": "serde_json",
+     "section": "dependencies"
+    }
+   ],
+   "unused_features": []
+  },
+  "theSix": {
+   "rs_files": 85,
+   "rs_lines": 32561,
+   "orphan_files": [],
+   "orphan_uncertain": [],
+   "no_consumer_internal": [
+    {
+     "file": "xtask/src/contract.rs",
+     "kind": "fn",
+     "item": "in_default_pass",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/gates.rs",
+     "kind": "const",
+     "item": "CRATE",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/main.rs",
+     "kind": "const",
+     "item": "RESET",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/main.rs",
+     "kind": "const",
+     "item": "BOLD",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/main.rs",
+     "kind": "const",
+     "item": "YELLOW",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/main.rs",
+     "kind": "const",
+     "item": "CYAN",
+     "crate": "xtask",
+     "published_crate": false
+    }
+   ],
+   "no_consumer_public_api": [
+    {
+     "file": "src/continuity.rs",
+     "kind": "fn",
+     "item": "accepts_writes",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/control/cachelito.rs",
+     "kind": "fn",
+     "item": "increment_generation",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/control/cachelito.rs",
+     "kind": "fn",
+     "item": "is_population_owner",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/control/cachelito.rs",
+     "kind": "fn",
+     "item": "set_population_owner",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/control/cachelito.rs",
+     "kind": "fn",
+     "item": "population_timestamp",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/control/cachelito.rs",
+     "kind": "fn",
+     "item": "set_population_timestamp",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/control/cachelito.rs",
+     "kind": "fn",
+     "item": "notify_clone",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/control/cachelito.rs",
+     "kind": "fn",
+     "item": "intent_prev_state",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/control/cachelito.rs",
+     "kind": "fn",
+     "item": "set_intent_prev_state",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/control/cachelito.rs",
+     "kind": "fn",
+     "item": "set_intent",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/control/cachelito.rs",
+     "kind": "fn",
+     "item": "clear_intent",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/control/cachelito.rs",
+     "kind": "fn",
+     "item": "set_ttl",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/control/cachelito.rs",
+     "kind": "fn",
+     "item": "update_tier_health",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/fault.rs",
+     "kind": "fn",
+     "item": "never_fired",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/governor/bootstrap.rs",
+     "kind": "const",
+     "item": "ENV_THESIX_REDIS_URL",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/governor/bootstrap.rs",
+     "kind": "const",
+     "item": "ENV_THESIX_VALKEY_URL",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/governor/bootstrap.rs",
+     "kind": "const",
+     "item": "ENV_REDIS_URL",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/governor/bootstrap.rs",
+     "kind": "const",
+     "item": "ENV_VALKEY_URL",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/governor/mod.rs",
+     "kind": "fn",
+     "item": "apply_plan",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/manager.rs",
+     "kind": "fn",
+     "item": "nearest_bound_rung",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/policy.rs",
+     "kind": "fn",
+     "item": "with_value",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/policy.rs",
+     "kind": "fn",
+     "item": "with_entry_size",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/policy.rs",
+     "kind": "fn",
+     "item": "with_cost",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/policy.rs",
+     "kind": "fn",
+     "item": "with_latency_budget",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/policy.rs",
+     "kind": "const",
+     "item": "EXPLICIT_POLICY",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/policy.rs",
+     "kind": "const",
+     "item": "TIER_HEALTH",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/policy.rs",
+     "kind": "const",
+     "item": "CONSISTENCY",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/telemetry.rs",
+     "kind": "fn",
+     "item": "fnv1a64",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/tier/backends/l4_sled.rs",
+     "kind": "fn",
+     "item": "corrupt_payload_for_test",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/tier/backends/l5_helix.rs",
+     "kind": "fn",
+     "item": "with_api_key",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/tier/backends/l5_helix.rs",
+     "kind": "fn",
+     "item": "with_database_id",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/tier/backends/l5_origin.rs",
+     "kind": "fn",
+     "item": "with_writer",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/tier/backends/tls_policy.rs",
+     "kind": "fn",
+     "item": "is_loopback_host",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/tier/backends/tls_policy.rs",
+     "kind": "fn",
+     "item": "url_host",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/tier/backends/tls_policy.rs",
+     "kind": "fn",
+     "item": "query_param",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/tier/backends/tls_policy.rs",
+     "kind": "enum",
+     "item": "PgSslMode",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/tier/l1.rs",
+     "kind": "const",
+     "item": "DEFAULT_L1_CAPACITY",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/tier/l2.rs",
+     "kind": "const",
+     "item": "DEFAULT_L2_CAPACITY",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/tier/mod.rs",
+     "kind": "const",
+     "item": "AUTHORITY_RUNG_INDEX",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/tier/trait.rs",
+     "kind": "fn",
+     "item": "is_persistent_by_design",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/tier/trait.rs",
+     "kind": "fn",
+     "item": "is_shared_by_design",
+     "crate": "thesix",
+     "published_crate": true
+    }
+   ],
+   "uncertain_items": [
+    {
+     "file": "src/control/cachelito.rs",
+     "kind": "enum",
+     "item": "EntryStateAtomic",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/policy.rs",
+     "kind": "const",
+     "item": "AUTHZ_DENY",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/policy.rs",
+     "kind": "const",
+     "item": "LATENCY",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/policy.rs",
+     "kind": "const",
+     "item": "DEFAULT_TIER",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "src/telemetry.rs",
+     "kind": "fn",
+     "item": "with_recovery_state",
+     "crate": "thesix",
+     "published_crate": true
+    },
+    {
+     "file": "testkit/src/lib.rs",
+     "kind": "type",
+     "item": "Corruptor",
+     "crate": "testkit",
+     "published_crate": false
+    },
+    {
+     "file": "testkit/src/lib.rs",
+     "kind": "type",
+     "item": "RecordedLadder",
+     "crate": "testkit",
+     "published_crate": false
+    },
+    {
+     "file": "testkit/src/lib.rs",
+     "kind": "fn",
+     "item": "with_corruptor",
+     "crate": "testkit",
+     "published_crate": false
+    }
+   ],
+   "commented_blocks": [],
+   "commented_lines": 0,
+   "unused_deps": [
+    {
+     "crate": "ast-extract",
+     "manifest": "mitred/tools/ast-extract/Cargo.toml",
+     "dep": "proc_macro2",
+     "section": "dependencies"
+    }
+   ],
+   "unused_features": []
+  },
+  "mitred": {
+   "rs_files": 90,
+   "rs_lines": 34145,
+   "orphan_files": [
+    "crates/mitred-dashboard/src/bin/demo.rs",
+    "crates/mitred-dashboard/src/bin/web.rs"
+   ],
+   "orphan_uncertain": [],
+   "no_consumer_internal": [],
+   "no_consumer_public_api": [
+    {
+     "file": "crates/mitred-analysis/src/lib.rs",
+     "kind": "const",
+     "item": "ATTACK_KEYWORDS",
+     "crate": "mitred-analysis",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-analysis/src/lib.rs",
+     "kind": "struct",
+     "item": "DepsNode",
+     "crate": "mitred-analysis",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-analysis/src/lib.rs",
+     "kind": "struct",
+     "item": "DepsFile",
+     "crate": "mitred-analysis",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-analysis/src/lib.rs",
+     "kind": "struct",
+     "item": "ClusterOut",
+     "crate": "mitred-analysis",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-analysis/src/lib.rs",
+     "kind": "struct",
+     "item": "ClusterStats",
+     "crate": "mitred-analysis",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-analysis/src/lib.rs",
+     "kind": "struct",
+     "item": "ClustersFile",
+     "crate": "mitred-analysis",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-analysis/src/lib.rs",
+     "kind": "fn",
+     "item": "metrics_for_enumeration",
+     "crate": "mitred-analysis",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-analysis/src/lib.rs",
+     "kind": "fn",
+     "item": "tarjan_cycles",
+     "crate": "mitred-analysis",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-analysis/src/lib.rs",
+     "kind": "fn",
+     "item": "build_deps",
+     "crate": "mitred-analysis",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-analysis/src/lib.rs",
+     "kind": "fn",
+     "item": "build_clusters",
+     "crate": "mitred-analysis",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-analysis/src/lib.rs",
+     "kind": "fn",
+     "item": "analyse_in",
+     "crate": "mitred-analysis",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-config/src/lib.rs",
+     "kind": "struct",
+     "item": "ScopeConfig",
+     "crate": "mitred-config",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-config/src/lib.rs",
+     "kind": "struct",
+     "item": "RepoConfig",
+     "crate": "mitred-config",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-config/src/lib.rs",
+     "kind": "struct",
+     "item": "DatasetRef",
+     "crate": "mitred-config",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-config/src/lib.rs",
+     "kind": "struct",
+     "item": "SurfaceConfig",
+     "crate": "mitred-config",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-config/src/lib.rs",
+     "kind": "struct",
+     "item": "OxigraphStore",
+     "crate": "mitred-config",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-config/src/lib.rs",
+     "kind": "struct",
+     "item": "HelixStore",
+     "crate": "mitred-config",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-config/src/lib.rs",
+     "kind": "struct",
+     "item": "DisclosureConfig",
+     "crate": "mitred-config",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-config/src/lib.rs",
+     "kind": "struct",
+     "item": "ConsistencyConfig",
+     "crate": "mitred-config",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-config/src/lib.rs",
+     "kind": "struct",
+     "item": "QuantificationConfig",
+     "crate": "mitred-config",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-config/src/lib.rs",
+     "kind": "struct",
+     "item": "EconomicsEngine",
+     "crate": "mitred-config",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-config/src/lib.rs",
+     "kind": "struct",
+     "item": "OutputsConfig",
+     "crate": "mitred-config",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-config/src/lib.rs",
+     "kind": "struct",
+     "item": "ScreenshotsConfig",
+     "crate": "mitred-config",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-core/src/parallel.rs",
+     "kind": "const",
+     "item": "JOBS_ENV_VAR",
+     "crate": "mitred-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-core/src/parallel.rs",
+     "kind": "fn",
+     "item": "build_pool",
+     "crate": "mitred-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/audit.rs",
+     "kind": "fn",
+     "item": "new_file",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/auth.rs",
+     "kind": "fn",
+     "item": "can_view_tenant",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/auth.rs",
+     "kind": "fn",
+     "item": "require_authenticated",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/data.rs",
+     "kind": "const",
+     "item": "FOLLOW_UPS",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/data.rs",
+     "kind": "fn",
+     "item": "status_label",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/graphql.rs",
+     "kind": "const",
+     "item": "QUERY_DEPTH_LIMIT",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/graphql.rs",
+     "kind": "const",
+     "item": "QUERY_COMPLEXITY_LIMIT",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/graphql.rs",
+     "kind": "struct",
+     "item": "RiskCaseGql",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/graphql.rs",
+     "kind": "struct",
+     "item": "ScreenshotGql",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/graphql.rs",
+     "kind": "struct",
+     "item": "FindingGql",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/graphql.rs",
+     "kind": "struct",
+     "item": "GateResultGql",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/graphql.rs",
+     "kind": "struct",
+     "item": "GateReportGql",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/graphql.rs",
+     "kind": "struct",
+     "item": "EvidenceArtifactGql",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/graphql.rs",
+     "kind": "struct",
+     "item": "ManifestGql",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/graphql.rs",
+     "kind": "struct",
+     "item": "RequirementStatusGql",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/graphql.rs",
+     "kind": "struct",
+     "item": "ComplianceGql",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/graphql.rs",
+     "kind": "struct",
+     "item": "HeatmapGql",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/tokens.rs",
+     "kind": "struct",
+     "item": "ColourToken",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/tokens.rs",
+     "kind": "const",
+     "item": "SPACING",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/tokens.rs",
+     "kind": "const",
+     "item": "RADIUS",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/tokens.rs",
+     "kind": "const",
+     "item": "TYPE_SCALE",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/tokens.rs",
+     "kind": "fn",
+     "item": "luminance",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/tokens.rs",
+     "kind": "const",
+     "item": "TEXT_PAIRS",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/transport.rs",
+     "kind": "fn",
+     "item": "crypto_provider",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/transport.rs",
+     "kind": "fn",
+     "item": "quinn_client_config_for_cert",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/views.rs",
+     "kind": "struct",
+     "item": "FindingView",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/views.rs",
+     "kind": "struct",
+     "item": "GateView",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/views.rs",
+     "kind": "struct",
+     "item": "EvidenceViewItem",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-dashboard/src/views.rs",
+     "kind": "struct",
+     "item": "ComplianceView",
+     "crate": "mitred-dashboard",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-disclosure/src/saga.rs",
+     "kind": "fn",
+     "item": "compensating_action",
+     "crate": "mitred-disclosure",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-disclosure/src/saga.rs",
+     "kind": "enum",
+     "item": "StepOutcome",
+     "crate": "mitred-disclosure",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-disclosure/src/saga.rs",
+     "kind": "fn",
+     "item": "record_acknowledgement",
+     "crate": "mitred-disclosure",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-disclosure/src/saga.rs",
+     "kind": "fn",
+     "item": "record_payout",
+     "crate": "mitred-disclosure",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-disclosure/src/saga.rs",
+     "kind": "fn",
+     "item": "void_payout",
+     "crate": "mitred-disclosure",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-disclosure/src/saga.rs",
+     "kind": "fn",
+     "item": "state_hash",
+     "crate": "mitred-disclosure",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "const",
+     "item": "MARKET_ROLLOUT_ORDER",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "enum",
+     "item": "MarketPhase",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "enum",
+     "item": "MarketStatus",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "struct",
+     "item": "MarketEntry",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "struct",
+     "item": "FrameworkRef",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "static",
+     "item": "ROLLOUT_MARKETS",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "fn",
+     "item": "singapore_frameworks",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "fn",
+     "item": "hong_kong_frameworks",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "fn",
+     "item": "discount_rate_for",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "const",
+     "item": "PCI_DSS_VERSION",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "const",
+     "item": "PCI_DSS_BODY",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "struct",
+     "item": "PciDssRequirement",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "static",
+     "item": "PCI_DSS_RELEVANT_SUBREQUIREMENTS",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "const",
+     "item": "BSM_FAIR_DISAGREEMENT_THRESHOLD",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "struct",
+     "item": "PathResults",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "struct",
+     "item": "DcfInputs",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "struct",
+     "item": "NpvResult",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "struct",
+     "item": "ThreeStatementEffect",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "struct",
+     "item": "MarketApplicability",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "fn",
+     "item": "fair_ale",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "fn",
+     "item": "run_dcf",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "fn",
+     "item": "three_statement_effect",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "fn",
+     "item": "compliance_matrices",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "const",
+     "item": "DEFAULT_LOSS_VOLATILITY",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "fn",
+     "item": "executive_summary_for",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-economics/src/lib.rs",
+     "kind": "fn",
+     "item": "executive_summary_for_capex",
+     "crate": "mitred-economics",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-enumerate/src/lib.rs",
+     "kind": "struct",
+     "item": "DatabaseInventory",
+     "crate": "mitred-enumerate",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-enumerate/src/lib.rs",
+     "kind": "struct",
+     "item": "SchemaInventory",
+     "crate": "mitred-enumerate",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-enumerate/src/lib.rs",
+     "kind": "struct",
+     "item": "TableInventory",
+     "crate": "mitred-enumerate",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-enumerate/src/lib.rs",
+     "kind": "fn",
+     "item": "discover_source_files",
+     "crate": "mitred-enumerate",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-enumerate/src/lib.rs",
+     "kind": "fn",
+     "item": "resolve_imports",
+     "crate": "mitred-enumerate",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-enumerate/src/lib.rs",
+     "kind": "fn",
+     "item": "extract_repo",
+     "crate": "mitred-enumerate",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-enumerate/src/lib.rs",
+     "kind": "fn",
+     "item": "enumerate_repos",
+     "crate": "mitred-enumerate",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-enumerate/src/lib.rs",
+     "kind": "fn",
+     "item": "enumerate_databases",
+     "crate": "mitred-enumerate",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-events/src/cap.rs",
+     "kind": "fn",
+     "item": "rulings_for",
+     "crate": "mitred-events",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-events/src/cap.rs",
+     "kind": "struct",
+     "item": "AuthorityPromotion",
+     "crate": "mitred-events",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-evidence/src/anchor.rs",
+     "kind": "const",
+     "item": "REKOR_BASE_URL",
+     "crate": "mitred-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-evidence/src/anchor.rs",
+     "kind": "fn",
+     "item": "build_hashedrekord_entry",
+     "crate": "mitred-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-evidence/src/anchor.rs",
+     "kind": "fn",
+     "item": "parse_submit_response",
+     "crate": "mitred-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-evidence/src/anchor.rs",
+     "kind": "fn",
+     "item": "verify_anchor",
+     "crate": "mitred-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-evidence/src/artifact.rs",
+     "kind": "fn",
+     "item": "with_finding",
+     "crate": "mitred-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-evidence/src/artifact.rs",
+     "kind": "fn",
+     "item": "with_redaction_note",
+     "crate": "mitred-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-evidence/src/compliance.rs",
+     "kind": "fn",
+     "item": "from_control_mapping",
+     "crate": "mitred-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-evidence/src/tree.rs",
+     "kind": "fn",
+     "item": "verify_proof",
+     "crate": "mitred-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-evidence/src/tree.rs",
+     "kind": "fn",
+     "item": "verify_foreign_proof",
+     "crate": "mitred-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-evidence/src/tree.rs",
+     "kind": "fn",
+     "item": "build_chain",
+     "crate": "mitred-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-gates/src/lib.rs",
+     "kind": "struct",
+     "item": "SurfaceStats",
+     "crate": "mitred-gates",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-gates/src/lib.rs",
+     "kind": "struct",
+     "item": "BuildStats",
+     "crate": "mitred-gates",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-gates/src/lib.rs",
+     "kind": "struct",
+     "item": "HeatmapStats",
+     "crate": "mitred-gates",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-gates/src/lib.rs",
+     "kind": "struct",
+     "item": "DepsInnerStats",
+     "crate": "mitred-gates",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-gates/src/lib.rs",
+     "kind": "struct",
+     "item": "Clusters",
+     "crate": "mitred-gates",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-gates/src/lib.rs",
+     "kind": "struct",
+     "item": "GateInputs",
+     "crate": "mitred-gates",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-gates/src/lib.rs",
+     "kind": "fn",
+     "item": "risky_cluster_identity",
+     "crate": "mitred-gates",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-gates/src/lib.rs",
+     "kind": "fn",
+     "item": "snapshot_from_inputs",
+     "crate": "mitred-gates",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-gates/src/lib.rs",
+     "kind": "fn",
+     "item": "run_gates",
+     "crate": "mitred-gates",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-gates/src/lib.rs",
+     "kind": "fn",
+     "item": "load_artifacts",
+     "crate": "mitred-gates",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-gates/src/lib.rs",
+     "kind": "fn",
+     "item": "load_baseline",
+     "crate": "mitred-gates",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-gates/src/lib.rs",
+     "kind": "fn",
+     "item": "write_last_run",
+     "crate": "mitred-gates",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "enum",
+     "item": "GraphStore",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "fn",
+     "item": "iri_encode",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "struct",
+     "item": "GraphNode",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "struct",
+     "item": "GraphEdge",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "struct",
+     "item": "SurfaceEntry",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "fn",
+     "item": "is_mapped",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "fn",
+     "item": "is_test_covered",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "struct",
+     "item": "ThreatGraph",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "fn",
+     "item": "fully_mapped",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "struct",
+     "item": "SurfaceFileEntry",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "struct",
+     "item": "DbElement",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "struct",
+     "item": "NormalizedDatasets",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "fn",
+     "item": "load_normalized",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "enum",
+     "item": "HelixStatus",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "struct",
+     "item": "GraphBuildReport",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "fn",
+     "item": "build_graph_in",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "fn",
+     "item": "build_graph_report",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "fn",
+     "item": "write_oxigraph",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "fn",
+     "item": "open_store",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-graph/src/lib.rs",
+     "kind": "fn",
+     "item": "mirror_helix",
+     "crate": "mitred-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "const",
+     "item": "ATTACK_VERSION",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "const",
+     "item": "D3FEND_VERSION",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "const",
+     "item": "CAPEC_VERSION",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "const",
+     "item": "CWE_VERSION",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "const",
+     "item": "ATTACK_URL",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "const",
+     "item": "CAPEC_URL",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "const",
+     "item": "CWE_URL",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "const",
+     "item": "D3FEND_URL",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "enum",
+     "item": "IngestStatus",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "struct",
+     "item": "DatasetStatus",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "struct",
+     "item": "IngestReport",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "struct",
+     "item": "Technique",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "struct",
+     "item": "SubtechniqueOf",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "struct",
+     "item": "CapecPattern",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "struct",
+     "item": "CapecMitigation",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "struct",
+     "item": "CapecMitigates",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "struct",
+     "item": "Weakness",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "struct",
+     "item": "RelatedWeakness",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "struct",
+     "item": "D3fendClass",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "struct",
+     "item": "AttackMapEntry",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "struct",
+     "item": "IngestStats",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "fn",
+     "item": "extract_cwe_xml",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "fn",
+     "item": "compute_stats",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "fn",
+     "item": "fetch_url",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/entity.rs",
+     "kind": "enum",
+     "item": "CerClass",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/entity.rs",
+     "kind": "struct",
+     "item": "SectorMembership",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/entity.rs",
+     "kind": "struct",
+     "item": "Officer",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/entity.rs",
+     "kind": "fn",
+     "item": "new_candidate",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/entity.rs",
+     "kind": "fn",
+     "item": "with_official_designation",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/entity.rs",
+     "kind": "enum",
+     "item": "AssetKind",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/entity.rs",
+     "kind": "struct",
+     "item": "NoiseClassification",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/entity.rs",
+     "kind": "enum",
+     "item": "OsintFindingStatus",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/entity.rs",
+     "kind": "enum",
+     "item": "ObligationStatus",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/pipeline.rs",
+     "kind": "enum",
+     "item": "PipelineStage",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/pipeline.rs",
+     "kind": "fn",
+     "item": "run_stage",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/providers/mod.rs",
+     "kind": "struct",
+     "item": "RateLimit",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/sectors.rs",
+     "kind": "struct",
+     "item": "SectorTable",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/sectors.rs",
+     "kind": "const",
+     "item": "NIS2_ANNEX_I",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/sectors.rs",
+     "kind": "const",
+     "item": "NIS2_ANNEX_II",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/sectors.rs",
+     "kind": "const",
+     "item": "CER_SECTORS",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/sectors.rs",
+     "kind": "const",
+     "item": "UK_OES_SECTORS",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/sectors.rs",
+     "kind": "const",
+     "item": "UK_RDSP_SECTORS",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/sectors.rs",
+     "kind": "static",
+     "item": "SECTOR_TABLES",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/sectors.rs",
+     "kind": "fn",
+     "item": "sector_table",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/sectors.rs",
+     "kind": "const",
+     "item": "NIS2_MEDIUM_EMPLOYEES",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/sectors.rs",
+     "kind": "const",
+     "item": "NIS2_MEDIUM_TURNOVER_EUR_M",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/sectors.rs",
+     "kind": "const",
+     "item": "NIS2_LARGE_EMPLOYEES",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/sectors.rs",
+     "kind": "const",
+     "item": "NIS2_LARGE_TURNOVER_EUR_M",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/sectors.rs",
+     "kind": "const",
+     "item": "NIS2_LARGE_BALANCE_SHEET_EUR_M",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-proof/src/differential.rs",
+     "kind": "struct",
+     "item": "DifferentialCapture",
+     "crate": "mitred-proof",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-proof/src/differential.rs",
+     "kind": "struct",
+     "item": "DomDiff",
+     "crate": "mitred-proof",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-proof/src/differential.rs",
+     "kind": "struct",
+     "item": "PixelDiff",
+     "crate": "mitred-proof",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-proof/src/differential.rs",
+     "kind": "fn",
+     "item": "compare_dom",
+     "crate": "mitred-proof",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-proof/src/differential.rs",
+     "kind": "fn",
+     "item": "compare_pixels",
+     "crate": "mitred-proof",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-proof/src/differential.rs",
+     "kind": "fn",
+     "item": "test_png",
+     "crate": "mitred-proof",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-proof/src/lib.rs",
+     "kind": "fn",
+     "item": "all_clear",
+     "crate": "mitred-proof",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-proof/src/lib.rs",
+     "kind": "fn",
+     "item": "has_benign_runner",
+     "crate": "mitred-proof",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-proof/src/redact.rs",
+     "kind": "fn",
+     "item": "is_sensitive_param",
+     "crate": "mitred-proof",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-quantify/src/lib.rs",
+     "kind": "struct",
+     "item": "SmallRng",
+     "crate": "mitred-quantify",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-report/src/lib.rs",
+     "kind": "fn",
+     "item": "finding_markdown",
+     "crate": "mitred-report",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-report/src/lib.rs",
+     "kind": "fn",
+     "item": "navigator_layer",
+     "crate": "mitred-report",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-report/src/lib.rs",
+     "kind": "fn",
+     "item": "findings_json_parallel",
+     "crate": "mitred-report",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-scanners/src/lib.rs",
+     "kind": "fn",
+     "item": "run_sqlmap",
+     "crate": "mitred-scanners",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-scanners/src/lib.rs",
+     "kind": "fn",
+     "item": "run_sqlmap_with_tool",
+     "crate": "mitred-scanners",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-scanners/src/lib.rs",
+     "kind": "fn",
+     "item": "run_nuclei",
+     "crate": "mitred-scanners",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-scanners/src/lib.rs",
+     "kind": "fn",
+     "item": "run_nuclei_with_tool",
+     "crate": "mitred-scanners",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-scanners/src/lib.rs",
+     "kind": "fn",
+     "item": "run_headers",
+     "crate": "mitred-scanners",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-scanners/src/lib.rs",
+     "kind": "struct",
+     "item": "IdorCase",
+     "crate": "mitred-scanners",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-scanners/src/lib.rs",
+     "kind": "const",
+     "item": "IDOR_CASES",
+     "crate": "mitred-scanners",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-scanners/src/lib.rs",
+     "kind": "fn",
+     "item": "run_idor",
+     "crate": "mitred-scanners",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-scanners/src/lib.rs",
+     "kind": "const",
+     "item": "ZAP_SANDBOX_BLOCK",
+     "crate": "mitred-scanners",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-scanners/src/lib.rs",
+     "kind": "fn",
+     "item": "run_zap",
+     "crate": "mitred-scanners",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-scanners/src/lib.rs",
+     "kind": "fn",
+     "item": "run_scanners_in",
+     "crate": "mitred-scanners",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-teams/src/lib.rs",
+     "kind": "fn",
+     "item": "start_fix",
+     "crate": "mitred-teams",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-teams/src/lib.rs",
+     "kind": "fn",
+     "item": "mark_fixed",
+     "crate": "mitred-teams",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-teams/src/lib.rs",
+     "kind": "fn",
+     "item": "mark_verified_fixed",
+     "crate": "mitred-teams",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-teams/src/lib.rs",
+     "kind": "fn",
+     "item": "accept_risk",
+     "crate": "mitred-teams",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/economics.rs",
+     "kind": "fn",
+     "item": "reference_trades",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/economics.rs",
+     "kind": "fn",
+     "item": "reference_dates",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/economics.rs",
+     "kind": "fn",
+     "item": "ac_objective",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/economics.rs",
+     "kind": "struct",
+     "item": "GovernorValidation",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/economics.rs",
+     "kind": "fn",
+     "item": "compare_schedule",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/economics.rs",
+     "kind": "struct",
+     "item": "BsmValidation",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/economics.rs",
+     "kind": "fn",
+     "item": "compare_bsm",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/exact.rs",
+     "kind": "struct",
+     "item": "LexVec",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/exact.rs",
+     "kind": "fn",
+     "item": "cmp_lex",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/exact.rs",
+     "kind": "fn",
+     "item": "is_positive",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/exact.rs",
+     "kind": "fn",
+     "item": "brute_force_optimum",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/heatmap.rs",
+     "kind": "fn",
+     "item": "intensity_for_error_rate",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/heatmap.rs",
+     "kind": "fn",
+     "item": "intensity_for_first_choice",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/heatmap.rs",
+     "kind": "fn",
+     "item": "render_heatmap",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/heatmap.rs",
+     "kind": "fn",
+     "item": "split_by_length",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/matrix.rs",
+     "kind": "fn",
+     "item": "total_pairs",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/method.rs",
+     "kind": "fn",
+     "item": "preference_scores",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/method.rs",
+     "kind": "fn",
+     "item": "preference_distribution",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/method.rs",
+     "kind": "fn",
+     "item": "with_params",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/problem.rs",
+     "kind": "fn",
+     "item": "rank_of",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/problem.rs",
+     "kind": "struct",
+     "item": "ComplexityMetrics",
+     "crate": "mitred-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/regression.rs",
+     "kind": "struct",
+     "item": "CorpusEntry",
+     "crate": "mitred-validation",
+     "published_crate": true
+    }
+   ],
+   "uncertain_items": [
+    {
+     "file": "crates/mitred-analysis/src/lib.rs",
+     "kind": "fn",
+     "item": "gates_pass",
+     "crate": "mitred-analysis",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-blob/src/key.rs",
+     "kind": "fn",
+     "item": "tenant_prefix",
+     "crate": "mitred-blob",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-blob/src/store.rs",
+     "kind": "fn",
+     "item": "with_encryptor",
+     "crate": "mitred-blob",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-events/src/reconcile.rs",
+     "kind": "fn",
+     "item": "verify_convergence",
+     "crate": "mitred-events",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-evidence/src/compliance.rs",
+     "kind": "fn",
+     "item": "as_canonical",
+     "crate": "mitred-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-ingest/src/lib.rs",
+     "kind": "fn",
+     "item": "ingest_all_in",
+     "crate": "mitred-ingest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/registry.rs",
+     "kind": "struct",
+     "item": "CroRegister",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-osint/src/registry.rs",
+     "kind": "struct",
+     "item": "CompaniesHouseRegister",
+     "crate": "mitred-osint",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-proof/src/redact.rs",
+     "kind": "fn",
+     "item": "changed_anything",
+     "crate": "mitred-proof",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mitred-validation/src/exact.rs",
+     "kind": "fn",
+     "item": "splat",
+     "crate": "mitred-validation",
+     "published_crate": true
+    }
+   ],
+   "commented_blocks": [],
+   "commented_lines": 0,
+   "unused_deps": [
+    {
+     "crate": "mitred-dashboard",
+     "manifest": "crates/mitred-dashboard/Cargo.toml",
+     "dep": "mitred_config",
+     "section": "dependencies"
+    },
+    {
+     "crate": "mitred-dashboard",
+     "manifest": "crates/mitred-dashboard/Cargo.toml",
+     "dep": "mitred_scope",
+     "section": "dependencies"
+    },
+    {
+     "crate": "mitred-dashboard",
+     "manifest": "crates/mitred-dashboard/Cargo.toml",
+     "dep": "mitred_economics",
+     "section": "dependencies"
+    },
+    {
+     "crate": "mitred-dashboard",
+     "manifest": "crates/mitred-dashboard/Cargo.toml",
+     "dep": "h3_quinn",
+     "section": "dependencies"
+    },
+    {
+     "crate": "mitred-dashboard",
+     "manifest": "crates/mitred-dashboard/Cargo.toml",
+     "dep": "sha2",
+     "section": "dependencies"
+    },
+    {
+     "crate": "mitred-dashboard",
+     "manifest": "crates/mitred-dashboard/Cargo.toml",
+     "dep": "gloo_net",
+     "section": "target.'cfg(target_arch = \"wasm32\")'.dependencies"
+    }
+   ],
+   "unused_features": [
+    {
+     "crate": "mitred-economics",
+     "manifest": "crates/mitred-economics/Cargo.toml",
+     "feature": "prv-engine",
+     "published_crate": true
+    },
+    {
+     "crate": "mitred-graph",
+     "manifest": "crates/mitred-graph/Cargo.toml",
+     "feature": "daf-six",
+     "published_crate": true
+    }
+   ]
+  },
+  "economic-prv": {
+   "rs_files": 55,
+   "rs_lines": 10771,
+   "orphan_files": [],
+   "orphan_uncertain": [],
+   "no_consumer_internal": [],
+   "no_consumer_public_api": [
+    {
+     "file": "crates/assurance/src/lib.rs",
+     "kind": "enum",
+     "item": "AssuranceError",
+     "crate": "prv-assurance",
+     "published_crate": true
+    },
+    {
+     "file": "crates/assurance/src/lib.rs",
+     "kind": "struct",
+     "item": "BatchCoordinator",
+     "crate": "prv-assurance",
+     "published_crate": true
+    },
+    {
+     "file": "crates/assurance/src/lib.rs",
+     "kind": "fn",
+     "item": "require_complete",
+     "crate": "prv-assurance",
+     "published_crate": true
+    },
+    {
+     "file": "crates/assurance/src/lib.rs",
+     "kind": "struct",
+     "item": "CheckpointEnvelope",
+     "crate": "prv-assurance",
+     "published_crate": true
+    },
+    {
+     "file": "crates/assurance/src/lib.rs",
+     "kind": "const",
+     "item": "VERSION",
+     "crate": "prv-assurance",
+     "published_crate": true
+    },
+    {
+     "file": "crates/assurance/src/lib.rs",
+     "kind": "fn",
+     "item": "read_checkpoint",
+     "crate": "prv-assurance",
+     "published_crate": true
+    },
+    {
+     "file": "crates/cache/src/manager.rs",
+     "kind": "fn",
+     "item": "anonymous_ctx",
+     "crate": "prv-cache",
+     "published_crate": true
+    },
+    {
+     "file": "crates/cache/src/manager.rs",
+     "kind": "fn",
+     "item": "warm_many",
+     "crate": "prv-cache",
+     "published_crate": true
+    },
+    {
+     "file": "crates/cache/src/manager.rs",
+     "kind": "fn",
+     "item": "invalidate_many",
+     "crate": "prv-cache",
+     "published_crate": true
+    },
+    {
+     "file": "crates/cache/src/manager.rs",
+     "kind": "fn",
+     "item": "stats_snapshot",
+     "crate": "prv-cache",
+     "published_crate": true
+    },
+    {
+     "file": "crates/core/src/time.rs",
+     "kind": "fn",
+     "item": "with_frequency",
+     "crate": "prv-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/core/src/time.rs",
+     "kind": "fn",
+     "item": "validate_quarterly",
+     "crate": "prv-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/data/src/loader.rs",
+     "kind": "fn",
+     "item": "load_historical_cached",
+     "crate": "prv-data",
+     "published_crate": true
+    },
+    {
+     "file": "crates/data/src/loader.rs",
+     "kind": "fn",
+     "item": "preprocess",
+     "crate": "prv-data",
+     "published_crate": true
+    },
+    {
+     "file": "crates/data/src/snapshot.rs",
+     "kind": "fn",
+     "item": "contains_series",
+     "crate": "prv-data",
+     "published_crate": true
+    },
+    {
+     "file": "crates/filter/src/ekf.rs",
+     "kind": "enum",
+     "item": "EkfError",
+     "crate": "prv-filter",
+     "published_crate": true
+    },
+    {
+     "file": "crates/filter/src/ekf.rs",
+     "kind": "fn",
+     "item": "stabilize_covariance",
+     "crate": "prv-filter",
+     "published_crate": true
+    },
+    {
+     "file": "crates/filter/src/ekf.rs",
+     "kind": "fn",
+     "item": "jacobian_f",
+     "crate": "prv-filter",
+     "published_crate": true
+    },
+    {
+     "file": "crates/filter/src/ekf.rs",
+     "kind": "fn",
+     "item": "quaternion_normalize",
+     "crate": "prv-filter",
+     "published_crate": true
+    },
+    {
+     "file": "crates/filter/src/ekf.rs",
+     "kind": "fn",
+     "item": "innovation_statistics",
+     "crate": "prv-filter",
+     "published_crate": true
+    },
+    {
+     "file": "crates/filter/src/ekf.rs",
+     "kind": "fn",
+     "item": "covariance_symmetry",
+     "crate": "prv-filter",
+     "published_crate": true
+    },
+    {
+     "file": "crates/filter/src/ekf.rs",
+     "kind": "fn",
+     "item": "covariance_psd",
+     "crate": "prv-filter",
+     "published_crate": true
+    },
+    {
+     "file": "crates/filter/src/ekf.rs",
+     "kind": "fn",
+     "item": "finite_state",
+     "crate": "prv-filter",
+     "published_crate": true
+    },
+    {
+     "file": "crates/filter/src/ekf.rs",
+     "kind": "fn",
+     "item": "finite_covariance",
+     "crate": "prv-filter",
+     "published_crate": true
+    },
+    {
+     "file": "crates/geometry/src/quaternion.rs",
+     "kind": "fn",
+     "item": "from_state",
+     "crate": "prv-geometry",
+     "published_crate": true
+    },
+    {
+     "file": "crates/geometry/src/quaternion.rs",
+     "kind": "fn",
+     "item": "to_state",
+     "crate": "prv-geometry",
+     "published_crate": true
+    },
+    {
+     "file": "crates/geometry/src/quaternion.rs",
+     "kind": "fn",
+     "item": "to_quaternion",
+     "crate": "prv-geometry",
+     "published_crate": true
+    },
+    {
+     "file": "crates/geometry/src/quaternion.rs",
+     "kind": "fn",
+     "item": "drift_within_threshold",
+     "crate": "prv-geometry",
+     "published_crate": true
+    },
+    {
+     "file": "crates/geometry/src/quaternion.rs",
+     "kind": "fn",
+     "item": "angle_of_rotation",
+     "crate": "prv-geometry",
+     "published_crate": true
+    },
+    {
+     "file": "crates/geometry/src/quaternion.rs",
+     "kind": "fn",
+     "item": "baseline_compare",
+     "crate": "prv-geometry",
+     "published_crate": true
+    },
+    {
+     "file": "crates/monte_carlo/src/simulator.rs",
+     "kind": "fn",
+     "item": "sample_state",
+     "crate": "prv-monte-carlo",
+     "published_crate": true
+    },
+    {
+     "file": "crates/monte_carlo/src/simulator.rs",
+     "kind": "fn",
+     "item": "run_path",
+     "crate": "prv-monte-carlo",
+     "published_crate": true
+    },
+    {
+     "file": "crates/monte_carlo/src/simulator.rs",
+     "kind": "fn",
+     "item": "stream_final_states",
+     "crate": "prv-monte-carlo",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/backtest.rs",
+     "kind": "struct",
+     "item": "WalkForwardOrigin",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/backtest.rs",
+     "kind": "struct",
+     "item": "WalkForwardResult",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/control.rs",
+     "kind": "struct",
+     "item": "ExecutionSchedule",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/control.rs",
+     "kind": "struct",
+     "item": "ExecutionRiskMetrics",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/finance.rs",
+     "kind": "enum",
+     "item": "FinanceError",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/lib.rs",
+     "kind": "const",
+     "item": "IRISH_VARIABLES",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/lib.rs",
+     "kind": "struct",
+     "item": "WaveHypothesis",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/lib.rs",
+     "kind": "struct",
+     "item": "FalsificationResult",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/lib.rs",
+     "kind": "struct",
+     "item": "WaveFit",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/lib.rs",
+     "kind": "struct",
+     "item": "CoupledModeHypothesis",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/lib.rs",
+     "kind": "struct",
+     "item": "PolicyImpact",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/lib.rs",
+     "kind": "struct",
+     "item": "IrishPolicyEngine",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/lib.rs",
+     "kind": "enum",
+     "item": "PipelineError",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/lib.rs",
+     "kind": "fn",
+     "item": "coupled_mode_value",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/lib.rs",
+     "kind": "fn",
+     "item": "fit_and_test_wave",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/lib.rs",
+     "kind": "fn",
+     "item": "apply_policy_evidence",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/lib.rs",
+     "kind": "fn",
+     "item": "wave_value",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/manifest.rs",
+     "kind": "struct",
+     "item": "EconomicMonteCarloConfig",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/manifest.rs",
+     "kind": "struct",
+     "item": "PricingConfig",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/quality.rs",
+     "kind": "enum",
+     "item": "QualityStatus",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/pipeline/src/quality.rs",
+     "kind": "struct",
+     "item": "QualityCheck",
+     "crate": "prv-pipeline",
+     "published_crate": true
+    },
+    {
+     "file": "crates/policy/src/engine.rs",
+     "kind": "fn",
+     "item": "regime_response",
+     "crate": "prv-policy",
+     "published_crate": true
+    }
+   ],
+   "uncertain_items": [
+    {
+     "file": "crates/cache/src/manager.rs",
+     "kind": "fn",
+     "item": "with_tiers",
+     "crate": "prv-cache",
+     "published_crate": true
+    },
+    {
+     "file": "crates/data/src/error.rs",
+     "kind": "type",
+     "item": "DataResult",
+     "crate": "prv-data",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evaluation/src/backtest.rs",
+     "kind": "struct",
+     "item": "EvaluationResults",
+     "crate": "prv-evaluation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evaluation/src/backtest.rs",
+     "kind": "struct",
+     "item": "NaiveModel",
+     "crate": "prv-evaluation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evaluation/src/backtest.rs",
+     "kind": "struct",
+     "item": "MovingAverageModel",
+     "crate": "prv-evaluation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evaluation/src/backtest.rs",
+     "kind": "struct",
+     "item": "LinearStateModel",
+     "crate": "prv-evaluation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evaluation/src/backtest.rs",
+     "kind": "struct",
+     "item": "NonQuaternionStateModel",
+     "crate": "prv-evaluation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/filter/src/ekf.rs",
+     "kind": "type",
+     "item": "EkfResult",
+     "crate": "prv-filter",
+     "published_crate": true
+    }
+   ],
+   "commented_blocks": [],
+   "commented_lines": 0,
+   "unused_deps": [],
+   "unused_features": []
+  },
+  "directus-rs": {
+   "rs_files": 198,
+   "rs_lines": 81398,
+   "orphan_files": [],
+   "orphan_uncertain": [],
+   "no_consumer_internal": [
+    {
+     "file": "xtask/src/lint_rayon.rs",
+     "kind": "fn",
+     "item": "scan_source",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/policy.rs",
+     "kind": "const",
+     "item": "PROGRAM_RECORD_HASH",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/policy.rs",
+     "kind": "const",
+     "item": "PATH_UNRESOLVABLE_NONHOST",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/policy.rs",
+     "kind": "struct",
+     "item": "PolicyReport",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/policy.rs",
+     "kind": "fn",
+     "item": "validate_living_toml_text",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/tasks/emit_interchange.rs",
+     "kind": "const",
+     "item": "DEFAULT_BASE_URL",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/tasks/emit_interchange.rs",
+     "kind": "const",
+     "item": "FIXTURE_GENERATED_BY",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/tasks/emit_interchange.rs",
+     "kind": "struct",
+     "item": "EmitInterchangeConfig",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/tasks/emit_interchange.rs",
+     "kind": "fn",
+     "item": "resolve_config",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/tasks/emit_interchange.rs",
+     "kind": "struct",
+     "item": "EmitOutcome",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/tasks/emit_interchange.rs",
+     "kind": "fn",
+     "item": "run_emit",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/tasks/scan_target.rs",
+     "kind": "const",
+     "item": "SCAN_SESSION_ID",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/tasks/scan_target.rs",
+     "kind": "struct",
+     "item": "ScanTargetConfig",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/tasks/scan_target.rs",
+     "kind": "fn",
+     "item": "config_from",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/tasks/scan_target.rs",
+     "kind": "fn",
+     "item": "api_child_args",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/tasks/scan_target.rs",
+     "kind": "fn",
+     "item": "endpoints_path",
+     "crate": "xtask",
+     "published_crate": false
+    },
+    {
+     "file": "xtask/src/tasks/scan_target.rs",
+     "kind": "fn",
+     "item": "build_endpoints_manifest",
+     "crate": "xtask",
+     "published_crate": false
+    }
+   ],
+   "no_consumer_public_api": [
+    {
+     "file": "crates/api/benches/loadgen.rs",
+     "kind": "struct",
+     "item": "LoadStats",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/api/src/auth/mod.rs",
+     "kind": "fn",
+     "item": "is_email_valid",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/api/src/auth/mod.rs",
+     "kind": "struct",
+     "item": "PeerIp",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/api/src/auth/mod.rs",
+     "kind": "fn",
+     "item": "route_stall",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/api/src/grc.rs",
+     "kind": "const",
+     "item": "CONTRACT_GRC_TOML",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/api/src/grc.rs",
+     "kind": "enum",
+     "item": "GrcFieldType",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/api/src/grc.rs",
+     "kind": "struct",
+     "item": "GrcFieldSpec",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/api/src/grc.rs",
+     "kind": "struct",
+     "item": "GrcCollectionSpec",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/api/src/grc.rs",
+     "kind": "struct",
+     "item": "GrcPermissionSpec",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/api/src/grc.rs",
+     "kind": "struct",
+     "item": "GrcPolicySpec",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/api/src/grc.rs",
+     "kind": "const",
+     "item": "MASKED_FINANCIAL_FIELDS",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/api/src/grc.rs",
+     "kind": "fn",
+     "item": "policy_uuid_base",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/api/src/grc.rs",
+     "kind": "fn",
+     "item": "collections_index",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/api/src/grc.rs",
+     "kind": "fn",
+     "item": "financial_fields",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/api/src/items.rs",
+     "kind": "fn",
+     "item": "aggregate_crash_response",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/api/src/state.rs",
+     "kind": "fn",
+     "item": "extract_token",
+     "crate": "directus_api",
+     "published_crate": true
+    },
+    {
+     "file": "crates/auth/src/login.rs",
+     "kind": "fn",
+     "item": "get_user_id_by_email",
+     "crate": "directus-auth",
+     "published_crate": true
+    },
+    {
+     "file": "crates/auth/src/login.rs",
+     "kind": "struct",
+     "item": "LoginUser",
+     "crate": "directus-auth",
+     "published_crate": true
+    },
+    {
+     "file": "crates/auth/src/login.rs",
+     "kind": "fn",
+     "item": "read_auth_login_attempts",
+     "crate": "directus-auth",
+     "published_crate": true
+    },
+    {
+     "file": "crates/auth/src/login.rs",
+     "kind": "struct",
+     "item": "RefreshRecord",
+     "crate": "directus-auth",
+     "published_crate": true
+    },
+    {
+     "file": "crates/cache/src/lib.rs",
+     "kind": "fn",
+     "item": "sealed_at",
+     "crate": "directus-cache",
+     "published_crate": true
+    },
+    {
+     "file": "crates/cache/src/lib.rs",
+     "kind": "fn",
+     "item": "record_stale_hit",
+     "crate": "directus-cache",
+     "published_crate": true
+    },
+    {
+     "file": "crates/core/src/collection.rs",
+     "kind": "struct",
+     "item": "RawRelation",
+     "crate": "directus-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/core/src/envelope.rs",
+     "kind": "enum",
+     "item": "EnvelopeDecodeError",
+     "crate": "directus-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/core/src/error.rs",
+     "kind": "struct",
+     "item": "CyclicalRelation",
+     "crate": "directus-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/core/src/error.rs",
+     "kind": "enum",
+     "item": "LicenseInvalidFailure",
+     "crate": "directus-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/core/src/error.rs",
+     "kind": "fn",
+     "item": "hit_rate_limit",
+     "crate": "directus-core",
+     "published_crate": true
+    },
+    {
+     "file": "crates/db/src/ddl.rs",
+     "kind": "fn",
+     "item": "string_length",
+     "crate": "directus-db",
+     "published_crate": true
+    },
+    {
+     "file": "crates/db/src/ddl.rs",
+     "kind": "fn",
+     "item": "constraint_suffix",
+     "crate": "directus-db",
+     "published_crate": true
+    },
+    {
+     "file": "crates/db/src/fragment.rs",
+     "kind": "fn",
+     "item": "push_fragment",
+     "crate": "directus-db",
+     "published_crate": true
+    },
+    {
+     "file": "crates/db/src/lib.rs",
+     "kind": "struct",
+     "item": "UnknownClientError",
+     "crate": "directus-db",
+     "published_crate": true
+    },
+    {
+     "file": "crates/db/src/lib.rs",
+     "kind": "fn",
+     "item": "from_driver",
+     "crate": "directus-db",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/bridge.rs",
+     "kind": "enum",
+     "item": "PayloadClass",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/bridge.rs",
+     "kind": "struct",
+     "item": "OpPayloadSpec",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/engine.rs",
+     "kind": "const",
+     "item": "VENDOR_BASE",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/engine.rs",
+     "kind": "const",
+     "item": "EVENTS_MODULE_SPECIFIER",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/engine.rs",
+     "kind": "fn",
+     "item": "vendor_url",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/event.rs",
+     "kind": "struct",
+     "item": "HandlerEntry",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/event.rs",
+     "kind": "struct",
+     "item": "EventPattern",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/event.rs",
+     "kind": "fn",
+     "item": "is_wildcard",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/event.rs",
+     "kind": "enum",
+     "item": "FailureRung",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/loader.rs",
+     "kind": "enum",
+     "item": "PathError",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/loader.rs",
+     "kind": "struct",
+     "item": "LoaderLimits",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/loader.rs",
+     "kind": "struct",
+     "item": "ManifestRoot",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/loader.rs",
+     "kind": "struct",
+     "item": "VerifiedSource",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/loader.rs",
+     "kind": "fn",
+     "item": "max_module_bytes",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/loader.rs",
+     "kind": "fn",
+     "item": "row_path",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/loader.rs",
+     "kind": "fn",
+     "item": "assert_canonical_path",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/parity.rs",
+     "kind": "struct",
+     "item": "SleepInstruction",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/platform/ai.rs",
+     "kind": "struct",
+     "item": "AiSdk",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/platform/evidence.rs",
+     "kind": "struct",
+     "item": "EvidenceSdk",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/platform/evidence.rs",
+     "kind": "fn",
+     "item": "record_write",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/platform/workers.rs",
+     "kind": "fn",
+     "item": "dedupe_display",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/policy_file.rs",
+     "kind": "struct",
+     "item": "CapabilityRow",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/policy_file.rs",
+     "kind": "enum",
+     "item": "Refinement",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/policy_file.rs",
+     "kind": "struct",
+     "item": "ExtensionRow",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/audit.rs",
+     "kind": "const",
+     "item": "REDACTED_TEXT",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/audit.rs",
+     "kind": "fn",
+     "item": "env_values",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/engine.rs",
+     "kind": "const",
+     "item": "TRIGGER_KEY",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/engine.rs",
+     "kind": "const",
+     "item": "ACCOUNTABILITY_KEY",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/engine.rs",
+     "kind": "const",
+     "item": "LAST_KEY",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/engine.rs",
+     "kind": "const",
+     "item": "REDACTED_OPERATION_TYPES",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/engine.rs",
+     "kind": "struct",
+     "item": "FlowRejection",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/error.rs",
+     "kind": "fn",
+     "item": "is_valve",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/exec.rs",
+     "kind": "const",
+     "item": "FORK_MAX_MEMORY_MB",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/exec.rs",
+     "kind": "const",
+     "item": "FORK_TIMEOUT_MS",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/exec.rs",
+     "kind": "const",
+     "item": "DEFAULT_SCRIPT_SIZE_BYTES",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/exec.rs",
+     "kind": "const",
+     "item": "MARSHAL_DEPTH",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/ops/mail.rs",
+     "kind": "struct",
+     "item": "RateConsumption",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/ops/mod.rs",
+     "kind": "fn",
+     "item": "with_mail_rate_limit",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/ops/parse_filter.rs",
+     "kind": "const",
+     "item": "LOGICAL_FILTER_OPERATORS",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/ops/parse_filter.rs",
+     "kind": "fn",
+     "item": "parse_now",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/ops/parse_filter.rs",
+     "kind": "fn",
+     "item": "adjust_date",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/ops/trigger.rs",
+     "kind": "fn",
+     "item": "warn_reason",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mcp/src/auth.rs",
+     "kind": "const",
+     "item": "WWW_AUTHENTICATE",
+     "crate": "directus-mcp",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mcp/src/auth.rs",
+     "kind": "const",
+     "item": "EXPOSE_HEADERS",
+     "crate": "directus-mcp",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mcp/src/auth.rs",
+     "kind": "fn",
+     "item": "is_oauth",
+     "crate": "directus-mcp",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mcp/src/auth.rs",
+     "kind": "fn",
+     "item": "build_www_authenticate",
+     "crate": "directus-mcp",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mcp/src/auth.rs",
+     "kind": "fn",
+     "item": "unauthorized_response",
+     "crate": "directus-mcp",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mcp/src/auth.rs",
+     "kind": "fn",
+     "item": "settings_disabled_response",
+     "crate": "directus-mcp",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mcp/src/auth.rs",
+     "kind": "fn",
+     "item": "oauth_disabled_response",
+     "crate": "directus-mcp",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mcp/src/gates.rs",
+     "kind": "struct",
+     "item": "McpUrls",
+     "crate": "directus-mcp",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mcp/src/handler.rs",
+     "kind": "struct",
+     "item": "DataOutcome",
+     "crate": "directus-mcp",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mcp/src/inventory.rs",
+     "kind": "struct",
+     "item": "AnnHints",
+     "crate": "directus-mcp",
+     "published_crate": true
+    },
+    {
+     "file": "crates/mcp/src/rate_limit.rs",
+     "kind": "const",
+     "item": "FORK_MCP_OAUTH",
+     "crate": "directus-mcp",
+     "published_crate": true
+    },
+    {
+     "file": "crates/permissions/src/field_map.rs",
+     "kind": "struct",
+     "item": "PathEntry",
+     "crate": "directus-permissions",
+     "published_crate": true
+    },
+    {
+     "file": "crates/permissions/src/lib.rs",
+     "kind": "struct",
+     "item": "PermissionFilter",
+     "crate": "directus-permissions",
+     "published_crate": true
+    },
+    {
+     "file": "crates/permissions/src/lib.rs",
+     "kind": "fn",
+     "item": "referenced_variables",
+     "crate": "directus-permissions",
+     "published_crate": true
+    },
+    {
+     "file": "crates/permissions/src/policy.rs",
+     "kind": "fn",
+     "item": "substitute_variables",
+     "crate": "directus-permissions",
+     "published_crate": true
+    },
+    {
+     "file": "crates/permissions/src/policy.rs",
+     "kind": "fn",
+     "item": "with_app_minimal_permissions",
+     "crate": "directus-permissions",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/engine.rs",
+     "kind": "fn",
+     "item": "shape_rows_selection",
+     "crate": "directus-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/lower.rs",
+     "kind": "fn",
+     "item": "join_m2o",
+     "crate": "directus-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/lower.rs",
+     "kind": "fn",
+     "item": "where_and",
+     "crate": "directus-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/lower.rs",
+     "kind": "fn",
+     "item": "field_is_searchable",
+     "crate": "directus-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/lower.rs",
+     "kind": "fn",
+     "item": "shaped_item",
+     "crate": "directus-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/params.rs",
+     "kind": "fn",
+     "item": "sanitize_fields",
+     "crate": "directus-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/params.rs",
+     "kind": "fn",
+     "item": "sanitize_sort",
+     "crate": "directus-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/params.rs",
+     "kind": "fn",
+     "item": "sanitize_aggregate",
+     "crate": "directus-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/params.rs",
+     "kind": "fn",
+     "item": "sanitize_meta",
+     "crate": "directus-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/params.rs",
+     "kind": "fn",
+     "item": "sanitize_deep",
+     "crate": "directus-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/params.rs",
+     "kind": "fn",
+     "item": "sanitize_alias",
+     "crate": "directus-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/params.rs",
+     "kind": "fn",
+     "item": "validate_json_function",
+     "crate": "directus-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/params.rs",
+     "kind": "fn",
+     "item": "parse_filter_port",
+     "crate": "directus-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/params.rs",
+     "kind": "fn",
+     "item": "validate_filter",
+     "crate": "directus-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/router/src/lib.rs",
+     "kind": "fn",
+     "item": "dispatch_from",
+     "crate": "directus-router",
+     "published_crate": true
+    },
+    {
+     "file": "crates/schema/src/interchange.rs",
+     "kind": "struct",
+     "item": "AgentNode",
+     "crate": "directus-schema",
+     "published_crate": true
+    },
+    {
+     "file": "crates/schema/src/interchange.rs",
+     "kind": "struct",
+     "item": "SurfaceTags",
+     "crate": "directus-schema",
+     "published_crate": true
+    },
+    {
+     "file": "crates/schema/src/introspect.rs",
+     "kind": "struct",
+     "item": "DbTable",
+     "crate": "directus-schema",
+     "published_crate": true
+    },
+    {
+     "file": "crates/schema/src/meta.rs",
+     "kind": "struct",
+     "item": "CollectionRow",
+     "crate": "directus-schema",
+     "published_crate": true
+    },
+    {
+     "file": "crates/schema/src/meta.rs",
+     "kind": "struct",
+     "item": "FieldRow",
+     "crate": "directus-schema",
+     "published_crate": true
+    },
+    {
+     "file": "crates/schema/src/meta.rs",
+     "kind": "fn",
+     "item": "bool_value",
+     "crate": "directus-schema",
+     "published_crate": true
+    },
+    {
+     "file": "crates/schema/src/system_data.rs",
+     "kind": "struct",
+     "item": "SystemCollectionRow",
+     "crate": "directus-schema",
+     "published_crate": true
+    },
+    {
+     "file": "crates/web/src/api.rs",
+     "kind": "const",
+     "item": "DEFAULT_API_BASE",
+     "crate": "directus-web",
+     "published_crate": true
+    },
+    {
+     "file": "crates/web/src/api.rs",
+     "kind": "const",
+     "item": "PROBE_TIMEOUT_SECS",
+     "crate": "directus-web",
+     "published_crate": true
+    },
+    {
+     "file": "crates/web/src/api.rs",
+     "kind": "enum",
+     "item": "ContractProbeFailure",
+     "crate": "directus-web",
+     "published_crate": true
+    },
+    {
+     "file": "crates/web/src/api.rs",
+     "kind": "fn",
+     "item": "observe_body",
+     "crate": "directus-web",
+     "published_crate": true
+    },
+    {
+     "file": "crates/web/src/api.rs",
+     "kind": "fn",
+     "item": "run_probes",
+     "crate": "directus-web",
+     "published_crate": true
+    },
+    {
+     "file": "crates/web/src/contract.rs",
+     "kind": "struct",
+     "item": "ConsumerContract",
+     "crate": "directus-web",
+     "published_crate": true
+    },
+    {
+     "file": "crates/web/src/contract.rs",
+     "kind": "struct",
+     "item": "ParityContract",
+     "crate": "directus-web",
+     "published_crate": true
+    },
+    {
+     "file": "crates/web/src/contract.rs",
+     "kind": "struct",
+     "item": "ParityProbe",
+     "crate": "directus-web",
+     "published_crate": true
+    },
+    {
+     "file": "crates/web/src/contract.rs",
+     "kind": "struct",
+     "item": "A11yContract",
+     "crate": "directus-web",
+     "published_crate": true
+    },
+    {
+     "file": "crates/web/src/contract.rs",
+     "kind": "struct",
+     "item": "A11yStatusRows",
+     "crate": "directus-web",
+     "published_crate": true
+    },
+    {
+     "file": "crates/web/src/contract.rs",
+     "kind": "struct",
+     "item": "M5Section",
+     "crate": "directus-web",
+     "published_crate": true
+    },
+    {
+     "file": "crates/web/src/contract.rs",
+     "kind": "struct",
+     "item": "M5ParityGate",
+     "crate": "directus-web",
+     "published_crate": true
+    },
+    {
+     "file": "crates/web/src/contract.rs",
+     "kind": "struct",
+     "item": "StatusVocabulary",
+     "crate": "directus-web",
+     "published_crate": true
+    },
+    {
+     "file": "crates/web/src/router.rs",
+     "kind": "const",
+     "item": "PUBLIC_PATH_ENV",
+     "crate": "directus-web",
+     "published_crate": true
+    },
+    {
+     "file": "crates/web/src/router.rs",
+     "kind": "fn",
+     "item": "asset_mount_from_env",
+     "crate": "directus-web",
+     "published_crate": true
+    },
+    {
+     "file": "crates/xtest/src/capture.rs",
+     "kind": "fn",
+     "item": "from_captured",
+     "crate": "directus-xtest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/xtest/src/diff.rs",
+     "kind": "const",
+     "item": "EXCERPT_MAX",
+     "crate": "directus-xtest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/xtest/src/fixture.rs",
+     "kind": "const",
+     "item": "AUTH_ROLES",
+     "crate": "directus-xtest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/xtest/src/fixture.rs",
+     "kind": "const",
+     "item": "METHODS",
+     "crate": "directus-xtest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/xtest/src/http.rs",
+     "kind": "fn",
+     "item": "host_port",
+     "crate": "directus-xtest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/xtest/src/loadgen.rs",
+     "kind": "fn",
+     "item": "synth_variants",
+     "crate": "directus-xtest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/xtest/src/negative.rs",
+     "kind": "struct",
+     "item": "NegativeRow",
+     "crate": "directus-xtest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/xtest/src/negative.rs",
+     "kind": "fn",
+     "item": "run_one",
+     "crate": "directus-xtest",
+     "published_crate": true
+    },
+    {
+     "file": "crates/xtest/src/shadow.rs",
+     "kind": "struct",
+     "item": "ShadowRow",
+     "crate": "directus-xtest",
+     "published_crate": true
+    },
+    {
+     "file": "tests/web/e2e/src/a11y.rs",
+     "kind": "struct",
+     "item": "RouteVerdict",
+     "crate": "directus-web-e2e",
+     "published_crate": true
+    },
+    {
+     "file": "tests/web/e2e/src/a11y.rs",
+     "kind": "fn",
+     "item": "is_acceptable",
+     "crate": "directus-web-e2e",
+     "published_crate": true
+    },
+    {
+     "file": "tests/web/e2e/src/a11y.rs",
+     "kind": "struct",
+     "item": "ContractA11y",
+     "crate": "directus-web-e2e",
+     "published_crate": true
+    },
+    {
+     "file": "tests/web/e2e/src/boot.rs",
+     "kind": "const",
+     "item": "FIXTURE_SESSION_ID",
+     "crate": "directus-web-e2e",
+     "published_crate": true
+    },
+    {
+     "file": "tests/web/e2e/src/check.rs",
+     "kind": "struct",
+     "item": "CheckReport",
+     "crate": "directus-web-e2e",
+     "published_crate": true
+    },
+    {
+     "file": "tests/web/e2e/src/driver.rs",
+     "kind": "fn",
+     "item": "repo_root_from_tools",
+     "crate": "directus-web-e2e",
+     "published_crate": true
+    },
+    {
+     "file": "tests/web/e2e/src/playwright.rs",
+     "kind": "fn",
+     "item": "work_dir",
+     "crate": "directus-web-e2e",
+     "published_crate": true
+    },
+    {
+     "file": "tests/web/e2e/src/playwright.rs",
+     "kind": "fn",
+     "item": "provisioning_check",
+     "crate": "directus-web-e2e",
+     "published_crate": true
+    },
+    {
+     "file": "tests/web/e2e/src/playwright.rs",
+     "kind": "struct",
+     "item": "ProbeOutput",
+     "crate": "directus-web-e2e",
+     "published_crate": true
+    },
+    {
+     "file": "tests/web/e2e/src/playwright.rs",
+     "kind": "struct",
+     "item": "ProbedEngine",
+     "crate": "directus-web-e2e",
+     "published_crate": true
+    },
+    {
+     "file": "tests/web/e2e/src/report.rs",
+     "kind": "fn",
+     "item": "render_divergence_doc",
+     "crate": "directus-web-e2e",
+     "published_crate": true
+    },
+    {
+     "file": "tests/web/e2e/src/report.rs",
+     "kind": "fn",
+     "item": "render_a11y_doc",
+     "crate": "directus-web-e2e",
+     "published_crate": true
+    },
+    {
+     "file": "tests/web/e2e/src/scenario.rs",
+     "kind": "struct",
+     "item": "Drivers",
+     "crate": "directus-web-e2e",
+     "published_crate": true
+    },
+    {
+     "file": "tests/web/e2e/src/scenario.rs",
+     "kind": "const",
+     "item": "MILESTONE_VOCAB",
+     "crate": "directus-web-e2e",
+     "published_crate": true
+    }
+   ],
+   "uncertain_items": [
+    {
+     "file": "crates/auth/src/lib.rs",
+     "kind": "enum",
+     "item": "TokenKind",
+     "crate": "directus-auth",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/bridge.rs",
+     "kind": "struct",
+     "item": "FieldSpec",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/event.rs",
+     "kind": "fn",
+     "item": "rung_for",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/loader.rs",
+     "kind": "fn",
+     "item": "parent_segments",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/platform/workers.rs",
+     "kind": "fn",
+     "item": "clone_share",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/ext-host/src/scope.rs",
+     "kind": "fn",
+     "item": "allows_request",
+     "crate": "directus-ext-host",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/engine.rs",
+     "kind": "fn",
+     "item": "with_surface",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/lib.rs",
+     "kind": "type",
+     "item": "FlowsResult",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/ops/lane.rs",
+     "kind": "enum",
+     "item": "LaneSealError",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/ops/mod.rs",
+     "kind": "fn",
+     "item": "with_sealed_lanes",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/ops/mod.rs",
+     "kind": "struct",
+     "item": "ExecOperation",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/ops/notification.rs",
+     "kind": "struct",
+     "item": "DataAccessNotifications",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/flows/src/ops/parse_filter.rs",
+     "kind": "type",
+     "item": "NowMs",
+     "crate": "directus-flows",
+     "published_crate": true
+    },
+    {
+     "file": "crates/router/src/lib.rs",
+     "kind": "const",
+     "item": "LADDER",
+     "crate": "directus-router",
+     "published_crate": true
+    },
+    {
+     "file": "crates/router/src/lib.rs",
+     "kind": "struct",
+     "item": "RouteDecision",
+     "crate": "directus-router",
+     "published_crate": true
+    },
+    {
+     "file": "crates/router/src/lib.rs",
+     "kind": "fn",
+     "item": "start_rung",
+     "crate": "directus-router",
+     "published_crate": true
+    },
+    {
+     "file": "crates/store/src/lib.rs",
+     "kind": "trait",
+     "item": "CasRepository",
+     "crate": "directus-store",
+     "published_crate": true
+    },
+    {
+     "file": "tests/web/e2e/src/driver.rs",
+     "kind": "struct",
+     "item": "EngineProbe",
+     "crate": "directus-web-e2e",
+     "published_crate": true
+    }
+   ],
+   "commented_blocks": [],
+   "commented_lines": 0,
+   "unused_deps": [
+    {
+     "crate": "directus_api_sealed_bench",
+     "manifest": "crates/api/benches-sealed/Cargo.toml",
+     "dep": "directus_api",
+     "section": "dependencies"
+    },
+    {
+     "crate": "directus_api_sealed_bench",
+     "manifest": "crates/api/benches-sealed/Cargo.toml",
+     "dep": "directus_core",
+     "section": "dependencies"
+    },
+    {
+     "crate": "directus_api_sealed_bench",
+     "manifest": "crates/api/benches-sealed/Cargo.toml",
+     "dep": "directus_db",
+     "section": "dependencies"
+    },
+    {
+     "crate": "directus_api_sealed_bench",
+     "manifest": "crates/api/benches-sealed/Cargo.toml",
+     "dep": "directus_auth",
+     "section": "dependencies"
+    },
+    {
+     "crate": "directus_api_sealed_bench",
+     "manifest": "crates/api/benches-sealed/Cargo.toml",
+     "dep": "directus_schema",
+     "section": "dependencies"
+    },
+    {
+     "crate": "directus-db",
+     "manifest": "crates/db/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "directus-db",
+     "manifest": "crates/db/Cargo.toml",
+     "dep": "openssl",
+     "section": "dependencies"
+    },
+    {
+     "crate": "directus-mcp",
+     "manifest": "crates/mcp/Cargo.toml",
+     "dep": "tracing",
+     "section": "dependencies"
+    },
+    {
+     "crate": "directus-query",
+     "manifest": "crates/query/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    }
+   ],
+   "unused_features": [
+    {
+     "crate": "directus-auth",
+     "manifest": "crates/auth/Cargo.toml",
+     "feature": "mssql",
+     "published_crate": true
+    },
+    {
+     "crate": "directus-auth",
+     "manifest": "crates/auth/Cargo.toml",
+     "feature": "oracle",
+     "published_crate": true
+    },
+    {
+     "crate": "directus-web",
+     "manifest": "crates/web/Cargo.toml",
+     "feature": "server",
+     "published_crate": true
+    }
+   ]
+  },
+  "theLiGI": {
+   "rs_files": 72,
+   "rs_lines": 8389,
+   "orphan_files": [],
+   "orphan_uncertain": [],
+   "no_consumer_internal": [],
+   "no_consumer_public_api": [
+    {
+     "file": "crates/acquisition/src/lib.rs",
+     "kind": "enum",
+     "item": "AcquisitionError",
+     "crate": "theligi-acquisition",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "struct",
+     "item": "TopicGeneratorInput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "struct",
+     "item": "TopicGenerator",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "struct",
+     "item": "SimilarityDetectorInput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "struct",
+     "item": "SimilarityDetector",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "struct",
+     "item": "SaturationDetectorInput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "struct",
+     "item": "SaturationDetector",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "struct",
+     "item": "AudienceAffinityInput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "struct",
+     "item": "PlatformAffinityInput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "struct",
+     "item": "EvidenceScorerInput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "struct",
+     "item": "GnnInferenceInput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "struct",
+     "item": "GnnInference",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/artifact/src/lib.rs",
+     "kind": "enum",
+     "item": "ArtifactError",
+     "crate": "theligi-artifact",
+     "published_crate": true
+    },
+    {
+     "file": "crates/authorization/src/lib.rs",
+     "kind": "fn",
+     "item": "with_tenant",
+     "crate": "theligi-authorization",
+     "published_crate": true
+    },
+    {
+     "file": "crates/authorization/src/lib.rs",
+     "kind": "fn",
+     "item": "with_session",
+     "crate": "theligi-authorization",
+     "published_crate": true
+    },
+    {
+     "file": "crates/authorization/src/lib.rs",
+     "kind": "fn",
+     "item": "with_claim",
+     "crate": "theligi-authorization",
+     "published_crate": true
+    },
+    {
+     "file": "crates/authorization/src/lib.rs",
+     "kind": "fn",
+     "item": "is_isolated",
+     "crate": "theligi-authorization",
+     "published_crate": true
+    },
+    {
+     "file": "crates/browser/src/lib.rs",
+     "kind": "enum",
+     "item": "BrowserError",
+     "crate": "theligi-browser",
+     "published_crate": true
+    },
+    {
+     "file": "crates/browser/src/lib.rs",
+     "kind": "struct",
+     "item": "WebDriverSession",
+     "crate": "theligi-browser",
+     "published_crate": true
+    },
+    {
+     "file": "crates/cache/src/lib.rs",
+     "kind": "struct",
+     "item": "HierarchicalCacheWrapper",
+     "crate": "theligi-cache",
+     "published_crate": true
+    },
+    {
+     "file": "crates/certification/src/lib.rs",
+     "kind": "enum",
+     "item": "ScopeDomain",
+     "crate": "theligi-certification",
+     "published_crate": true
+    },
+    {
+     "file": "crates/certification/src/lib.rs",
+     "kind": "struct",
+     "item": "ScopeAssessment",
+     "crate": "theligi-certification",
+     "published_crate": true
+    },
+    {
+     "file": "crates/certification/src/lib.rs",
+     "kind": "struct",
+     "item": "AstNode",
+     "crate": "theligi-certification",
+     "published_crate": true
+    },
+    {
+     "file": "crates/certification/src/lib.rs",
+     "kind": "struct",
+     "item": "AstArtifact",
+     "crate": "theligi-certification",
+     "published_crate": true
+    },
+    {
+     "file": "crates/certification/src/lib.rs",
+     "kind": "fn",
+     "item": "ast_artifact",
+     "crate": "theligi-certification",
+     "published_crate": true
+    },
+    {
+     "file": "crates/certification/src/lib.rs",
+     "kind": "enum",
+     "item": "CertificationStatus",
+     "crate": "theligi-certification",
+     "published_crate": true
+    },
+    {
+     "file": "crates/certification/src/lib.rs",
+     "kind": "struct",
+     "item": "CertificationCheck",
+     "crate": "theligi-certification",
+     "published_crate": true
+    },
+    {
+     "file": "crates/certification/src/lib.rs",
+     "kind": "struct",
+     "item": "CertificationReport",
+     "crate": "theligi-certification",
+     "published_crate": true
+    },
+    {
+     "file": "crates/content/src/continuous.rs",
+     "kind": "fn",
+     "item": "link_chronological",
+     "crate": "theligi-content",
+     "published_crate": true
+    },
+    {
+     "file": "crates/content/src/continuous.rs",
+     "kind": "fn",
+     "item": "create_topic",
+     "crate": "theligi-content",
+     "published_crate": true
+    },
+    {
+     "file": "crates/content/src/discrete.rs",
+     "kind": "fn",
+     "item": "attach_evidence",
+     "crate": "theligi-content",
+     "published_crate": true
+    },
+    {
+     "file": "crates/content/src/lib.rs",
+     "kind": "enum",
+     "item": "DiscreteNodeKind",
+     "crate": "theligi-content",
+     "published_crate": true
+    },
+    {
+     "file": "crates/content/src/lib.rs",
+     "kind": "enum",
+     "item": "DiscreteEdgeKind",
+     "crate": "theligi-content",
+     "published_crate": true
+    },
+    {
+     "file": "crates/content/src/lib.rs",
+     "kind": "enum",
+     "item": "ContinuousNodeKind",
+     "crate": "theligi-content",
+     "published_crate": true
+    },
+    {
+     "file": "crates/content/src/state_machine.rs",
+     "kind": "enum",
+     "item": "TransitionError",
+     "crate": "theligi-content",
+     "published_crate": true
+    },
+    {
+     "file": "crates/content/src/state_machine.rs",
+     "kind": "fn",
+     "item": "try_publish",
+     "crate": "theligi-content",
+     "published_crate": true
+    },
+    {
+     "file": "crates/content/src/state_machine.rs",
+     "kind": "fn",
+     "item": "try_complete",
+     "crate": "theligi-content",
+     "published_crate": true
+    },
+    {
+     "file": "crates/content/src/state_machine.rs",
+     "kind": "fn",
+     "item": "revert_to_draft",
+     "crate": "theligi-content",
+     "published_crate": true
+    },
+    {
+     "file": "crates/content/src/state_machine.rs",
+     "kind": "fn",
+     "item": "validate_stream_edge",
+     "crate": "theligi-content",
+     "published_crate": true
+    },
+    {
+     "file": "crates/data_access/src/lib.rs",
+     "kind": "struct",
+     "item": "HierarchicalDataAccess",
+     "crate": "theligi-data-access",
+     "published_crate": true
+    },
+    {
+     "file": "crates/desktop/src/lib.rs",
+     "kind": "fn",
+     "item": "run_tui",
+     "crate": "theligi-desktop",
+     "published_crate": true
+    },
+    {
+     "file": "crates/desktop/src/main.rs",
+     "kind": "enum",
+     "item": "DesktopError",
+     "crate": "theligi-desktop",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evidence/src/lib.rs",
+     "kind": "enum",
+     "item": "ProvenanceSourceType",
+     "crate": "theligi-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evidence/src/sufficiency.rs",
+     "kind": "struct",
+     "item": "SufficiencyResult",
+     "crate": "theligi-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evidence/src/sufficiency.rs",
+     "kind": "fn",
+     "item": "evaluate_sufficiency",
+     "crate": "theligi-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evidence/src/sufficiency.rs",
+     "kind": "struct",
+     "item": "LineageLink",
+     "crate": "theligi-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evidence/src/sufficiency.rs",
+     "kind": "fn",
+     "item": "compute_hash",
+     "crate": "theligi-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evidence/src/sufficiency.rs",
+     "kind": "fn",
+     "item": "chain_link",
+     "crate": "theligi-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evidence/src/sufficiency.rs",
+     "kind": "fn",
+     "item": "verify_link",
+     "crate": "theligi-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evidence/src/sufficiency.rs",
+     "kind": "fn",
+     "item": "verify_chain",
+     "crate": "theligi-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/feedback/src/adaptation.rs",
+     "kind": "struct",
+     "item": "AdaptationPolicy",
+     "crate": "theligi-feedback",
+     "published_crate": true
+    },
+    {
+     "file": "crates/feedback/src/adaptation.rs",
+     "kind": "struct",
+     "item": "ScoreUpdateRules",
+     "crate": "theligi-feedback",
+     "published_crate": true
+    },
+    {
+     "file": "crates/feedback/src/adaptation.rs",
+     "kind": "struct",
+     "item": "RollbackPolicy",
+     "crate": "theligi-feedback",
+     "published_crate": true
+    },
+    {
+     "file": "crates/feedback/src/adaptation.rs",
+     "kind": "struct",
+     "item": "AdaptationState",
+     "crate": "theligi-feedback",
+     "published_crate": true
+    },
+    {
+     "file": "crates/feedback/src/adaptation.rs",
+     "kind": "fn",
+     "item": "should_rollback",
+     "crate": "theligi-feedback",
+     "published_crate": true
+    },
+    {
+     "file": "crates/feedback/src/adaptation.rs",
+     "kind": "fn",
+     "item": "rollback_target",
+     "crate": "theligi-feedback",
+     "published_crate": true
+    },
+    {
+     "file": "crates/feedback/src/lib.rs",
+     "kind": "enum",
+     "item": "FeedbackError",
+     "crate": "theligi-feedback",
+     "published_crate": true
+    },
+    {
+     "file": "crates/feedback/src/lib.rs",
+     "kind": "struct",
+     "item": "FeedbackSignal",
+     "crate": "theligi-feedback",
+     "published_crate": true
+    },
+    {
+     "file": "crates/graph/src/lib.rs",
+     "kind": "enum",
+     "item": "GraphError",
+     "crate": "theligi-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/graph/src/traversal.rs",
+     "kind": "fn",
+     "item": "dfs",
+     "crate": "theligi-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/graph/src/traversal.rs",
+     "kind": "fn",
+     "item": "shortest_path",
+     "crate": "theligi-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/graph/src/types.rs",
+     "kind": "fn",
+     "item": "in_degree",
+     "crate": "theligi-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/graph/src/types.rs",
+     "kind": "fn",
+     "item": "out_degree",
+     "crate": "theligi-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/graph/src/types.rs",
+     "kind": "fn",
+     "item": "edges_by_kind",
+     "crate": "theligi-graph",
+     "published_crate": true
+    },
+    {
+     "file": "crates/instagram/src/lib.rs",
+     "kind": "enum",
+     "item": "InstagramError",
+     "crate": "theligi-instagram",
+     "published_crate": true
+    },
+    {
+     "file": "crates/knowledge/src/helixdb_backend.rs",
+     "kind": "struct",
+     "item": "HelixDbBackend",
+     "crate": "theligi-knowledge",
+     "published_crate": true
+    },
+    {
+     "file": "crates/knowledge/src/lib.rs",
+     "kind": "struct",
+     "item": "ProjectionMetadata",
+     "crate": "theligi-knowledge",
+     "published_crate": true
+    },
+    {
+     "file": "crates/knowledge/src/oxigraph_backend.rs",
+     "kind": "struct",
+     "item": "OxigraphBackend",
+     "crate": "theligi-knowledge",
+     "published_crate": true
+    },
+    {
+     "file": "crates/knowledge/src/projection.rs",
+     "kind": "struct",
+     "item": "DualStoreProjection",
+     "crate": "theligi-knowledge",
+     "published_crate": true
+    },
+    {
+     "file": "crates/linkedin/src/lib.rs",
+     "kind": "enum",
+     "item": "LinkedInError",
+     "crate": "theligi-linkedin",
+     "published_crate": true
+    },
+    {
+     "file": "crates/message/src/lib.rs",
+     "kind": "struct",
+     "item": "MessageEnvelope",
+     "crate": "theligi-message",
+     "published_crate": true
+    },
+    {
+     "file": "crates/message/src/lib.rs",
+     "kind": "struct",
+     "item": "Notification",
+     "crate": "theligi-message",
+     "published_crate": true
+    },
+    {
+     "file": "crates/observability/src/lib.rs",
+     "kind": "enum",
+     "item": "ObservabilityError",
+     "crate": "theligi-observability",
+     "published_crate": true
+    },
+    {
+     "file": "crates/observability/src/lib.rs",
+     "kind": "struct",
+     "item": "LogEntry",
+     "crate": "theligi-observability",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/lib.rs",
+     "kind": "struct",
+     "item": "QueryConstraint",
+     "crate": "theligi-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/lib.rs",
+     "kind": "enum",
+     "item": "QueryOperator",
+     "crate": "theligi-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/lib.rs",
+     "kind": "struct",
+     "item": "ValidatedQuery",
+     "crate": "theligi-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/lib.rs",
+     "kind": "struct",
+     "item": "AuthorizedQuery",
+     "crate": "theligi-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/lib.rs",
+     "kind": "enum",
+     "item": "ParseResult",
+     "crate": "theligi-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/lib.rs",
+     "kind": "enum",
+     "item": "AuthorizationResult",
+     "crate": "theligi-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/repository/src/lib.rs",
+     "kind": "struct",
+     "item": "InMemoryRepository",
+     "crate": "theligi-repository",
+     "published_crate": true
+    },
+    {
+     "file": "crates/rig_agentic/src/lib.rs",
+     "kind": "enum",
+     "item": "AgentCapability",
+     "crate": "theligi-rig-agentic",
+     "published_crate": true
+    },
+    {
+     "file": "crates/rig_agentic/src/lib.rs",
+     "kind": "struct",
+     "item": "EvidenceRef",
+     "crate": "theligi-rig-agentic",
+     "published_crate": true
+    },
+    {
+     "file": "crates/rig_agentic/src/lib.rs",
+     "kind": "struct",
+     "item": "AgentRequest",
+     "crate": "theligi-rig-agentic",
+     "published_crate": true
+    },
+    {
+     "file": "crates/rig_agentic/src/lib.rs",
+     "kind": "struct",
+     "item": "AgentProposal",
+     "crate": "theligi-rig-agentic",
+     "published_crate": true
+    },
+    {
+     "file": "crates/rig_agentic/src/lib.rs",
+     "kind": "struct",
+     "item": "Hypothesis",
+     "crate": "theligi-rig-agentic",
+     "published_crate": true
+    },
+    {
+     "file": "crates/rig_agentic/src/lib.rs",
+     "kind": "enum",
+     "item": "FalsificationOutcome",
+     "crate": "theligi-rig-agentic",
+     "published_crate": true
+    },
+    {
+     "file": "crates/rig_agentic/src/lib.rs",
+     "kind": "struct",
+     "item": "HypothesisResult",
+     "crate": "theligi-rig-agentic",
+     "published_crate": true
+    },
+    {
+     "file": "crates/rig_agentic/src/lib.rs",
+     "kind": "enum",
+     "item": "AgenticError",
+     "crate": "theligi-rig-agentic",
+     "published_crate": true
+    },
+    {
+     "file": "crates/scheduler/src/lib.rs",
+     "kind": "enum",
+     "item": "SchedulerError",
+     "crate": "theligi-scheduler",
+     "published_crate": true
+    },
+    {
+     "file": "crates/scheduler/src/lib.rs",
+     "kind": "enum",
+     "item": "JobStatus",
+     "crate": "theligi-scheduler",
+     "published_crate": true
+    },
+    {
+     "file": "crates/scheduler/src/lib.rs",
+     "kind": "struct",
+     "item": "Job",
+     "crate": "theligi-scheduler",
+     "published_crate": true
+    },
+    {
+     "file": "crates/schema/src/lib.rs",
+     "kind": "struct",
+     "item": "FieldDefinition",
+     "crate": "theligi-schema",
+     "published_crate": true
+    },
+    {
+     "file": "crates/schema/src/lib.rs",
+     "kind": "struct",
+     "item": "ResourceSchema",
+     "crate": "theligi-schema",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/compliance.rs",
+     "kind": "enum",
+     "item": "RegionalRegulation",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/compliance.rs",
+     "kind": "enum",
+     "item": "AiRiskClass",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/compliance.rs",
+     "kind": "struct",
+     "item": "ComplianceContext",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/compliance.rs",
+     "kind": "struct",
+     "item": "ControlEvidence",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/compliance.rs",
+     "kind": "struct",
+     "item": "ComplianceFeedback",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/compliance.rs",
+     "kind": "enum",
+     "item": "ComplianceDecision",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/compliance.rs",
+     "kind": "struct",
+     "item": "ComplianceReport",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/lib.rs",
+     "kind": "enum",
+     "item": "SecurityError",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/lib.rs",
+     "kind": "struct",
+     "item": "Principal",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/lib.rs",
+     "kind": "fn",
+     "item": "isolate_credential",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/ux.rs",
+     "kind": "enum",
+     "item": "UxLaw",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/ux.rs",
+     "kind": "struct",
+     "item": "UxEvidence",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/ux.rs",
+     "kind": "struct",
+     "item": "UxViolation",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/sparql/src/lib.rs",
+     "kind": "fn",
+     "item": "with_order_by",
+     "crate": "theligi-sparql",
+     "published_crate": true
+    },
+    {
+     "file": "crates/sparql/src/lib.rs",
+     "kind": "fn",
+     "item": "with_limit",
+     "crate": "theligi-sparql",
+     "published_crate": true
+    },
+    {
+     "file": "crates/sparql/src/lib.rs",
+     "kind": "fn",
+     "item": "with_offset",
+     "crate": "theligi-sparql",
+     "published_crate": true
+    },
+    {
+     "file": "crates/sparql/src/lib.rs",
+     "kind": "fn",
+     "item": "to_deterministic_string",
+     "crate": "theligi-sparql",
+     "published_crate": true
+    },
+    {
+     "file": "crates/sparql/src/lib.rs",
+     "kind": "enum",
+     "item": "SparqlOrderTerm",
+     "crate": "theligi-sparql",
+     "published_crate": true
+    },
+    {
+     "file": "crates/sparql/src/lib.rs",
+     "kind": "fn",
+     "item": "to_sparql_string",
+     "crate": "theligi-sparql",
+     "published_crate": true
+    },
+    {
+     "file": "crates/sparql/src/lib.rs",
+     "kind": "enum",
+     "item": "SparqlError",
+     "crate": "theligi-sparql",
+     "published_crate": true
+    },
+    {
+     "file": "crates/telemetry/src/lib.rs",
+     "kind": "enum",
+     "item": "TelemetryError",
+     "crate": "theligi-telemetry",
+     "published_crate": true
+    },
+    {
+     "file": "crates/telemetry/src/normalization.rs",
+     "kind": "enum",
+     "item": "CanonicalMetric",
+     "crate": "theligi-telemetry",
+     "published_crate": true
+    },
+    {
+     "file": "crates/telemetry/src/normalization.rs",
+     "kind": "struct",
+     "item": "NormalizedMetric",
+     "crate": "theligi-telemetry",
+     "published_crate": true
+    },
+    {
+     "file": "crates/telemetry/src/normalization.rs",
+     "kind": "struct",
+     "item": "PlatformMetricRule",
+     "crate": "theligi-telemetry",
+     "published_crate": true
+    },
+    {
+     "file": "crates/telemetry/src/normalization.rs",
+     "kind": "fn",
+     "item": "normalize_metric_name",
+     "crate": "theligi-telemetry",
+     "published_crate": true
+    },
+    {
+     "file": "crates/telemetry/src/normalization.rs",
+     "kind": "fn",
+     "item": "platform_rules",
+     "crate": "theligi-telemetry",
+     "published_crate": true
+    },
+    {
+     "file": "crates/telemetry/src/normalization.rs",
+     "kind": "struct",
+     "item": "NormalizedObservation",
+     "crate": "theligi-telemetry",
+     "published_crate": true
+    },
+    {
+     "file": "crates/tui/src/lib.rs",
+     "kind": "enum",
+     "item": "Screen",
+     "crate": "theligi-tui",
+     "published_crate": true
+    },
+    {
+     "file": "crates/tui/src/lib.rs",
+     "kind": "fn",
+     "item": "set_model",
+     "crate": "theligi-tui",
+     "published_crate": true
+    },
+    {
+     "file": "crates/tui/src/lib.rs",
+     "kind": "fn",
+     "item": "generate_draft",
+     "crate": "theligi-tui",
+     "published_crate": true
+    },
+    {
+     "file": "crates/tui/src/lib.rs",
+     "kind": "fn",
+     "item": "request_preview",
+     "crate": "theligi-tui",
+     "published_crate": true
+    },
+    {
+     "file": "crates/tui/src/lib.rs",
+     "kind": "fn",
+     "item": "confirm_preview",
+     "crate": "theligi-tui",
+     "published_crate": true
+    },
+    {
+     "file": "crates/tui/src/lib.rs",
+     "kind": "fn",
+     "item": "handle_event",
+     "crate": "theligi-tui",
+     "published_crate": true
+    },
+    {
+     "file": "crates/tui/src/model.rs",
+     "kind": "struct",
+     "item": "HttpModel",
+     "crate": "theligi-tui",
+     "published_crate": true
+    },
+    {
+     "file": "crates/tui/src/protocol.rs",
+     "kind": "const",
+     "item": "SCHEMA_VERSION",
+     "crate": "theligi-tui",
+     "published_crate": true
+    },
+    {
+     "file": "crates/tui/src/protocol.rs",
+     "kind": "struct",
+     "item": "ClientEnvelope",
+     "crate": "theligi-tui",
+     "published_crate": true
+    },
+    {
+     "file": "crates/tui/src/protocol.rs",
+     "kind": "enum",
+     "item": "ClientMessage",
+     "crate": "theligi-tui",
+     "published_crate": true
+    },
+    {
+     "file": "crates/tui/src/protocol.rs",
+     "kind": "struct",
+     "item": "ServerEnvelope",
+     "crate": "theligi-tui",
+     "published_crate": true
+    },
+    {
+     "file": "crates/tui/src/protocol.rs",
+     "kind": "enum",
+     "item": "ServerMessage",
+     "crate": "theligi-tui",
+     "published_crate": true
+    },
+    {
+     "file": "crates/validation/src/lib.rs",
+     "kind": "struct",
+     "item": "Violation",
+     "crate": "theligi-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/validation/src/lib.rs",
+     "kind": "enum",
+     "item": "ViolationRule",
+     "crate": "theligi-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/validation/src/lib.rs",
+     "kind": "fn",
+     "item": "validate_materialized_series",
+     "crate": "theligi-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/validation/src/report.rs",
+     "kind": "fn",
+     "item": "build_report",
+     "crate": "theligi-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/validation/src/rules.rs",
+     "kind": "fn",
+     "item": "run_all_rules",
+     "crate": "theligi-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/x/src/lib.rs",
+     "kind": "enum",
+     "item": "XError",
+     "crate": "theligi-x",
+     "published_crate": true
+    }
+   ],
+   "uncertain_items": [
+    {
+     "file": "crates/acquisition/src/lib.rs",
+     "kind": "trait",
+     "item": "Acquirer",
+     "crate": "theligi-acquisition",
+     "published_crate": true
+    },
+    {
+     "file": "crates/acquisition/src/lib.rs",
+     "kind": "struct",
+     "item": "DefaultAcquirer",
+     "crate": "theligi-acquisition",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "struct",
+     "item": "TopicRankerInput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "type",
+     "item": "TopicRankerOutput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "struct",
+     "item": "TopicRanker",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "type",
+     "item": "TopicGeneratorOutput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "type",
+     "item": "SimilarityDetectorOutput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "type",
+     "item": "SaturationDetectorOutput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "type",
+     "item": "AudienceAffinityOutput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "type",
+     "item": "PlatformAffinityOutput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "type",
+     "item": "EvidenceScorerOutput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/algorithm/src/lib.rs",
+     "kind": "type",
+     "item": "GnnInferenceOutput",
+     "crate": "theligi-algorithm",
+     "published_crate": true
+    },
+    {
+     "file": "crates/artifact/src/lib.rs",
+     "kind": "fn",
+     "item": "with_lineage",
+     "crate": "theligi-artifact",
+     "published_crate": true
+    },
+    {
+     "file": "crates/artifact/src/lib.rs",
+     "kind": "trait",
+     "item": "ArtifactStore",
+     "crate": "theligi-artifact",
+     "published_crate": true
+    },
+    {
+     "file": "crates/authorization/src/lib.rs",
+     "kind": "struct",
+     "item": "BetterAuthProvider",
+     "crate": "theligi-authorization",
+     "published_crate": true
+    },
+    {
+     "file": "crates/browser/src/lib.rs",
+     "kind": "trait",
+     "item": "BrowserProvider",
+     "crate": "theligi-browser",
+     "published_crate": true
+    },
+    {
+     "file": "crates/browser/src/lib.rs",
+     "kind": "struct",
+     "item": "NoopBrowser",
+     "crate": "theligi-browser",
+     "published_crate": true
+    },
+    {
+     "file": "crates/certification/src/lib.rs",
+     "kind": "enum",
+     "item": "ReadinessStatus",
+     "crate": "theligi-certification",
+     "published_crate": true
+    },
+    {
+     "file": "crates/certification/src/lib.rs",
+     "kind": "struct",
+     "item": "ScopeCheck",
+     "crate": "theligi-certification",
+     "published_crate": true
+    },
+    {
+     "file": "crates/content/src/discrete.rs",
+     "kind": "fn",
+     "item": "attach_claim",
+     "crate": "theligi-content",
+     "published_crate": true
+    },
+    {
+     "file": "crates/content/src/lib.rs",
+     "kind": "type",
+     "item": "ContentEdgeId",
+     "crate": "theligi-content",
+     "published_crate": true
+    },
+    {
+     "file": "crates/context/src/lib.rs",
+     "kind": "fn",
+     "item": "with_acting_identity",
+     "crate": "theligi-context",
+     "published_crate": true
+    },
+    {
+     "file": "crates/context/src/lib.rs",
+     "kind": "struct",
+     "item": "ExecutionContext",
+     "crate": "theligi-context",
+     "published_crate": true
+    },
+    {
+     "file": "crates/data_access/src/lib.rs",
+     "kind": "struct",
+     "item": "OrchestrationPipeline",
+     "crate": "theligi-data-access",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evidence/src/lib.rs",
+     "kind": "type",
+     "item": "ProvenanceId",
+     "crate": "theligi-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evidence/src/sufficiency.rs",
+     "kind": "enum",
+     "item": "EvidenceHierarchy",
+     "crate": "theligi-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evidence/src/sufficiency.rs",
+     "kind": "fn",
+     "item": "threshold_for_stage",
+     "crate": "theligi-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/evidence/src/sufficiency.rs",
+     "kind": "struct",
+     "item": "LineageHash",
+     "crate": "theligi-evidence",
+     "published_crate": true
+    },
+    {
+     "file": "crates/factory/src/lib.rs",
+     "kind": "fn",
+     "item": "with_repository",
+     "crate": "theligi-factory",
+     "published_crate": true
+    },
+    {
+     "file": "crates/factory/src/lib.rs",
+     "kind": "fn",
+     "item": "with_cache",
+     "crate": "theligi-factory",
+     "published_crate": true
+    },
+    {
+     "file": "crates/factory/src/lib.rs",
+     "kind": "fn",
+     "item": "with_algorithm",
+     "crate": "theligi-factory",
+     "published_crate": true
+    },
+    {
+     "file": "crates/factory/src/lib.rs",
+     "kind": "fn",
+     "item": "with_authorizer",
+     "crate": "theligi-factory",
+     "published_crate": true
+    },
+    {
+     "file": "crates/factory/src/lib.rs",
+     "kind": "fn",
+     "item": "with_data_access",
+     "crate": "theligi-factory",
+     "published_crate": true
+    },
+    {
+     "file": "crates/feedback/src/adaptation.rs",
+     "kind": "enum",
+     "item": "PropagationRule",
+     "crate": "theligi-feedback",
+     "published_crate": true
+    },
+    {
+     "file": "crates/feedback/src/adaptation.rs",
+     "kind": "enum",
+     "item": "RollbackTrigger",
+     "crate": "theligi-feedback",
+     "published_crate": true
+    },
+    {
+     "file": "crates/feedback/src/adaptation.rs",
+     "kind": "enum",
+     "item": "RollbackTarget",
+     "crate": "theligi-feedback",
+     "published_crate": true
+    },
+    {
+     "file": "crates/feedback/src/lib.rs",
+     "kind": "trait",
+     "item": "FeedbackPipeline",
+     "crate": "theligi-feedback",
+     "published_crate": true
+    },
+    {
+     "file": "crates/inference/src/engine.rs",
+     "kind": "struct",
+     "item": "InferenceEngineImpl",
+     "crate": "theligi-inference",
+     "published_crate": true
+    },
+    {
+     "file": "crates/instagram/src/lib.rs",
+     "kind": "struct",
+     "item": "InstagramAdapter",
+     "crate": "theligi-instagram",
+     "published_crate": true
+    },
+    {
+     "file": "crates/linkedin/src/lib.rs",
+     "kind": "struct",
+     "item": "LinkedInAdapter",
+     "crate": "theligi-linkedin",
+     "published_crate": true
+    },
+    {
+     "file": "crates/observability/src/lib.rs",
+     "kind": "struct",
+     "item": "DecisionTrace",
+     "crate": "theligi-observability",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/lib.rs",
+     "kind": "fn",
+     "item": "is_valid",
+     "crate": "theligi-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/query/src/lib.rs",
+     "kind": "fn",
+     "item": "is_authorized",
+     "crate": "theligi-query",
+     "published_crate": true
+    },
+    {
+     "file": "crates/repository/src/lib.rs",
+     "kind": "type",
+     "item": "CasId",
+     "crate": "theligi-repository",
+     "published_crate": true
+    },
+    {
+     "file": "crates/repository/src/lib.rs",
+     "kind": "struct",
+     "item": "StoredEntry",
+     "crate": "theligi-repository",
+     "published_crate": true
+    },
+    {
+     "file": "crates/rig_agentic/src/lib.rs",
+     "kind": "trait",
+     "item": "AgentPort",
+     "crate": "theligi-rig-agentic",
+     "published_crate": true
+    },
+    {
+     "file": "crates/runtime/src/lib.rs",
+     "kind": "trait",
+     "item": "RuntimeTask",
+     "crate": "theligi-runtime",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/compliance.rs",
+     "kind": "struct",
+     "item": "CompliancePolicyEngine",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/compliance.rs",
+     "kind": "enum",
+     "item": "ComplianceError",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/lib.rs",
+     "kind": "struct",
+     "item": "SecurityPolicy",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/security/src/ux.rs",
+     "kind": "struct",
+     "item": "UxPolicyReport",
+     "crate": "theligi-security",
+     "published_crate": true
+    },
+    {
+     "file": "crates/sparql/src/executor.rs",
+     "kind": "struct",
+     "item": "StubSparqlExecutor",
+     "crate": "theligi-sparql",
+     "published_crate": true
+    },
+    {
+     "file": "crates/telemetry/src/lib.rs",
+     "kind": "trait",
+     "item": "TelemetryStore",
+     "crate": "theligi-telemetry",
+     "published_crate": true
+    },
+    {
+     "file": "crates/topic/src/lib.rs",
+     "kind": "type",
+     "item": "TopicId",
+     "crate": "theligi-topic",
+     "published_crate": true
+    },
+    {
+     "file": "crates/topic/src/lib.rs",
+     "kind": "type",
+     "item": "ArtifactId",
+     "crate": "theligi-topic",
+     "published_crate": true
+    },
+    {
+     "file": "crates/topic/src/lib.rs",
+     "kind": "trait",
+     "item": "TopicDiscovery",
+     "crate": "theligi-topic",
+     "published_crate": true
+    },
+    {
+     "file": "crates/tui/src/lib.rs",
+     "kind": "struct",
+     "item": "TuiApp",
+     "crate": "theligi-tui",
+     "published_crate": true
+    },
+    {
+     "file": "crates/tui/src/lib.rs",
+     "kind": "fn",
+     "item": "with_model",
+     "crate": "theligi-tui",
+     "published_crate": true
+    },
+    {
+     "file": "crates/tui/src/lib.rs",
+     "kind": "fn",
+     "item": "should_quit",
+     "crate": "theligi-tui",
+     "published_crate": true
+    },
+    {
+     "file": "crates/validation/src/lib.rs",
+     "kind": "trait",
+     "item": "SeriesValidator",
+     "crate": "theligi-validation",
+     "published_crate": true
+    },
+    {
+     "file": "crates/x/src/lib.rs",
+     "kind": "struct",
+     "item": "XAdapter",
+     "crate": "theligi-x",
+     "published_crate": true
+    }
+   ],
+   "commented_blocks": [],
+   "commented_lines": 0,
+   "unused_deps": [
+    {
+     "crate": "theligi-acquisition",
+     "manifest": "crates/acquisition/Cargo.toml",
+     "dep": "theligi_browser",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-acquisition",
+     "manifest": "crates/acquisition/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-acquisition",
+     "manifest": "crates/acquisition/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-algorithm",
+     "manifest": "crates/algorithm/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-algorithm",
+     "manifest": "crates/algorithm/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-algorithm",
+     "manifest": "crates/algorithm/Cargo.toml",
+     "dep": "tracing",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-algorithm",
+     "manifest": "crates/algorithm/Cargo.toml",
+     "dep": "daf_algorithms",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-artifact",
+     "manifest": "crates/artifact/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-artifact",
+     "manifest": "crates/artifact/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-artifact",
+     "manifest": "crates/artifact/Cargo.toml",
+     "dep": "themql_artifact",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-authorization",
+     "manifest": "crates/authorization/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-authorization",
+     "manifest": "crates/authorization/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-browser",
+     "manifest": "crates/browser/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-cache",
+     "manifest": "crates/cache/Cargo.toml",
+     "dep": "uuid",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-cache",
+     "manifest": "crates/cache/Cargo.toml",
+     "dep": "tracing",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-cli",
+     "manifest": "crates/cli/Cargo.toml",
+     "dep": "thiserror",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-cli",
+     "manifest": "crates/cli/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-content",
+     "manifest": "crates/content/Cargo.toml",
+     "dep": "async_trait",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-content",
+     "manifest": "crates/content/Cargo.toml",
+     "dep": "tracing",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-content",
+     "manifest": "crates/content/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-context",
+     "manifest": "crates/context/Cargo.toml",
+     "dep": "uuid",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-context",
+     "manifest": "crates/context/Cargo.toml",
+     "dep": "tracing",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-data-access",
+     "manifest": "crates/data_access/Cargo.toml",
+     "dep": "uuid",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-data-access",
+     "manifest": "crates/data_access/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-data-access",
+     "manifest": "crates/data_access/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-data-access",
+     "manifest": "crates/data_access/Cargo.toml",
+     "dep": "daf_application",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-desktop",
+     "manifest": "crates/desktop/Cargo.toml",
+     "dep": "theligi_server",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-desktop",
+     "manifest": "crates/desktop/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-document",
+     "manifest": "crates/document/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-document",
+     "manifest": "crates/document/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-evidence",
+     "manifest": "crates/evidence/Cargo.toml",
+     "dep": "tracing",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-evidence",
+     "manifest": "crates/evidence/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-factory",
+     "manifest": "crates/factory/Cargo.toml",
+     "dep": "uuid",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-factory",
+     "manifest": "crates/factory/Cargo.toml",
+     "dep": "thiserror",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-factory",
+     "manifest": "crates/factory/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-factory",
+     "manifest": "crates/factory/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-factory",
+     "manifest": "crates/factory/Cargo.toml",
+     "dep": "tracing",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-feedback",
+     "manifest": "crates/feedback/Cargo.toml",
+     "dep": "theligi_telemetry",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-feedback",
+     "manifest": "crates/feedback/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-graph",
+     "manifest": "crates/graph/Cargo.toml",
+     "dep": "async_trait",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-graph",
+     "manifest": "crates/graph/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-graph",
+     "manifest": "crates/graph/Cargo.toml",
+     "dep": "tracing",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-http",
+     "manifest": "crates/http/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-http",
+     "manifest": "crates/http/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-http",
+     "manifest": "crates/http/Cargo.toml",
+     "dep": "daf_http",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-inference",
+     "manifest": "crates/inference/Cargo.toml",
+     "dep": "serde_json",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-inference",
+     "manifest": "crates/inference/Cargo.toml",
+     "dep": "tracing",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-inference",
+     "manifest": "crates/inference/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-instagram",
+     "manifest": "crates/instagram/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-instagram",
+     "manifest": "crates/instagram/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-knowledge",
+     "manifest": "crates/knowledge/Cargo.toml",
+     "dep": "serde_json",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-knowledge",
+     "manifest": "crates/knowledge/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-knowledge",
+     "manifest": "crates/knowledge/Cargo.toml",
+     "dep": "tracing",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-linkedin",
+     "manifest": "crates/linkedin/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-linkedin",
+     "manifest": "crates/linkedin/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-message",
+     "manifest": "crates/message/Cargo.toml",
+     "dep": "theligi_context",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-message",
+     "manifest": "crates/message/Cargo.toml",
+     "dep": "uuid",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-message",
+     "manifest": "crates/message/Cargo.toml",
+     "dep": "thiserror",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-observability",
+     "manifest": "crates/observability/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-observability",
+     "manifest": "crates/observability/Cargo.toml",
+     "dep": "tracing_subscriber",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-platform",
+     "manifest": "crates/platform/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-platform",
+     "manifest": "crates/platform/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-query",
+     "manifest": "crates/query/Cargo.toml",
+     "dep": "theligi_context",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-query",
+     "manifest": "crates/query/Cargo.toml",
+     "dep": "thiserror",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-query",
+     "manifest": "crates/query/Cargo.toml",
+     "dep": "themql_query",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-repository",
+     "manifest": "crates/repository/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-repository",
+     "manifest": "crates/repository/Cargo.toml",
+     "dep": "tracing",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-repository",
+     "manifest": "crates/repository/Cargo.toml",
+     "dep": "daf_repository",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-rig-agentic",
+     "manifest": "crates/rig_agentic/Cargo.toml",
+     "dep": "rig_core",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-runtime",
+     "manifest": "crates/runtime/Cargo.toml",
+     "dep": "theligi_context",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-runtime",
+     "manifest": "crates/runtime/Cargo.toml",
+     "dep": "theligi_message",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-runtime",
+     "manifest": "crates/runtime/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-runtime",
+     "manifest": "crates/runtime/Cargo.toml",
+     "dep": "thiserror",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-runtime",
+     "manifest": "crates/runtime/Cargo.toml",
+     "dep": "themql_runtime",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-scheduler",
+     "manifest": "crates/scheduler/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-scheduler",
+     "manifest": "crates/scheduler/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-schema",
+     "manifest": "crates/schema/Cargo.toml",
+     "dep": "uuid",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-schema",
+     "manifest": "crates/schema/Cargo.toml",
+     "dep": "themql_schema",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-security",
+     "manifest": "crates/security/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-security",
+     "manifest": "crates/security/Cargo.toml",
+     "dep": "tracing",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-server",
+     "manifest": "crates/server/Cargo.toml",
+     "dep": "theligi_platform",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-server",
+     "manifest": "crates/server/Cargo.toml",
+     "dep": "serde",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-sparql",
+     "manifest": "crates/sparql/Cargo.toml",
+     "dep": "uuid",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-sparql",
+     "manifest": "crates/sparql/Cargo.toml",
+     "dep": "tracing",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-telemetry",
+     "manifest": "crates/telemetry/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-telemetry",
+     "manifest": "crates/telemetry/Cargo.toml",
+     "dep": "themql_telemetry",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-topic",
+     "manifest": "crates/topic/Cargo.toml",
+     "dep": "serde_json",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-topic",
+     "manifest": "crates/topic/Cargo.toml",
+     "dep": "tracing",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-topic",
+     "manifest": "crates/topic/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-tui",
+     "manifest": "crates/tui/Cargo.toml",
+     "dep": "anyhow",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-validation",
+     "manifest": "crates/validation/Cargo.toml",
+     "dep": "serde_json",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-validation",
+     "manifest": "crates/validation/Cargo.toml",
+     "dep": "tracing",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-validation",
+     "manifest": "crates/validation/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    },
+    {
+     "crate": "theligi-x",
+     "manifest": "crates/x/Cargo.toml",
+     "dep": "tokio",
+     "section": "dependencies"
+    }
+   ],
+   "unused_features": [
+    {
+     "crate": "theligi-rig-agentic",
+     "manifest": "crates/rig_agentic/Cargo.toml",
+     "feature": "rig-runtime",
+     "published_crate": true
+    }
+   ]
+  }
+ },
+ "duplicate_files": [
+  {
+   "files": [
+    "theDAF/tools/mitred-threat-graph/tools/ast-extract/src/main.rs",
+    "theSix/mitred/tools/ast-extract/src/main.rs"
+   ],
+   "bytes_each": 10207
+  },
+  {
+   "files": [
+    "finish/directus-rs/crates/ext-host/src/contract.rs",
+    "finish/directus-rs/crates/flows/src/contract.rs"
+   ],
+   "bytes_each": 721
+  }
+ ]
+}

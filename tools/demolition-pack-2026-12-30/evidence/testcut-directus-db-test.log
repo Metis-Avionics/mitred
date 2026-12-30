@@ -1,0 +1,171 @@
+warning: patch `thesix v0.6.2 (https://github.com/Metis-Avionics/theSix.git?rev=7279d6226dbde1a9664dc5e855c1d507b78a3fb3#7279d622)` was not used in the crate graph
+  |
+  = help: perhaps you meant one of the following:
+          	crates-io
+   Compiling zerofrom v0.1.8
+   Compiling stable_deref_trait v1.2.1
+   Compiling libc v0.2.191
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling yoke v0.8.4
+   Compiling cmov v0.5.4
+   Compiling zerovec v0.11.9
+   Compiling litemap v0.8.3
+   Compiling hybrid-array v0.4.16
+   Compiling smallvec v1.16.6
+   Compiling tinystr v0.8.5
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling crypto-common v0.2.2
+   Compiling utf8_iter v1.1.0
+   Compiling block-buffer v0.12.2
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling ctutils v0.4.9
+   Compiling zerotrie v0.2.5
+   Compiling futures-core v0.3.34
+   Compiling pin-project-lite v0.2.19
+   Compiling digest v0.11.3
+   Compiling icu_collections v2.4.0
+   Compiling serde_core v1.0.230
+   Compiling icu_provider v2.4.0
+   Compiling scopeguard v1.2.0
+   Compiling lock_api v0.4.14
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling cpufeatures v0.3.2
+   Compiling rand_core v0.10.1
+   Compiling futures-sink v0.3.34
+   Compiling equivalent v1.0.3
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling memchr v2.8.4
+   Compiling foldhash v0.2.0
+   Compiling num-traits v0.2.19
+   Compiling parking_lot_core v0.9.12
+   Compiling idna_adapter v1.2.2
+   Compiling getrandom v0.4.4
+   Compiling socket2 v0.6.7
+   Compiling mio v1.2.6
+   Compiling slab v0.4.12
+   Compiling hashbrown v0.17.2
+   Compiling bytes v1.12.2
+   Compiling futures-task v0.3.34
+   Compiling percent-encoding v2.3.2
+   Compiling allocator-api2 v0.2.22
+   Compiling futures-io v0.3.34
+   Compiling form_urlencoded v1.2.3
+   Compiling futures-util v0.3.34
+   Compiling hashbrown v0.16.1
+   Compiling tokio v1.54.2
+   Compiling indexmap v2.15.0
+   Compiling idna v1.1.0
+   Compiling parking_lot v0.12.5
+   Compiling zmij v1.0.23
+   Compiling crossbeam-utils v0.8.23
+   Compiling itoa v1.0.19
+   Compiling crc-catalog v2.5.0
+   Compiling arrayvec v0.7.9
+   Compiling log v0.4.35
+   Compiling parking v2.2.1
+   Compiling tracing-core v0.1.37
+   Compiling event-listener v5.4.2
+   Compiling rust_decimal v1.43.0
+   Compiling tracing v0.1.45
+   Compiling tokio-stream v0.1.19
+   Compiling crc v3.4.0
+   Compiling crossbeam-queue v0.3.14
+   Compiling thiserror v2.0.21
+   Compiling futures-intrusive v0.5.0
+   Compiling url v2.5.9
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling hashlink v0.11.1
+   Compiling uuid v1.29.3
+   Compiling sha2 v0.11.3
+   Compiling either v1.19.0
+   Compiling base64 v0.22.1
+   Compiling tinyvec v1.13.3
+   Compiling atoi v2.0.0
+   Compiling unicode-normalization v0.1.26
+   Compiling futures-channel v0.3.34
+   Compiling chacha20 v0.10.2
+   Compiling spin v0.9.9
+   Compiling hmac v0.13.0
+   Compiling byteorder v1.5.1
+   Compiling sqlx-core v0.9.1
+   Compiling bitflags v2.13.2
+   Compiling unicode-bidi v0.3.18
+   Compiling dotenvy v0.15.7
+   Compiling unicode-properties v0.1.5
+   Compiling rand v0.10.5
+   Compiling stringprep v0.1.5
+   Compiling hkdf v0.13.0
+   Compiling flume v0.12.0
+   Compiling libsqlite3-sys v0.40.0
+   Compiling generic-array v0.14.7
+   Compiling futures-executor v0.3.34
+   Compiling sha1 v0.11.0
+   Compiling md-5 v0.11.0
+   Compiling whoami v2.1.3
+   Compiling hex v0.4.3
+   Compiling winnow v1.0.5
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling serde_spanned v1.1.3
+   Compiling toml_writer v1.2.0+spec-1.1.0
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling sqlx-mysql v0.9.1
+   Compiling sqlx-postgres v0.9.1
+   Compiling sqlx-sqlite v0.9.1
+   Compiling sqlx v0.9.1
+   Compiling directus-db v0.1.1 (/home/hatch/workspace/metis/finish/demolition-pack-2026-12-30/scratch/directus-rs/crates/db)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 00s
+     Running unittests src/lib.rs (target/debug/deps/directus_db-d6393ad57424822a)
+
+running 36 tests
+test ddl::tests::on_update_renders_before_on_delete ... ok
+test ddl::tests::index_names_follow_the_fork_generator ... ok
+test ddl::tests::mysql_create_table_matches_knex_capture ... ok
+test ddl::tests::pg_and_mysql_foreign_keys_match_knex_capture ... ok
+test ddl::tests::simple_hash_matches_the_fork_vectors ... ok
+test ddl::tests::pg_string_pk_renders_the_named_table_constraint ... ok
+test ddl::tests::sqlite_create_table_defaults_and_table_pk_follow_the_capture ... ok
+test ddl::tests::sqlite_create_table_matches_knex_capture ... ok
+test ddl::tests::sqlite_rebuild_fails_loud_on_unparseable_stored_sql ... ok
+test ddl::tests::sqlite_rebuild_retargets_the_backtick_spellings ... ok
+test ddl::tests::sqlite_rebuild_splices_the_constraint_before_the_closer ... ok
+test engine::numeric_wire_tests::decodes_canonical_numeric_text_like_numeric_out ... ok
+test ddl::tests::pg_create_table_matches_knex_capture ... ok
+test ddl::tests::unique_constraints_follow_the_per_dialect_captures ... ok
+test fragment::tests::cast_suffix_mirrors_the_untyped_knex_param_per_dialect ... ok
+test contract::contract_is_valid_and_matches_harness_quirk_ledger ... ok
+test fragment::tests::empty_fragments_are_detectable ... ok
+test fragment::tests::fragments_resolve_placeholders_per_dialect ... ok
+test fragment::tests::pushing_a_fragment_inherits_bind_order ... ok
+test helpers::tests::capabilities_match_fork_dialect_overrides ... ok
+test helpers::tests::array_index_detection_round_trips_decimal_form ... ok
+test engine_tests::sqlite_engine_runs_parameterized_fragments ... ok
+test helpers::tests::json_column_expression_matches_fork_codegen ... ok
+test engine_tests::dropped_transaction_scope_rolls_back ... ok
+test helpers::tests::json_path_rejection_reasons_are_fork_exact ... ok
+test helpers::tests::parse_json_function_matches_fork_errors ... ok
+test helpers::tests::postgres_json_path_examples_match_fork ... ok
+test helpers::tests::quoted_qualified_names_split_on_dots_like_knex ... ok
+test helpers::tests::sqlite_json_path_examples_match_fork ... ok
+test tests::client_and_driver_spellings_collapse_onto_the_same_dialect ... ok
+test tests::cockroach_connects_as_the_postgres_wire_handle ... ok
+test tests::db_client_env_resolves_knex_client_semantics ... ok
+test tests::dialects_that_need_a_readback_are_flagged ... ok
+test tests::identifier_quoting_escapes_embedded_delimiters ... ok
+test tests::placeholders_follow_family_conventions ... ok
+test tests::unknown_spellings_are_rejected_with_the_offender ... ok
+
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests directus_db
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

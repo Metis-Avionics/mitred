@@ -1,0 +1,16 @@
+Analyzing dependencies of crates in this directory...
+cargo-machete found the following unused dependencies in this directory:
+ast-extract -- ./tools/mitred-threat-graph/tools/ast-extract/Cargo.toml:
+	proc-macro2
+daf-test-server -- ./tools/mitred-security-gates/test-server/Cargo.toml:
+	serde_json
+
+If you believe cargo-machete has detected an unused dependency incorrectly, you can add the dependency to the list of dependencies to ignore in the `[package.metadata.cargo-machete]` section of the appropriate Cargo.toml.
+
+For example:
+
+[package.metadata.cargo-machete]
+ignored = ["prost"]
+
+You can also try running it with the `--with-metadata` flag for better accuracy, though this may modify your Cargo.lock files.
+Done!

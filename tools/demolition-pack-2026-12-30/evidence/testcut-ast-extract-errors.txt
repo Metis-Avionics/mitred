@@ -1,0 +1,17 @@
+error[E0599]: no method named `start` found for struct `proc_macro2::Span` in the current scope
+  --> src/main.rs:80:41
+   |
+80 |             line: node.sig.ident.span().start().line,
+   |                                         ^^^^^ method not found in `proc_macro2::Span`
+
+error[E0599]: no method named `start` found for struct `proc_macro2::Span` in the current scope
+   --> src/main.rs:101:41
+    |
+101 |             line: node.sig.ident.span().start().line,
+    |                                         ^^^^^ method not found in `proc_macro2::Span`
+
+warning: unused import: `syn::spanned::Spanned`
+--
+For more information about this error, try `rustc --explain E0599`.
+warning: `ast-extract` (bin "ast-extract") generated 2 warnings
+error: could not compile `ast-extract` (bin "ast-extract") due to 2 previous errors; 2 warnings emitted

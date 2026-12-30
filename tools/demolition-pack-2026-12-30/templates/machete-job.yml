@@ -1,0 +1,30 @@
+# cargo-machete job — uniform CI template addition (2026-12-30)
+#
+# Add this job to the per-repo CI workflow of every Rust repo in the org,
+# alongside the existing lanes (repo CI, Crossfyre template, authenticated-CI
+# template). It fails the run on unused declared dependencies.
+#
+# Design notes:
+# - Pinned tool version, installed via taiki-e/install-action (same pattern
+#   theSix CI already uses for cargo-machete) — no floating installs.
+# - Runs on the repo's default toolchain; --skip-target-dir avoids machete
+#   mistaking build artefacts for sources (economic-prv's existing flag).
+# - A finding is a FAILURE, not a warning: unused deps are tree-shaking debt.
+#   Legitimate false positives (feature-unification deps, proc-macro
+#   re-exports) are suppressed ONLY via [package.metadata.cargo-machete]
+#   ignored = [...] in the owning crate's Cargo.toml, with a comment naming
+#   the mechanism — never by weakening this job.
+# - Landing this in each repo's .github/workflows/ is behind the GitHub App
+#   workflows-permission gate (same gate as the Crossfyre template).
+
+name: machete
+
+jobs:
+  cargo-machete:
+    name: cargo-machete (unused dependencies)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4 # pin to a full commit SHA per authenticated-CI template before landing
+      - uses: taiki-e/install-action@cargo-machete # pin per authenticated-CI template before landing
+      - name: cargo machete — unused dependency gate
+        run: cargo machete --skip-target-dir

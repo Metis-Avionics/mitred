@@ -1,0 +1,146 @@
+Analyzing dependencies of crates in this directory...
+cargo-machete found the following unused dependencies in this directory:
+theligi-acquisition -- ./crates/acquisition/Cargo.toml:
+	serde
+	theligi-browser
+	tokio
+theligi-algorithm -- ./crates/algorithm/Cargo.toml:
+	daf-algorithms
+	serde
+	tokio
+	tracing
+theligi-artifact -- ./crates/artifact/Cargo.toml:
+	serde
+	themql-artifact
+	tokio
+theligi-authorization -- ./crates/authorization/Cargo.toml:
+	serde
+	tokio
+theligi-browser -- ./crates/browser/Cargo.toml:
+	serde
+theligi-cache -- ./crates/cache/Cargo.toml:
+	tracing
+	uuid
+theligi-cli -- ./crates/cli/Cargo.toml:
+	serde
+	thiserror
+theligi-content -- ./crates/content/Cargo.toml:
+	async-trait
+	tokio
+	tracing
+theligi-context -- ./crates/context/Cargo.toml:
+	tracing
+	uuid
+theligi-data-access -- ./crates/data_access/Cargo.toml:
+	daf-application
+	serde
+	tokio
+	uuid
+theligi-desktop -- ./crates/desktop/Cargo.toml:
+	serde
+	theligi-server
+theligi-document -- ./crates/document/Cargo.toml:
+	serde
+	tokio
+theligi-evidence -- ./crates/evidence/Cargo.toml:
+	tokio
+	tracing
+theligi-factory -- ./crates/factory/Cargo.toml:
+	serde
+	thiserror
+	tokio
+	tracing
+	uuid
+theligi-feedback -- ./crates/feedback/Cargo.toml:
+	theligi-telemetry
+	tokio
+theligi-graph -- ./crates/graph/Cargo.toml:
+	async-trait
+	tokio
+	tracing
+theligi-http -- ./crates/http/Cargo.toml:
+	daf-http
+	serde
+	tokio
+theligi-inference -- ./crates/inference/Cargo.toml:
+	serde_json
+	tokio
+	tracing
+theligi-instagram -- ./crates/instagram/Cargo.toml:
+	serde
+	tokio
+theligi-knowledge -- ./crates/knowledge/Cargo.toml:
+	serde_json
+	tokio
+	tracing
+theligi-linkedin -- ./crates/linkedin/Cargo.toml:
+	serde
+	tokio
+theligi-message -- ./crates/message/Cargo.toml:
+	theligi-context
+	thiserror
+	uuid
+theligi-observability -- ./crates/observability/Cargo.toml:
+	tokio
+	tracing
+	tracing-subscriber
+theligi-platform -- ./crates/platform/Cargo.toml:
+	serde
+	tokio
+theligi-query -- ./crates/query/Cargo.toml:
+	theligi-context
+	themql-query
+	thiserror
+theligi-repository -- ./crates/repository/Cargo.toml:
+	daf-repository
+	serde
+	tracing
+theligi-rig-agentic -- ./crates/rig_agentic/Cargo.toml:
+	rig-core
+theligi-runtime -- ./crates/runtime/Cargo.toml:
+	serde
+	theligi-context
+	theligi-message
+	themql-runtime
+	thiserror
+theligi-scheduler -- ./crates/scheduler/Cargo.toml:
+	serde
+	tokio
+theligi-schema -- ./crates/schema/Cargo.toml:
+	themql-schema
+	uuid
+theligi-security -- ./crates/security/Cargo.toml:
+	tokio
+	tracing
+theligi-server -- ./crates/server/Cargo.toml:
+	serde
+	theligi-platform
+theligi-sparql -- ./crates/sparql/Cargo.toml:
+	tracing
+	uuid
+theligi-telemetry -- ./crates/telemetry/Cargo.toml:
+	themql-telemetry
+	tokio
+theligi-topic -- ./crates/topic/Cargo.toml:
+	serde_json
+	tokio
+	tracing
+theligi-tui -- ./crates/tui/Cargo.toml:
+	anyhow
+theligi-validation -- ./crates/validation/Cargo.toml:
+	serde_json
+	tokio
+	tracing
+theligi-x -- ./crates/x/Cargo.toml:
+	serde
+	tokio
+
+If you believe cargo-machete has detected an unused dependency incorrectly, you can add the dependency to the list of dependencies to ignore in the `[package.metadata.cargo-machete]` section of the appropriate Cargo.toml.
+
+For example:
+
+[package.metadata.cargo-machete]
+ignored = ["prost"]
+
+You can also try running it with the `--with-metadata` flag for better accuracy, though this may modify your Cargo.lock files.
+Done!
