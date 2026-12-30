@@ -1,0 +1,124 @@
+{
+  "include": [
+    {
+      "programme": "Bitwarden",
+      "handle": "bitwarden",
+      "registration": "bitwarden-server-source-code.ci",
+      "asset_name": "bitwarden-server",
+      "scope": "source-code",
+      "artefact": "bitwarden-server-source-code",
+      "script": "scripts/bitwarden.sh",
+      "example": false
+    },
+    {
+      "programme": "Concrete CMS",
+      "handle": "concretecms",
+      "registration": "concretecms-source-code.ci",
+      "asset_name": "concretecms",
+      "scope": "source-code",
+      "artefact": "concretecms-source-code",
+      "script": "scripts/concretecms.sh",
+      "example": false
+    },
+    {
+      "programme": "Discourse",
+      "handle": "discourse",
+      "registration": "discourse-source-code.ci",
+      "asset_name": "discourse",
+      "scope": "source-code",
+      "artefact": "discourse-source-code",
+      "script": "scripts/discourse.sh",
+      "example": false
+    },
+    {
+      "programme": "DefectDojo",
+      "handle": "defectdojo",
+      "registration": "django-defectdojo-source-code.ci",
+      "asset_name": "django-defectdojo",
+      "scope": "source-code",
+      "artefact": "django-defectdojo-source-code",
+      "script": "scripts/defectdojo.sh",
+      "example": false
+    },
+    {
+      "programme": "EXAMPLE",
+      "handle": "example",
+      "registration": "example-source-code.ci",
+      "asset_name": "example",
+      "scope": "source-code",
+      "artefact": "example-source-code",
+      "script": "scripts/example.sh",
+      "example": true
+    },
+    {
+      "programme": "Files.com",
+      "handle": "files",
+      "registration": "files-source-code.ci",
+      "asset_name": "files",
+      "scope": "source-code",
+      "artefact": "files-source-code",
+      "script": "scripts/files.sh",
+      "example": false
+    },
+    {
+      "programme": "Automattic",
+      "handle": "automattic",
+      "registration": "jetpack-source-code.ci",
+      "asset_name": "jetpack",
+      "scope": "source-code",
+      "artefact": "jetpack-source-code",
+      "script": "scripts/automattic.sh",
+      "example": false
+    },
+    {
+      "programme": "MongoDB",
+      "handle": "mongodb",
+      "registration": "mongodb-source-code.ci",
+      "asset_name": "mongodb",
+      "scope": "source-code",
+      "artefact": "mongodb-source-code",
+      "script": "scripts/mongodb.sh",
+      "example": false
+    },
+    {
+      "programme": "Node.js",
+      "handle": "nodejs",
+      "registration": "node-source-code.ci",
+      "asset_name": "node",
+      "scope": "source-code",
+      "artefact": "node-source-code",
+      "script": "scripts/nodejs.sh",
+      "example": false
+    },
+    {
+      "programme": "Ruby",
+      "handle": "ruby",
+      "registration": "ruby-source-code.ci",
+      "asset_name": "ruby",
+      "scope": "source-code",
+      "artefact": "ruby-source-code",
+      "script": "scripts/ruby.sh",
+      "example": false
+    },
+    {
+      "programme": "Valve",
+      "handle": "valve",
+      "registration": "source-sdk-2013-source-code.ci",
+      "asset_name": "source-sdk-2013",
+      "scope": "source-code",
+      "artefact": "source-sdk-2013-source-code",
+      "script": "scripts/valve.sh",
+      "example": false
+    },
+    {
+      "programme": "Stripe",
+      "handle": "stripe",
+      "registration": "stripe-source-code.ci",
+      "asset_name": "stripe",
+      "scope": "source-code",
+      "artefact": "stripe-source-code",
+      "script": "scripts/stripe.sh",
+      "example": false
+    }
+  ]
+}

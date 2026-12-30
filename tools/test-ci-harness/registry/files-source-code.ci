@@ -1,0 +1,40 @@
+# mitred test CI registration — <asset-name>-<scope>.ci
+# Source of truth for one matrix leg of the mitred test CI workflow
+# (.github/workflows/harness.yml derives its matrix from registry/*.ci
+# via registry/generate-matrix.py). Declarative only; the harness itself
+# is scripts/files.sh, copied byte-identical from the bounty pack's
+# blocked-handover/scripts/ on Leo's double confirmation (2026-12-30).
+
+registration = files-source-code.ci
+programme = Files.com
+handle = files
+programme_url = https://hackerone.com/files
+asset = Files.com SDKs and MCP
+asset_identifier = Files.com SDKs and MCP
+scope_type = SOURCE_CODE
+scope = source-code
+script = scripts/files.sh
+lane = SDK path/URL lane (candidate F-C2)
+
+# name | url | branch | pinned commit (or "HEAD-captured" where the pack
+# recorded no commit — the script captures HEAD into commits.txt at clone)
+source_repo = files-sdk-go | https://github.com/Files-com/files-sdk-go | default | HEAD-captured
+source_repo = files-sdk-javascript | https://github.com/Files-com/files-sdk-javascript | default | HEAD-captured
+source_repo = files-sdk-python | https://github.com/Files-com/files-sdk-python | default | HEAD-captured
+source_repo = files-sdk-ruby | https://github.com/Files-com/files-sdk-ruby | default | HEAD-captured
+source_repo = files-sdk-java | https://github.com/Files-com/files-sdk-java | default | HEAD-captured
+source_repo = files-sdk-php | https://github.com/Files-com/files-sdk-php | default | HEAD-captured
+source_repo = files-sdk-dotnet | https://github.com/Files-com/files-sdk-dotnet | default | HEAD-captured
+
+expected_output = out/files/result.txt (overall status + failed_steps)
+expected_output = out/files/run.log
+expected_output = out/files/commits.txt (HEAD per SDK repo)
+expected_output = out/files/ OSV dumps per package + path/URL/API-key and ZIP-extraction grep files per SDK
+expected_output = out/files/f-e2-crafted.zip (traversal fixture)
+
+settles = F-C2 Gate D record — F-E1 OSV leg (hit list or 0-hit per package)
+settles = F-C2 verification leg — F-E2 crafted-ZIP fixture + extraction-sink evidence (path-escape leg); the mock-API driver confirmation settles only if the SDK download wiring runs as-is, otherwise F-C2 stays open_debt on that leg
+open_leg = F-E1 MCP leg stays open — the MCP repo name is unconfirmed in the records; not cloned, no guessing
+
+estimate = 20-40 min (ESTIMATE from harness shape, per blocked-handover/EXPECTED.md)
+analysis_source = blocked-handover/analysis/files/execution-owed.md (F-E1/F-E2)

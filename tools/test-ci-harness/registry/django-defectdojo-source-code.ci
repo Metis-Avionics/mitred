@@ -1,0 +1,33 @@
+# mitred test CI registration — <asset-name>-<scope>.ci
+# Source of truth for one matrix leg of the mitred test CI workflow
+# (.github/workflows/harness.yml derives its matrix from registry/*.ci
+# via registry/generate-matrix.py). Declarative only; the harness itself
+# is scripts/defectdojo.sh, copied byte-identical from the bounty pack's
+# blocked-handover/scripts/ on Leo's double confirmation (2026-12-30).
+
+registration = django-defectdojo-source-code.ci
+programme = DefectDojo
+handle = defectdojo
+programme_url = https://hackerone.com/defectdojo
+asset = https://github.com/DefectDojo/django-DefectDojo
+asset_identifier = https://github.com/DefectDojo/django-DefectDojo
+scope_type = SOURCE_CODE
+scope = source-code
+script = scripts/defectdojo.sh
+lane = fresh clone + enumeration (prior clone was .git-only, 0 files enumerated)
+programme_note = code rows bounty-ineligible per the pack's group-2 analysis; a survivor would validate methodology rather than pay
+
+source_repo = django-DefectDojo | https://github.com/DefectDojo/django-DefectDojo | master | 49676ee666f1a0053df6ef4d72f0f90dad8bf50a
+
+expected_output = out/defectdojo/result.txt (overall status + failed_steps)
+expected_output = out/defectdojo/run.log
+expected_output = out/defectdojo/commits.txt (pin line)
+expected_output = out/defectdojo/ working-tree inventory (count >> the banked 0), pattern-class grep files, OSV dumps
+expected_output = out/defectdojo/fixtures/ (DD-E2 scanner-importer fixtures) + importer locations
+
+settles = DD-C2 evidence leg — DD-E1 permission/API paths adjacent to CVE-2023-48171
+settles = DD-C3 evidence leg — DD-E2 scanner-importer XXE/zip-slip/deserialisation fixtures + locations
+open_leg = the two-account local-instance matrix needs Docker/Podman on the runner host and stays open_debt if no container runtime is present (recorded in the script log)
+
+estimate = 20-40 min (ESTIMATE from harness shape, per blocked-handover/EXPECTED.md)
+analysis_source = blocked-handover/analysis/defectdojo/execution-owed.md (DD-E1/DD-E2)

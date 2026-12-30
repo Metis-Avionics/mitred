@@ -1,0 +1,40 @@
+# mitred test CI registration — <asset-name>-<scope>.ci
+# Source of truth for one matrix leg of the mitred test CI workflow
+# (.github/workflows/harness.yml derives its matrix from registry/*.ci
+# via registry/generate-matrix.py). Declarative only; the harness itself
+# is scripts/stripe.sh, copied byte-identical from the bounty pack's
+# blocked-handover/scripts/ on Leo's double confirmation (2026-12-30).
+
+registration = stripe-source-code.ci
+programme = Stripe
+handle = stripe
+programme_url = https://hackerone.com/stripe
+asset = Munkisrv Open Source Project
+asset_identifier = Munkisrv Open Source Project
+scope_type = SOURCE_CODE
+scope = source-code
+script = scripts/stripe.sh
+lane = munkisrv signed-URL lane (candidate S-C3)
+
+# name | url | branch | pinned commit (or "HEAD-captured" where the pack
+# recorded no commit — the script captures HEAD into commits.txt at clone)
+source_repo = munkisrv | https://github.com/stripe/munkisrv | default | 39d609b46363d4d534a3c7fdb57f6e23b9fb9496
+source_repo = stripe-go | https://github.com/stripe/stripe-go | default | HEAD-captured
+source_repo = stripe-python | https://github.com/stripe/stripe-python | default | HEAD-captured
+source_repo = stripe-ruby | https://github.com/stripe/stripe-ruby | default | HEAD-captured
+source_repo = stripe-php | https://github.com/stripe/stripe-php | default | HEAD-captured
+source_repo = stripe-java | https://github.com/stripe/stripe-java | default | HEAD-captured
+
+expected_output = out/stripe/result.txt (overall status + failed_steps)
+expected_output = out/stripe/run.log
+expected_output = out/stripe/commits.txt (munkisrv pin + HEAD per sibling SDK)
+expected_output = out/stripe/ go build logs, handler greps (/repo/pkgs/*, /repo/*), signed-URL/auth/dot-segment grep files
+expected_output = out/stripe/ OSV dumps for munkisrv + five sibling SDKs + stripe-node control
+
+settles = S-C3 Gate D record — formally closed by S-E1 OSV leg
+settles = S-C3 verification leg — S-E2 signing/traversal evidence (munkisrv pinned build + greps; live loopback probes with the throwaway keypair only as far as the binary's config wiring allows, FAILED recorded otherwise)
+settles = S-C4 — sibling-SDK dot-segment variant of disclosed H1 #1575014: per-SDK path-escaping grep evidence + OSV control
+open_leg = none recorded beyond the conditional loopback-probe leg above
+
+estimate = 45-90 min (ESTIMATE from harness shape, per blocked-handover/EXPECTED.md)
+analysis_source = blocked-handover/analysis/stripe/execution-owed.md (S-E1/S-E2/S-E3)

@@ -1,0 +1,30 @@
+# mitred test CI registration — <asset-name>-<scope>.ci
+# Source of truth for one matrix leg of the mitred test CI workflow
+# (.github/workflows/harness.yml derives its matrix from registry/*.ci
+# via registry/generate-matrix.py). Declarative only; the harness itself
+# is scripts/discourse.sh, copied byte-identical from the bounty pack's
+# blocked-handover/scripts/ on Leo's double confirmation (2026-12-30).
+
+registration = discourse-source-code.ci
+programme = Discourse
+handle = discourse
+programme_url = https://hackerone.com/discourse
+asset = https://github.com/discourse/discourse
+asset_identifier = https://github.com/discourse/discourse
+scope_type = SOURCE_CODE
+scope = source-code
+script = scripts/discourse.sh
+lane = fresh clone + enumeration (prior clone was .git-only, 0 files enumerated)
+
+source_repo = discourse | https://github.com/discourse/discourse | main | ccc95e30402a68c62a5116201c82c96de003789b
+
+expected_output = out/discourse/result.txt (overall status + failed_steps)
+expected_output = out/discourse/run.log
+expected_output = out/discourse/commits.txt (pin line)
+expected_output = out/discourse/ working-tree inventory (count >> the banked 0), grep files (Guardian authz, Onebox/SSRF FinalDestination, uploads, deserialisation, controller authz filters), OSV dumps (banked P1: 0 ids)
+
+settles = D-C2 / D-C3 enumeration leg — D-E1: sibling upload-conversion paths, sibling ID/synonym endpoints
+open_leg = the local Discourse replay needs Docker/Podman; absent that, the instance leg stays open (recorded in the script log)
+
+estimate = 30-60 min (ESTIMATE from harness shape, per blocked-handover/EXPECTED.md)
+analysis_source = blocked-handover/analysis/discourse/execution-owed.md (D-E1)

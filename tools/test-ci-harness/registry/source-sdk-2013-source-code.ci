@@ -1,0 +1,30 @@
+# mitred test CI registration — <asset-name>-<scope>.ci
+# Source of truth for one matrix leg of the mitred test CI workflow
+# (.github/workflows/harness.yml derives its matrix from registry/*.ci
+# via registry/generate-matrix.py). Declarative only; the harness itself
+# is scripts/valve.sh, copied byte-identical from the bounty pack's
+# blocked-handover/scripts/ on Leo's double confirmation (2026-12-30).
+
+registration = source-sdk-2013-source-code.ci
+programme = Valve
+handle = valve
+programme_url = https://hackerone.com/valve
+asset = https://github.com/valvesoftware (harness exercises ValveSoftware/source-sdk-2013)
+asset_identifier = https://github.com/valvesoftware
+scope_type = SOURCE_CODE
+scope = source-code
+script = scripts/valve.sh
+lane = fresh clone + enumeration (prior clone was .git-only, 0 files enumerated)
+
+source_repo = source-sdk-2013 | https://github.com/ValveSoftware/source-sdk-2013 | master | 93cc9fd08e7fcf31c91429bedf205f4d369eadea
+
+expected_output = out/valve/result.txt (overall status + failed_steps)
+expected_output = out/valve/run.log
+expected_output = out/valve/commits.txt (pin line)
+expected_output = out/valve/ working-tree inventory (count >> the banked 0), pattern-class grep files, OSV dumps (banked P1: 0 ids)
+
+settles = V-C2 enumeration leg only
+open_leg = V-E1's build + ASan fuzz leg needs the legacy VPC/Steam toolchain — the script records it SKIPPED-BY-DESIGN; V-C2 stays open on that leg and is NOT settled by this run alone
+
+estimate = 20-40 min (ESTIMATE from harness shape, per blocked-handover/EXPECTED.md)
+analysis_source = blocked-handover/analysis/valve/execution-owed.md (V-E1)

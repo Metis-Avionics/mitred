@@ -1,0 +1,36 @@
+# mitred test CI registration — <asset-name>-<scope>.ci
+# Source of truth for one matrix leg of the mitred test CI workflow
+# (.github/workflows/harness.yml derives its matrix from registry/*.ci
+# via registry/generate-matrix.py). Declarative only; the harness itself
+# is scripts/bitwarden.sh, copied byte-identical from the bounty pack's
+# blocked-handover/scripts/ on Leo's double confirmation (2026-12-30).
+
+registration = bitwarden-server-source-code.ci
+programme = Bitwarden
+handle = bitwarden
+programme_url = https://hackerone.com/bitwarden
+asset = Bitwarden Server
+asset_identifier = Bitwarden Server
+scope_type = SOURCE_CODE
+scope = source-code
+script = scripts/bitwarden.sh
+lane = server sibling-authz lane (candidate B-C6)
+programme_note = VDP — no bounties; any survivor would be a VDP draft only
+
+# name | url | branch | pinned commit (or "HEAD-captured" where the pack
+# recorded no commit — the script captures HEAD into commits.txt at clone)
+source_repo = server | https://github.com/bitwarden/server | default | HEAD-captured
+
+expected_output = out/bitwarden/result.txt (overall status + failed_steps)
+expected_output = out/bitwarden/run.log
+expected_output = out/bitwarden/commits.txt (HEAD at clone time) + release-tags.txt
+expected_output = out/bitwarden/endpoint-guard-matrix.txt (per-controller Authorize/route counts, EF vs non-EF backend grep)
+expected_output = out/bitwarden/ sibling-authz grep files (provider clients B-C1, admin auth-requests B-C2, IntegrationTemplateProcessor.ReplaceTokens B-C3) and the three B-E2 line-cited IconFetchingService.cs check files
+expected_output = out/bitwarden/ dotnet build attempt of src/Api (FAILED recorded if the .NET toolchain is absent)
+
+settles = B-C6c — sibling-authz: B-E1 endpoint/guard matrix (a demonstrably missing guard becomes a named candidate; uniform coverage kills it on evidence)
+settles = B-C6b — icons SSRF: B-E2 checks on current IconFetchingService.cs (all-pass kills it on evidence; any fail becomes a candidate)
+open_leg = B-E3 (self-hosted two-organisation loopback replay) is NOT run by this harness — it exists only if B-E1/B-E2 produce a named candidate, and the script says so in its log
+
+estimate = 45-90 min (ESTIMATE from harness shape, per blocked-handover/EXPECTED.md)
+analysis_source = blocked-handover/analysis/bitwarden/execution-owed.md (B-E1/B-E2/B-E3)

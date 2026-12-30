@@ -1,0 +1,32 @@
+# mitred test CI registration — <asset-name>-<scope>.ci
+# Source of truth for one matrix leg of the mitred test CI workflow
+# (.github/workflows/harness.yml derives its matrix from registry/*.ci
+# via registry/generate-matrix.py). Declarative only; the harness itself
+# is scripts/concretecms.sh, copied byte-identical from the bounty pack's
+# blocked-handover/scripts/ on Leo's double confirmation (2026-12-30).
+
+registration = concretecms-source-code.ci
+programme = Concrete CMS
+handle = concretecms
+programme_url = https://hackerone.com/concretecms
+asset = https://github.com/concrete5/concrete5
+asset_identifier = https://github.com/concrete5/concrete5
+scope_type = SOURCE_CODE
+scope = source-code
+script = scripts/concretecms.sh
+lane = fresh clone + enumeration (prior clone was .git-only, 0 files enumerated; P1 map banked: 121 OSV ids)
+programme_note = code rows bounty-ineligible per the pack's group-2 analysis; a survivor would validate methodology rather than pay
+asset_note = the HackerOne inventory records the asset as github.com/concrete5/concrete5; the harness clones the recorded current repo github.com/concretecms/concretecms, branch 9.5.x, per analysis/concretecms/execution-owed.md
+
+source_repo = concretecms | https://github.com/concretecms/concretecms | 9.5.x | 27150636784869995251b763c2371679a57891cb
+
+expected_output = out/concretecms/result.txt (overall status + failed_steps)
+expected_output = out/concretecms/run.log
+expected_output = out/concretecms/commits.txt (pin line)
+expected_output = out/concretecms/ working-tree inventory (count >> the banked 0), pattern-class grep files, OSV dumps against the banked 121-id map
+
+settles = CC-C2 / CC-C3 enumeration leg — CC-E1: unserialize, SSRF-validator, CSRF/IDOR fixtures, plus Gate D adjudication material against the 121-id known-vuln map
+open_leg = the local install (PHP + MariaDB containers, low-privilege editor) replay needs Docker/Podman; absent that, the instance leg stays open (recorded in the script log)
+
+estimate = 30-60 min (ESTIMATE from harness shape, per blocked-handover/EXPECTED.md)
+analysis_source = blocked-handover/analysis/concretecms/execution-owed.md (CC-E1)

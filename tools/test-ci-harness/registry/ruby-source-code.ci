@@ -1,0 +1,32 @@
+# mitred test CI registration — <asset-name>-<scope>.ci
+# Source of truth for one matrix leg of the mitred test CI workflow
+# (.github/workflows/harness.yml derives its matrix from registry/*.ci
+# via registry/generate-matrix.py). Declarative only; the harness itself
+# is scripts/ruby.sh, copied byte-identical from the bounty pack's
+# blocked-handover/scripts/ on Leo's double confirmation (2026-12-30).
+
+registration = ruby-source-code.ci
+programme = Ruby
+handle = ruby
+programme_url = https://hackerone.com/ruby
+asset = https://github.com/ruby/ruby
+asset_identifier = https://github.com/ruby/ruby
+scope_type = SOURCE_CODE
+scope = source-code
+script = scripts/ruby.sh
+lane = fresh clone + enumeration (prior clone was .git-only, 0 files enumerated)
+programme_note = code rows bounty-ineligible per the pack's group-2 analysis; a survivor would validate methodology rather than pay
+
+source_repo = ruby | https://github.com/ruby/ruby.git | master | 01b99842a907236d81c09fb829d9cb8da91cd8cc
+
+expected_output = out/ruby/result.txt (overall status + failed_steps)
+expected_output = out/ruby/run.log
+expected_output = out/ruby/commits.txt (pin line)
+expected_output = out/ruby/ working-tree inventory (count >> the banked 0), pattern-class grep files, OSV dumps (banked P1: 0 ids)
+expected_output = out/ruby/ build log (autogen + configure + make, timeout-bounded) and R-E1 fixture outputs (timed parser fixtures, safe-load/Marshal fixtures)
+
+settles = R-C2 / R-C3 — R-E1: super-linear timing curve on a named reachable entry point confirms; linear timing + safe-load rejection kills the lead
+open_leg = if the build fails, the R-E1 leg records SKIPPED and the candidates stay open (named in result.txt via the build step)
+
+estimate = 2-4 h (ESTIMATE from harness shape, per blocked-handover/EXPECTED.md)
+analysis_source = blocked-handover/analysis/ruby/execution-owed.md (R-E1)

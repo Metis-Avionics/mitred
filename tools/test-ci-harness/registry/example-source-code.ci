@@ -1,0 +1,27 @@
+# EXAMPLE registration — SYNTHETIC, NOT A REAL PROGRAMME.
+#
+# This registration exists only to demonstrate the factory property:
+# adding a programme to mitred's test CI = dropping one new .ci file
+# into registry/, with zero workflow edits. The factory job gains
+# this leg in its generated matrix (flagged "example": true), and the
+# workflow NEVER executes it — the run and upload steps are skipped
+# for example legs, and the placeholder script below is a labelled
+# no-op that is never invoked by the workflow.
+#
+# Delete this file and regenerate registry/matrix.generated.json to
+# remove the demonstration leg.
+
+registration = example-source-code.ci
+programme = EXAMPLE
+handle = example
+asset = EXAMPLE synthetic asset — not a real programme asset
+asset_identifier = EXAMPLE
+scope_type = SOURCE_CODE
+scope = source-code
+script = scripts/example.sh
+example = true
+
+source_repo = EXAMPLE | none — synthetic registration, never cloned | n/a | n/a
+
+expected_output = none — example legs are never executed and produce no output
+settles = nothing — an EXAMPLE registration settles no gate records
