@@ -16,7 +16,21 @@ name: blocked-handover-harness
 #
 # The generated snapshot is committed at registry/matrix.generated.json
 # for review; regenerate it with:
-#   python3 registry/generate-matrix.py --check --out registry/matrix.generated.json
+#   python3 "$HARNESS_ROOT/registry/generate-matrix.py" --check --out "$HARNESS_ROOT/registry/matrix.generated.json"
+#
+# LAYOUT: this workflow was authored for a standalone harness-repo
+# checkout (harness root = repo root). Inside mitred the pack lives
+# under tools/test-ci-harness/, so EVERY repo-relative path below is
+# built from the single workflow-level env var HARNESS_ROOT — the
+# matrix generator invocation, the per-leg script path, and the
+# artefact upload path. Change that one line to move the pack.
+# (Dispatches 52821867463–52826007089 died in checkout on other root
+# causes; run 52827374881 got past checkout and died in prepare on
+# exactly this: `registry/generate-matrix.py` does not exist at
+# mitred's repo root.) Registrations keep their harness-root-relative
+# `script = scripts/<name>.sh` values — the generator validates them
+# against its own location, and the factory job prefixes them with
+# HARNESS_ROOT at run time; the committed matrix snapshot is unchanged.
 #
 # Dispatch modes:
 #   - Full registry: leave all three inputs blank.
@@ -27,8 +41,9 @@ name: blocked-handover-harness
 #
 # Each harness script clones its programme's PINNED public repository
 # only, runs locally on the runner, and writes results to
-# out/<handle>/. Nothing is submitted anywhere; outputs return as
-# artefacts for Gate D/C adjudication in the bounty pack.
+# <harness root>/out/<handle>/ (the scripts self-locate their root
+# from their own path). Nothing is submitted anywhere; outputs return
+# as artefacts for Gate D/C adjudication in the bounty pack.
 
 on:
   workflow_dispatch:
@@ -48,6 +63,16 @@ on:
 
 permissions:
   contents: read
+
+env:
+  # The ONE layout assumption of this workflow: where the harness
+  # pack lives relative to the checked-out repo root. Inside mitred
+  # that is tools/test-ci-harness; in a standalone harness-repo
+  # checkout it would be ".". Every repo-relative path in both jobs
+  # is built from this. (Deliberately NOT used for GIT_DEFAULT_HASH:
+  # that stays step-scoped on the checkout steps so it cannot leak
+  # into the harness scripts' own git operations.)
+  HARNESS_ROOT: tools/test-ci-harness
 
 jobs:
   prepare:
@@ -95,8 +120,8 @@ jobs:
           if [ -n "$ONLY_ASSET" ] || [ -n "$ONLY_PROGRAMME" ] || [ -n "$ONLY_SCOPE" ]; then
             args+=(--only-asset "$ONLY_ASSET" --only-programme "$ONLY_PROGRAMME" --only-scope "$ONLY_SCOPE")
           fi
-          python3 registry/generate-matrix.py --check "${args[@]}"
-          echo "matrix=$(python3 registry/generate-matrix.py "${args[@]}")" >> "$GITHUB_OUTPUT"
+          python3 "$HARNESS_ROOT/registry/generate-matrix.py" --check "${args[@]}"
+          echo "matrix=$(python3 "$HARNESS_ROOT/registry/generate-matrix.py" "${args[@]}")" >> "$GITHUB_OUTPUT"
 
   factory:
     name: factory (${{ matrix.asset_name }} · ${{ matrix.programme }} · ${{ matrix.scope }})
@@ -126,13 +151,18 @@ jobs:
       - name: Run harness for triple (${{ matrix.asset_name }} · ${{ matrix.programme }} · ${{ matrix.scope }})
         if: ${{ !matrix.example }}
         continue-on-error: true
-        run: bash ${{ matrix.script }}
+        # matrix.script is harness-root-relative, exactly as registered
+        # (scripts/<name>.sh); prefix it with HARNESS_ROOT to resolve
+        # it inside this repo's layout. The script itself self-locates
+        # its root from its own path and writes to
+        # <harness root>/out/<handle>/.
+        run: bash "$HARNESS_ROOT/${{ matrix.script }}"
 
       - name: Upload artefact ${{ matrix.artefact }}
         if: ${{ always() && !matrix.example }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ${{ matrix.artefact }}
-          path: out/${{ matrix.handle }}/
+          path: ${{ env.HARNESS_ROOT }}/out/${{ matrix.handle }}/
           if-no-files-found: warn
           retention-days: 30
