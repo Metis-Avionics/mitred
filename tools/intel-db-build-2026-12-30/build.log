@@ -1,0 +1,15 @@
+cisa-kev: 1 documents, 1882 records in, 0 skipped
+exploit-db: 1 documents, 50604 records in, 0 skipped
+nvd: 0 documents, 0 records in, 0 skipped
+nvd: 222 documents, 219570 records in, 0 skipped
+osv: 434553 documents, 434553 records in, 0 skipped
+osv: 235059 documents, 235059 records in, 0 skipped
+osv: 27506 documents, 27506 records in, 0 skipped
+osv: 3389 documents, 3389 records in, 0 skipped
+osv: 10299 documents, 10299 records in, 0 skipped
+osv: 0 documents, 0 records in, 0 skipped
+osv: 0 documents, 0 records in, 0 skipped
+osv: 0 documents, 0 records in, 0 skipped
+osv: 0 documents, 0 records in, 0 skipped
+osv: 0 documents, 0 records in, 0 skipped
+SILVER 704775 records | GOLD 442759 records (KEV 1884, exploit-available 28768, multi-source 222356) | skipped 0

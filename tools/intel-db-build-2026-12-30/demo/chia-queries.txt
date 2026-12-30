@@ -1,0 +1,147 @@
+=== CVE-2026-3192 ===
+verdict: KnownVuln
+match_basis: Some(ExactCve)
+matched_record_ids: ["CVE-2026-3192"]
+rationale: KnownVuln (known vulnerability for this CVE; no indexed exploit); match basis=exact-cve (1 basis record(s): CVE-2026-3192; 1 matched record(s) total). query scope: cve=CVE-2026-3192 cwe=<none> product=<none>; snapshot scope: 704775 record(s), provenance UNAVAILABLE (hand-built snapshot; ingest scope unknown, treat absence/match scope as unknown). UNCALIBRATED.
+{
+  "primary_id": "CVE-2026-3192",
+  "cve_id": "CVE-2026-3192",
+  "sources": [
+    "nvd",
+    "osv"
+  ],
+  "known_exploited": false,
+  "ransomware_known": false,
+  "exploit_available": false,
+  "cvss_base": 2.9,
+  "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+  "cwe_ids": [
+    "CWE-287",
+    "CWE-306"
+  ],
+  "affected_products": [
+    "chia blockchain"
+  ],
+  "title": null,
+  "summary": "A security vulnerability has been detected in Chia Blockchain 2.1.0. This issue affects the function _authenticate of the file rpc_server_base.py of the component RPC Credential Handler. The manipulation leads to improper authentication. The attack is possible to be carried out remotely. The attack is considered to have high complexity. The exploitability is assessed as difficult. The exploit has been disclosed publicly and may be used. The vendor was informed early via email. A separate report via bugbounty was rejected with the reason \"This is by design. The user is responsible for host security\".",
+  "published": "2026-02-25T17:25:42.713",
+  "modified": "2026-06-17T10:43:11.213",
+  "kev_date_added": null,
+  "references": [
+    "GHSA-q725-qhcv-vv5j",
+    "https://github.com/Danimlzg/chia-rpc-auth-bypass.git",
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-3192",
+    "https://vuldb.com/?ctiid.347748",
+    "https://vuldb.com/?id.347748"
+  ]
+}
+=== CVE-2026-3193 ===
+verdict: KnownVuln
+match_basis: Some(ExactCve)
+matched_record_ids: ["CVE-2026-3193"]
+rationale: KnownVuln (known vulnerability for this CVE; no indexed exploit); match basis=exact-cve (1 basis record(s): CVE-2026-3193; 1 matched record(s) total). query scope: cve=CVE-2026-3193 cwe=<none> product=<none>; snapshot scope: 704775 record(s), provenance UNAVAILABLE (hand-built snapshot; ingest scope unknown, treat absence/match scope as unknown). UNCALIBRATED.
+{
+  "primary_id": "CVE-2026-3193",
+  "cve_id": "CVE-2026-3193",
+  "sources": [
+    "nvd",
+    "osv"
+  ],
+  "known_exploited": false,
+  "ransomware_known": false,
+  "exploit_available": false,
+  "cvss_base": 1.3,
+  "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+  "cwe_ids": [
+    "CWE-352",
+    "CWE-862"
+  ],
+  "affected_products": [
+    "chia blockchain"
+  ],
+  "title": null,
+  "summary": "A vulnerability was detected in Chia Blockchain 2.1.0. Impacted is an unknown function of the file /send_transaction. The manipulation results in cross-site request forgery. The attack may be performed from remote. The attack requires a high level of complexity. The exploitability is considered difficult. The exploit is now public and may be used. The vendor was informed early via email. A separate report via bugbounty was rejected with the reason \"This is by design. The user is responsible for host security\".",
+  "published": "2026-02-25T17:25:42.937",
+  "modified": "2026-06-17T10:43:11.350",
+  "kev_date_added": null,
+  "references": [
+    "GHSA-4g2q-86h2-35w4",
+    "https://github.com/Danimlzg/chia-rpc-auth-bypass.git",
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-3193",
+    "https://vuldb.com/?ctiid.347749",
+    "https://vuldb.com/?id.347749"
+  ]
+}
+=== CVE-2026-3194 ===
+verdict: KnownVuln
+match_basis: Some(ExactCve)
+matched_record_ids: ["CVE-2026-3194"]
+rationale: KnownVuln (known vulnerability for this CVE; no indexed exploit); match basis=exact-cve (1 basis record(s): CVE-2026-3194; 1 matched record(s) total). query scope: cve=CVE-2026-3194 cwe=<none> product=<none>; snapshot scope: 704775 record(s), provenance UNAVAILABLE (hand-built snapshot; ingest scope unknown, treat absence/match scope as unknown). UNCALIBRATED.
+{
+  "primary_id": "CVE-2026-3194",
+  "cve_id": "CVE-2026-3194",
+  "sources": [
+    "nvd",
+    "osv"
+  ],
+  "known_exploited": false,
+  "ransomware_known": false,
+  "exploit_available": false,
+  "cvss_base": 1.1,
+  "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+  "cwe_ids": [
+    "CWE-287",
+    "CWE-306"
+  ],
+  "affected_products": [
+    "chia blockchain"
+  ],
+  "title": null,
+  "summary": "A flaw has been found in Chia Blockchain 2.1.0. The affected element is the function send_transaction/get_private_key of the component RPC Server Master Passphrase Handler. This manipulation causes missing authentication. The attack can only be executed locally. The attack's complexity is rated as high. The exploitability is described as difficult. The exploit has been published and may be used. The vendor was informed early via email. A separate report via bugbounty was rejected with the reason \"This is by design. The user is responsible for host security\".",
+  "published": "2026-02-25T18:23:42.810",
+  "modified": "2026-06-17T10:43:11.480",
+  "kev_date_added": null,
+  "references": [
+    "GHSA-rqc2-5fv7-4vrp",
+    "https://github.com/Danimlzg/chia-rpc-auth-bypass.git",
+    "https://nvd.nist.gov/vuln/detail/CVE-2026-3194",
+    "https://vuldb.com/?ctiid.347750",
+    "https://vuldb.com/?id.347750",
+    "https://vuldb.com/?submit.757201"
+  ]
+}
+=== CVE-2022-36447 ===
+verdict: KnownVuln
+match_basis: Some(ExactCve)
+matched_record_ids: ["CVE-2022-36447"]
+rationale: KnownVuln (known vulnerability for this CVE; no indexed exploit); match basis=exact-cve (1 basis record(s): CVE-2022-36447; 1 matched record(s) total). query scope: cve=CVE-2022-36447 cwe=<none> product=<none>; snapshot scope: 704775 record(s), provenance UNAVAILABLE (hand-built snapshot; ingest scope unknown, treat absence/match scope as unknown). UNCALIBRATED.
+{
+  "primary_id": "CVE-2022-36447",
+  "cve_id": "CVE-2022-36447",
+  "sources": [
+    "osv"
+  ],
+  "known_exploited": false,
+  "ransomware_known": false,
+  "exploit_available": false,
+  "cvss_base": null,
+  "cvss_vector": null,
+  "cwe_ids": [],
+  "affected_products": [
+    "PyPI:chia-blockchain"
+  ],
+  "title": null,
+  "summary": "chia-blockchain tokens can be inflated to an arbitrary extent",
+  "published": "2022-07-29T21:15:00Z",
+  "modified": "2024-12-02T05:40:04.740848Z",
+  "kev_date_added": null,
+  "references": [
+    "GHSA-pvjg-jwp3-mrj5",
+    "PYSEC-2022-43072",
+    "https://chia.net",
+    "https://github.com/Chia-Network/chia-blockchain",
+    "https://github.com/pypa/advisory-database/tree/main/vulns/chia-blockchain/PYSEC-2022-43072.yaml",
+    "https://nvd.nist.gov/vuln/detail/CVE-2022-36447",
+    "https://www.chia.net/2022/07/25/upgrading-the-cat-standard.en.html"
+  ]
+}
