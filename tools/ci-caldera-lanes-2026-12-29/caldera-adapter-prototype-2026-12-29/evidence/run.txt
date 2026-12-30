@@ -1,0 +1,18 @@
+test_agent_leftover_exit_gate_failure (test_caldera_adapter.TestAgentLifecycle.test_agent_leftover_exit_gate_failure) ... ok
+test_clean_close_receipts_deploy_and_remove (test_caldera_adapter.TestAgentLifecycle.test_clean_close_receipts_deploy_and_remove) ... ok
+test_credential_fact_redacted_before_gold (test_caldera_adapter.TestEvidenceAndBridge.test_credential_fact_redacted_before_gold) ... ok
+test_failure_ability_is_inconclusive_not_clean (test_caldera_adapter.TestEvidenceAndBridge.test_failure_ability_is_inconclusive_not_clean) ... ok
+test_candidate_not_promotable_without_all_gates (test_caldera_adapter.TestHappyPath.test_candidate_not_promotable_without_all_gates) ... ok
+test_mock_operation_produces_candidates_and_hashed_evidence (test_caldera_adapter.TestHappyPath.test_mock_operation_produces_candidates_and_hashed_evidence) ... ok
+test_adapter_absent_lane_closes_by_name (test_caldera_adapter.TestLaneClosure.test_adapter_absent_lane_closes_by_name) ... ok
+test_adapter_unreachable_lane_closes (test_caldera_adapter.TestLaneClosure.test_adapter_unreachable_lane_closes) ... ok
+test_response_action_imported_as_external_only (test_caldera_adapter.TestResponsePlugin.test_response_action_imported_as_external_only) ... ok
+test_ability_not_on_allowlist_refused (test_caldera_adapter.TestScopeAndAbilityGates.test_ability_not_on_allowlist_refused) ... ok
+test_destructive_ability_refusal (test_caldera_adapter.TestScopeAndAbilityGates.test_destructive_ability_refusal) ... ok
+test_missing_cleanup_refusal (test_caldera_adapter.TestScopeAndAbilityGates.test_missing_cleanup_refusal) ... ok
+test_no_scope_receipt_refusal (test_caldera_adapter.TestScopeAndAbilityGates.test_no_scope_receipt_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.003s
+
+OK

@@ -1,0 +1,95 @@
+{
+  "fix1": {
+    "file": "/home/hatch/workspace/metis/finish/ci-fixes-local-2026-12-29/fix1-mitred-sqlmap/security.yml",
+    "yaml_safe_load": "OK",
+    "top_keys": [
+      "name",
+      "True",
+      "permissions",
+      "concurrency",
+      "env",
+      "jobs"
+    ],
+    "jobs": [
+      "zap-passive",
+      "scheduled-full",
+      "ingest-and-report"
+    ],
+    "scheduled-full steps": 24,
+    "ingest if": "always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.scheduled-full.result != 'cancelled' && needs.scheduled-full.result != 'skipped'"
+  },
+  "fix2-thedaf": {
+    "file": "/home/hatch/workspace/metis/finish/ci-fixes-local-2026-12-29/fix2-dependabot/theDAF-dependabot.yml",
+    "yaml_safe_load": "OK",
+    "top_keys": [
+      "version",
+      "updates"
+    ],
+    "version": 2,
+    "updates": [
+      [
+        "npm",
+        "/daf-ts",
+        [
+          "daf-ts-root-tooling"
+        ]
+      ],
+      [
+        "npm",
+        "/daf-ts/apps/web",
+        [
+          "auth-chain",
+          "web-app-dependencies"
+        ]
+      ],
+      [
+        "npm",
+        "/daf-ts/packages/daf",
+        [
+          "daf-sdk-dependencies"
+        ]
+      ]
+    ]
+  },
+  "fix2-themql": {
+    "file": "/home/hatch/workspace/metis/finish/ci-fixes-local-2026-12-29/fix2-dependabot/theMQL-dependabot.yml",
+    "yaml_safe_load": "OK",
+    "top_keys": [
+      "version",
+      "updates"
+    ],
+    "version": 2,
+    "updates": [
+      [
+        "cargo",
+        "/",
+        [
+          "rustls-family",
+          "jsonwebtoken",
+          "zip"
+        ]
+      ]
+    ]
+  },
+  "fix3-ci": {
+    "file": "/home/hatch/workspace/metis/finish/theLiGI/.github/workflows/ci.yml",
+    "yaml_safe_load": "OK",
+    "top_keys": [
+      "name",
+      "True",
+      "env",
+      "jobs"
+    ]
+  },
+  "fix3-publish": {
+    "file": "/home/hatch/workspace/metis/finish/theLiGI/.github/workflows/publish-crates.yml",
+    "yaml_safe_load": "OK",
+    "top_keys": [
+      "name",
+      "True",
+      "permissions",
+      "concurrency",
+      "jobs"
+    ]
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "chain_valid": true,
+  "alignment_at_exploit": {
+    "t": 0,
+    "layers_total": 6,
+    "layers_breached": [
+      "ai_guardrails",
+      "detection",
+      "engineering",
+      "governance",
+      "identity",
+      "network"
+    ],
+    "holes_open": [
+      "H-AI",
+      "H-DET",
+      "H-ENG",
+      "H-GOV",
+      "H-ID",
+      "H-NET"
+    ],
+    "alignment_index": 1.0,
+    "latent_layers_breached": [
+      "engineering",
+      "governance"
+    ],
+    "trajectory_through": true
+  },
+  "alignment_after_token_fix": {
+    "t": 7200,
+    "layers_total": 6,
+    "layers_breached": [
+      "ai_guardrails",
+      "detection",
+      "engineering",
+      "governance",
+      "network"
+    ],
+    "holes_open": [
+      "H-AI",
+      "H-DET",
+      "H-ENG",
+      "H-GOV",
+      "H-NET"
+    ],
+    "alignment_index": 0.8333,
+    "latent_layers_breached": [
+      "engineering",
+      "governance"
+    ],
+    "trajectory_through": false
+  },
+  "replay_1800": {
+    "t": 1800,
+    "events": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+    ],
+    "layers_total": 6,
+    "layers_breached": [
+      "ai_guardrails",
+      "detection",
+      "engineering",
+      "governance",
+      "identity",
+      "network"
+    ],
+    "holes_open": [
+      "H-AI",
+      "H-DET",
+      "H-ENG",
+      "H-GOV",
+      "H-ID",
+      "H-NET"
+    ],
+    "alignment_index": 1.0,
+    "latent_layers_breached": [
+      "engineering",
+      "governance"
+    ],
+    "trajectory_through": true,
+    "state_hash": "f0155dc9ab9782afd2faf53275b8e9d5b4a26bacbc4471a459390252fdd21c59"
+  },
+  "trace_impact": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7"
+  ],
+  "close_identity_hole_at_-3600": {
+    "hole": "H-ID",
+    "closed_at": -3600,
+    "prevented": [
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7"
+    ],
+    "survived": [
+      "e1"
+    ],
+    "label": "counterfactual_not_a_fact"
+  },
+  "hole_leverage": [
+    {
+      "hole": "H-ENG",
+      "layer": "engineering",
+      "prevented": 7,
+      "events": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7"
+      ]
+    },
+    {
+      "hole": "H-GOV",
+      "layer": "governance",
+      "prevented": 7,
+      "events": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7"
+      ]
+    },
+    {
+      "hole": "H-ID",
+      "layer": "identity",
+      "prevented": 6,
+      "events": [
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7"
+      ]
+    },
+    {
+      "hole": "H-DET",
+      "layer": "detection",
+      "prevented": 5,
+      "events": [
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7"
+      ]
+    },
+    {
+      "hole": "H-NET",
+      "layer": "network",
+      "prevented": 3,
+      "events": [
+        "e5",
+        "e6",
+        "e7"
+      ]
+    },
+    {
+      "hole": "H-AI",
+      "layer": "ai_guardrails",
+      "prevented": 2,
+      "events": [
+        "e6",
+        "e7"
+      ]
+    }
+  ],
+  "framework_coverage": {
+    "events": 7,
+    "attack_mapped": 6,
+    "atlas_mapped": 1,
+    "d3fend_mapped": 7,
+    "cwe_mapped": 4,
+    "stages": [
+      "ai_abuse",
+      "bug",
+      "escalation",
+      "exploit",
+      "impact",
+      "lateral",
+      "vuln"
+    ]
+  },
+  "board_view": {
+    "defence_layers": 6,
+    "layers_with_open_holes": 6,
+    "alignment_index": 1.0,
+    "trajectory_through_all_layers": true,
+    "highest_leverage_fix": "H-ENG",
+    "events_prevented_by_that_fix": 7,
+    "decision": "close the highest-leverage hole first; alignment breaks when any one layer holds"
+  }
+}

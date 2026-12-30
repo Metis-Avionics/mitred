@@ -1,0 +1,15 @@
+PASS t_direct_stage
+PASS t_expired
+PASS t_fork_write
+PASS t_happy
+PASS t_publish_no_attest
+PASS t_pull_request_target
+PASS t_ref_mismatch
+PASS t_replay
+PASS t_sub_spoof
+PASS t_tag_pin
+PASS t_tampered_chain
+PASS t_untrusted_runner
+PASS t_write_all
+PASS t_wrong_audience
+14/14 passed

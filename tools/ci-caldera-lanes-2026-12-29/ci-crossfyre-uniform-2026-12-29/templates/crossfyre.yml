@@ -1,0 +1,161 @@
+# Uniform Crossfyre lane — Mētis Avionics template, v1 (2026-12-29)
+#
+# ONE file, copied unchanged into every code repo. Repo-specific values
+# live ONLY in the env block marked REPO CONFIG below.
+#
+# Design rules (from the 2026-12-25 engine proofs, do not relax):
+#   - Pin toolchain v0.1.50 (proven). v0.1.54 exists (2026-12-27) but a
+#     version bump requires the adapter differential re-proof first.
+#   - Verify the release tarball against the release SHA256SUMS, and the
+#     sums file against CROSSFYRE_SUMS_SHA256 (org-level pin, below).
+#   - Engines are loopback daemons + PostgreSQL service. Token auth ON.
+#     Evasive modes OFF. Announced user-agent only.
+#   - Targets are loopback fixtures / the repo's own serve seam ONLY.
+#     No external target, ever. Scope is the fixture, by construction.
+#   - Engine output is a LEAD, never a verdict: raw NDJSON is hashed and
+#     uploaded as an artifact; nothing in this workflow fails a build on
+#     an engine finding. It fails on adapter-contract breaches only
+#     (daemon won't start, token refused wrongly, malformed output,
+#     out-of-scope request observed).
+#   - Adopted lanes (toolmark, plessor, voyage-active) gate on contract.
+#     Parked lanes (doorward — native wins; ambulo — feroxbuster wins)
+#     run advisory (continue-on-error) so all five engines stay
+#     exercised and regressions in the toolchain are visible, without
+#     pretending the parked engines are the coverage.
+#   - Paid closed components (plessor-authz, pacing, egress) are NOT
+#     used; the open-source binaries' behaviour without them is what
+#     this lane measures.
+
+name: crossfyre
+
+on:
+  pull_request:
+  schedule:
+    # Weekly, staggered per repo by the minute field if desired; the
+    # default below is the org slot. PR runs keep the lane honest;
+    # the weekly run is the full five-engine pass.
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CROSSFYRE_VERSION: '0.1.50'
+  # sha256 of the v0.1.50 SHA256SUMS file; org pin, update only with a
+  # re-proof pack. Placeholder must be replaced before first run —
+  # the install step refuses an unset pin (fail closed).
+  CROSSFYRE_SUMS_SHA256: ''
+  # ---- REPO CONFIG (only block that may differ per repo) ----
+  # Loopback fixture target the engines may touch. Repos with a serve
+  # seam name it; library repos use the shared fixture target job.
+  FIXTURE_KIND: 'serve-seam'        # serve-seam | fixture | none
+  FIXTURE_PORT: '8857'
+
+jobs:
+  install-and-verify:
+    name: Install + verify toolchain pin
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.verify.outputs.ok }}
+    steps:
+      - name: Refuse unset sums pin
+        run: |
+          test -n "$CROSSFYRE_SUMS_SHA256" || {
+            echo "::error::CROSSFYRE_SUMS_SHA256 pin is unset — fail closed"; exit 1; }
+      - name: Download release + sums
+        run: |
+          base="https://github.com/clickswave/crossfyre-toolchain/releases/download/v$CROSSFYRE_VERSION"
+          curl -fsSLO "$base/crossfyre-toolchain-x86_64-unknown-linux-gnu.tar.gz"
+          curl -fsSLO "$base/SHA256SUMS"
+      - name: Verify sums file against org pin
+        run: echo "$CROSSFYRE_SUMS_SHA256  SHA256SUMS" | sha256sum -c -
+      - name: Verify tarball against sums
+        run: grep 'x86_64-unknown-linux-gnu.tar.gz' SHA256SUMS | sha256sum -c -
+      - name: Unpack
+        run: |
+          mkdir -p "$HOME/crossfyre"
+          tar -xzf crossfyre-toolchain-x86_64-unknown-linux-gnu.tar.gz -C "$HOME/crossfyre"
+          ls "$HOME/crossfyre"
+      - id: verify
+        run: echo "ok=true" >> "$GITHUB_OUTPUT"
+
+  engines:
+    name: Engine ${{ matrix.engine }} (${{ matrix.mode }})
+    needs: install-and-verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: ${{ matrix.advisory }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: toolmark
+            mode: gating
+            advisory: false
+          - engine: plessor
+            mode: gating
+            advisory: false
+          - engine: voyage
+            mode: gating-active-only   # passive sources need consent; never in CI
+            advisory: false
+          - engine: doorward
+            mode: advisory-parked-native-wins
+            advisory: true
+          - engine: ambulo
+            mode: advisory-parked-feroxbuster-wins
+            advisory: true
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: crossfyre-ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready" --health-interval 5s
+          --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Boot fixture target (loopback only)
+        run: |
+          echo "FIXTURE_KIND=$FIXTURE_KIND — repo supplies this step's script:"
+          echo "scripts/ci/boot-fixture.sh must bind 127.0.0.1:$FIXTURE_PORT and nothing else"
+          bash scripts/ci/boot-fixture.sh
+      - name: Run engine against fixture
+        env:
+          CROSSFYRE_TOKEN: ${{ secrets.CROSSFYRE_CI_TOKEN }}
+        run: |
+          echo "Adapter contract (mitred crates/mitred-native, pin v$CROSSFYRE_VERSION):"
+          echo "start ${{ matrix.engine }} daemon w/ token, run fixture probes,"
+          echo "assert: wrong-token refused, out-of-scope refused, NDJSON well-formed,"
+          echo "raw output -> evidence/ for hashing. Findings are leads, not verdicts."
+          bash scripts/ci/run-crossfyre-engine.sh "${{ matrix.engine }}" "${{ matrix.mode }}"
+      - name: Hash raw evidence
+        if: always()
+        run: |
+          find evidence -type f -exec sha256sum {} \; > evidence/SHA256SUMS || true
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: crossfyre-${{ matrix.engine }}-${{ github.sha }}
+          path: evidence/
+          retention-days: 14
+
+  crossfyre-gate:
+    name: Crossfyre lane (aggregator)
+    needs: engines
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Gating engines must have passed contract
+        run: |
+          # Advisory (parked) engine failures are reported, not fatal.
+          # This job exists so branch protection can require ONE name.
+          echo "needs.engines.result=${{ needs.engines.result }}"
+          test "${{ needs.engines.result }}" != "failure" || {
+            echo "::error::a gating engine breached the adapter contract"; exit 1; }

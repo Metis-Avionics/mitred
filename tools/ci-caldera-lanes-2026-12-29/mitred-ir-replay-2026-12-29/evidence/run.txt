@@ -1,0 +1,42 @@
+PASS test_board_view_no_technique_names_and_labels
+PASS test_chain_verify_and_dedupe_and_tamper
+PASS test_counterfactual_containment_prevents_downstream
+PASS test_counterfactual_late_containment_saves_less
+PASS test_exposure_integration
+PASS test_frame_canonicalisation_aligns_sources
+PASS test_frame_ekf_tracks_through_pitch_90
+PASS test_hypergraph_blast_radius
+PASS test_quaternion_double_cover_and_rotation
+PASS test_replay_is_deterministic_and_rewindable
+PASS test_vector_view_nearest_and_drift
+11/11 prototype-package scope
+---
+REPLAY t=-3600s  events applied=1  coupled assets=2
+Processes at risk: none  exposure rate €0/hour
+Integrated exposure to replay point: €0 (UNCALIBRATED_SYNTHETIC interval required before board use)
+State hash 52ff51e25f7a545a… chain verified=True
+
+REPLAY t=-1200s  events applied=4  coupled assets=7
+Processes at risk: ['orders']  exposure rate €40,000/hour
+Integrated exposure to replay point: €0 (UNCALIBRATED_SYNTHETIC interval required before board use)
+State hash 112ec5ebeb8eee50… chain verified=True
+
+REPLAY t=0s  events applied=5  coupled assets=8
+Processes at risk: ['orders']  exposure rate €40,000/hour
+Integrated exposure to replay point: €13,333 (UNCALIBRATED_SYNTHETIC interval required before board use)
+State hash 00a026bfd4bb3897… chain verified=True
+
+REPLAY t=1800s  events applied=7  coupled assets=9
+Processes at risk: ['orders']  exposure rate €40,000/hour
+Integrated exposure to replay point: €33,333 (UNCALIBRATED_SYNTHETIC interval required before board use)
+State hash fa0ac209c4cf3fbd… chain verified=True
+
+REPLAY t=1800s  events applied=7  coupled assets=9
+Processes at risk: ['orders']  exposure rate €40,000/hour
+Integrated exposure to replay point: €33,333 (UNCALIBRATED_SYNTHETIC interval required before board use)
+State hash fa0ac209c4cf3fbd… chain verified=True
+COUNTERFACTUAL contain host:ws-114 at t=-2400s: 5 downstream events prevented, modelled exposure avoided €33,333 (counterfactual, not a fact; calibration UNCALIBRATED_SYNTHETIC)
+
+blast radius from user:aoife at t=1800: ['db:orders', 'egress', 'host:ws-114', 'mailbox', 'process:orders', 'soc', 'svc:erp-api', 'user:aoife', 'vpn']
+centroid drift t=-3600 -> t=1800: 0.7177
+nearest prior to e6: [('e4', 0.947), ('e5', 0.655), ('e3', 0.579)]

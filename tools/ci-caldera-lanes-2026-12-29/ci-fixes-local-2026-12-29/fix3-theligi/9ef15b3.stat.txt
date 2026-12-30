@@ -1,0 +1,9 @@
+commit 9ef15b358696a18bae10071cbd1c09a3ba51e5f6
+Author: Rayan Aliane <293554168+RAliane-REBORN@users.noreply.github.com>
+Date:   Fri Dec 25 20:34:26 2026 +0000
+
+    ci: clone sibling path deps two levels up where Cargo expects them
+
+ .github/workflows/ci.yml             | 4 ++--
+ .github/workflows/publish-crates.yml | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)

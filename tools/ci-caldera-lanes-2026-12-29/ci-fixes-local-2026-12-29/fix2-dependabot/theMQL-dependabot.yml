@@ -1,0 +1,38 @@
+# Dependabot config for theMQL — PROPOSED (new file: no dependabot.yml
+# and no local theMQL tree exists locally as of 2026-12-29; see NOTES.md).
+# Target path on GitHub: .github/dependabot.yml in the theMQL repo.
+#
+# Fix: the previous single grouped cargo update carried the
+# rustls/rustls-webpki + jsonwebtoken + zip major-line bumps in ONE PR
+# and the Dependabot job has failed repeatedly since 2026-09-30
+# (diagnosis pack, step+pattern level). Split per family: one update
+# entry, one GROUP per family — each group is raised as its own PR,
+# and dependencies matching no group get individual PRs, so no single
+# grouped PR can silently stall all security updates again.
+version: 2
+updates:
+  - package-ecosystem: "cargo"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    groups:
+      # rustls and rustls-webpki move together by design (webpki is
+      # rustls's certificate verifier; splitting THEM apart would
+      # recreate a version-conflict class) — but the family is its
+      # own PR, separate from the families below.
+      rustls-family:
+        patterns:
+          - "rustls"
+          - "rustls-webpki"
+          - "webpki"
+          - "tokio-rustls"
+          - "hyper-rustls"
+      # jsonwebtoken — own PR (major bumps change the JWT API surface)
+      jsonwebtoken:
+        patterns:
+          - "jsonwebtoken"
+      # zip — own PR (major bumps change archive format defaults)
+      zip:
+        patterns:
+          - "zip"

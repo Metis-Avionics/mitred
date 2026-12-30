@@ -1,0 +1,43 @@
+# Authenticated CI template — ILLUSTRATIVE, fail-closed until pins are real.
+# Every <SHA40>/<DIGEST> placeholder MUST be replaced with a reviewed, real
+# commit SHA / image digest. The ci_trust verifier refuses tag pins and
+# placeholders by construction, so this file cannot produce a TRUSTED run
+# as-is. Do not invent SHAs.
+name: authenticated-ci
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish: {type: boolean, default: false}
+# Default: read-only. No write-all, ever. No pull_request_target.
+permissions:
+  contents: read
+concurrency:
+  group: authenticated-ci-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: [ubuntu-24.04]            # or the labelled ephemeral self-hosted pool
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@<SHA40> # replace with reviewed real SHA
+      - name: Build (fat-LTO dist profile, speed-first)
+        run: cargo build --profile dist --locked
+      - uses: actions/upload-artifact@<SHA40> # replace with reviewed real SHA
+        with: {name: dist, path: target/dist/mitred}
+  attest:
+    needs: build
+    if: inputs.publish
+    runs-on: [ubuntu-24.04]
+    permissions:
+      contents: read
+      id-token: write        # OIDC only here, only for attestation
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@<SHA40> # replace with reviewed real SHA
+      - uses: actions/attest-build-provenance@<SHA40> # replace with reviewed real SHA
+        with: {subject-path: mitred}
+      # Consumer side: verify attestation + provenance digest BEFORE
+      # extract/exec (see full-scope-ci-binary verify-release.sh pattern).

@@ -1,0 +1,171 @@
+--- a/.github/workflows/security.yml (original, finish/mitred)
++++ b/.github/workflows/security.yml (fixed copy in this dir)
+@@ -63,8 +63,12 @@
+ #   zaproxy/action-baseline v0.15.0, zaproxy/action-full-scan v0.13.0,
+ #   uv 0.13.12 via astral-sh/setup-uv@v10.4.2 with require-checksums
+ #     (same pin pair as dogfood.yml; bump action + uv together),
+-#   sqlmap 1.10.12 via `uv tool run --from sqlmap==1.10.12 sqlmap`
+-#     (PyPI carries 1.10.12; no provenance attestation — the exact pin
++#   sqlmap 1.10.12 via a CACHED `uv tool install sqlmap==1.10.12`
++#     (CI FIX 2026-12-29: the tool dir is restored via actions/cache
++#     keyed on SQLMAP_VERSION + UV_VERSION, so the weekly lane does not
++#     re-fetch sqlmap from the network on every run; on a cache miss the
++#     exact-pinned install runs once and the cache post-step saves it.
++#     PyPI carries 1.10.12; no provenance attestation — the exact pin
+ #     + asserted --version are the control, same as dogfood.yml),
+ #   toolchain 1.99.0 (rust-toolchain.toml is authoritative).
+ #
+@@ -352,18 +356,40 @@
+           require-checksums: true
+           enable-cache: false # no uv.lock in this repo — caching would be theatre
+ 
++      # CI FIX 2026-12-29 (sqlmap bootstrap): cache the uv tool dir so
++      # the pinned sqlmap is restored, not re-fetched, on weekly runs.
++      # Keyed on BOTH pins — a version bump is a reviewed cache bust.
++      - name: Cache the pinned sqlmap tool install (actions/cache; key = sqlmap + uv pins)
++        uses: actions/cache@v4
++        with:
++          path: ~/.local/share/uv/tools/sqlmap
++          key: sqlmap-${{ env.SQLMAP_VERSION }}-uv-${{ env.UV_VERSION }}-${{ runner.os }}-amd64
++
+       # A `sqlmap` shim on PATH: the shared run_sqlmap.sh driver invokes
+       # the `sqlmap` command; the shim execs the exact-pinned sqlmap
+       # through uv (no cd — relative target paths keep resolving against
+       # the caller's cwd, unlike the retired git-clone shim).
+-      - name: Provision sqlmap via uv (exact pin; version asserted)
++      # continue-on-error: a bootstrap failure must NOT kill the whole
++      # scheduled-full job — ZAP/Nuclei evidence still lands, and the
++      # sqlmap lane is recorded ABSENT/FAILED loudly downstream
++      # (CI FIX 2026-12-29; fail-loud naming, not fail-blocking).
++      - name: Provision sqlmap via uv (exact pin; cached tool dir; version asserted)
++        id: sqlmap-provision
++        continue-on-error: true
+         run: |
+           set -euo pipefail
+           uv --version
+           test "$(uv --version | awk '{print $2}')" = "$UV_VERSION"
++          SQLMAP_BIN="$HOME/.local/share/uv/tools/sqlmap/bin/sqlmap"
++          if [ -x "$SQLMAP_BIN" ]; then
++            echo "sqlmap tool dir restored from cache (no network fetch)"
++          else
++            echo "cache miss — installing the exact pin once (saved by the cache post-step)"
++            uv tool install "sqlmap==$SQLMAP_VERSION"
++          fi
++          test -x "$SQLMAP_BIN"
+           mkdir -p "$RUNNER_TEMP/bin"
+-          printf '#!/bin/sh\nexec uv tool run --from "sqlmap==%s" sqlmap "$@"\n' \
+-            "$SQLMAP_VERSION" > "$RUNNER_TEMP/bin/sqlmap"
++          printf '#!/bin/sh\nexec "%s" "$@"\n' "$SQLMAP_BIN" > "$RUNNER_TEMP/bin/sqlmap"
+           chmod +x "$RUNNER_TEMP/bin/sqlmap"
+           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+           version_out="$("$RUNNER_TEMP/bin/sqlmap" --version)"
+@@ -374,7 +400,13 @@
+           esac
+ 
+       - name: sqlmap install marker (absence, never silence)
+-        run: echo "sqlmap $SQLMAP_VERSION installed (uv tool run --from sqlmap==$SQLMAP_VERSION; uv $UV_VERSION via astral-sh/setup-uv@v10.4.2)" | tee "$RUNNER_TEMP/scanner-installed-sqlmap"
++        if: always()
++        run: |
++          if [ "${{ steps.sqlmap-provision.outcome }}" = "success" ]; then
++            echo "sqlmap $SQLMAP_VERSION installed (uv tool install sqlmap==$SQLMAP_VERSION, cached tool dir; uv $UV_VERSION via astral-sh/setup-uv@v10.4.2)" | tee "$RUNNER_TEMP/scanner-installed-sqlmap"
++          else
++            echo "::error::sqlmap PROVISIONING FAILED — lane recorded ABSENT (missing_tools: sqlmap); ZAP/Nuclei evidence still lands" | tee sqlmap-skipped.txt
++          fi
+ 
+       - name: Derive the sqlmap target list (the serve seam's parameterized surface)
+         run: |
+@@ -413,6 +445,7 @@
+       # (400s) and "not injectable" are the EVIDENCE — never a pass/fail
+       # on injection against a DB that does not exist.
+       - name: sqlmap (batch, budget-capped at 10 minutes)
++        continue-on-error: true
+         run: |
+           if [ ! -f "$RUNNER_TEMP/scanner-installed-sqlmap" ]; then
+             echo "sqlmap: ABSENT on the runner — SKIPPED LOUDLY (the aggregate ledger records the missing_tools row)" | tee sqlmap-skipped.txt
+@@ -423,7 +456,15 @@
+             "" "$RUNNER_TEMP/sqlmap-out" sqlmap-log.txt 600 \
+             || rc=$?
+           echo "sqlmap driver rc=${rc:-0}"
+-          exit "${rc:-0}"
++          if [ "${rc:-0}" != "0" ]; then
++            # FAIL-LOUD, NOT FAIL-BLOCKING (CI FIX 2026-12-29): name the
++            # failed lane in an artifact + annotation; the job continues
++            # so ZAP/Nuclei findings upload and ingest runs on the
++            # partial set with sqlmap named missing.
++            echo "::error::sqlmap lane FAILED rc=${rc:-0} — recorded in sqlmap-failed.txt; aggregate lists sqlmap under missing_tools"
++            printf 'sqlmap lane failed rc=%s (budget-capped batch run); see sqlmap-log.txt\n' "${rc:-0}" | tee sqlmap-failed.txt
++            exit 0
++          fi
+ 
+       # ── normalize + the strict gates (each tool's absence is honest) ────
+       - name: Normalize nuclei (active; strict floor at high)
+@@ -469,13 +510,15 @@
+           if [ ! -f "$RUNNER_TEMP/scanner-installed-sqlmap" ]; then
+             echo "sqlmap ABSENT — no row emitted here; the aggregate ledger lists it under missing_tools"; exit 0
+           fi
+-          test -f sqlmap-log.txt
++          if [ ! -f sqlmap-log.txt ]; then
++            echo "::error::sqlmap produced NO log (lane failed before/at scan) — no row emitted; the aggregate ledger lists sqlmap under missing_tools"; exit 0
++          fi
+           mkdir -p "$RUNNER_TEMP/findings"
+           python3 scripts/security/normalize_findings.py \
+             --tool sqlmap --input sqlmap-log.txt \
+             --output "$RUNNER_TEMP/findings/findings-sqlmap.json" --scan-kind active \
+             --target "$SCAN_TARGET_URL" \
+-            --scan-meta '{"sqlmap_version":"'"$SQLMAP_VERSION"'","bootstrap":"uv tool run --from sqlmap=='"$SQLMAP_VERSION"' (uv '"$UV_VERSION"' via astral-sh/setup-uv@v10.4.2)","level":"2","risk":"2","budget_secs":"600","note":"no database exists on the target — probes and their outcomes are evidence, confirmed injections floor at high"}' \
++            --scan-meta '{"sqlmap_version":"'"$SQLMAP_VERSION"'","bootstrap":"uv tool install sqlmap==PIN (cached tool dir; actions/cache key = sqlmap+uv pins); version '"$SQLMAP_VERSION"' (uv '"$UV_VERSION"' via astral-sh/setup-uv@v10.4.2)","level":"2","risk":"2","budget_secs":"600","note":"no database exists on the target — probes and their outcomes are evidence, confirmed injections floor at high"}' \
+             --fail-on high
+ 
+       - name: Validate every normalized findings file (machine-checked conformance)
+@@ -508,6 +551,7 @@
+             nuclei-findings.jsonl
+             sqlmap-log.txt
+             sqlmap-skipped.txt
++            sqlmap-failed.txt
+           if-no-files-found: warn # a per-tool file may legitimately be absent (recorded absence) — the aggregate's row is the ledger either way
+ 
+       - name: The serve seam never outlives its job (orphan discipline)
+@@ -530,7 +574,11 @@
+   ingest-and-report:
+     name: ingest-and-report — findings → the workspace CLI → attack-surface roll
+     needs: [scheduled-full]
+-    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && !cancelled()
++    # CI FIX 2026-12-29: run on PARTIAL artifacts too — a failed scanner
++    # lane (needs result 'failure') no longer skips ingest; the loud
++    # check below names exactly which lanes are missing. Cancelled and
++    # skipped lanes still do not roll a readout.
++    if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && needs.scheduled-full.result != 'cancelled' && needs.scheduled-full.result != 'skipped'
+     runs-on: ubuntu-latest
+     timeout-minutes: 60
+     permissions:
+@@ -573,13 +621,29 @@
+           path: ${{ runner.temp }}/findings-downloaded/
+         continue-on-error: true # zero artifacts is decided below, loudly
+ 
+-      - name: The lane must have produced at least one findings artifact (loud check)
++      - name: The lane must have produced at least one findings artifact (loud check; partial set named, not blocked)
+         run: |
+           if ! ls "$RUNNER_TEMP/findings-downloaded"/findings-*.json >/dev/null 2>&1; then
+             echo "INGEST job: NO findings artifacts ingested — the scan lane failed to publish. This is a loud pipeline failure, not a pass." >&2
+             exit 1
+           fi
+           ls -la "$RUNNER_TEMP/findings-downloaded/"
++          # PARTIAL-ARTIFACT POSTURE (CI FIX 2026-12-29): with >=1 lane's
++          # findings present, ingest proceeds; every expected lane with
++          # no findings file is NAMED loudly (annotation + step summary)
++          # instead of blocking the lanes that did produce evidence.
++          missing=""
++          for lane in zap nuclei sqlmap; do
++            if ! ls "$RUNNER_TEMP/findings-downloaded/findings-$lane.json" >/dev/null 2>&1; then
++              missing="$missing $lane"
++            fi
++          done
++          if [ -n "$missing" ]; then
++            echo "::error::PARTIAL scan evidence — missing lane(s):$missing (named here and in the aggregate ledger's missing_tools; the present lanes' evidence still lands)"
++            printf '## PARTIAL scan evidence\n\nMissing lane(s):%s — ingest proceeded on the lanes that produced findings.\n' "$missing" >> "$GITHUB_STEP_SUMMARY"
++          else
++            echo "all lanes present: zap + nuclei + sqlmap"
++          fi
+ 
+       - name: Re-aggregate into reports/scans/findings-all.json (the ledger of record)
+         run: |
