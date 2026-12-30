@@ -1,0 +1,11 @@
+{
+  "commit": "a4db087",
+  "gates": [
+    {
+      "conclusion": "fail",
+      "name": "cargo test (union tip)",
+      "scope": "workspace: 817 passed / 1 failed (stale plaintext-token assertion) on union a4db087 \u2014 NOT the checked clone head",
+      "source": "2026-12-26 parity pack"
+    }
+  ]
+}

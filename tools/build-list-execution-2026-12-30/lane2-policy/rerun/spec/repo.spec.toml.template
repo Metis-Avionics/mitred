@@ -1,0 +1,26 @@
+# <repo>.spec.toml — per-repo release specification (schema v1)
+# Checked into the repo root. May TIGHTEN org-baseline.spec.toml, never loosen it.
+# A threshold weaker than baseline is a SPEC-INTEGRITY failure in the checker.
+spec_version = "1.0"
+
+[repo]
+name = "REPLACE-ME"
+org = "Metis-Avionics"
+language = "rust"
+
+# Applicability overrides only, each with a recorded reason.
+# Example: a repo with no finding-policy surface leaves pe-2/pe-4/pe-5 at the
+# baseline's applies=false. A mitred-bearing repo opts IN like this:
+# [rules]
+# pe-2 = { applies = true, decidability = "MECHANICAL", reason = "repo carries FindingPolicy records" }
+
+# Waivers: zero or more. Every waiver expires, names a grantor and a reason,
+# and carries suppression_allowed = false literally. A waiver suspends a
+# rule's blocking effect until expiry; the finding stays on the certificate.
+# [[waivers]]
+# rule = "pot-4"
+# reason = "generated parser table in src/gen.rs; hand-written code complies"
+# granted_by = "Leo"
+# expires = "2026-03-31"
+# suppression_allowed = false
+waivers = []

@@ -1,0 +1,134 @@
+{
+  "blocking": [
+    "pe-1",
+    "pe-3",
+    "pot-1",
+    "pot-10",
+    "pot-4",
+    "pot-5",
+    "pot-6",
+    "pot-7",
+    "pot-9"
+  ],
+  "certificate": "REFUSED",
+  "checker_version": "0.2.0-lane2-prototype",
+  "commit": "3970707df1a4636a3617baa8ad7c938f7ca4fa37",
+  "evidence_hash": "e0c73194ff97e410fdc2b114879496560337220fd7deca6631ca390bf4999659",
+  "ledger_entry": "d9a50d1f6f6b7f92b94221b9f541d8f90043fb0ed7f05ae30bc3546fee3b317d",
+  "repo": "economic-prv",
+  "rules": {
+    "mv-1": {
+      "decidability": "MECHANICAL",
+      "detail": "version 0.2.3 from workspace.package",
+      "status": "PASS"
+    },
+    "mv-2": {
+      "decidability": "MECHANICAL",
+      "detail": "certificate (if issued) binds repo+commit+spec+checker+version+evidence hashes; staleness rule enforced at issuance/refusal",
+      "status": "PASS"
+    },
+    "mv-3": {
+      "decidability": "MECHANICAL",
+      "detail": "bootstrap baseline set: first-ever verification run for this repo (no prior ledger entry); cadence clock starts now",
+      "status": "PASS"
+    },
+    "mv-4": {
+      "decidability": "MECHANICAL",
+      "detail": "this run appends a hash-chained entry to the maintenance ledger with cost_centre=leo-self-funded; all pre-existing ledger entry hashes recompute",
+      "status": "PASS"
+    },
+    "pe-1": {
+      "decidability": "MECHANICAL",
+      "detail": "no gate evidence in manifest",
+      "status": "UNPROVABLE"
+    },
+    "pe-2": {
+      "decidability": "MECHANICAL",
+      "detail": "Baseline: applies only to repos carrying a finding-policy surface (mitred). Repos opt in per-repo with reason recorded.",
+      "status": "NOT-APPLICABLE"
+    },
+    "pe-3": {
+      "decidability": "MECHANICAL",
+      "detail": "no policy records and no fail-closed attestation in evidence",
+      "status": "UNPROVABLE"
+    },
+    "pe-4": {
+      "decidability": "MECHANICAL",
+      "detail": "Baseline: complexity-identity applies to mitred-bearing repos only.",
+      "status": "NOT-APPLICABLE"
+    },
+    "pe-5": {
+      "decidability": "MECHANICAL",
+      "detail": "Baseline: corpus consistency applies to mitred-bearing repos only.",
+      "status": "NOT-APPLICABLE"
+    },
+    "pot-1": {
+      "decidability": "PARTIAL",
+      "detail": "unsafe blocks outside ffi: 0; direct-recursion suspects (heuristic): 6",
+      "status": "FAIL"
+    },
+    "pot-10": {
+      "decidability": "MECHANICAL",
+      "detail": "code leg pot-10c=FAIL; evidence leg pot-10e=FAIL (parent = worse leg)",
+      "status": "FAIL"
+    },
+    "pot-10c": {
+      "decidability": "?",
+      "detail": "deny(warnings)/forbid present in only 10/14 crate roots",
+      "status": "FAIL"
+    },
+    "pot-10e": {
+      "decidability": "?",
+      "detail": "gate evidence bound to checked commit but no gate conclusion=pass",
+      "status": "FAIL"
+    },
+    "pot-2": {
+      "decidability": "PARTIAL",
+      "detail": "bare `loop {` blocks (bound not mechanically provable for each): 0",
+      "status": "PASS"
+    },
+    "pot-3": {
+      "decidability": "PARTIAL",
+      "detail": "Box::leak/mem::forget/Box::into_raw outside ffi: 0 (named patterns only; general post-init allocation is attestation)",
+      "status": "PASS"
+    },
+    "pot-4": {
+      "decidability": "MECHANICAL",
+      "detail": "functions > 60 lines: 13; worst: ('crates/cli/src/main.rs', 'update_living', 277)",
+      "status": "FAIL"
+    },
+    "pot-5": {
+      "decidability": "MECHANICAL",
+      "detail": "assertion density 0.69/function over 382 functions (threshold 2.0)",
+      "status": "FAIL"
+    },
+    "pot-6": {
+      "decidability": "ATTESTATION-ONLY",
+      "detail": "smallest-scope is ATTESTATION-ONLY; no pot-6 attestation in evidence",
+      "status": "UNPROVABLE"
+    },
+    "pot-7": {
+      "decidability": "PARTIAL",
+      "detail": "unwrap/expect in non-test code: 91 (9.0/kloc, threshold 5.0)",
+      "status": "FAIL"
+    },
+    "pot-8": {
+      "decidability": "PARTIAL",
+      "detail": "macro_rules! definitions: 0 (threshold 40)",
+      "status": "PASS"
+    },
+    "pot-9": {
+      "decidability": "PARTIAL",
+      "detail": "raw-pointer deref patterns outside ffi: 3 (heuristic)",
+      "status": "FAIL"
+    }
+  },
+  "scan": {
+    "functions": 382,
+    "loc": 10716,
+    "rs_files": 55
+  },
+  "spec_version": "1.0",
+  "verdict": "REFUSED",
+  "version": "0.2.3"
+}

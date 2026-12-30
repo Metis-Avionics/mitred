@@ -1,0 +1,30 @@
+{
+  "cert_hash": "34b579ffaeecddc79e73eec623255ee113aac67643b3475f436557f81326e71d",
+  "certificate": "REFUSED",
+  "checker_version": "0.2.0-lane2-prototype",
+  "commit": "",
+  "evidence_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "issued_utc": "2026-12-30T08:40:04.701628+00:00",
+  "prev_cert_hash": "",
+  "refusal_reasons": [
+    "mv-1",
+    "pe-1",
+    "pe-3",
+    "pot-1",
+    "pot-10",
+    "pot-2",
+    "pot-3",
+    "pot-4",
+    "pot-5",
+    "pot-6",
+    "pot-7",
+    "pot-8",
+    "pot-9"
+  ],
+  "repo": "Metis-Avionics",
+  "signature": "ec15e7ba816ba90f2ad8fad0a3e307013ea98f2581d86f04ea86bad648e9bdb1",
+  "signer": "HMAC-SHA256 PROTOTYPE (not production; ML-DSA-65 owed)",
+  "spec_hash": "fe538d56c7cfb4355d4e0ef7bb61f419ef191c118c2c9fd5ae13296f8c2b852f",
+  "spec_version": "1.0",
+  "version": null
+}

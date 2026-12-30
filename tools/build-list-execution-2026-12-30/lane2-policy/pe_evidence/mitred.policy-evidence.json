@@ -1,0 +1,88 @@
+{
+  "commit": "d439eea",
+  "gates": [],
+  "policy_applies": true,
+  "policy_records": {
+    "consistent": false,
+    "cycle_outcome": {
+      "lesson": "deterministic re-enumeration held",
+      "mode": "full_local_static",
+      "outcome": "cycle_completed",
+      "repo": "mitred",
+      "settled": true,
+      "suppression_allowed": false,
+      "validated_findings": 0
+    },
+    "pe2": {
+      "contexts_recorded_separately": true,
+      "corpus_total": 325,
+      "label_counts": {
+        "DISPUTED_VENDOR_POSITION": 6,
+        "ENGINEERING_OBSERVATION": 54,
+        "SECURITY_FALSE_POSITIVE": 138,
+        "SECURITY_TRUE_POSITIVE": 125,
+        "VERSION_SPECIFIC_BEHAVIOUR": 2
+      },
+      "per_quantity_rates": {
+        "fn": {
+          "calibration_state": "unmeasured_no_fn_class_in_corpus_v8",
+          "count": 0,
+          "rate": 0.0
+        },
+        "fp": {
+          "calibration_state": "counted_settled_outcomes_no_ex_ante_probability",
+          "count": 138,
+          "rate": 0.4246
+        },
+        "tn": {
+          "calibration_state": "unmeasured_no_tn_class_in_corpus_v8",
+          "count": 0,
+          "rate": 0.0
+        },
+        "tp": {
+          "calibration_state": "counted_settled_outcomes_no_ex_ante_probability",
+          "count": 125,
+          "rate": 0.3846
+        }
+      },
+      "performance_context": {
+        "field": "row.execution.contexts",
+        "fp_with_performance_context": "127/138",
+        "note": "count = rows with a non-empty execution.contexts list (stage-computed definition)",
+        "recorded": true
+      },
+      "privilege_context": {
+        "field": "row.privilege.minimum",
+        "fp_min_privilege_admin": 13,
+        "fp_with_privilege_known": "138/138",
+        "recorded": true
+      },
+      "summary": "corpus v8 scope: 325 rows; TP 125, FP 138, TN 0 (no TN class in corpus v8 \u2014 recorded as unmeasured, not omitted), FN 0 (no FN class in corpus v8 \u2014 recorded as unmeasured); ex-ante probabilities on 0/325 rows (calibration state: uncalibrated)"
+    },
+    "pe5": {
+      "corpus_total": 325,
+      "corpus_version": "v8",
+      "label_counts": {
+        "DISPUTED_VENDOR_POSITION": 6,
+        "ENGINEERING_OBSERVATION": 54,
+        "SECURITY_FALSE_POSITIVE": 138,
+        "SECURITY_TRUE_POSITIVE": 125,
+        "VERSION_SPECIFIC_BEHAVIOUR": 2
+      },
+      "learner_gate": {
+        "gap_raw": 35,
+        "vendor_settled_negatives_target": 50
+      },
+      "learner_state": "parked",
+      "settled_negatives": {
+        "deduped": 14,
+        "definition": "FP rows whose settlement.settled_by is not internal_*; dedup by (product, settler, settlement date) = one vendor decision event",
+        "raw": 15
+      },
+      "summary": "corpus v8: 325 rows, labels reconcile; vendor/CNA-settled negatives 15 raw / 14 mechanism-deduped vs ~50 target; learner parked (source-only leakage gate, insights pack \u00a73d)"
+    },
+    "produced_by_stage": "policy_evidence",
+    "summary": "legacy summary retained: pe-4 complexity-identity still cannot pass (no complexity matrix in corpus candidate records \u2014 stage does not produce pe-4); pe2/pe5 now carry structured blocks produced by the policy_evidence DAG stage from corpus v8 + cycle dataset",
+    "suppression_allowed": false
+  }
+}

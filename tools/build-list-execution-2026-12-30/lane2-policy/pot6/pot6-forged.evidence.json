@@ -1,0 +1,18 @@
+{
+  "attestations": [
+    {
+      "claim": "data is declared at the smallest scope (pot-6 review)",
+      "evidence_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expires": "2027-01-29",
+      "issued_at": "2026-12-30",
+      "rule": "pot-6",
+      "signature": "923d9e39a86ab7014189e3978db59a09fa7e0739892d5949519900e8d791d9d8",
+      "signer": "lane2-demo-signer",
+      "signer_class": "HMAC-SHA256 PROTOTYPE \u2014 NOT-PRODUCTION",
+      "subject": "pot6-forged"
+    }
+  ],
+  "commit": "",
+  "gates": [],
+  "policy_applies": false
+}

@@ -1,0 +1,12 @@
+{
+  "commit": "18d4fb8",
+  "fail_closed_attested": true,
+  "gates": [
+    {
+      "conclusion": "pass",
+      "name": "cargo test (local)",
+      "scope": "workspace, all-features: 415 passed / 0 failed / 17 ignored",
+      "source": "2026-12-25/26 finishing gate, thesix-rebase pack"
+    }
+  ]
+}

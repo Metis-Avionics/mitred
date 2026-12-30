@@ -1,0 +1,1 @@
+{"blocking": ["mv-1", "pe-1", "pe-3", "pot-10", "pot-5", "pot-6"], "checker_version": "0.2.0-lane2-prototype", "commit": "", "cost_centre": "leo-self-funded", "entry_hash": "e7fbcdd5b2d282ed7516a95e6b73a2019618ad28d844e00316f4ffe67d3c3499", "prev_ledger_hash": "", "repo": "pot6-forged", "ts": "2026-12-30T08:37:44.397604+00:00", "verdict": "REFUSED"}

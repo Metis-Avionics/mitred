@@ -1,0 +1,12 @@
+{
+  "commit": "e22f1f8",
+  "fail_closed_attested": true,
+  "gates": [
+    {
+      "conclusion": "pass",
+      "name": "cargo test (local)",
+      "scope": "workspace, default features: 314 passed / 0 failed / 0 ignored (theDAF 1.0.0, all 12 crates)",
+      "source": "2026-12-25 thedaf-major pack"
+    }
+  ]
+}

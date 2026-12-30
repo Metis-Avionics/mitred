@@ -1,0 +1,9 @@
+{
+  "results": {
+    "expired": "FAIL \u2014 attestation expired 2026-12-29",
+    "forged": "FAIL \u2014 attestation signature invalid (forged or tampered)",
+    "missing": "UNPROVABLE \u2014 smallest-scope is ATTESTATION-ONLY; no pot-6 attestation in evidence",
+    "valid": "PASS \u2014 valid attestation by lane2-demo-signer (prototype HMAC, NOT-PRODUCTION), expires 2027-01-29"
+  },
+  "scope": "pot-6 attestation demo scope: fx-pot-6-clean fixture tree, checker 0.2.0-lane2-prototype, prototype HMAC signer labelled NOT-PRODUCTION"
+}

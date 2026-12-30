@@ -1,0 +1,11 @@
+{
+  "commit": "921df35",
+  "gates": [
+    {
+      "conclusion": "fail",
+      "name": "CI (GitHub)",
+      "scope": "repo CI: failing on path-dep/CI layout (../../ vs ../), fix 9ef15b3 local-only",
+      "source": "2026-12-29 CI audit"
+    }
+  ]
+}

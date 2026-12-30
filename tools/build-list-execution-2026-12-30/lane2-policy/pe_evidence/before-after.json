@@ -1,0 +1,15 @@
+{
+  "scope": "mitred local clone @d439eea, checker 0.2.0-lane2-prototype; before = cycle-only evidence (no policy_records, as produced by the 2026-12-29 run_cycle DAG); after = policy_evidence stage output merged",
+  "before": {
+    "pe-2": "UNPROVABLE",
+    "pe-4": "UNPROVABLE",
+    "pe-5": "UNPROVABLE",
+    "pe-3": "UNPROVABLE"
+  },
+  "after": {
+    "pe-2": "PASS",
+    "pe-4": "FAIL",
+    "pe-5": "PASS",
+    "pe-3": "PASS"
+  }
+}

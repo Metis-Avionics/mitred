@@ -1,0 +1,444 @@
+{
+  "after_totals": {
+    "issued": 0,
+    "refused": 9
+  },
+  "before_totals": {
+    "issued": 0,
+    "refused": 9
+  },
+  "repos": {
+    "Metis-Avionics": {
+      "after_blocking": [
+        "mv-1",
+        "pe-1",
+        "pe-3",
+        "pot-1",
+        "pot-10",
+        "pot-2",
+        "pot-3",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-7",
+        "pot-8",
+        "pot-9"
+      ],
+      "after_verdict": "REFUSED",
+      "before_blocking": [
+        "mv-1",
+        "mv-3",
+        "pe-1",
+        "pe-3",
+        "pot-1",
+        "pot-10",
+        "pot-2",
+        "pot-3",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-7",
+        "pot-8",
+        "pot-9"
+      ],
+      "before_verdict": "REFUSED",
+      "certificate_after": "REFUSED",
+      "pot10_legs_after": {
+        "pot-10c": "UNPROVABLE",
+        "pot-10e": "UNPROVABLE"
+      },
+      "rule_status_changes": {
+        "mv-3": {
+          "after": "PASS",
+          "before": "FAIL"
+        },
+        "pot-10c": {
+          "after": "UNPROVABLE",
+          "before": "\u2014"
+        },
+        "pot-10e": {
+          "after": "UNPROVABLE",
+          "before": "\u2014"
+        }
+      }
+    },
+    "directus-rs": {
+      "after_blocking": [
+        "pe-1",
+        "pe-3",
+        "pot-1",
+        "pot-10",
+        "pot-2",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-7",
+        "pot-9"
+      ],
+      "after_verdict": "REFUSED",
+      "before_blocking": [
+        "pe-1",
+        "pe-3",
+        "pot-1",
+        "pot-10",
+        "pot-2",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-7",
+        "pot-9"
+      ],
+      "before_verdict": "REFUSED",
+      "certificate_after": "REFUSED",
+      "pot10_legs_after": {
+        "pot-10c": "FAIL",
+        "pot-10e": "UNPROVABLE"
+      },
+      "rule_status_changes": {
+        "pot-10": {
+          "after": "FAIL",
+          "before": "UNPROVABLE"
+        },
+        "pot-10c": {
+          "after": "FAIL",
+          "before": "\u2014"
+        },
+        "pot-10e": {
+          "after": "UNPROVABLE",
+          "before": "\u2014"
+        }
+      }
+    },
+    "economic-prv": {
+      "after_blocking": [
+        "pe-1",
+        "pe-3",
+        "pot-1",
+        "pot-10",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-7",
+        "pot-9"
+      ],
+      "after_verdict": "REFUSED",
+      "before_blocking": [
+        "pe-1",
+        "pe-3",
+        "pot-1",
+        "pot-10",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-7",
+        "pot-9"
+      ],
+      "before_verdict": "REFUSED",
+      "certificate_after": "REFUSED",
+      "pot10_legs_after": {
+        "pot-10c": "FAIL",
+        "pot-10e": "FAIL"
+      },
+      "rule_status_changes": {
+        "pot-10c": {
+          "after": "FAIL",
+          "before": "\u2014"
+        },
+        "pot-10e": {
+          "after": "FAIL",
+          "before": "\u2014"
+        }
+      }
+    },
+    "mitred": {
+      "after_blocking": [
+        "pe-1",
+        "pe-4",
+        "pot-1",
+        "pot-10",
+        "pot-2",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-7",
+        "pot-9"
+      ],
+      "after_verdict": "REFUSED",
+      "before_blocking": [
+        "pe-1",
+        "pe-2",
+        "pe-4",
+        "pe-5",
+        "pot-1",
+        "pot-10",
+        "pot-2",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-7",
+        "pot-9"
+      ],
+      "before_verdict": "REFUSED",
+      "certificate_after": "REFUSED",
+      "pot10_legs_after": {
+        "pot-10c": "FAIL",
+        "pot-10e": "FAIL"
+      },
+      "rule_status_changes": {
+        "pe-2": {
+          "after": "PASS",
+          "before": "FAIL"
+        },
+        "pe-5": {
+          "after": "PASS",
+          "before": "FAIL"
+        },
+        "pot-10c": {
+          "after": "FAIL",
+          "before": "\u2014"
+        },
+        "pot-10e": {
+          "after": "FAIL",
+          "before": "\u2014"
+        }
+      }
+    },
+    "seven": {
+      "after_blocking": [
+        "mv-1",
+        "pe-1",
+        "pe-3",
+        "pot-1",
+        "pot-10",
+        "pot-2",
+        "pot-3",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-7",
+        "pot-8",
+        "pot-9"
+      ],
+      "after_verdict": "REFUSED",
+      "before_blocking": [
+        "mv-1",
+        "mv-3",
+        "pe-1",
+        "pe-3",
+        "pot-1",
+        "pot-10",
+        "pot-2",
+        "pot-3",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-7",
+        "pot-8",
+        "pot-9"
+      ],
+      "before_verdict": "REFUSED",
+      "certificate_after": "REFUSED",
+      "pot10_legs_after": {
+        "pot-10c": "UNPROVABLE",
+        "pot-10e": "UNPROVABLE"
+      },
+      "rule_status_changes": {
+        "mv-3": {
+          "after": "PASS",
+          "before": "FAIL"
+        },
+        "pot-10c": {
+          "after": "UNPROVABLE",
+          "before": "\u2014"
+        },
+        "pot-10e": {
+          "after": "UNPROVABLE",
+          "before": "\u2014"
+        }
+      }
+    },
+    "theDAF": {
+      "after_blocking": [
+        "pe-1",
+        "pot-1",
+        "pot-10",
+        "pot-2",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-9"
+      ],
+      "after_verdict": "REFUSED",
+      "before_blocking": [
+        "pot-1",
+        "pot-10",
+        "pot-2",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-9"
+      ],
+      "before_verdict": "REFUSED",
+      "certificate_after": "REFUSED",
+      "pot10_legs_after": {
+        "pot-10c": "FAIL",
+        "pot-10e": "UNPROVABLE"
+      },
+      "rule_status_changes": {
+        "pe-1": {
+          "after": "UNPROVABLE",
+          "before": "PASS"
+        },
+        "pot-10c": {
+          "after": "FAIL",
+          "before": "\u2014"
+        },
+        "pot-10e": {
+          "after": "UNPROVABLE",
+          "before": "\u2014"
+        }
+      }
+    },
+    "theLiGI": {
+      "after_blocking": [
+        "pe-3",
+        "pot-1",
+        "pot-10",
+        "pot-2",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-9"
+      ],
+      "after_verdict": "REFUSED",
+      "before_blocking": [
+        "pe-3",
+        "pot-1",
+        "pot-10",
+        "pot-2",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-9"
+      ],
+      "before_verdict": "REFUSED",
+      "certificate_after": "REFUSED",
+      "pot10_legs_after": {
+        "pot-10c": "FAIL",
+        "pot-10e": "FAIL"
+      },
+      "rule_status_changes": {
+        "pot-10c": {
+          "after": "FAIL",
+          "before": "\u2014"
+        },
+        "pot-10e": {
+          "after": "FAIL",
+          "before": "\u2014"
+        }
+      }
+    },
+    "theMQL": {
+      "after_blocking": [
+        "mv-1",
+        "pe-1",
+        "pe-3",
+        "pot-1",
+        "pot-10",
+        "pot-2",
+        "pot-3",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-7",
+        "pot-8",
+        "pot-9"
+      ],
+      "after_verdict": "REFUSED",
+      "before_blocking": [
+        "mv-1",
+        "mv-3",
+        "pe-1",
+        "pe-3",
+        "pot-1",
+        "pot-10",
+        "pot-2",
+        "pot-3",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-7",
+        "pot-8",
+        "pot-9"
+      ],
+      "before_verdict": "REFUSED",
+      "certificate_after": "REFUSED",
+      "pot10_legs_after": {
+        "pot-10c": "UNPROVABLE",
+        "pot-10e": "UNPROVABLE"
+      },
+      "rule_status_changes": {
+        "mv-3": {
+          "after": "PASS",
+          "before": "FAIL"
+        },
+        "pot-10c": {
+          "after": "UNPROVABLE",
+          "before": "\u2014"
+        },
+        "pot-10e": {
+          "after": "UNPROVABLE",
+          "before": "\u2014"
+        }
+      }
+    },
+    "theSix": {
+      "after_blocking": [
+        "pe-1",
+        "pot-1",
+        "pot-10",
+        "pot-2",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-7",
+        "pot-9"
+      ],
+      "after_verdict": "REFUSED",
+      "before_blocking": [
+        "pot-1",
+        "pot-2",
+        "pot-4",
+        "pot-5",
+        "pot-6",
+        "pot-7",
+        "pot-9"
+      ],
+      "before_verdict": "REFUSED",
+      "certificate_after": "REFUSED",
+      "pot10_legs_after": {
+        "pot-10c": "FAIL",
+        "pot-10e": "UNPROVABLE"
+      },
+      "rule_status_changes": {
+        "pe-1": {
+          "after": "UNPROVABLE",
+          "before": "PASS"
+        },
+        "pot-10": {
+          "after": "FAIL",
+          "before": "PASS"
+        },
+        "pot-10c": {
+          "after": "FAIL",
+          "before": "\u2014"
+        },
+        "pot-10e": {
+          "after": "UNPROVABLE",
+          "before": "\u2014"
+        }
+      }
+    }
+  },
+  "scope": "9 real repos, same subjects/paths as certification pack; before = canonical pack final reports (checker 0.1.0-prototype); after = lane rerun pack (checker 0.2.0-lane2-prototype, fresh lane ledger, mitred evidence merged with B5 stage pe2/pe5 blocks; no other evidence changed; no attestations fabricated for real repos)"
+}
