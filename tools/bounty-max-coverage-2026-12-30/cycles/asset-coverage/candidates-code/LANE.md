@@ -1,0 +1,26 @@
+# candidates-code lane — SOURCE_CODE continuation, 2026-12-30
+
+Lane scope: the 38 candidate programmes with prior_coverage `not_started` (31) or `partial_enumeration` (7) in the task list — worked in reranked order from `dataset/ranking.csv` (rank 19 chainlink → rank 56 curl). Output per programme in this folder; ledger in `ledger.jsonl` (38 lines, one per asset outcome, all `suppression_allowed=false`). **Nothing was submitted to HackerOne — human gate held; there were no survivors and no draft files.**
+
+Standing prerequisites: P1 known-vuln map before/during enumeration (reused prior-lane corpus pulls where they existed, new OSV pulls 2026-12-30 where none existed — see each programme's `known-vuln-map.md`); P2 Crossfyre — **not run in this continuation** (no locally serveable loopback HTTP surface established for these code assets in this lane; 0 Crossfyre leads claimed, no fixture-mode substitution); P3 Rust-only pipeline machinery (enumeration = the prior lanes' Rust `enumerate-generic.rs`, recompiled with rustc; no Python pipeline code); P4/P5 — apply only to survivors, there were none, so not run.
+
+## Where the lane stopped — exact stop point
+
+**The lane reached all 38 programmes at least to a recorded outcome, and stopped at lead-level triage.** No programme reached candidate promotion: enumeration produced pattern leads only, sampled high-signal classes traced to test/CI/vendored/caller-configured code, and no lead met the promotion threshold (specific attacker-controlled, boundary-crossing path). Therefore Gate D was applied only at lead level against the P1 maps (no kills issued, no NON-DUPLICATE verdict claimed for any lead — GitHub Advisory repo-scoped API remains UNRESOLVED/rate-limited pack-wide), Gate C was never reached, and deep per-lead verification of every stored lead was **not** done. This is enumeration + lead triage, **not** "attacked and cleared."
+
+## Funnel totals
+
+| Outcome | Count | Programmes |
+|---|---|---|
+| Cycled — enumerated, 0 candidates promoted | 27 | chainlink (4,969 files / 462 stored leads), deriv (75/123), doppler (180/126), basecamp (923/349), pagerduty (315/125), kubernetes (852/337), cloudflare (12,291/638), wordpress (324/359), coinbase (1,283/491), openmage (14,606/570), 8x8-bounty (309/106), supabase (6,048/1,464), redis-vdp (1,964/344), dailypay_vdp (838/238), tomtom (168/179), gitlab (1,925/760), us-department-of-state (98/124), github (1,726/483), nextcloud (1,522/624), aws_vdp (10,799/696), duckduckgo (624/283), who-covid-19-mobile-app (420/140), rails (5,087/539), revive_adserver (4,724/593), rubygems (3,988/766), curl (4,933/481), versioncake (111/37) |
+| execution_blocked | 7 | defectdojo, ruby, valve, nodejs, automattic, concretecms, discourse — prior-lane clones are `.git`-only trees (20 files, no working tree); a runtime execution-risk check on cloned content barred git/checkout operations inside them, enumeration returned 0 files, code-trace verification impossible. Recorded, never worked around. Re-run needs a cleared environment / Leo approval to process those clones. |
+| Skipped-with-reason | 4 | equifax (no code_pipeline asset; all triage_only live-host wildcards, paying surfaces live-only — batch-2 skip pattern), epicgames-vdp (EOS SDK / UnrealEngine v5.2 not publicly cloneable — Epic licence-gated; VDP), central-security-project (asset is a generic "Java Component in search.maven.org" — no specific repo/component named to clone without guessing), snapchat (sole code row is the Lens Studio live API, not a source repo) |
+| Candidates promoted / Gate D kills / Gate C kills / Survivors / Submissions | 0 / 0 / 0 / 0 / 0 | — |
+
+New P1 pulls made in this lane (2026-12-30, OSV API, raw in each programme's `corpus/osv-query.json`): 20 programmes that had no prior corpus — notable hit counts: curl 317 IDs (Debian ecosystem query — historical, version-unfiltered), concretecms 121 (but that programme is execution_blocked, so the map is banked for a cleared re-run), github/cli 14, rails 11, automattic/jetpack 1, nodejs 1; 0 returned for dailypay_vdp, tomtom, gitlab, us-department-of-state, nextcloud, aws_vdp, duckduckgo, who-covid-19-mobile-app, revive_adserver, rubygems, versioncake, ruby, discourse, valve. A 0 from a single ecosystem-scoped OSV query is recorded as that query's result only, not as "no known vulns."
+
+VDP note: several enumerated programmes are VDP / bounty-ineligible on their code assets (per inventory `eligible_for_bounty=false`: aws_vdp, redis-vdp, dailypay_vdp, tomtom, us-department-of-state, who-covid-19-mobile-app, central-security-project, epicgames-vdp, equifax rows) — paid survivors are structurally 0 there regardless of findings; they were still enumerated for coverage honesty.
+
+## Highest-value follow-on
+1. Cleared-environment re-run for the 7 execution_blocked programmes (concretecms and discourse/discourse + ruby + nodejs are large, duplicate-rich surfaces; their P1 maps are already banked).
+2. Deep per-lead verification on the enumerated 27 — starting with supabase (1,464 stored leads, auth/storage SQL classes), nextcloud (39 class counts across 5 apps), coinbase cb-mpc (crypto-signing class 11,022 raw hits) — in that order, before any new programme is inventoried.

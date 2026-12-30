@@ -1,0 +1,57 @@
+crowding,handle,initial_rank,initial_score,liveness,name,rank_delta,reranked_rank,reranked_score,top_reason,validation_poor
+0.2196,arc-bbp,1,0.99,False,Arc,0,1,0.9139,crowding=0.22 (worst cluster signal:pays_bounty 0.34); liveness=false; validation_poor=false,False
+0.2089,circle-bbp,3,0.98,False,Circle,1,2,0.9083,crowding=0.21 (worst cluster signal:pays_bounty 0.34); liveness=false; validation_poor=false,False
+0.2717,chia_network,2,0.9825,False,Chia Network,-1,3,0.8891,crowding=0.27 (worst cluster asset_type:APPLE_STORE_APP_ID 0.37); liveness=false; validation_poor=false,False
+0.2512,plaid,5,0.9475,False,Plaid,1,4,0.8642,crowding=0.25 (worst cluster signal:pays_bounty 0.34); liveness=false; validation_poor=false,False
+0.3252,spotify,4,0.9675,False,Spotify,-1,5,0.8574,crowding=0.33 (worst cluster asset_type:API 0.57); liveness=false; validation_poor=false,False
+0.3544,exodus,6,0.8948,True,Exodus,0,6,0.823,crowding=0.35 (worst cluster signal:scope_active_2025plus 0.62); liveness=true; validation_poor=false,False
+0.3295,toolsforhumanity,7,0.872,True,Tools for Humanity,0,7,0.81,crowding=0.33 (worst cluster signal:scope_active_2025plus 0.62); liveness=true; validation_poor=false,False
+0.2679,okg,10,0.8592,False,OKG,2,8,0.7786,crowding=0.27 (worst cluster asset_type:OTHER 0.35); liveness=false; validation_poor=false,False
+0.272,anthropic,9,0.8592,False,Anthropic,0,9,0.7774,crowding=0.27 (worst cluster asset_type:OTHER 0.35); liveness=false; validation_poor=false,False
+0.2562,airtable,11,0.8442,False,Airtable,1,10,0.7685,crowding=0.26 (worst cluster signal:pays_bounty 0.34); liveness=false; validation_poor=false,False
+0.2438,omarchy,14,0.8267,False,Omarchy,3,11,0.7562,crowding=0.24 (worst cluster signal:pays_bounty 0.34); liveness=false; validation_poor=false,False
+0.2591,security,13,0.8308,False,HackerOne,1,12,0.7555,crowding=0.26 (worst cluster asset_type:OTHER 0.35); liveness=false; validation_poor=false,False
+0.2901,moonpay,12,0.8367,False,MoonPay ,-1,13,0.7517,crowding=0.29 (worst cluster asset_type:GOOGLE_PLAY_APP_ID 0.41); liveness=false; validation_poor=false,False
+0.2628,databricks,15,0.8258,False,Databricks,1,14,0.7498,crowding=0.26 (worst cluster asset_type:OTHER 0.35); liveness=false; validation_poor=false,False
+0.2438,tron_dao,18,0.8142,False,TRON DAO,3,15,0.7447,crowding=0.24 (worst cluster signal:pays_bounty 0.34); liveness=false; validation_poor=false,False
+0.2678,privy-bbp,16,0.8208,False,Privy (Bounty),0,16,0.7439,crowding=0.27 (worst cluster asset_type:OTHER 0.35); liveness=false; validation_poor=false,False
+0.2969,netflix,17,0.8183,False,Netflix,0,17,0.7333,crowding=0.30 (worst cluster asset_type:GOOGLE_PLAY_APP_ID 0.41); liveness=false; validation_poor=false,False
+0.1838,nebius_ai_vdp,8,0.87,False,Nebius AI Vulnerability Disclosure,-10,18,0.7326,crowding=0.18 (worst cluster signal:responsive_75plus 0.33); liveness=false; validation_poor=true,True
+0.3253,chainlink,21,0.7321,True,Chainlink,2,19,0.6812,crowding=0.33 (worst cluster signal:scope_active_2025plus 0.62); liveness=true; validation_poor=false,False
+0.346,deriv,24,0.7163,True,Deriv.com,4,20,0.661,crowding=0.35 (worst cluster signal:scope_active_2025plus 0.61); liveness=true; validation_poor=false,False
+0.3099,doppler,20,0.7362,False,Doppler,-1,21,0.6564,crowding=0.31 (worst cluster signal:pays_bounty 0.33); liveness=false; validation_poor=false,False
+0.3358,basecamp,26,0.7043,True,Basecamp,4,22,0.6526,crowding=0.34 (worst cluster signal:scope_active_2025plus 0.59); liveness=true; validation_poor=false,False
+0.22,pagerduty,19,0.7708,False,PagerDuty,-4,23,0.6403,crowding=0.22 (worst cluster asset_type:DOWNLOADABLE_EXECUTABLES 0.34); liveness=false; validation_poor=true,True
+0.3507,kubernetes,30,0.6909,True,Kubernetes,6,24,0.6364,crowding=0.35 (worst cluster signal:scope_active_2025plus 0.59); liveness=true; validation_poor=false,False
+0.3026,cloudflare,33,0.672,True,Cloudflare Public Bug Bounty,8,25,0.6309,crowding=0.30 (worst cluster signal:scope_active_2025plus 0.59); liveness=true; validation_poor=false,False
+0.3379,wordpress,34,0.6692,True,WordPress,8,26,0.6196,crowding=0.34 (worst cluster signal:scope_active_2025plus 0.59); liveness=true; validation_poor=false,False
+0.3395,coinbase,35,0.6633,True,Coinbase,8,27,0.6137,crowding=0.34 (worst cluster signal:scope_active_2025plus 0.59); liveness=true; validation_poor=false,False
+0.1838,openmage,23,0.7167,False,OpenMage,-5,28,0.6035,crowding=0.18 (worst cluster signal:responsive_75plus 0.33); liveness=false; validation_poor=true,True
+0.2067,equifax,25,0.7158,False,Equifax-vdp,-4,29,0.5976,crowding=0.21 (worst cluster asset_type:OTHER 0.35); liveness=false; validation_poor=true,True
+0.2562,epicgames-vdp,22,0.7267,False,Epic Games VDP,-8,30,0.5954,crowding=0.26 (worst cluster asset_type:APPLE_STORE_APP_ID 0.37); liveness=false; validation_poor=true,True
+0.3391,8x8-bounty,36,0.643,True,8x8,5,31,0.595,crowding=0.34 (worst cluster signal:scope_active_2025plus 0.60); liveness=true; validation_poor=false,False
+0.1038,defectdojo,31,0.6842,False,DefectDojo,-1,32,0.5934,crowding=0.10 (worst cluster asset_type:SOURCE_CODE 0.31); liveness=false; validation_poor=true,True
+0.1746,supabase,29,0.6992,False,Supabase,-4,33,0.5908,crowding=0.17 (worst cluster asset_type:SOURCE_CODE 0.31); liveness=false; validation_poor=true,True
+0.2098,redis-vdp,28,0.7008,False,Redis VDP,-6,34,0.5844,crowding=0.21 (worst cluster asset_type:DOWNLOADABLE_EXECUTABLES 0.34); liveness=false; validation_poor=true,True
+0.2293,dailypay_vdp,27,0.7017,False,DailyPay VDP,-8,35,0.5808,crowding=0.23 (worst cluster asset_type:GOOGLE_PLAY_APP_ID 0.41); liveness=false; validation_poor=true,True
+0.1481,tomtom,32,0.6792,False,TomTom,-4,36,0.5796,crowding=0.15 (worst cluster asset_type:SOURCE_CODE 0.31); liveness=false; validation_poor=true,True
+0.2894,gitlab,37,0.5985,False,GitLab,0,37,0.5379,crowding=0.29 (worst cluster asset_type:OTHER 0.31); liveness=false; validation_poor=false,False
+0.2908,us-department-of-state,38,0.5961,False,U.S. Department of State,0,38,0.5354,crowding=0.29 (worst cluster signal:responsive_75plus 0.32); liveness=false; validation_poor=false,False
+0.3582,github,39,0.5795,True,GitHub,0,39,0.5322,crowding=0.36 (worst cluster signal:scope_active_2025plus 0.59); liveness=true; validation_poor=false,False
+0.3298,nextcloud,44,0.557,True,Nextcloud,4,40,0.5173,crowding=0.33 (worst cluster signal:scope_active_2025plus 0.57); liveness=true; validation_poor=false,False
+0.3161,snapchat,40,0.5743,False,Snapchat,-1,41,0.5108,crowding=0.32 (worst cluster asset_type:GOOGLE_PLAY_APP_ID 0.37); liveness=false; validation_poor=false,False
+0.309,ruby,43,0.5576,False,Ruby,1,42,0.4973,crowding=0.31 (worst cluster signal:pays_bounty 0.32); liveness=false; validation_poor=false,False
+0.1038,versioncake,42,0.5642,False,Version Cake,-1,43,0.4893,crowding=0.10 (worst cluster asset_type:SOURCE_CODE 0.31); liveness=false; validation_poor=true,True
+0.3318,aws_vdp,45,0.527,True,AWS VDP,1,44,0.4891,crowding=0.33 (worst cluster signal:scope_active_2025plus 0.59); liveness=true; validation_poor=false,False
+0.1628,central-security-project,41,0.5692,False,Central Security Project,-4,45,0.4831,crowding=0.16 (worst cluster asset_type:DOWNLOADABLE_EXECUTABLES 0.34); liveness=false; validation_poor=true,True
+0.3393,valve,47,0.5133,True,Valve,1,46,0.475,crowding=0.34 (worst cluster signal:scope_active_2025plus 0.59); liveness=true; validation_poor=false,False
+0.3211,duckduckgo,48,0.5052,False,DuckDuckGo,1,47,0.4484,crowding=0.32 (worst cluster asset_type:GOOGLE_PLAY_APP_ID 0.38); liveness=false; validation_poor=false,False
+0.2368,who-covid-19-mobile-app,46,0.5167,False,WHO COVID-19 Mobile App,-2,48,0.4265,crowding=0.24 (worst cluster asset_type:GOOGLE_PLAY_APP_ID 0.41); liveness=false; validation_poor=true,True
+0.3058,nodejs,49,0.4747,False,Node.js,0,49,0.4239,crowding=0.31 (worst cluster signal:pays_bounty 0.31); liveness=false; validation_poor=false,False
+0.3051,rails,50,0.4678,False,Ruby on Rails,0,50,0.4179,crowding=0.31 (worst cluster signal:responsive_75plus 0.31); liveness=false; validation_poor=false,False
+0.3349,automattic,52,0.442,True,Automattic,1,51,0.4097,crowding=0.33 (worst cluster signal:scope_active_2025plus 0.58); liveness=true; validation_poor=false,False
+0.3042,revive_adserver,51,0.4526,False,Revive Adserver,-1,52,0.4044,crowding=0.30 (worst cluster signal:responsive_75plus 0.31); liveness=false; validation_poor=false,False
+0.3995,concretecms,53,0.4393,True,Concrete CMS,0,53,0.3968,crowding=0.40 (worst cluster signal:scope_active_2025plus 0.59); liveness=true; validation_poor=false,False
+0.3736,rubygems,54,0.4241,True,RubyGems,0,54,0.3871,crowding=0.37 (worst cluster signal:scope_active_2025plus 0.60); liveness=true; validation_poor=false,False
+0.2977,discourse,55,0.411,False,Discourse,0,55,0.3682,crowding=0.30 (worst cluster signal:pays_bounty 0.32); liveness=false; validation_poor=false,False
+0.3887,curl,56,0.3167,True,curl,0,56,0.2873,crowding=0.39 (worst cluster signal:scope_active_2025plus 0.57); liveness=true; validation_poor=false,False

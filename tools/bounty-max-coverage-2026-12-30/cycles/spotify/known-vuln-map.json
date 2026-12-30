@@ -1,0 +1,2371 @@
+{
+  "@backstage/backend-defaults": [
+    {
+      "id": "GHSA-3xr5-8w6c-p5gw",
+      "aliases": [
+        "CVE-2026-106495"
+      ],
+      "summary": "Backstage: Improper access control in backend action invocation",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.17.8"
+          ]
+        }
+      ],
+      "published": "2026-10-15T20:21:54Z"
+    },
+    {
+      "id": "GHSA-7649-wm97-w3j3",
+      "aliases": [
+        "CVE-2026-106494"
+      ],
+      "summary": "Backstage: Improper input validation in cloud storage URL readers",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.17.8"
+          ]
+        }
+      ],
+      "published": "2026-10-07T17:59:38Z"
+    },
+    {
+      "id": "GHSA-cq7v-rfgc-5c7v",
+      "aliases": [
+        "CVE-2026-106492"
+      ],
+      "summary": "Backstage: Improper preservation of access restrictions during service credential delegation",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.17.8"
+          ]
+        }
+      ],
+      "published": "2026-10-07T17:59:43Z"
+    },
+    {
+      "id": "GHSA-q2x5-4xjx-c6p9",
+      "aliases": [
+        "CVE-2026-24048"
+      ],
+      "summary": "Backstage has a Possible SSRF when reading from allowed URL's in `backend.reading.allow`",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.12.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "0.13.0"
+          ],
+          "fixed": [
+            "0.13.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "0.14.0"
+          ],
+          "fixed": [
+            "0.14.1"
+          ]
+        }
+      ],
+      "published": "2026-01-21T22:49:37Z"
+    },
+    {
+      "id": "GHSA-rq6q-wr2q-7pgp",
+      "aliases": [
+        "CVE-2026-24046"
+      ],
+      "summary": "Backstage has a Possible Symlink Path Traversal in Scaffolder Actions",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:N/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.12.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "0.13.0"
+          ],
+          "fixed": [
+            "0.13.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "0.14.0"
+          ],
+          "fixed": [
+            "0.14.1"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "2.2.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "3.0.0"
+          ],
+          "fixed": [
+            "3.0.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "3.1.0"
+          ],
+          "fixed": [
+            "3.1.1"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.11.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "0.12.0"
+          ],
+          "fixed": [
+            "0.12.3"
+          ]
+        }
+      ],
+      "published": "2026-01-21T22:36:36Z"
+    },
+    {
+      "id": "GHSA-xvh9-35w9-42m4",
+      "aliases": [
+        "CVE-2026-106493"
+      ],
+      "summary": "Backstage: Cloud storage catalog locations may cross configured storage boundaries",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:L/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.3.21"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.4.27"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.17.8"
+          ]
+        }
+      ],
+      "published": "2026-10-07T17:59:55Z"
+    }
+  ],
+  "@backstage/plugin-catalog-backend": [
+    {
+      "id": "GHSA-3x3f-jcp3-g22j",
+      "aliases": [
+        "CVE-2024-45815"
+      ],
+      "summary": "@backstage/plugin-catalog-backend Prototype Pollution vulnerability",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.26.0"
+          ]
+        }
+      ],
+      "published": "2024-09-17T21:29:49Z"
+    },
+    {
+      "id": "GHSA-7hv8-3fr9-j2hv",
+      "aliases": [
+        "CVE-2023-25571"
+      ],
+      "summary": "Cross site scripting Vulnerability in backstage Software Catalog",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.12.4"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.2.0"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.7.2"
+          ]
+        }
+      ],
+      "published": "2023-02-14T21:35:10Z"
+    },
+    {
+      "id": "GHSA-pcmq-25r3-5w9v",
+      "aliases": [
+        "CVE-2026-106496"
+      ],
+      "summary": "Backstage: Inconsistent enforcement of allowed location types during catalog processing",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "3.9.1"
+          ]
+        }
+      ],
+      "published": "2026-10-07T17:59:32Z"
+    },
+    {
+      "id": "GHSA-qgvj-qcf8-xq73",
+      "aliases": [
+        "CVE-2026-106498"
+      ],
+      "summary": "Backstage: Improper URL validation in catalog entity placeholder resolution",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "3.9.1"
+          ]
+        }
+      ],
+      "published": "2026-10-07T17:59:24Z"
+    },
+    {
+      "id": "GHSA-w658-mh9p-ww8f",
+      "aliases": [
+        "CVE-2026-115923"
+      ],
+      "summary": "Backstage catalog rules can be bypassed for URL locations using encoded path segments",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "3.9.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "4.0.0"
+          ],
+          "fixed": [
+            "4.0.2"
+          ]
+        }
+      ],
+      "published": "2026-10-28T22:42:36Z"
+    }
+  ],
+  "@backstage/plugin-scaffolder-backend": [
+    {
+      "id": "GHSA-29gx-h2m3-xw44",
+      "aliases": [
+        "CVE-2026-106462"
+      ],
+      "summary": "Backstage's scaffolder credential handling may allow unintended GitHub authentication fallback",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "4.1.0"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.9.13"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.11.10"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.2.25"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.3.10"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.2.25"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:01:53Z"
+    },
+    {
+      "id": "GHSA-2g8g-63j4-9w3r",
+      "aliases": [],
+      "summary": "RCE vulnerability affecting v1beta3 templates in @backstage/plugin-scaffolder-backend",
+      "severity": [],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.15.14"
+          ]
+        }
+      ],
+      "published": "2021-12-01T18:29:12Z"
+    },
+    {
+      "id": "GHSA-3x3q-ghcp-whf7",
+      "aliases": [
+        "CVE-2025-55285"
+      ],
+      "summary": "Template Secret leakage in logs in Scaffolder when using `fetch:template`",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:C/C:L/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "2.1.1"
+          ]
+        }
+      ],
+      "published": "2025-08-15T18:43:16Z"
+    },
+    {
+      "id": "GHSA-4xvq-3m68-h444",
+      "aliases": [
+        "CVE-2026-106504"
+      ],
+      "summary": "Backstage has sensitive information exposure in scaffolder task logs",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "4.1.0"
+          ]
+        }
+      ],
+      "published": "2026-10-07T16:24:29Z"
+    },
+    {
+      "id": "GHSA-7hfw-grcm-cqm6",
+      "aliases": [
+        "CVE-2026-106461"
+      ],
+      "summary": "Backstage: Incorrect authorization in scaffolder task listing",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "4.1.0"
+          ]
+        }
+      ],
+      "published": "2026-10-07T17:58:55Z"
+    },
+    {
+      "id": "GHSA-8qp7-fhr9-fw53",
+      "aliases": [
+        "CVE-2026-29184"
+      ],
+      "summary": "@backstage/plugin-scaffolder-backend Vulnerable to Potential Session Token Exfiltration via Log Redaction Bypass",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "3.1.4"
+          ]
+        }
+      ],
+      "published": "2026-03-05T00:23:51Z"
+    },
+    {
+      "id": "GHSA-8wq8-6859-qx77",
+      "aliases": [
+        "CVE-2026-32237"
+      ],
+      "summary": "@backstage/plugin-scaffolder-backend: Possible exposure of defaultEnvironment secrets using dry-run endpoint",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "3.1.0"
+          ],
+          "fixed": [
+            "3.1.5"
+          ]
+        }
+      ],
+      "published": "2026-03-12T14:51:06Z"
+    },
+    {
+      "id": "GHSA-95p4-vv4g-jxxm",
+      "aliases": [
+        "CVE-2026-106502"
+      ],
+      "summary": "Backstage may expose sensitive information in Scaffolder task failure events",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "4.1.0"
+          ]
+        }
+      ],
+      "published": "2026-10-07T16:24:51Z"
+    },
+    {
+      "id": "GHSA-g2v8-7jhw-pp8p",
+      "aliases": [
+        "CVE-2026-106501"
+      ],
+      "summary": "Backstage: Sensitive information exposure in Scaffolder",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "3.3.1"
+          ]
+        },
+        {
+          "versions_range": [
+            "3.4.0"
+          ],
+          "fixed": [
+            "3.4.1"
+          ]
+        },
+        {
+          "versions_range": [
+            "4.0.0"
+          ],
+          "fixed": [
+            "4.0.3"
+          ]
+        },
+        {
+          "versions_range": [
+            "4.0.4"
+          ],
+          "fixed": [
+            "4.1.0"
+          ]
+        }
+      ],
+      "published": "2026-10-07T17:59:19Z"
+    },
+    {
+      "id": "GHSA-hmp2-4m7g-22cv",
+      "aliases": [
+        "CVE-2026-106503"
+      ],
+      "summary": "Backstage: Scaffolder action input authorization bypass",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "3.3.1"
+          ]
+        },
+        {
+          "versions_range": [
+            "3.4.0"
+          ],
+          "fixed": [
+            "3.4.1"
+          ]
+        },
+        {
+          "versions_range": [
+            "4.0.0"
+          ],
+          "fixed": [
+            "4.0.3"
+          ]
+        },
+        {
+          "versions_range": [
+            "4.0.4"
+          ],
+          "fixed": [
+            "4.1.0"
+          ]
+        }
+      ],
+      "published": "2026-10-07T17:59:08Z"
+    },
+    {
+      "id": "GHSA-mfvq-x7vr-rgqg",
+      "aliases": [
+        "CVE-2026-106499"
+      ],
+      "summary": "Backstage: Secret-derived values may be exposed in scaffolder task logs",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "4.1.0"
+          ]
+        }
+      ],
+      "published": "2026-10-07T17:59:14Z"
+    },
+    {
+      "id": "GHSA-mg3m-f475-28hv",
+      "aliases": [
+        "CVE-2021-43783"
+      ],
+      "summary": "Path Traversal in @backstage/plugin-scaffolder-backend",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:H/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.15.14"
+          ]
+        }
+      ],
+      "published": "2021-12-01T18:28:51Z"
+    },
+    {
+      "id": "GHSA-pvv8-8fx9-h673",
+      "aliases": [
+        "CVE-2021-41151"
+      ],
+      "summary": "Path Traversal in @backstage/plugin-scaffolder-backend ",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0.9.4"
+          ],
+          "fixed": [
+            "0.15.9"
+          ]
+        }
+      ],
+      "published": "2021-10-19T15:28:03Z"
+    },
+    {
+      "id": "GHSA-rq6q-wr2q-7pgp",
+      "aliases": [
+        "CVE-2026-24046"
+      ],
+      "summary": "Backstage has a Possible Symlink Path Traversal in Scaffolder Actions",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:N/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.12.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "0.13.0"
+          ],
+          "fixed": [
+            "0.13.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "0.14.0"
+          ],
+          "fixed": [
+            "0.14.1"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "2.2.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "3.0.0"
+          ],
+          "fixed": [
+            "3.0.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "3.1.0"
+          ],
+          "fixed": [
+            "3.1.1"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.11.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "0.12.0"
+          ],
+          "fixed": [
+            "0.12.3"
+          ]
+        }
+      ],
+      "published": "2026-01-21T22:36:36Z"
+    },
+    {
+      "id": "GHSA-vwp5-f99x-x3rq",
+      "aliases": [
+        "CVE-2026-106506"
+      ],
+      "summary": "Backstage has improper input validation in scaffolder task list ordering",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "4.1.0"
+          ]
+        }
+      ],
+      "published": "2026-10-07T16:24:12Z"
+    },
+    {
+      "id": "GHSA-wg6p-jmpc-xjmr",
+      "aliases": [
+        "CVE-2023-35926"
+      ],
+      "summary": "Backstage Scaffolder plugin has insecure sandbox",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.15.0"
+          ]
+        }
+      ],
+      "published": "2023-06-21T22:00:30Z"
+    },
+    {
+      "id": "GHSA-xvgh-hmx8-9xxf",
+      "aliases": [
+        "CVE-2026-106500"
+      ],
+      "summary": "Backstage: Improper task state validation in Scaffolder backend",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "4.1.0"
+          ]
+        }
+      ],
+      "published": "2026-10-07T17:59:02Z"
+    }
+  ],
+  "@backstage/plugin-scaffolder-node": [
+    {
+      "id": "GHSA-qmc2-jpr5-7rg9",
+      "aliases": [
+        "CVE-2024-53983"
+      ],
+      "summary": "Backstage Scaffolder plugin vulnerable to Server-Side Request Forgery",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:C/C:H/I:N/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:P/VC:N/VI:N/VA:N/SC:H/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.4.12"
+          ]
+        },
+        {
+          "versions_range": [
+            "0.5.0"
+          ],
+          "fixed": [
+            "0.5.1"
+          ]
+        },
+        {
+          "versions_range": [
+            "0.6.0"
+          ],
+          "fixed": [
+            "0.6.1"
+          ]
+        }
+      ],
+      "published": "2024-12-02T21:36:21Z"
+    },
+    {
+      "id": "GHSA-rq6q-wr2q-7pgp",
+      "aliases": [
+        "CVE-2026-24046"
+      ],
+      "summary": "Backstage has a Possible Symlink Path Traversal in Scaffolder Actions",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:N/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.12.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "0.13.0"
+          ],
+          "fixed": [
+            "0.13.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "0.14.0"
+          ],
+          "fixed": [
+            "0.14.1"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "2.2.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "3.0.0"
+          ],
+          "fixed": [
+            "3.0.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "3.1.0"
+          ],
+          "fixed": [
+            "3.1.1"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.11.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "0.12.0"
+          ],
+          "fixed": [
+            "0.12.3"
+          ]
+        }
+      ],
+      "published": "2026-01-21T22:36:36Z"
+    }
+  ],
+  "@backstage/plugin-techdocs-node": [
+    {
+      "id": "GHSA-4488-j8vj-vqqv",
+      "aliases": [
+        "CVE-2026-106510"
+      ],
+      "summary": "Backstage: Remote code execution via crafted markdown_extensions in TechDocs mkdocs.yml",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.15.4"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:03:22Z"
+    },
+    {
+      "id": "GHSA-4jqc-jvh2-pxg9",
+      "aliases": [],
+      "summary": "Path traversal for local publishers in TechDocs backend",
+      "severity": [],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.1.2"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.11.16"
+          ]
+        }
+      ],
+      "published": "2022-06-17T01:11:10Z"
+    },
+    {
+      "id": "GHSA-6jr7-99pf-8vgf",
+      "aliases": [
+        "CVE-2026-25153"
+      ],
+      "summary": "@backstage/plugin-techdocs-node vulnerable to arbitrary code execution via MkDocs hooks",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "1.14.0"
+          ],
+          "fixed": [
+            "1.14.1"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.13.11"
+          ]
+        }
+      ],
+      "published": "2026-02-02T20:19:58Z"
+    },
+    {
+      "id": "GHSA-8w7q-29mw-gf5c",
+      "aliases": [
+        "CVE-2026-106509"
+      ],
+      "summary": "Backstage: Improper validation of MkDocs theme configuration in TechDocs",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.15.4"
+          ]
+        }
+      ],
+      "published": "2026-10-07T16:23:30Z"
+    },
+    {
+      "id": "GHSA-928r-fm4v-mvrw",
+      "aliases": [
+        "CVE-2026-29186"
+      ],
+      "summary": "TechDocs Mkdocs Configuration Key Enables Arbitrary Code Execution",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.14.3"
+          ]
+        }
+      ],
+      "published": "2026-03-05T00:12:07Z"
+    },
+    {
+      "id": "GHSA-cm77-ch27-6w6v",
+      "aliases": [
+        "CVE-2026-106508"
+      ],
+      "summary": "Backstage has potential file exposure through local TechDocs publisher",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.15.4"
+          ]
+        }
+      ],
+      "published": "2026-10-07T16:23:46Z"
+    },
+    {
+      "id": "GHSA-f7v3-xhm6-w245",
+      "aliases": [
+        "CVE-2026-106557"
+      ],
+      "summary": "Backstage has improper input validation in TechDocs Markdown extension configuration",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.15.4"
+          ]
+        }
+      ],
+      "published": "2026-10-07T16:22:58Z"
+    },
+    {
+      "id": "GHSA-p75x-jh7p-ppcx",
+      "aliases": [
+        "CVE-2026-106505"
+      ],
+      "summary": "Backstage: Bypass of MkDocs configuration sanitizer in TechDocs backend",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.15.4"
+          ]
+        }
+      ],
+      "published": "2026-10-07T16:23:52Z"
+    },
+    {
+      "id": "GHSA-q38j-6vcm-2f5m",
+      "aliases": [
+        "CVE-2026-106455"
+      ],
+      "summary": "Backstage: Improper validation of MkDocs plugin configuration in TechDocs",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0.11.12"
+          ],
+          "fixed": [
+            "1.14.7"
+          ]
+        },
+        {
+          "versions_range": [
+            "1.15.0"
+          ],
+          "fixed": [
+            "1.15.5"
+          ]
+        }
+      ],
+      "published": "2026-10-07T20:25:19Z"
+    },
+    {
+      "id": "GHSA-qmw3-745m-w99g",
+      "aliases": [
+        "CVE-2026-106558"
+      ],
+      "summary": "Backstage: Improper validation of TechDocs MkDocs configuration",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.15.4"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:03:12Z"
+    },
+    {
+      "id": "GHSA-w669-jj7h-88m9",
+      "aliases": [
+        "CVE-2026-25152"
+      ],
+      "summary": "@backstage/plugin-techdocs-node vulnerable to possible Path Traversal in TechDocs Local Generator",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "1.14.0"
+          ],
+          "fixed": [
+            "1.14.1"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.13.11"
+          ]
+        }
+      ],
+      "published": "2026-02-02T14:36:39Z"
+    }
+  ],
+  "@backstage/plugin-techdocs-backend": [
+    {
+      "id": "GHSA-39v3-f278-vj3g",
+      "aliases": [
+        "CVE-2024-45816"
+      ],
+      "summary": "@backstage/plugin-techdocs-backend storage bucket Directory Traversal vulnerability",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.10.13"
+          ]
+        }
+      ],
+      "published": "2024-09-17T21:30:20Z"
+    },
+    {
+      "id": "GHSA-5j94-f3mf-8685",
+      "aliases": [
+        "CVE-2024-46976"
+      ],
+      "summary": "@backstage/plugin-techdocs-backend vulnerable to circumvention of cross site scripting protection",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.10.13"
+          ]
+        }
+      ],
+      "published": "2024-09-17T21:31:28Z"
+    },
+    {
+      "id": "GHSA-7mfx-xg57-53c9",
+      "aliases": [
+        "CVE-2026-106490"
+      ],
+      "summary": "Backstage: Improper input validation in TechDocs static content requests",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "2.2.4"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:00:00Z"
+    },
+    {
+      "id": "GHSA-rg9r-hr7g-5gc2",
+      "aliases": [
+        "CVE-2026-106489"
+      ],
+      "summary": "Backstage: Improper authorization enforcement for TechDocs static content",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "2.2.4"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:00:06Z"
+    }
+  ],
+  "@backstage/plugin-auth-backend": [
+    {
+      "id": "GHSA-38hq-7x33-php4",
+      "aliases": [
+        "CVE-2026-73563"
+      ],
+      "summary": "@backstage/plugin-auth-backend: Unauthenticated OAuth account takeover via `redirect_uri` allowlist bypass",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.29.2"
+          ]
+        }
+      ],
+      "published": "2026-07-24T16:20:59Z"
+    },
+    {
+      "id": "GHSA-qp4c-xg64-7c6x",
+      "aliases": [
+        "CVE-2026-32236"
+      ],
+      "summary": "@backstage/plugin-auth-backend: SSRF in experimental CIMD metadata fetch",
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:U"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.27.1"
+          ]
+        }
+      ],
+      "published": "2026-03-12T14:51:02Z"
+    },
+    {
+      "id": "GHSA-w7fj-336r-vw49",
+      "aliases": [
+        "CVE-2021-43776"
+      ],
+      "summary": "Cross-Site Scripting vulnerability in @backstage/plugin-auth-backend",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.4.9"
+          ]
+        }
+      ],
+      "published": "2021-12-01T18:29:21Z"
+    },
+    {
+      "id": "GHSA-wqvh-63mv-9w92",
+      "aliases": [
+        "CVE-2026-32235"
+      ],
+      "summary": "@backstage/plugin-auth-backend: OAuth redirect URI allowlist bypass",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.27.1"
+          ]
+        }
+      ],
+      "published": "2026-03-12T14:50:59Z"
+    }
+  ],
+  "@backstage/plugin-proxy-backend": [
+    {
+      "id": "GHSA-472h-9c5j-prrr",
+      "aliases": [
+        "CVE-2026-106456"
+      ],
+      "summary": "Backstage: Inconsistent credential enforcement for overlapping proxy routes",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0.5.0"
+          ],
+          "fixed": [
+            "0.6.18"
+          ]
+        }
+      ],
+      "published": "2026-10-07T20:25:13Z"
+    },
+    {
+      "id": "GHSA-9ghw-48h5-v2w5",
+      "aliases": [
+        "CVE-2026-106491"
+      ],
+      "summary": "Backstage: Improper input validation in proxy-backend",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.6.17"
+          ]
+        }
+      ],
+      "published": "2026-10-07T17:59:49Z"
+    }
+  ],
+  "@backstage/plugin-kubernetes-backend": [
+    {
+      "id": "GHSA-h53x-hjx6-25gr",
+      "aliases": [
+        "CVE-2026-106487"
+      ],
+      "summary": "Backstage: Unsupported catalog cluster authentication mode in kubernetes backend",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.21.10"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:01:08Z"
+    },
+    {
+      "id": "GHSA-p795-mqf2-36mf",
+      "aliases": [
+        "CVE-2026-106561"
+      ],
+      "summary": "Backstage has a sensitive information disclosure in Kubernetes resource queries",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.21.9"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:02:30Z"
+    },
+    {
+      "id": "GHSA-r9ph-3637-55px",
+      "aliases": [
+        "CVE-2026-106563"
+      ],
+      "summary": "Backstage: Improper entity validation in deprecated Kubernetes services endpoint",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.21.8"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:02:37Z"
+    }
+  ],
+  "@backstage/plugin-permission-backend": [
+    {
+      "id": "GHSA-f8j4-p5cr-p777",
+      "aliases": [
+        "CVE-2025-32791"
+      ],
+      "summary": "Permission policy information leakage in Backstage permission system",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.6.0"
+          ]
+        }
+      ],
+      "published": "2025-04-16T15:34:21Z"
+    }
+  ],
+  "@backstage/plugin-search-backend": [
+    {
+      "id": "GHSA-9325-vq29-gp3v",
+      "aliases": [
+        "CVE-2026-106562"
+      ],
+      "summary": "Backstage has incorrect authorization in search engine permission filtering",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "2.1.6"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.8.7"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:02:52Z"
+    }
+  ],
+  "@backstage/backend-common": [
+    {
+      "id": "GHSA-2fc9-xpp8-2g9h",
+      "aliases": [
+        "CVE-2024-26150"
+      ],
+      "summary": "`@backstage/backend-common` vulnerable to path traversal through symlinks",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0.21.0"
+          ],
+          "fixed": [
+            "0.21.1"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.19.10"
+          ]
+        },
+        {
+          "versions_range": [
+            "0.20.0"
+          ],
+          "fixed": [
+            "0.20.2"
+          ]
+        }
+      ],
+      "published": "2024-02-23T18:02:08Z"
+    }
+  ],
+  "@backstage/integration": [
+    {
+      "id": "GHSA-95v5-prp4-5gv5",
+      "aliases": [
+        "CVE-2026-29185"
+      ],
+      "summary": "Backstage vulnerable to potential reading of SCM URLs using built in token",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "1.20.1"
+          ]
+        }
+      ],
+      "published": "2026-03-05T00:20:45Z"
+    }
+  ],
+  "@backstage/plugin-catalog-node": [],
+  "@backstage/plugin-scaffolder-backend-module-github": [
+    {
+      "id": "GHSA-29gx-h2m3-xw44",
+      "aliases": [
+        "CVE-2026-106462"
+      ],
+      "summary": "Backstage's scaffolder credential handling may allow unintended GitHub authentication fallback",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "4.1.0"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.9.13"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.11.10"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.2.25"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.3.10"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.2.25"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:01:53Z"
+    }
+  ],
+  "@backstage/plugin-auth-node": [
+    {
+      "id": "GHSA-xm5q-p7w3-x6cp",
+      "aliases": [
+        "CVE-2026-106460"
+      ],
+      "summary": "Backstage: Explicit negative email verification can be ignored during shared OAuth profile normalization",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0.3.0"
+          ],
+          "fixed": [
+            "0.6.15"
+          ]
+        },
+        {
+          "versions_range": [
+            "0.7.0"
+          ],
+          "fixed": [
+            "0.7.5"
+          ]
+        }
+      ],
+      "published": "2026-10-07T20:23:52Z"
+    }
+  ],
+  "@backstage/config-loader": [],
+  "@backstage/cli": [],
+  "@backstage/plugin-app-backend": [
+    {
+      "id": "GHSA-qc4v-xq2m-65wc",
+      "aliases": [
+        "CVE-2024-47762"
+      ],
+      "summary": "Unexpected visibility of environment variable configurations in @backstage/plugin-app-backend",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:N/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:L/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.3.75"
+          ]
+        }
+      ],
+      "published": "2024-10-03T16:51:24Z"
+    }
+  ],
+  "@backstage/plugin-events-backend": [],
+  "@backstage/plugin-catalog-backend-module-github": [],
+  "@backstage/plugin-scaffolder-backend-module-bitbucket-cloud": [
+    {
+      "id": "GHSA-29gx-h2m3-xw44",
+      "aliases": [
+        "CVE-2026-106462"
+      ],
+      "summary": "Backstage's scaffolder credential handling may allow unintended GitHub authentication fallback",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "4.1.0"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.9.13"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.11.10"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.2.25"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.3.10"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.2.25"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:01:53Z"
+    },
+    {
+      "id": "GHSA-g8rx-f7m5-7794",
+      "aliases": [
+        "CVE-2026-106486"
+      ],
+      "summary": "Backstage has iImproper filesystem validation in Bitbucket pull-request scaffolder actions",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.3.10"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.2.25"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:01:26Z"
+    }
+  ],
+  "@backstage/plugin-scaffolder-backend-module-bitbucket-server": [
+    {
+      "id": "GHSA-29gx-h2m3-xw44",
+      "aliases": [
+        "CVE-2026-106462"
+      ],
+      "summary": "Backstage's scaffolder credential handling may allow unintended GitHub authentication fallback",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "4.1.0"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.9.13"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.11.10"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.2.25"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.3.10"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.2.25"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:01:53Z"
+    },
+    {
+      "id": "GHSA-g8rx-f7m5-7794",
+      "aliases": [
+        "CVE-2026-106486"
+      ],
+      "summary": "Backstage has iImproper filesystem validation in Bitbucket pull-request scaffolder actions",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.3.10"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.2.25"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:01:26Z"
+    }
+  ],
+  "@backstage/plugin-scaffolder-backend-module-gitlab": [
+    {
+      "id": "GHSA-29gx-h2m3-xw44",
+      "aliases": [
+        "CVE-2026-106462"
+      ],
+      "summary": "Backstage's scaffolder credential handling may allow unintended GitHub authentication fallback",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "4.1.0"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.9.13"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.11.10"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.2.25"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.3.10"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.2.25"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:01:53Z"
+    }
+  ],
+  "@backstage/plugin-scaffolder-backend-module-azure": [
+    {
+      "id": "GHSA-29gx-h2m3-xw44",
+      "aliases": [
+        "CVE-2026-106462"
+      ],
+      "summary": "Backstage's scaffolder credential handling may allow unintended GitHub authentication fallback",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "4.1.0"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.9.13"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.11.10"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.2.25"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.3.10"
+          ]
+        },
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.2.25"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:01:53Z"
+    }
+  ],
+  "@backstage/plugin-scaffolder-backend-module-sentry": [
+    {
+      "id": "GHSA-g734-fhp4-7mfp",
+      "aliases": [
+        "CVE-2026-106459"
+      ],
+      "summary": "Backstage: Improper input validation in Sentry scaffolder actions",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0.3.0"
+          ],
+          "fixed": [
+            "0.3.8"
+          ]
+        }
+      ],
+      "published": "2026-10-07T20:25:01Z"
+    }
+  ],
+  "@backstage/plugin-scaffolder-backend-module-confluence-to-markdown": [
+    {
+      "id": "GHSA-2cmg-v53w-8xfp",
+      "aliases": [
+        "CVE-2026-106560"
+      ],
+      "summary": "Backstage: Improper repository path validation in a Scaffolder backend module",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.3.25"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:02:59Z"
+    },
+    {
+      "id": "GHSA-75qf-886x-5xf2",
+      "aliases": [
+        "CVE-2026-106559"
+      ],
+      "summary": "Backstage: Improper input validation in Confluence to Markdown scaffolder module",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:N/I:H/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.3.25"
+          ]
+        }
+      ],
+      "published": "2026-10-07T18:03:06Z"
+    }
+  ],
+  "@backstage/plugin-kubernetes": [],
+  "@backstage/plugin-mcp-actions-backend": [],
+  "@backstage/plugin-notifications-backend": [],
+  "@backstage/backend-app-api": [
+    {
+      "id": "GHSA-86rg-pf4c-5grg",
+      "aliases": [
+        "CVE-2023-6944"
+      ],
+      "summary": "@backstage/backend-app-api leaks GitLab access tokens",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "versions_range": [
+            "0"
+          ],
+          "fixed": [
+            "0.5.9-next.1"
+          ]
+        }
+      ],
+      "published": "2024-01-04T12:30:20Z"
+    }
+  ],
+  "@backstage/plugin-signals-backend": []
+}

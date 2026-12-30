@@ -1,0 +1,704 @@
+[
+  {
+    "ecosystem": "crates.io",
+    "package": "bincode",
+    "version": "1.3.3",
+    "source_lock": "clones/arc-node/Cargo.lock",
+    "id": "RUSTSEC-2025-0141",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "chrono",
+    "version": "0.4.45",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0543",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "crypto-bigint",
+    "version": "0.5.5",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0387",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "curve25519-dalek",
+    "version": "4.1.3",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0620",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "derivative",
+    "version": "2.2.0",
+    "source_lock": "clones/arc-node/Cargo.lock",
+    "id": "RUSTSEC-2024-0388",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "git2",
+    "version": "0.20.4",
+    "source_lock": "clones/arc-node/Cargo.lock",
+    "id": "RUSTSEC-2026-0183",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "git2",
+    "version": "0.20.4",
+    "source_lock": "clones/arc-node/Cargo.lock",
+    "id": "RUSTSEC-2026-0184",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "git2",
+    "version": "0.20.4",
+    "source_lock": "clones/arc-node/Cargo.lock",
+    "id": "RUSTSEC-2026-0706",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "git2",
+    "version": "0.21.0",
+    "source_lock": "clones/arc-node/Cargo.lock",
+    "id": "RUSTSEC-2026-0706",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "humantime",
+    "version": "2.4.0",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0542",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "libgit2-sys",
+    "version": "0.18.5+1.9.4",
+    "source_lock": "clones/arc-node/Cargo.lock",
+    "id": "RUSTSEC-2026-0731",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "paste",
+    "version": "1.0.15",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2024-0436",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "pin-utils",
+    "version": "0.1.0",
+    "source_lock": "clones/arc-node/Cargo.lock",
+    "id": "RUSTSEC-2026-0441",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "proc-macro-error2",
+    "version": "2.0.1",
+    "source_lock": "clones/arc-node/Cargo.lock",
+    "id": "RUSTSEC-2026-0173",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "rustix",
+    "version": "1.1.4",
+    "source_lock": "clones/arc-node/Cargo.lock",
+    "id": "RUSTSEC-2026-0486",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "rustls-pemfile",
+    "version": "2.2.0",
+    "source_lock": "clones/arc-node/Cargo.lock",
+    "id": "RUSTSEC-2025-0134",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "serde_json",
+    "version": "1.0.154",
+    "source_lock": "clones/arc-node/Cargo.lock",
+    "id": "RUSTSEC-2026-0649",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "serde_json",
+    "version": "1.0.154",
+    "source_lock": "clones/arc-node/Cargo.lock",
+    "id": "RUSTSEC-2026-0650",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "serde_json",
+    "version": "1.0.154",
+    "source_lock": "clones/arc-node/Cargo.lock",
+    "id": "RUSTSEC-2026-0659",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "curve25519-dalek",
+    "version": "5.0.0",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0620",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "rustix",
+    "version": "1.1.5",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0486",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "rustls",
+    "version": "0.23.45",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "GHSA-c8m5-c952-6cm4",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "rustls",
+    "version": "0.23.45",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "GHSA-h2v8-394m-p7vv",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "rustls",
+    "version": "0.23.45",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "GHSA-vp88-798v-h67f",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "rustls",
+    "version": "0.23.45",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "GHSA-w44r-93j7-qv28",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "rustls",
+    "version": "0.23.45",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0346",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "rustls",
+    "version": "0.23.45",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0347",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "rustls",
+    "version": "0.23.45",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0348",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "rustls",
+    "version": "0.23.45",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0349",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "rustls-webpki",
+    "version": "0.103.15",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0382",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "serde_json",
+    "version": "1.0.151",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0649",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "serde_json",
+    "version": "1.0.151",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0650",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "serde_json",
+    "version": "1.0.151",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0659",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "snow",
+    "version": "0.10.0",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0626",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "tokio",
+    "version": "1.53.2",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0386",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "crates.io",
+    "package": "url",
+    "version": "2.5.8",
+    "source_lock": "clones/malachite/code/Cargo.lock",
+    "id": "RUSTSEC-2026-0592",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "filippo.io/edwards25519",
+    "version": "1.0.0",
+    "source_lock": "go.sum",
+    "id": "GHSA-fw7p-63qq-7hpr",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "filippo.io/edwards25519",
+    "version": "1.0.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-4503",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "github.com/google/cel-go",
+    "version": "0.27.0",
+    "source_lock": "go.sum",
+    "id": "GHSA-gcjh-h69q-9w9g",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "github.com/google/cel-go",
+    "version": "0.27.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6094",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "github.com/grpc-ecosystem/grpc-gateway/v2",
+    "version": "2.27.2",
+    "source_lock": "go.sum",
+    "id": "GHSA-6gx8-r37x-4vw8",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "github.com/klauspost/compress",
+    "version": "1.18.0",
+    "source_lock": "go.sum",
+    "id": "GHSA-259r-337f-4rfw",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "github.com/klauspost/compress",
+    "version": "1.18.0",
+    "source_lock": "go.sum",
+    "id": "GHSA-fpmh-frq8-7rj8",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "github.com/klauspost/compress",
+    "version": "1.18.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-5841",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "github.com/klauspost/compress",
+    "version": "1.18.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6865",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel",
+    "version": "1.44.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6975",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+    "version": "1.38.0",
+    "source_lock": "go.sum",
+    "id": "GHSA-49pp-h3pg-v763",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+    "version": "1.38.0",
+    "source_lock": "go.sum",
+    "id": "GHSA-8wmf-6v46-5gfg",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+    "version": "1.38.0",
+    "source_lock": "go.sum",
+    "id": "GHSA-fjhj-hvgg-j937",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+    "version": "1.38.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6505",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+    "version": "1.38.0",
+    "source_lock": "go.sum",
+    "id": "GHSA-49pp-h3pg-v763",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+    "version": "1.38.0",
+    "source_lock": "go.sum",
+    "id": "GHSA-8wmf-6v46-5gfg",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+    "version": "1.38.0",
+    "source_lock": "go.sum",
+    "id": "GHSA-fjhj-hvgg-j937",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+    "version": "1.38.0",
+    "source_lock": "go.sum",
+    "id": "GHSA-g3pw-h497-xqr9",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+    "version": "1.38.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6505",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel/sdk",
+    "version": "1.44.0",
+    "source_lock": "go.sum",
+    "id": "GHSA-8wmf-6v46-5gfg",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel/sdk",
+    "version": "1.44.0",
+    "source_lock": "go.sum",
+    "id": "GHSA-q7gw-24fr-5p69",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel/sdk",
+    "version": "1.44.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6505",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel/sdk",
+    "version": "1.44.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6974",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel/trace",
+    "version": "1.44.0",
+    "source_lock": "go.sum",
+    "id": "GHSA-q7gw-24fr-5p69",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "go.opentelemetry.io/otel/trace",
+    "version": "1.44.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6974",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "golang.org/x/mod",
+    "version": "0.35.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6179",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "golang.org/x/mod",
+    "version": "0.35.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6180",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "golang.org/x/net",
+    "version": "0.55.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-5026",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "golang.org/x/net",
+    "version": "0.55.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-5942",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "golang.org/x/net",
+    "version": "0.55.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6603",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "golang.org/x/net",
+    "version": "0.55.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6610",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "golang.org/x/net",
+    "version": "0.55.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6611",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "golang.org/x/net",
+    "version": "0.55.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6612",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "golang.org/x/net",
+    "version": "0.55.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6617",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "golang.org/x/net",
+    "version": "0.55.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6860",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "golang.org/x/net",
+    "version": "0.55.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6866",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "golang.org/x/net",
+    "version": "0.55.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-7051",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "golang.org/x/net",
+    "version": "0.55.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-7052",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "golang.org/x/text",
+    "version": "0.37.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-5970",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "golang.org/x/text",
+    "version": "0.37.0",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6629",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "google.golang.org/grpc",
+    "version": "1.83.1",
+    "source_lock": "go.sum",
+    "id": "GHSA-2v4p-qf9q-27wj",
+    "summary": "",
+    "aliases": []
+  },
+  {
+    "ecosystem": "Go",
+    "package": "google.golang.org/grpc",
+    "version": "1.83.1",
+    "source_lock": "go.sum",
+    "id": "GO-2026-6443",
+    "summary": "",
+    "aliases": []
+  }
+]

@@ -1,0 +1,349 @@
+handle,name,reason
+1win_com,1win,Smart-contract (Solana) account links only — no public repo named in scope
+23andme_bbp,23andMe Bug Bounty,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+6sense-vdp,6sense VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+abb,ABB Information Systems Ltd,"Live-service URLs only — includes a self-hosted GitLab instance (gitlab.au.abb.com), which is a live target, not public code"
+abercrombie_fitch,Abercrombie & Fitch Management Co.,Live service + mobile app binaries only — no public code named in scope
+abercrombie_fitch_bbp,Abercrombie & Fitch Bug Bounty,Live service + mobile app binaries only — no public code named in scope
+abn_amro_vdp,ABN AMRO Bank VDP,Live service + mobile app binaries only — no public code named in scope
+acronis,Acronis,Live service + proprietary downloadable binaries only — no public code named in scope
+adevinta_vdp,Adevinta,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+aegean_airlines_vdp,Aegean Airlines Vulnerability Disclosure,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+aeromexico_vdp,Aeromexico VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+affirm,Affirm,Live service + mobile app binaries only — no public code named in scope
+agoda-public,Agoda Public,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+aig,AIG,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+airbnb,Airbnb,Live service + mobile app binaries only — no public code named in scope
+alibaba_vdp,Alibaba VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+allegion,Allegion,Proprietary downloadable binaries / hardware only (incl. a closed Interflex Reader SDK binary) — no public code
+alohi,Alohi,Live API + hosted SDK docs pages only — no public repo named in scope
+alsco,ALSCO,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+alshaya,Alshaya,Live service + mobile app binaries only — no public code named in scope
+amazonvrp,Amazon Vulnerability Research Program,Live service + mobile app binaries only — no public code named in scope
+anduril_industries,Anduril Industries,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+anker,Anker,Live service + mobile app binaries only — no public code named in scope
+anthropic-model-safety,Anthropic Model Safety,AI models only — no code surface
+anywhererealestate,Anywhere Real Estate,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+aon,Aon,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+apnic,APNIC,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+arkadiyt-projects,arkadiyt-projects,Proprietary downloadable binaries / desktop apps only — no public code
+arkose_labs,Arkose Labs,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+assa_abloy_americas,Assa Abloy Americas,Live service + mobile app binaries only — no public code named in scope
+att,AT&T,Proprietary downloadable binaries / desktop apps only — no public code
+audible,Audible,Live service + mobile app binaries only — no public code named in scope
+autodesk,Autodesk,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+avalara,Avalara,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+aven_response,Aven (Response),Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+baird_vdp,Baird,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+banco_plata,Banco Plata,Live service + mobile app binaries only — no public code named in scope
+bankunited,BankUnited,Live service + mobile app binaries only — no public code named in scope
+bcny,The Browser Company of NYC,Live service + proprietary downloadable binaries only — no public code named in scope
+beiersdorf,Beiersdorf,Proprietary downloadable binaries / desktop apps only — no public code
+bestbuy,Best Buy,Proprietary downloadable binaries / desktop apps only — no public code
+bill_vdp,BILL VDP,Live service + mobile app binaries only — no public code named in scope
+blackrock,BlackRock,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+blend-labs,Blend Labs,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+bookingcom,Booking.com,Live service + mobile app binaries only — no public code named in scope
+boozt,Boozt Fashion AB,Live service + mobile app binaries only — no public code named in scope
+box_private,Box BB,Live service + mobile app binaries only — no public code named in scope
+braze_inc,"Braze, Inc.",Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+brightspeed,Brightspeed,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+british_airways_vdp,British Airways VDP,Live service + mobile app binaries only — no public code named in scope
+bumba_bbp,Bumba,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+bumble,Bumble,Live service + mobile app binaries only — no public code named in scope
+bybit_fintech,Bybit Fintech Ltd,Live service + mobile app binaries only — no public code named in scope
+bykea,Bykea,Live service + mobile app binaries only — no public code named in scope
+callsign,Callsign,Live service + mobile app binaries only — no public code named in scope
+canada_goose_inc,Canada Goose Inc.,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+capital-one,Capital One,Live service + mobile app binaries only — no public code named in scope
+capital-one-bounty,Capital One Bug Bounty,Live service + mobile app binaries only — no public code named in scope
+caterpillar,Caterpillar,Proprietary downloadable binaries / desktop apps only — no public code
+cbre,CBRE,"Live-service URLs only — includes a third-party GitLab host and an SDK subdomain (live API, not code)"
+cedars-sinai,Cedars-Sinai,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+cert,CERT/CC,Proprietary downloadable binaries / desktop apps only — no public code
+chaturbate,Chaturbate,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+citi_group,Citi Group,Proprietary downloadable binaries / desktop apps only — no public code
+city_of_los_angeles_vdp,City of Los Angeles,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+clarivate,Clarivate,"Live-service URLs only — bitbucket.fr / github.fr are live hosts, not public repos in scope"
+clear,CLEAR,Live service + mobile app binaries only — no public code named in scope
+clear_street_vdp,Clear Street Disclosure Program,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+coalition,"Coalition, Inc.",Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+cognition,Cognition,Live service + proprietary downloadable binaries only — no public code named in scope
+cognizant,Cognizant,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+coindcx_vdp,CoinDCX Vulnerability Disclosure,Live service + mobile app binaries only — no public code named in scope
+coinmate,CoinMate.io,Live service + mobile app binaries only — no public code named in scope
+coinspot,CoinSpot,Live service + mobile app binaries only — no public code named in scope
+common_codes,d-you App & German EUDI Wallet Ecosystem,Test wallet apps (Play/TestFlight) + sandbox APIs only — no public repo named in scope
+compass-bbp,Compass,Live service + mobile app binaries only — no public code named in scope
+corebridge_financial,Corebridge Financial,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+corporatetools,Corporate Tools,Live service + mobile app binaries only — no public code named in scope
+costco,Costco,Live service + mobile app binaries only — no public code named in scope
+coupang,Coupang,Live service + mobile app binaries only — no public code named in scope
+coursera,Coursera,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+creditkarma,Credit Karma,Live service + mobile app binaries only — no public code named in scope
+crowdstrike,Crowdstrike,Live service + mobile app binaries only — no public code named in scope
+crypto,Crypto.com,Smart-contract token addresses on block explorers only — no public repo or verified-source asset named in scope
+cs_money,CS Money,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+csg-public,Cloud Software Group,Live service + mobile app binaries only — no public code named in scope
+daimler_truck,Daimler Truck,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+deptofdefense,U.S. Dept Of Defense,Proprietary downloadable binaries / desktop apps only — no public code
+deribit,Deribit,Live service + mobile app binaries only — no public code named in scope
+dib-vdp,DIB-VDP,"Live-service hosts/IPs only — includes third-party self-hosted GitLab/Bitbucket instances (live targets, not public code)"
+disclosure-assistance,Disclosure Assistance,Proprietary downloadable binaries / desktop apps only — no public code
+discover-vdp,Discover VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+disney,The Walt Disney Company,Live service + mobile app binaries only — no public code named in scope
+divvy-homes,Divvy Homes,Live service + mobile app binaries only — no public code named in scope
+docusign,DocuSign,Proprietary downloadable binaries / desktop apps only — no public code
+doordash,DoorDash,Live service + mobile app binaries only — no public code named in scope
+dust,Dust,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+early_warning,Early Warning,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+eero,eero,Live service + mobile app binaries only — no public code named in scope
+emoney-advisor,eMoney Advisor,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+essity,Essity,Live service + mobile app binaries only — no public code named in scope
+eternal,Eternal,Live service + mobile app binaries only — no public code named in scope
+evernote,Evernote,Live service + proprietary downloadable binaries only — no public code named in scope
+exness,EXNESS,Live-service only — GitHub mentioned only re: searching leaked secrets on external services
+expediagroup,Expedia Group VDP,Live-service only — GitHub mentioned only re: leaked-token reporting on external services
+experian,Experian,Proprietary downloadable binaries / desktop apps only — no public code
+expressionengine,ExpressionEngine,Proprietary downloadable binaries / desktop apps only — no public code
+faraday_inc,"Faraday, Inc.","Cloud storage buckets / BigQuery only — ""sdk"" appears only in a bucket name"
+fastly-vdp,Fastly VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+ferrero,Ferrero,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+fertitta_entertainment,Fertitta Entertainment,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+fidelity,Fidelity,Live service + mobile app binaries only — no public code named in scope
+figma,Figma,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+finra,FINRA Response,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+fiserv,Fiserv,Live QA/staging API hosts only (sdk-api subdomains are live services)
+flexport_vdp,Flexport VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+flickr,Flickr,Live service + mobile app binaries only — no public code named in scope
+flipkart,Flipkart,Live service + mobile app binaries only — no public code named in scope
+floqast,FloQast,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+flutteruki,Flutter UK&I,Live service + mobile app binaries only — no public code named in scope
+ford,Ford,Live service + mobile app binaries only — no public code named in scope
+forescout_technologies,ForeScout Technologies,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+fresenius,Fresenius,Proprietary downloadable binaries / desktop apps only — no public code
+fronthq,Front,Live service + proprietary downloadable binaries only — no public code named in scope
+gcash_vdp,GCash Vulnerability Disclosure,Live service + mobile app binaries only — no public code named in scope
+getyourguide_vdp,GetYourGuide VDP,Live service + mobile app binaries only — no public code named in scope
+gm,General Motors,Proprietary downloadable binaries / desktop apps only — no public code
+gmelius,Gmelius,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+goldmansachs,Goldman Sachs,Live service + mobile app binaries only — no public code named in scope
+goodrx,GoodRx,Live service + mobile app binaries only — no public code named in scope
+grab,Grab,Live service + mobile app binaries only — no public code named in scope
+greenhouse,Greenhouse.io,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+grindr,Grindr,Live service + mobile app binaries only — no public code named in scope
+gymshark,Gymshark,Live service + mobile app binaries only — no public code named in scope
+hack_the_box,Hack The Box,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+hcl_software,HCL Software Inc.,Proprietary downloadable binaries / desktop apps only — no public code
+henkel_vdp,Henkel,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+hertz,Hertz VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+hexagon_vdp,Hexagon-VDP,Proprietary downloadable binaries / desktop apps only — no public code
+hilton,Hilton,Live service + mobile app binaries only — no public code named in scope
+hostinger,hostinger ,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+hotmartvdp,Hotmart (VDP),Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+hpe_vdp,HPE VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+hubspot,HubSpot,Live service + mobile app binaries only — no public code named in scope
+hy-vee,Hy-Vee,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+hyatt,Hyatt Hotels,Live service + mobile app binaries only — no public code named in scope
+hypr-corp,HYPR,Live service + proprietary downloadable binaries only — no public code named in scope
+ibm,IBM,Proprietary downloadable binaries / desktop apps only — no public code
+inditex,Inditex,Proprietary downloadable binaries / desktop apps only — no public code
+indrive,inDrive,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+inspectorio,Inspectorio,Live service + mobile app binaries only — no public code named in scope
+instacart,Instacart,Live service + mobile app binaries only — no public code named in scope
+insulet_corporation,Insulet Corporation,Live service + mobile app binaries only — no public code named in scope
+interco_vdp,Inter & Co. VDP,Live service + mobile app binaries only — no public code named in scope
+intuit_rdp,Intuit,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+ips,"Invision Power Services, Inc.",Proprietary downloadable binaries / desktop apps only — no public code
+jetblue,JetBlue,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+john-deere,John Deere,"Live-service URLs only — includes self-hosted GitLab instances (live targets, not public code)"
+judgeme,Judge.me ,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+kaseya,Kaseya,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+kayak,KAYAK,Live service + mobile app binaries only — no public code named in scope
+keybank,KeyBank,Live service + mobile app binaries only — no public code named in scope
+khanacademy,Khan Academy,Proprietary downloadable binaries / desktop apps only — no public code
+khealth,KHealth,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+kiwicom,Kiwi.com,Live service + mobile app binaries only — no public code named in scope
+kkr_vdp,KKR-VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+koho,KOHO,"Mobile apps only — ""SDK keys"" in policy text are a false-positive class, not a code asset"
+kraken-tech,Kraken Tech (VDP),Proprietary downloadable binaries / desktop apps only — no public code
+lark_technologies,Lark Technologies,Live service + proprietary downloadable binaries only — no public code named in scope
+latamairlines,LATAM Airlines,Live service + mobile app binaries only — no public code named in scope
+lemlist,lemlist,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+linkedin,LinkedIn,Live service + mobile app binaries only — no public code named in scope
+live_nation,Live Nation,Live service + mobile app binaries only — no public code named in scope
+liverpool_victoria,Liverpool Victoria,Proprietary downloadable binaries / desktop apps only — no public code
+logitech,Logitech,Live service + proprietary downloadable binaries only — no public code named in scope
+lovable-vdp,Lovable VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+lowes,Lowe's Companies VDP,Live service + mobile app binaries only — no public code named in scope
+lpl_financial-vdp,LPL Financial VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+luminor,Luminor,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+lyst,Lyst,Live service + mobile app binaries only — no public code named in scope
+magic-eden,Magic Eden,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+marriott,Marriott Bug Bounty Program,Live service + mobile app binaries only — no public code named in scope
+mars,Mars,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+mcgrawhill,McGraw Hill,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+meesho_bbp,Meesho,Live service + mobile app binaries only — no public code named in scope
+mendix,Mendix,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+mercadolibre,MercadoLibre,Live service + mobile app binaries only — no public code named in scope
+mergify,Mergify,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+mintel,Mintel,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+mod_supply_chain_vdp,MOD Supply Chain VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+modern_treasury,Modern Treasury,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+monarch_money,Monarch Money,Live service + mobile app binaries only — no public code named in scope
+monero,Monero,Proprietary downloadable binaries / desktop apps only — no public code
+moneybird,Moneybird,Live service + mobile app binaries only — no public code named in scope
+moov,Moov,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+msci,MSCI,Proprietary downloadable binaries / desktop apps only — no public code
+msd,"Merck & Co., Inc., Rahway, NJ, USA",Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+mtb,M&T Bank Vulnerability Disclosure,Live service + mobile app binaries only — no public code named in scope
+mtn_group,MTN Group,"Live-service URLs only — ""contract"" hit is a hostname substring"
+mueller_water_products_vdp,Mueller Water Products (VDP),Proprietary downloadable binaries / desktop apps only — no public code
+mufg-vdp,MUFG VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+myndr,Myndr,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+navient_solutions,Navient Solutions LLC,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+nba-public,NBA Public Bug Bounty,Live service + mobile app binaries only — no public code named in scope
+neon_bbp,Neon,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+netscaler_public_program,NetScaler Public Program,Proprietary downloadable binaries / desktop apps only — no public code
+newegg,Newegg,Live service + mobile app binaries only — no public code named in scope
+nintendo,Nintendo,Hardware only
+nisc,NISC-VDP,Proprietary downloadable binaries / desktop apps only — no public code
+nominet,Nominet,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+nutanix,Nutanix,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+oaknorth_bank,OakNorth Bank,Live service + mobile app binaries only — no public code named in scope
+oanda,OANDA,Live service + mobile app binaries only — no public code named in scope
+octopus-energy,Octopus Energy Group,Proprietary downloadable binaries / desktop apps only — no public code
+ohiosecretaryofstate,Ohio Secretary of State,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+omnicell,Omnicell,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+on,On ,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+oportun_vdp,Oportun,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+oppo_bbp,OPPO,Live service + mobile app binaries only — no public code named in scope
+owox,"OWOX, Inc.",Proprietary downloadable binaries / desktop apps only — no public code
+palantir_public,Palantir Public,Proprietary downloadable binaries / desktop apps only — no public code
+palo_alto_software,Palo Alto Software,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+payoneer,Payoneer,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+paystack-vdp,Paystack Vulnerability Disclosure,Live service + mobile app binaries only — no public code named in scope
+peloton,Peloton,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+penn_entertainment,Penn Entertainment,Live service + mobile app binaries only — no public code named in scope
+pepsico_vdp,PepsiCo VDP,Live service + mobile app binaries only — no public code named in scope
+pfizer,Pfizer,Proprietary downloadable binaries / desktop apps only — no public code
+phabricator,Phabricator,Proprietary downloadable binaries / desktop apps only — no public code
+phonepe_vdp,PhonePe,Live service + mobile app binaries only — no public code named in scope
+picsart,Picsart,Live demo API host only (sdk subdomain is a live service)
+pixiv,pixiv,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+planet-labs,Planet Labs,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+playstation,PlayStation,Live-service wildcard only — policy text redirects open-source library issues to upstream supporters
+playtika,Playtika,Live service + mobile app binaries only — no public code named in scope
+polygon-technology,Polygon Technology,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+pornbox,PornBox,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+portswigger,PortSwigger Web Security,Live service + proprietary downloadable binaries only — no public code named in scope
+priceline,Priceline,Live service + mobile app binaries only — no public code named in scope
+prism_vdp,PRISM,Live service + mobile app binaries only — no public code named in scope
+productboard,"ProductBoard, Inc.",Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+prudential-financial,Prudential Financial,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+pubg,PUBG,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+qinetiq,QinetiQ Response,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+quora,Quora,Live service + mobile app binaries only — no public code named in scope
+r3,R3,"Generic catch-all scope (""everything in scope"") — no public code asset named in scope (Corda OSS not named)"
+razorpay,Razorpay,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+recreation_gov_vdp,Recreation.gov,Live service + mobile app binaries only — no public code named in scope
+redox_bbp,Redox,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+regions_financial,Regions Financial,Live service + mobile app binaries only — no public code named in scope
+rei_bbp,REI BBP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+rei_vdp,REI VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+remitly,Remitly,Live service + mobile app binaries only — no public code named in scope
+render,Render,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+resmed,ResMed,Live service + mobile app binaries only — no public code named in scope
+ridewithvia,Via,Live service + mobile app binaries only — no public code named in scope
+ring,Ring,Live service + mobile app binaries only — no public code named in scope
+ripio,Ripio,Smart-contract addresses on block explorers only — no public repo or verified-source asset named in scope
+ro,Ro,Live service + mobile app binaries only — no public code named in scope
+robinhood,Robinhood Markets Bounty,Live service + mobile app binaries only — no public code named in scope
+robinhood_markets,Robinhood Markets,Live service + mobile app binaries only — no public code named in scope
+roblox,Roblox,Live service + proprietary downloadable binaries only — no public code named in scope
+rockstargames,Rockstar Games,Live service + proprietary downloadable binaries only — no public code named in scope
+s-pankki,S-Pankki,Live service + mobile app binaries only — no public code named in scope
+scopely,Scopely,Live service + mobile app binaries only — no public code named in scope
+semrush,Semrush,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+servicenow-disclosure,ServiceNow Disclosure,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+shein,SHEIN,Live service + mobile app binaries only — no public code named in scope
+shopify,Shopify,RESERVED-EXCLUDED: Leo hard exclusion — stays excluded regardless of scope (has SOURCE_CODE https://github.com/Shopify/*)
+shutterfly_vdp,Shutterfly VDP,Live service + mobile app binaries only — no public code named in scope
+simple_poll,Simple Poll,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+singlestore,SingleStore,"Proprietary downloadable server/operator images only — the one GitHub link is a dev-image packaging repo, not product source"
+six-group,SIX Group,Live service + mobile app binaries only — no public code named in scope
+smartsheet_vdp,Smartsheet (VDP),Live service + mobile app binaries only — no public code named in scope
+smtp2go,SMTP2GO BBP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+sony,Sony,Proprietary downloadable binaries / desktop apps only — no public code
+sorare,Sorare,"Live API only — instructions link only the github.com/sorare/api documentation/examples repo, not product code"
+spacexsi,SpaceXSI,Live service + proprietary downloadable binaries only — no public code named in scope
+stagingdoteverydotorg,Staging.every.org,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+starbucks,Starbucks,Live service + mobile app binaries only — no public code named in scope
+starbucks_china,Starbucks China,Live service + mobile app binaries only — no public code named in scope
+starbucks_japan,Starbucks Japan,Live service + mobile app binaries only — no public code named in scope
+starling_bank,Starling Bank VDP,Live service + mobile app binaries only — no public code named in scope
+stellar,Stellar.org,Proprietary downloadable binaries / desktop apps only — no public code
+streak_com,Streak,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+stripchat,Stripchat,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+stripo,Stripo Inc,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+superbet,Superbet,Live service + mobile app binaries only — no public code named in scope
+superhuman,Superhuman (formerly Grammarly),Live service + proprietary downloadable binaries only — no public code named in scope
+syfe_bbp,Syfe,Live service + mobile app binaries only — no public code named in scope
+taxwell-vdp,Taxwell VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+tbs-sct,Treasury Board of Canada Secretariat/Secrétariat du Conseil du Trésor du Canada,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+td-bank,TD Bank Group,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+temu,Temu,Live service + mobile app binaries only — no public code named in scope
+tenable,Tenable,Proprietary downloadable binaries / desktop apps only — no public code
+tesco,Tesco,Live service + mobile app binaries only — no public code named in scope
+thnks,Thnks,Live service + mobile app binaries only — no public code named in scope
+thomsonreuters-public,Thomson Reuters,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+tiktok,TikTok,Live service + mobile app binaries only — no public code named in scope
+tinder,Tinder,Live service + mobile app binaries only — no public code named in scope
+tines_automation_vdp,Tines (VDP),Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+top_echelon_software,Top Echelon Software,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+toyota,Toyota,Live service + mobile app binaries only — no public code named in scope
+transunion,TransUnion LLC,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+trellix,Trellix,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+trendyol,Trendyol,Live service + mobile app binaries only — no public code named in scope
+trip_com,Trip.com,Live service + mobile app binaries only — no public code named in scope
+truist_financial,Truist Financial,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+tucows_vdp,Tucows (VDP),Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+twilio,Twilio,Live service + mobile app binaries only — no public code named in scope
+udemy,Udemy,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+ui,Ubiquiti Inc.,Live service + proprietary downloadable binaries only — no public code named in scope
+unico_idtech,Unico IDtech,Live liveness-test endpoints/SDK hosts only — no public code
+unitigroup,Uniti,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+ups,UPS VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+urbancompany,Urban Company,Live service + mobile app binaries only — no public code named in scope
+usps,USPS - United States Postal Service,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+vanguard,Vanguard,Proprietary downloadable binaries / desktop apps only — no public code
+varonis,Varonis,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+veeam,Veeam,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+vendasta,Vendasta,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+vercel,Vercel,"RESERVED: owned by the Next.js/Turborepo retry lane (coordination, not a filter fail)"
+verily_life_sciences,Verily Life Sciences,Live service + mobile app binaries only — no public code named in scope
+verisk_vdp,Verisk VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+vf-corporation-vdp,VF Corporation - VDP,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+vimeo,Vimeo,Live service + mobile app binaries only — no public code named in scope
+visa,Visa,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+vodafone,Vodafone,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+vodafone_oman,Vodafone Oman,Live service + mobile app binaries only — no public code named in scope
+wakatime,WakaTime,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+walt_io,Walt.io,Live service + mobile app binaries only — no public code named in scope
+wealthsimple,Wealthsimple,Live service + mobile app binaries only — no public code named in scope
+wellhive,WellHive,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+wellsfargo-bbp,Wells Fargo Bounty,Live service + mobile app binaries only — no public code named in scope
+whatnot,Whatnot,Live service + mobile app binaries only — no public code named in scope
+whoop_bug_bounty,Whoop Bug Bounty,Hardware straps + live API only
+wickr,Wickr,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+wisdomtree,"WisdomTree, Inc.",Live service + mobile app binaries only — no public code named in scope
+wolt,Wolt,Live service + mobile app binaries only — no public code named in scope
+worklytics,Worklytics,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+xiaomi,Xiaomi,"Mobile APKs / MIUI binaries / hardware only — an ""sdk"" package name is a binary app id, not source"
+xp_inc_vdp,XP Inc Vulnerability Disclosure,Live service + mobile app binaries only — no public code named in scope
+xvideos,XVIDEOS,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+yelp,Yelp,Live service + mobile app binaries only — no public code named in scope
+yoti,Yoti,Live service + mobile app binaries only — no public code named in scope
+yuga_labs,Yuga Labs,Smart-contract addresses + Discord assets only — no public repo named in scope
+zooplus,Zooplus,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope
+zurich-insurance,Zurich Insurance,Live-service only (URLs/wildcards/APIs/IPs) — no public code named in scope

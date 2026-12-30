@@ -1,0 +1,159 @@
+{
+  "patterns": {
+    "url_fetch_user_location": {
+      "files": 145,
+      "sample": [
+        "plugins/auth-backend-module-aws-alb-provider/src/helpers.ts",
+        "plugins/auth-backend-module-bitbucket-server-provider/src/helpers.ts",
+        "plugins/auth-backend-module-cloudflare-access-provider/src/helpers.ts",
+        "plugins/auth-backend-module-microsoft-provider/src/strategy.ts",
+        "plugins/auth-backend-module-openshift-provider/src/authenticator.ts",
+        "plugins/auth-backend/src/service/CimdClient.ts",
+        "plugins/auth-react/src/components/ProxiedSignInPage/ProxiedSignInIdentity.ts",
+        "plugins/auth-react/src/hooks/useCookieAuthRefresh/useCookieAuthRefresh.tsx",
+        "plugins/auth/src/components/ConsentPage/useConsentSession.ts",
+        "plugins/bitbucket-cloud-common/src/BitbucketCloudClient.ts",
+        "plugins/bitbucket-cloud-common/src/pagination.ts",
+        "plugins/catalog-backend-module-aws/src/processors/AwsS3DiscoveryProcessor.ts",
+        "plugins/catalog-backend-module-azure/src/lib/azure.ts",
+        "plugins/catalog-backend-module-backstage-openapi/src/InternalOpenApiDocumentationProvider.ts",
+        "plugins/catalog-backend-module-bitbucket-server/src/lib/BitbucketServerClient.ts"
+      ]
+    },
+    "command_exec": {
+      "files": 38,
+      "sample": [
+        "plugins/auth-backend-module-gcp-iap-provider/src/helpers.ts",
+        "plugins/catalog-backend-module-openapi/src/lib/bundle.ts",
+        "plugins/devtools-backend/src/util/Lockfile.ts",
+        "plugins/devtools-backend/src/util/PnpmLockfile.ts",
+        "plugins/home/src/components/VisitListener.tsx",
+        "plugins/scaffolder-node/src/actions/executeShellCommand.ts",
+        "plugins/techdocs-node/src/stages/generate/helpers.ts",
+        "packages/backend-defaults/src/entrypoints/rootHttpRouter/DefaultRootHttpRouter.ts",
+        "packages/cli-common/src/run.ts",
+        "packages/cli-module-ai/src/lib/gitRemote.ts",
+        "packages/cli-module-ai/src/lib/installHooks.ts",
+        "packages/cli-module-ai/src/lib/skillCheck.ts",
+        "packages/cli-module-ai/src/lib/skillsRunner.ts",
+        "packages/cli-module-auth/src/commands/login.ts",
+        "packages/cli-module-build/src/lib/bundler/config.ts"
+      ]
+    },
+    "template_render": {
+      "files": 55,
+      "sample": [
+        "plugins/api-docs/dev/index.tsx",
+        "plugins/auth/dev/index.tsx",
+        "plugins/catalog-graph/dev/index.tsx",
+        "plugins/catalog-import/dev/index.tsx",
+        "plugins/catalog-import/src/components/ImportStepper/ImportStepper.tsx",
+        "plugins/catalog-import/src/components/StepPrepareCreatePullRequest/PreparePullRequestForm.tsx",
+        "plugins/catalog-import/src/components/helpers.ts",
+        "plugins/catalog-unprocessed-entities/dev/index.tsx",
+        "plugins/catalog/dev/index.tsx",
+        "plugins/catalog/src/apis/EntityPresentationApi/DefaultEntityPresentationApi.ts",
+        "plugins/config-schema/dev/index.tsx",
+        "plugins/devtools/dev/index.tsx",
+        "plugins/home/dev/index.tsx",
+        "plugins/kubernetes/dev/index.tsx",
+        "plugins/mui-to-bui/dev/index.tsx"
+      ]
+    },
+    "path_traversal_file": {
+      "files": 104,
+      "sample": [
+        "plugins/app-backend/src/lib/assets/findStaticAssets.ts",
+        "plugins/app-backend/src/lib/config/injectConfigIntoHtml.ts",
+        "plugins/app-backend/src/lib/config/injectConfigIntoStatic.ts",
+        "plugins/app-backend/src/service/router.ts",
+        "plugins/app-node/src/resolveAppPackagePath.ts",
+        "plugins/auth-backend/src/identity/StaticKeyStore.ts",
+        "plugins/auth-backend/src/service/OidcService.ts",
+        "plugins/auth-node/src/sign-in/readDeclarativeSignInResolver.ts",
+        "plugins/catalog-backend/src/processors/FileReaderProcessor.ts",
+        "plugins/devtools-backend/src/util/Lockfile.ts",
+        "plugins/devtools-backend/src/util/PnpmLockfile.ts",
+        "plugins/kubernetes-backend/src/auth/ServiceAccountStrategy.ts",
+        "plugins/kubernetes-backend/src/cluster-locator/catalogClusterLocation.ts",
+        "plugins/kubernetes-backend/src/service/KubernetesConnection.ts",
+        "plugins/scaffolder-backend-module-confluence-to-markdown/src/actions/confluence/helpers.ts"
+      ]
+    },
+    "proxy_config": {
+      "files": 62,
+      "sample": [
+        "plugins/auth-backend-module-oauth2-proxy-provider/src/authenticator.ts",
+        "plugins/auth-backend-module-oauth2-proxy-provider/src/index.ts",
+        "plugins/auth-backend-module-oauth2-proxy-provider/src/module.ts",
+        "plugins/auth-backend-module-oauth2-proxy-provider/src/types.ts",
+        "plugins/auth-node/src/index.ts",
+        "plugins/auth-node/src/proxy/createProxyAuthProviderFactory.ts",
+        "plugins/auth-node/src/types.ts",
+        "plugins/auth-react/src/components/ProxiedSignInPage/ProxiedSignInPage.tsx",
+        "plugins/auth-react/src/components/ProxiedSignInPage/types.ts",
+        "plugins/gateway-backend/src/router.ts",
+        "plugins/kubernetes-backend/config.d.ts",
+        "plugins/kubernetes-backend/src/cluster-locator/LocalKubectlProxyLocator.ts",
+        "plugins/kubernetes-backend/src/service/KubernetesProxy.ts",
+        "plugins/kubernetes-backend/src/service/KubernetesRouter.ts",
+        "plugins/kubernetes-backend/src/service/ProxyAuditSession.ts"
+      ]
+    },
+    "auth_middleware": {
+      "files": 22,
+      "sample": [
+        "plugins/app-backend/src/service/appPlugin.ts",
+        "plugins/auth-backend/src/authPlugin.ts",
+        "plugins/auth-node/src/identity/DefaultIdentityClient.ts",
+        "plugins/auth-node/src/identity/getBearerTokenFromAuthorizationHeader.ts",
+        "plugins/auth-node/src/identity/index.ts",
+        "plugins/devtools-backend/src/plugin.ts",
+        "plugins/events-backend-module-azure/config.d.ts",
+        "plugins/events-backend-module-github/config.d.ts",
+        "plugins/events-backend-module-gitlab/config.d.ts",
+        "plugins/events-backend/src/service/EventsPlugin.ts",
+        "plugins/example-todo-list-backend/src/plugin.ts",
+        "plugins/kubernetes-backend/src/auth/AwsIamStrategy.ts",
+        "plugins/notifications-backend/dev/index.ts",
+        "plugins/notifications-backend/src/plugin.ts",
+        "plugins/permission-backend/src/plugin.ts"
+      ]
+    }
+  },
+  "surfaces": {
+    "catalog": {
+      "path": "plugins/catalog-backend",
+      "files": 339
+    },
+    "scaffolder": {
+      "path": "plugins/scaffolder-backend",
+      "files": 221
+    },
+    "techdocs": {
+      "path": "plugins/techdocs-backend",
+      "files": 59
+    },
+    "proxy": {
+      "path": "plugins/proxy-backend",
+      "files": 17
+    },
+    "auth": {
+      "path": "plugins/auth-backend",
+      "files": 79
+    },
+    "permission": {
+      "path": "plugins/permission-backend",
+      "files": 17
+    },
+    "backend_defaults_urlreader": {
+      "path": "packages/backend-defaults/src/entrypoints/urlReader",
+      "files": 66
+    },
+    "search": {
+      "path": "plugins/search-backend",
+      "files": 38
+    }
+  },
+  "total_pattern_file_hits_non_test": 426
+}

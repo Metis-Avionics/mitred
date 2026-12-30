@@ -1,0 +1,292 @@
+{
+ "plaid-link-android": {
+  "files": 41,
+  "size_bytes": 642903,
+  "extensions": {
+   ".kt": 19,
+   ".xml": 5,
+   "(none)": 3,
+   ".md": 3,
+   ".gradle": 3,
+   ".properties": 2,
+   ".otf": 2,
+   ".bat": 1,
+   ".png": 1,
+   ".gif": 1,
+   ".jar": 1
+  },
+  "lead_counts": {
+   "deeplink_scheme": 2,
+   "webview_js_bridge": 0,
+   "webview_load_url": 0,
+   "tls_override": 0,
+   "token_logging": 0,
+   "intent_exported": 1,
+   "postmessage": 0,
+   "redirect_uri": 0,
+   "insecure_storage": 0,
+   "url_parse_load": 0
+  },
+  "leads": {
+   "deeplink_scheme": [
+    "plaid-link-android/app/src/main/AndroidManifest.xml:19",
+    "plaid-link-android/app/src/main/AndroidManifest.xml:22"
+   ],
+   "webview_js_bridge": [],
+   "webview_load_url": [],
+   "tls_override": [],
+   "token_logging": [],
+   "intent_exported": [
+    "plaid-link-android/app/src/main/AndroidManifest.xml:16"
+   ],
+   "postmessage": [],
+   "redirect_uri": [],
+   "insecure_storage": [],
+   "url_parse_load": []
+  }
+ },
+ "plaid-link-ios": {
+  "files": 95,
+  "size_bytes": 43798628,
+  "extensions": {
+   ".swift": 25,
+   ".json": 12,
+   ".swiftinterface": 10,
+   "(none)": 9,
+   ".h": 6,
+   ".plist": 5,
+   ".swiftdoc": 5,
+   ".swiftmodule": 5,
+   ".md": 4,
+   ".xcprivacy": 3,
+   ".modulemap": 3,
+   ".pbxproj": 2
+  },
+  "lead_counts": {
+   "deeplink_scheme": 2,
+   "webview_js_bridge": 0,
+   "webview_load_url": 1,
+   "tls_override": 0,
+   "token_logging": 11,
+   "intent_exported": 0,
+   "postmessage": 0,
+   "redirect_uri": 2,
+   "insecure_storage": 5,
+   "url_parse_load": 0
+  },
+  "leads": {
+   "deeplink_scheme": [
+    "plaid-link-ios/LinkDemo-SwiftUI/LinkDemo-SwiftUI/LinkDemo-SwiftUI.entitlements:5",
+    "plaid-link-ios/LinkDemo-UIKit/LinkDemo-UIKit/LinkDemo-UIKit.entitlements:5"
+   ],
+   "webview_js_bridge": [],
+   "webview_load_url": [
+    "plaid-link-ios/CHANGELOG.md:1715"
+   ],
+   "tls_override": [],
+   "token_logging": [
+    "plaid-link-ios/v7-migration-guide.md:223",
+    "plaid-link-ios/LinkDemo-SwiftUI/LinkDemo-SwiftUI/ExampleViews/PlaidEmbeddedLinkView.swift:49",
+    "plaid-link-ios/LinkDemo-SwiftUI/LinkDemo-SwiftUI/ExampleViews/PlaidLayerSessionExampleView.swift:105",
+    "plaid-link-ios/LinkDemo-SwiftUI/LinkDemo-SwiftUI/ExampleViews/PlaidLinkHeadlessSessionExampleView.swift:65",
+    "plaid-link-ios/LinkDemo-SwiftUI/LinkDemo-SwiftUI/ExampleViews/PlaidLinkSessionExampleView.swift:69",
+    "plaid-link-ios/LinkDemo-SwiftUI/LinkDemo-SwiftUI/ExampleViews/PlaidLinkUIViewControllerRepresentableExampleView.swift:68",
+    "plaid-link-ios/LinkDemo-SwiftUI/LinkDemo-SwiftUI/ExampleViews/PlaidLinkViewExample.swift:33",
+    "plaid-link-ios/LinkDemo-UIKit/LinkDemo-UIKit/ViewControllers/PlaidEmbeddedLinkViewController.swift:39",
+    "plaid-link-ios/LinkDemo-UIKit/LinkDemo-UIKit/ViewControllers/PlaidLayerSessionViewController.swift:45",
+    "plaid-link-ios/LinkDemo-UIKit/LinkDemo-UIKit/ViewControllers/PlaidLinkHeadlessSessionViewController.swift:39",
+    "plaid-link-ios/LinkDemo-UIKit/LinkDemo-UIKit/ViewControllers/PlaidLinkSessionViewController.swift:39"
+   ],
+   "intent_exported": [],
+   "postmessage": [],
+   "redirect_uri": [
+    "plaid-link-ios/CHANGELOG.md:1373",
+    "plaid-link-ios/CHANGELOG.md:1527"
+   ],
+   "insecure_storage": [
+    "plaid-link-ios/CHANGELOG.md:939",
+    "plaid-link-ios/v5-v6-migration-guide.md:31",
+    "plaid-link-ios/LinkKit.xcframework/ios-arm64/LinkKit.framework/PrivacyInfo.xcprivacy:24",
+    "plaid-link-ios/LinkKit.xcframework/ios-arm64_x86_64-maccatalyst/LinkKit.framework/Versions/A/Resources/PrivacyInfo.xcprivacy:24",
+    "plaid-link-ios/LinkKit.xcframework/ios-arm64_x86_64-simulator/LinkKit.framework/PrivacyInfo.xcprivacy:24"
+   ],
+   "url_parse_load": []
+  }
+ },
+ "plaid-ruby": {
+  "files": 5329,
+  "size_bytes": 30076410,
+  "extensions": {
+   ".rb": 5310,
+   ".md": 6,
+   "(none)": 5,
+   ".yml": 2,
+   ".json": 2,
+   ".custom": 1,
+   ".txt": 1,
+   ".gemspec": 1,
+   ".lock": 1
+  },
+  "lead_counts": {
+   "deeplink_scheme": 0,
+   "webview_js_bridge": 0,
+   "webview_load_url": 0,
+   "tls_override": 0,
+   "token_logging": 0,
+   "intent_exported": 0,
+   "postmessage": 0,
+   "redirect_uri": 172,
+   "insecure_storage": 0,
+   "url_parse_load": 0
+  },
+  "leads": {
+   "deeplink_scheme": [],
+   "webview_js_bridge": [],
+   "webview_load_url": [],
+   "tls_override": [],
+   "token_logging": [],
+   "intent_exported": [],
+   "postmessage": [],
+   "redirect_uri": [
+    "plaid-ruby/CHANGELOG.md:2409",
+    "plaid-ruby/CHANGELOG.md:3855",
+    "plaid-ruby/CHANGELOG.md:4882",
+    "plaid-ruby/CHANGELOG.md:4984",
+    "plaid-ruby/reference.md:9420",
+    "plaid-ruby/reference.md:9437",
+    "plaid-ruby/reference.md:18716",
+    "plaid-ruby/reference.md:18724",
+    "plaid-ruby/reference.md:19070",
+    "plaid-ruby/reference.md:19180",
+    "plaid-ruby/reference.md:19188",
+    "plaid-ruby/reference.md:23083",
+    "plaid-ruby/reference.md:23215",
+    "plaid-ruby/reference.md:23548",
+    "plaid-ruby/reference.md:23664",
+    "plaid-ruby/reference.md:23838",
+    "plaid-ruby/reference.md:24492",
+    "plaid-ruby/reference.md:29624",
+    "plaid-ruby/reference.md:29624",
+    "plaid-ruby/reference.md:29648",
+    "plaid-ruby/lib/plaid.rb:916",
+    "plaid-ruby/lib/plaid.rb:961",
+    "plaid-ruby/lib/plaid/fdx/client.rb:331",
+    "plaid-ruby/lib/plaid/fdx/client.rb:340",
+    "plaid-ruby/lib/plaid/fdx/types/get_recipient_fdx_request.rb:9"
+   ],
+   "insecure_storage": [],
+   "url_parse_load": []
+  }
+ },
+ "react-native-plaid-link-sdk": {
+  "files": 117,
+  "size_bytes": 18691944,
+  "extensions": {
+   ".ts": 21,
+   ".js": 16,
+   "(none)": 11,
+   ".json": 10,
+   ".tsx": 10,
+   ".md": 7,
+   ".kt": 6,
+   ".png": 6,
+   ".swiftinterface": 6,
+   ".swift": 4,
+   ".h": 4,
+   ".plist": 3
+  },
+  "lead_counts": {
+   "deeplink_scheme": 0,
+   "webview_js_bridge": 0,
+   "webview_load_url": 0,
+   "tls_override": 0,
+   "token_logging": 0,
+   "intent_exported": 0,
+   "postmessage": 0,
+   "redirect_uri": 0,
+   "insecure_storage": 2,
+   "url_parse_load": 0
+  },
+  "leads": {
+   "deeplink_scheme": [],
+   "webview_js_bridge": [],
+   "webview_load_url": [],
+   "tls_override": [],
+   "token_logging": [],
+   "intent_exported": [],
+   "postmessage": [],
+   "redirect_uri": [],
+   "insecure_storage": [
+    "react-native-plaid-link-sdk/ios/Frameworks/LinkKit.xcframework/ios-arm64/LinkKit.framework/PrivacyInfo.xcprivacy:24",
+    "react-native-plaid-link-sdk/ios/Frameworks/LinkKit.xcframework/ios-arm64_x86_64-simulator/LinkKit.framework/PrivacyInfo.xcprivacy:24"
+   ],
+   "url_parse_load": []
+  }
+ },
+ "react-plaid-link": {
+  "files": 50,
+  "size_bytes": 632018,
+  "extensions": {
+   ".tsx": 13,
+   ".js": 12,
+   "(none)": 10,
+   ".ts": 5,
+   ".md": 4,
+   ".json": 3,
+   ".yml": 2,
+   ".lock": 1
+  },
+  "lead_counts": {
+   "deeplink_scheme": 0,
+   "webview_js_bridge": 0,
+   "webview_load_url": 0,
+   "tls_override": 0,
+   "token_logging": 5,
+   "intent_exported": 0,
+   "postmessage": 0,
+   "redirect_uri": 17,
+   "insecure_storage": 3,
+   "url_parse_load": 0
+  },
+  "leads": {
+   "deeplink_scheme": [],
+   "webview_js_bridge": [],
+   "webview_load_url": [],
+   "tls_override": [],
+   "token_logging": [
+    "react-plaid-link/stories/embedded_link.tsx:7",
+    "react-plaid-link/stories/hoc.js:10",
+    "react-plaid-link/stories/hoc.legacy.js:10",
+    "react-plaid-link/stories/hooks.js:7",
+    "react-plaid-link/stories/hooks.legacy.js:7"
+   ],
+   "intent_exported": [],
+   "postmessage": [],
+   "redirect_uri": [
+    "react-plaid-link/CHANGELOG.md:27",
+    "react-plaid-link/README.md:89",
+    "react-plaid-link/examples/oauth.tsx:13",
+    "react-plaid-link/examples/oauth.tsx:60",
+    "react-plaid-link/examples/oauth.tsx:61",
+    "react-plaid-link/src/PlaidEmbeddedLink.tsx:21",
+    "react-plaid-link/src/PlaidEmbeddedLink.tsx:31",
+    "react-plaid-link/src/PlaidEmbeddedLink.tsx:33",
+    "react-plaid-link/src/usePlaidLink.test.tsx:148",
+    "react-plaid-link/src/usePlaidLink.test.tsx:151",
+    "react-plaid-link/src/usePlaidLink.test.tsx:167",
+    "react-plaid-link/src/usePlaidLink.ts:52",
+    "react-plaid-link/src/types/index.ts:164",
+    "react-plaid-link/src/types/index.ts:165",
+    "react-plaid-link/src/types/index.ts:166",
+    "react-plaid-link/stories/hooks.js:27",
+    "react-plaid-link/stories/hooks.js:27"
+   ],
+   "insecure_storage": [
+    "react-plaid-link/examples/oauth.tsx:18",
+    "react-plaid-link/examples/oauth.tsx:21",
+    "react-plaid-link/examples/oauth.tsx:31"
+   ],
+   "url_parse_load": []
+  }
+ }
+}

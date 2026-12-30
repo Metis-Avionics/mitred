@@ -1,0 +1,1069 @@
+{
+  "GHSA-259r-337f-4rfw": {
+    "summary": "Compress/s2: Integer Overflow or Wraparound and Out-of-bounds Write in compress",
+    "aliases": [
+      "CVE-2026-63209",
+      "GO-2026-5841"
+    ],
+    "affected": [
+      {
+        "package": "github.com/klauspost/compress",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.18.7"
+        ]
+      }
+    ],
+    "published": "2026-10-20T14:33:33Z",
+    "modified": "2026-10-20T14:45:03.782718646Z"
+  },
+  "GHSA-2v4p-qf9q-27wj": {
+    "summary": "gRPC-Go xDS servers: Denial of Service (DoS) via crash due to missing `:authority` and `Host` headers",
+    "aliases": [
+      "CVE-2026-84445",
+      "GO-2026-6443"
+    ],
+    "affected": [
+      {
+        "package": "google.golang.org/grpc",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.82.2"
+        ]
+      },
+      {
+        "package": "google.golang.org/grpc",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.83.2"
+        ]
+      },
+      {
+        "package": "google.golang.org/grpc",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.84.0-dev.0.20260825144003-d5a41119e0e3"
+        ]
+      },
+      {
+        "package": "google.golang.org/grpc",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.85.0-dev.0.20260825072537-93e31b48545e"
+        ]
+      }
+    ],
+    "published": "2026-09-08T21:21:43Z",
+    "modified": "2026-09-25T18:00:05.270054427Z"
+  },
+  "GHSA-49pp-h3pg-v763": {
+    "summary": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+    "aliases": [
+      "CVE-2026-162188"
+    ],
+    "affected": [
+      {
+        "package": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.48.0"
+        ]
+      },
+      {
+        "package": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.48.0"
+        ]
+      },
+      {
+        "package": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.48.0"
+        ]
+      },
+      {
+        "package": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.48.0"
+        ]
+      },
+      {
+        "package": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.48.0"
+        ]
+      },
+      {
+        "package": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "0.24.0"
+        ]
+      },
+      {
+        "package": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "0.24.0"
+        ]
+      }
+    ],
+    "published": "2026-12-29T23:14:59Z",
+    "modified": "2026-12-29T23:30:05.845178245Z"
+  },
+  "GHSA-6gx8-r37x-4vw8": {
+    "summary": "grpc-gateway: HTTP method override can bypass upstream method-based access controls",
+    "aliases": [
+      "CVE-2026-37236"
+    ],
+    "affected": [
+      {
+        "package": "github.com/grpc-ecosystem/grpc-gateway/v2",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "2.29.0"
+        ]
+      },
+      {
+        "package": "github.com/grpc-ecosystem/grpc-gateway",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": []
+      }
+    ],
+    "published": "2026-08-28T18:31:28Z",
+    "modified": "2026-12-21T18:30:08.041123874Z"
+  },
+  "GHSA-8wmf-6v46-5gfg": {
+    "error": "IncompleteRead(6912 bytes read, 1821 more expected)"
+  },
+  "GHSA-c8m5-c952-6cm4": {
+    "error": "IncompleteRead(2376 bytes read, 592 more expected)"
+  },
+  "GHSA-fjhj-hvgg-j937": {
+    "error": "IncompleteRead(16384 bytes read, 1074 more expected)"
+  },
+  "GHSA-fpmh-frq8-7rj8": {
+    "error": "IncompleteRead(6912 bytes read, 3037 more expected)"
+  },
+  "GHSA-fw7p-63qq-7hpr": {
+    "summary": "filippo.io/edwards25519 MultiScalarMult produces invalid results or undefined behavior if receiver is not the identity",
+    "aliases": [
+      "CVE-2026-26958",
+      "GO-2026-4503"
+    ],
+    "affected": [
+      {
+        "package": "filippo.io/edwards25519",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.1.1"
+        ]
+      }
+    ],
+    "published": "2026-02-18T22:37:15Z",
+    "modified": "2026-09-10T03:50:34.911386557Z"
+  },
+  "GHSA-g3pw-h497-xqr9": {
+    "error": "IncompleteRead(8192 bytes read, 1957 more expected)"
+  },
+  "GHSA-gcjh-h69q-9w9g": {
+    "error": "IncompleteRead(12288 bytes read, 2678 more expected)"
+  },
+  "GHSA-h2v8-394m-p7vv": {
+    "error": "IncompleteRead(967 bytes read, 2195 more expected)"
+  },
+  "GHSA-q7gw-24fr-5p69": {
+    "error": "IncompleteRead(15232 bytes read, 1711 more expected)"
+  },
+  "GHSA-vp88-798v-h67f": {
+    "error": "IncompleteRead(4096 bytes read, 442 more expected)"
+  },
+  "GHSA-w44r-93j7-qv28": {
+    "error": "IncompleteRead(3784 bytes read, 223 more expected)"
+  },
+  "GO-2026-4503": {
+    "summary": "Invalid result or undefined behavior in filippo.io/edwards25519",
+    "aliases": [
+      "CVE-2026-26958",
+      "GHSA-fw7p-63qq-7hpr"
+    ],
+    "affected": [
+      {
+        "package": "filippo.io/edwards25519",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.1.1"
+        ]
+      }
+    ],
+    "published": "2026-02-17T21:58:22Z",
+    "modified": "2026-02-19T20:41:24.219467Z"
+  },
+  "GO-2026-5026": {
+    "summary": "Invoking failure to reject ASCII-only Punycode-encoded labels in golang.org/x/net/idna",
+    "aliases": [
+      "CVE-2026-39821"
+    ],
+    "affected": [
+      {
+        "package": "stdlib",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.25.13",
+          "1.26.6",
+          "1.27.0-rc.3"
+        ]
+      },
+      {
+        "package": "golang.org/x/net",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "0.57.0"
+        ]
+      }
+    ],
+    "published": "2026-05-22T02:46:43Z",
+    "modified": "2026-12-21T09:27:57.451873571Z"
+  },
+  "GO-2026-5841": {
+    "summary": "OOB read in github.com/klauspost/compress/s2",
+    "aliases": [
+      "CVE-2026-63209",
+      "GHSA-259r-337f-4rfw"
+    ],
+    "affected": [
+      {
+        "package": "github.com/klauspost/compress",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.18.7"
+        ]
+      }
+    ],
+    "published": "2026-07-27T16:16:22Z",
+    "modified": "2026-09-30T03:55:34.839663968Z"
+  },
+  "GO-2026-5942": {
+    "summary": "Parsing an invalid SVCB or HTTPS RR can panic in golang.org/x/net/dns/dnsmessage",
+    "aliases": [
+      "BIT-golang-2026-46600",
+      "CVE-2026-46600"
+    ],
+    "affected": [
+      {
+        "package": "stdlib",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.26.6",
+          "1.27.0-rc.3"
+        ]
+      },
+      {
+        "package": "golang.org/x/net",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "0.56.0"
+        ]
+      }
+    ],
+    "published": "2026-07-14T17:29:16Z",
+    "modified": "2026-08-17T12:25:32.471119200Z"
+  },
+  "GO-2026-5970": {
+    "summary": "Infinite loop on invalid input in golang.org/x/text",
+    "aliases": [
+      "CVE-2026-56852"
+    ],
+    "affected": [
+      {
+        "package": "golang.org/x/text",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "0.39.0"
+        ]
+      }
+    ],
+    "published": "2026-07-14T17:29:56Z",
+    "modified": "2026-12-19T13:12:48.073289301Z"
+  },
+  "GO-2026-6094": {
+    "summary": "JSON private fields exposed via NativeTypes and ParseStructTag in github.com/google/cel-go",
+    "aliases": [
+      "GHSA-gcjh-h69q-9w9g"
+    ],
+    "affected": [
+      {
+        "package": "github.com/google/cel-go",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "0.30.0"
+        ]
+      }
+    ],
+    "published": "2026-08-18T16:38:10Z",
+    "modified": "2026-08-20T21:56:59.318294180Z"
+  },
+  "GO-2026-6179": {
+    "summary": "Fix transparency log tile verification bypass in golang.org/x/mod/sumdb/tlog",
+    "aliases": [
+      "BIT-golang-2026-56865",
+      "CVE-2026-56865"
+    ],
+    "affected": [
+      {
+        "package": "toolchain",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.25.13",
+          "1.26.6",
+          "1.27.0-rc.3"
+        ]
+      },
+      {
+        "package": "golang.org/x/mod",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "0.40.0"
+        ]
+      }
+    ],
+    "published": "2026-08-13T21:43:54Z",
+    "modified": "2026-08-19T12:25:40.780492871Z"
+  },
+  "GO-2026-6180": {
+    "summary": "Ignore unrelated, unauthenticated hashes in Lookup in golang.org/x/mod/sumdb",
+    "aliases": [
+      "BIT-golang-2026-56864",
+      "CVE-2026-56864"
+    ],
+    "affected": [
+      {
+        "package": "toolchain",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.25.13",
+          "1.26.6",
+          "1.27.0-rc.3"
+        ]
+      },
+      {
+        "package": "golang.org/x/mod",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "0.40.0"
+        ]
+      }
+    ],
+    "published": "2026-08-13T21:43:54Z",
+    "modified": "2026-08-19T12:25:49.995487491Z"
+  },
+  "GO-2026-6443": {
+    "summary": "Server panic via missing authority or Host headers in google.golang.org/grpc",
+    "aliases": [
+      "CVE-2026-84445",
+      "GHSA-2v4p-qf9q-27wj"
+    ],
+    "affected": [
+      {
+        "package": "google.golang.org/grpc",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.82.2",
+          "1.83.2",
+          "1.84.0-dev.0.20260825144003-d5a41119e0e3",
+          "1.85.0-dev.0.20260825072537-93e31b48545e"
+        ]
+      }
+    ],
+    "published": "2026-09-15T18:39:25Z",
+    "modified": "2026-10-07T17:45:12.223368677Z"
+  },
+  "GO-2026-6505": {
+    "summary": "OpenTelemetry-Go: Exporter config logging may leak endpoint URLs in info logs in go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+    "aliases": [
+      "CVE-2026-81870",
+      "GHSA-8wmf-6v46-5gfg"
+    ],
+    "affected": [
+      {
+        "package": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.45.0"
+        ]
+      },
+      {
+        "package": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.45.0"
+        ]
+      },
+      {
+        "package": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.45.0"
+        ]
+      },
+      {
+        "package": "go.opentelemetry.io/otel/exporters/zipkin",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.45.0"
+        ]
+      },
+      {
+        "package": "go.opentelemetry.io/otel/sdk",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.45.0"
+        ]
+      }
+    ],
+    "published": "2026-10-01T20:23:56Z",
+    "modified": "2026-10-01T20:45:11.273005775Z"
+  },
+  "GO-2026-6603": {
+    "error": "IncompleteRead(9728 bytes read, 1909 more expected)"
+  },
+  "GO-2026-6610": {
+    "summary": "HTTP/2 transport accepts malformed framing-related headers in net/http",
+    "aliases": [
+      "BIT-golang-2026-78660",
+      "CVE-2026-78660"
+    ],
+    "affected": [
+      {
+        "package": "stdlib",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.26.9"
+        ]
+      },
+      {
+        "package": "stdlib",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.27.2"
+        ]
+      },
+      {
+        "package": "golang.org/x/net",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "0.60.0"
+        ]
+      }
+    ],
+    "published": "2026-10-08T22:31:09Z",
+    "modified": "2026-12-09T03:42:34.931314238Z"
+  },
+  "GO-2026-6611": {
+    "error": "IncompleteRead(12416 bytes read, 1995 more expected)"
+  },
+  "GO-2026-6612": {
+    "error": "IncompleteRead(8192 bytes read, 2269 more expected)"
+  },
+  "GO-2026-6617": {
+    "error": "IncompleteRead(6912 bytes read, 4296 more expected)"
+  },
+  "GO-2026-6629": {
+    "summary": "Panic parsing crafted input in x/text/secure/precis in golang.org/x/text",
+    "aliases": [
+      "CVE-2026-56851",
+      "GHSA-gx9w-9qq8-m485"
+    ],
+    "affected": [
+      {
+        "package": "golang.org/x/text",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "0.41.0"
+        ]
+      }
+    ],
+    "published": "2026-10-07T14:09:43Z",
+    "modified": "2026-12-21T18:40:51.491559377Z"
+  },
+  "GO-2026-6860": {
+    "summary": "Avoid quadratic complexity when coalescing text nodes in html in golang.org/x/net",
+    "aliases": [
+      "CVE-2026-78661",
+      "GHSA-75pg-wvh3-34jr"
+    ],
+    "affected": [
+      {
+        "package": "golang.org/x/net",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "0.62.0"
+        ]
+      }
+    ],
+    "published": "2026-10-27T21:16:18Z",
+    "modified": "2026-12-21T18:41:01.000836483Z"
+  },
+  "GO-2026-6865": {
+    "summary": "Panic on two-block frames in github.com/klauspost/compress",
+    "aliases": [
+      "CVE-2026-116591",
+      "GHSA-fpmh-frq8-7rj8"
+    ],
+    "affected": [
+      {
+        "package": "github.com/klauspost/compress",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.20.2"
+        ]
+      }
+    ],
+    "published": "2026-11-05T22:54:32Z",
+    "modified": "2026-11-05T23:15:14.472777299Z"
+  },
+  "GO-2026-6866": {
+    "summary": "Check all ancestor namespace transitions when rendering raw text in html in golang.org/x/net",
+    "aliases": [
+      "CVE-2026-97045"
+    ],
+    "affected": [
+      {
+        "package": "golang.org/x/net",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "0.62.0"
+        ]
+      }
+    ],
+    "published": "2026-10-27T21:16:18Z",
+    "modified": "2026-10-27T21:45:08.978077289Z"
+  },
+  "GO-2026-6974": {
+    "summary": "AttributeValueLengthLimit bypass via U+FFFD runes in go.opentelemetry.io/otel/sdk",
+    "aliases": [
+      "CVE-2026-128085",
+      "GHSA-q7gw-24fr-5p69"
+    ],
+    "affected": [
+      {
+        "package": "go.opentelemetry.io/otel/sdk",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.47.0"
+        ]
+      },
+      {
+        "package": "go.opentelemetry.io/otel/sdk/log",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.47.0"
+        ]
+      },
+      {
+        "package": "go.opentelemetry.io/otel/trace",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.47.0"
+        ]
+      }
+    ],
+    "published": "2026-11-23T20:04:43Z",
+    "modified": "2026-11-23T20:30:17.037774547Z"
+  },
+  "GO-2026-6975": {
+    "summary": "Memory allocation amplification in W3C baggage parsing in go.opentelemetry.io/otel",
+    "aliases": [
+      "CVE-2026-128086",
+      "GHSA-rrfc-gjm9-cgrj"
+    ],
+    "affected": [
+      {
+        "package": "go.opentelemetry.io/otel",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.47.0"
+        ]
+      }
+    ],
+    "published": "2026-11-23T20:04:43Z",
+    "modified": "2026-11-23T20:30:17.039860504Z"
+  },
+  "GO-2026-7051": {
+    "summary": "Excessive CPU consumption in IDNA processing in net/http",
+    "aliases": [
+      "BIT-golang-2026-97044",
+      "CVE-2026-97044"
+    ],
+    "affected": [
+      {
+        "package": "stdlib",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.26.12"
+        ]
+      },
+      {
+        "package": "stdlib",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "1.27.5"
+        ]
+      },
+      {
+        "package": "golang.org/x/net",
+        "ecosystem": "Go",
+        "versions_sample": [],
+        "fixed": [
+          "0.64.0"
+        ]
+      }
+    ],
+    "published": "2026-12-08T23:02:11Z",
+    "modified": "2026-12-21T06:40:54.146002910Z"
+  },
+  "GO-2026-7052": {
+    "error": "IncompleteRead(3784 bytes read, 197 more expected)"
+  },
+  "RUSTSEC-2024-0388": {
+    "summary": "`derivative` is unmaintained; consider using an alternative",
+    "aliases": [],
+    "affected": [
+      {
+        "package": "derivative",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": []
+      }
+    ],
+    "published": "2024-06-26T12:00:00Z",
+    "modified": "2024-11-10T13:34:40Z"
+  },
+  "RUSTSEC-2024-0436": {
+    "summary": "paste - no longer maintained",
+    "aliases": [],
+    "affected": [
+      {
+        "package": "paste",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": []
+      }
+    ],
+    "published": "2024-10-07T12:00:00Z",
+    "modified": "2026-01-27T22:03:15.694766Z"
+  },
+  "RUSTSEC-2025-0134": {
+    "summary": "rustls-pemfile is unmaintained",
+    "aliases": [],
+    "affected": [
+      {
+        "package": "rustls-pemfile",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": []
+      }
+    ],
+    "published": "2025-11-28T12:00:00Z",
+    "modified": "2025-12-05T19:07:59.622592Z"
+  },
+  "RUSTSEC-2025-0141": {
+    "error": "IncompleteRead(967 bytes read, 355 more expected)"
+  },
+  "RUSTSEC-2026-0173": {
+    "summary": "proc-macro-error2 is unmaintained",
+    "aliases": [],
+    "affected": [
+      {
+        "package": "proc-macro-error2",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": []
+      }
+    ],
+    "published": "2026-06-07T12:00:00Z",
+    "modified": "2026-06-07T21:00:04.318567692Z"
+  },
+  "RUSTSEC-2026-0183": {
+    "error": "IncompleteRead(968 bytes read, 304 more expected)"
+  },
+  "RUSTSEC-2026-0184": {
+    "summary": "Potential undefined behavior with Signature from a buffer-created BlameHunk",
+    "aliases": [],
+    "affected": [
+      {
+        "package": "git2",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "0.21.0"
+        ]
+      }
+    ],
+    "published": "2026-05-13T12:00:00Z",
+    "modified": "2026-06-17T14:00:05.672935662Z"
+  },
+  "RUSTSEC-2026-0346": {
+    "summary": "`Debug` impls for client session values expose TLS secrets",
+    "aliases": [
+      "CVE-2026-123609",
+      "GHSA-c8m5-c952-6cm4"
+    ],
+    "affected": [
+      {
+        "package": "rustls",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "0.23.46"
+        ]
+      }
+    ],
+    "published": "2026-10-14T12:00:00Z",
+    "modified": "2026-11-09T09:21:20Z"
+  },
+  "RUSTSEC-2026-0347": {
+    "summary": "Buffered application data sent to outer server after ECH rejection",
+    "aliases": [
+      "CVE-2026-123612",
+      "GHSA-vp88-798v-h67f"
+    ],
+    "affected": [
+      {
+        "package": "rustls",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "0.23.46"
+        ]
+      }
+    ],
+    "published": "2026-10-14T12:00:00Z",
+    "modified": "2026-11-09T09:21:20Z"
+  },
+  "RUSTSEC-2026-0348": {
+    "summary": "Brotli certificate decompression can allocate up to 1 GiB before authentication",
+    "aliases": [
+      "CVE-2026-123610",
+      "GHSA-h2v8-394m-p7vv"
+    ],
+    "affected": [
+      {
+        "package": "rustls",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "0.23.46"
+        ]
+      }
+    ],
+    "published": "2026-10-14T12:00:00Z",
+    "modified": "2026-11-09T09:21:20Z"
+  },
+  "RUSTSEC-2026-0349": {
+    "summary": "Unauthenticated ServerHello can downgrade later connections to classical key exchange",
+    "aliases": [
+      "CVE-2026-123611",
+      "GHSA-w44r-93j7-qv28"
+    ],
+    "affected": [
+      {
+        "package": "rustls",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "0.23.46"
+        ]
+      }
+    ],
+    "published": "2026-10-14T12:00:00Z",
+    "modified": "2026-11-09T09:21:20Z"
+  },
+  "RUSTSEC-2026-0382": {
+    "summary": "Certificate verification may accept distrusted intermediates",
+    "aliases": [
+      "BIT-golang-2026-111943",
+      "CVE-2026-111943",
+      "GO-2026-6809",
+      "RUSTSEC-2026-0381",
+      "RUSTSEC-2026-0383"
+    ],
+    "affected": [
+      {
+        "package": "rustls-webpki",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "0.103.16",
+          "0.104.0-alpha.8"
+        ]
+      }
+    ],
+    "published": "2026-10-20T12:00:00Z",
+    "modified": "2026-10-29T10:55:54.096394276Z"
+  },
+  "RUSTSEC-2026-0386": {
+    "summary": "`AsyncFd::new` and related constructors violate I/O safety",
+    "aliases": [],
+    "affected": [
+      {
+        "package": "tokio",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "1.51.6",
+          "1.53.3"
+        ]
+      }
+    ],
+    "published": "2026-10-13T12:00:00Z",
+    "modified": "2026-10-23T14:45:03.847864944Z"
+  },
+  "RUSTSEC-2026-0387": {
+    "summary": "Multiple timing variability issues in operations intended to be constant-time",
+    "aliases": [],
+    "affected": [
+      {
+        "package": "crypto-bigint",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "0.7.6"
+        ]
+      }
+    ],
+    "published": "2026-10-23T12:00:00Z",
+    "modified": "2026-12-04T13:45:02.302441111Z"
+  },
+  "RUSTSEC-2026-0441": {
+    "summary": "`pin-utils` is unmaintained",
+    "aliases": [],
+    "affected": [
+      {
+        "package": "pin-utils",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": []
+      }
+    ],
+    "published": "2026-10-01T12:00:00Z",
+    "modified": "2026-11-05T09:00:02.627533155Z"
+  },
+  "RUSTSEC-2026-0486": {
+    "summary": "xattr functions mark unwritten bytes as initialized when given a zero-length buffer",
+    "aliases": [
+      "GHSA-jh2m-fhpj-3vr7"
+    ],
+    "affected": [
+      {
+        "package": "rustix",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "1.1.6"
+        ]
+      }
+    ],
+    "published": "2026-10-27T12:00:00Z",
+    "modified": "2026-11-11T08:45:02.466292839Z"
+  },
+  "RUSTSEC-2026-0542": {
+    "summary": "humantime is unmaintained",
+    "aliases": [],
+    "affected": [
+      {
+        "package": "humantime",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": []
+      }
+    ],
+    "published": "2026-09-14T12:00:00Z",
+    "modified": "2026-12-23T10:15:02.839837533Z"
+  },
+  "RUSTSEC-2026-0543": {
+    "summary": "chrono is unmaintained",
+    "aliases": [],
+    "affected": [
+      {
+        "package": "chrono",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": []
+      }
+    ],
+    "published": "2026-09-14T12:00:00Z",
+    "modified": "2026-11-17T10:15:02.344223779Z"
+  },
+  "RUSTSEC-2026-0592": {
+    "summary": "Stack overflow in `Url::origin()` on nested `blob:` URLs",
+    "aliases": [
+      "GHSA-hrj5-67jp-wqp9"
+    ],
+    "affected": [
+      {
+        "package": "url",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "2.5.9"
+        ]
+      }
+    ],
+    "published": "2026-11-20T12:00:00Z",
+    "modified": "2026-11-22T10:00:02.260974192Z"
+  },
+  "RUSTSEC-2026-0620": {
+    "summary": "Scalar Multiplication Arithmetic Bug in AVX-512 Backend",
+    "aliases": [],
+    "affected": [
+      {
+        "package": "curve25519-dalek",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "4.1.4",
+          "5.1.0"
+        ]
+      }
+    ],
+    "published": "2026-11-29T12:00:00Z",
+    "modified": "2026-12-29T16:45:03.246889203Z"
+  },
+  "RUSTSEC-2026-0626": {
+    "summary": "`HandshakeState` error rollback does not restore the `CipherState`, leading to unauthenticated DoS and potential encrypted public key leak",
+    "aliases": [
+      "GHSA-hxgq-9wwm-g797"
+    ],
+    "affected": [
+      {
+        "package": "snow",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "0.9.7",
+          "0.10.2"
+        ]
+      }
+    ],
+    "published": "2026-11-30T12:00:00Z",
+    "modified": "2026-12-01T17:15:02.635820186Z"
+  },
+  "RUSTSEC-2026-0649": {
+    "summary": "Deserializing RawValue from Map skips JSON validation",
+    "aliases": [],
+    "affected": [
+      {
+        "package": "serde_json",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "1.0.157"
+        ]
+      }
+    ],
+    "published": "2026-12-06T12:00:00Z",
+    "modified": "2026-12-07T09:15:02.493995356Z"
+  },
+  "RUSTSEC-2026-0650": {
+    "summary": "Parsing Value from untrusted input can overflow stack",
+    "aliases": [],
+    "affected": [
+      {
+        "package": "serde_json",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "1.0.157"
+        ]
+      }
+    ],
+    "published": "2026-12-06T12:00:00Z",
+    "modified": "2026-12-07T09:45:02.269115236Z"
+  },
+  "RUSTSEC-2026-0659": {
+    "summary": "Deserialization of `bool` in a map key can produce non-UTF-8 error message",
+    "aliases": [],
+    "affected": [
+      {
+        "package": "serde_json",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "1.0.156"
+        ]
+      }
+    ],
+    "published": "2026-12-06T12:00:00Z",
+    "modified": "2026-12-08T08:30:07.106567580Z"
+  },
+  "RUSTSEC-2026-0706": {
+    "summary": "Potential undefined behavior when calling DiffBinaryFile::data()",
+    "aliases": [],
+    "affected": [
+      {
+        "package": "git2",
+        "ecosystem": "crates.io",
+        "versions_sample": [],
+        "fixed": [
+          "0.22.0"
+        ]
+      }
+    ],
+    "published": "2026-06-12T12:00:00Z",
+    "modified": "2026-12-22T09:30:02.638878290Z"
+  },
+  "RUSTSEC-2026-0731": {
+    "error": "IncompleteRead(967 bytes read, 1012 more expected)"
+  }
+}

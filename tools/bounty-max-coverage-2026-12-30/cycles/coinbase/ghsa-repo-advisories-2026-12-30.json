@@ -1,0 +1,89 @@
+[
+  {
+    "ghsa_id": "GHSA-h3cp-c5xm-jjj8",
+    "cve_id": null,
+    "url": "https://api.github.com/repos/coinbase/cb-mpc/security-advisories/GHSA-h3cp-c5xm-jjj8",
+    "html_url": "https://github.com/coinbase/cb-mpc/security/advisories/GHSA-h3cp-c5xm-jjj8",
+    "summary": "Security vulnerabilities in ECDSA-2PC",
+    "description": "Two security vulnerabilities affect the open-source ECDSA-2PC protocol in cb-mpc versions before v0.2.2. These issues may affect the security of ECDSA-2PC keys when a protocol participant acts maliciously.\r\n\r\n**The Coinbase production environment is unaffected by these vulnerabilities.**\r\n\r\nThe key-generation issue was fixed in v0.1.1, and the signing issue was fixed in v0.2.2. **v0.2.2 is the first release containing both fixes.**\r\n\r\n## Recommended action\r\n\r\nWe recommend that users of the ECDSA-2PC protocol upgrade to [v0.2.2](https://github.com/coinbase/cb-mpc/releases/tag/v0.2.2) or later immediately. Applications and wrappers that bundle or statically link an affected native library should be updated or rebuilt with a patched version.\r\n\r\nUpgrading does not reverse any prior key compromise. Users who suspect compromise should review affected keys through their incident-response process before continuing to use them.\r\n\r\n## Acknowledgements\r\n\r\n- Key-generation vulnerability: reported by Pranamya ([@pranamya55](https://github.com/pranamya55)) and [Cantina](https://github.com/cantinaxyz).\r\n- Signing vulnerability: reported by [99poros on HackerOne](https://hackerone.com/99poros).\r\n",
+    "severity": "high",
+    "author": null,
+    "publisher": {
+      "login": "hsiuhsiu",
+      "id": 1284605,
+      "node_id": "MDQ6VXNlcjEyODQ2MDU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1284605?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hsiuhsiu",
+      "html_url": "https://github.com/hsiuhsiu",
+      "followers_url": "https://api.github.com/users/hsiuhsiu/followers",
+      "following_url": "https://api.github.com/users/hsiuhsiu/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hsiuhsiu/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hsiuhsiu/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hsiuhsiu/subscriptions",
+      "organizations_url": "https://api.github.com/users/hsiuhsiu/orgs",
+      "repos_url": "https://api.github.com/users/hsiuhsiu/repos",
+      "events_url": "https://api.github.com/users/hsiuhsiu/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hsiuhsiu/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "identifiers": [
+      {
+        "value": "GHSA-h3cp-c5xm-jjj8",
+        "type": "GHSA"
+      }
+    ],
+    "state": "published",
+    "created_at": null,
+    "updated_at": "2026-10-27T14:08:06Z",
+    "published_at": "2026-10-27T14:08:06Z",
+    "closed_at": null,
+    "withdrawn_at": null,
+    "submission": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "other",
+          "name": "cb-mpc"
+        },
+        "vulnerable_version_range": ">= 0.1.0, < 0.2.2",
+        "patched_versions": "0.2.2",
+        "vulnerable_functions": [
+
+        ]
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "cwes": [
+
+    ],
+    "cwe_ids": [
+
+    ],
+    "credits": [
+
+    ],
+    "credits_detailed": [
+
+    ],
+    "collaborating_users": null,
+    "collaborating_teams": null,
+    "private_fork": null,
+    "comments": 0,
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    }
+  }
+]

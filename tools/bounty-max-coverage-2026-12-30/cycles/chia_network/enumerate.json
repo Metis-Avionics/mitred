@@ -1,0 +1,2187 @@
+{
+  "chia-blockchain": {
+    "files": 1344,
+    "size_bytes": 30846088,
+    "by_ext": {
+      ".py": 995,
+      ".dat": 100,
+      ".md": 56,
+      ".yml": 33,
+      ".mdc": 31,
+      ".sh": 24,
+      ".json": 18,
+      "(none)": 12,
+      ".service": 12,
+      ".yaml": 7,
+      ".ps1": 7,
+      ".clsp": 7
+    },
+    "lead_counts": {
+      "path_handling": 935,
+      "py_unsafe_deser": 144,
+      "py_path_file": 67,
+      "clvm_deser_cost": 1344,
+      "peer_parse_panic": 1997,
+      "wallet_key_handling": 2680,
+      "rpc_no_cert_or_auth": 168,
+      "cpp_memory": 8
+    },
+    "lead_samples": [
+      {
+        "pattern": "path_handling",
+        "file": "activated.py",
+        "line": 11
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "activated.py",
+        "line": 8
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "activated.py",
+        "line": 36
+      },
+      {
+        "pattern": "path_handling",
+        "file": "installhelper.py",
+        "line": 68
+      },
+      {
+        "pattern": "path_handling",
+        "file": "installhelper.py",
+        "line": 73
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "installhelper.py",
+        "line": 12
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "installhelper.py",
+        "line": 58
+      },
+      {
+        "pattern": "py_path_file",
+        "file": "installhelper.py",
+        "line": 55
+      },
+      {
+        "pattern": "path_handling",
+        "file": "manage-mypy.py",
+        "line": 12
+      },
+      {
+        "pattern": "path_handling",
+        "file": "manage-mypy.py",
+        "line": 19
+      },
+      {
+        "pattern": "path_handling",
+        "file": "manage-mypy.py",
+        "line": 36
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "manage-mypy.py",
+        "line": 7
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "poetry-check.py",
+        "line": 3
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "poetry-check.py",
+        "line": 8
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "poetry-check.py",
+        "line": 16
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/__init__.py",
+        "line": 3
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/__init__.py",
+        "line": 7
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/__init__.py",
+        "line": 9
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 36
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 74
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 74
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 10
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 89
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 91
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 92
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 11
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 14
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 267
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 271
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 272
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 272
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 274
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 275
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 276
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 276
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benchmarks/address_manager_store.py",
+        "line": 87
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benchmarks/address_manager_store.py",
+        "line": 93
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benchmarks/address_manager_store.py",
+        "line": 112
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benchmarks/address_manager_store.py",
+        "line": 115
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benchmarks/address_manager_store.py",
+        "line": 116
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benchmarks/address_manager_store.py",
+        "line": 117
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benchmarks/address_manager_store.py",
+        "line": 118
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benchmarks/address_manager_store.py",
+        "line": 118
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benchmarks/address_manager_store.py",
+        "line": 118
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benchmarks/address_manager_store.py",
+        "line": 119
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benchmarks/address_manager_store.py",
+        "line": 119
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benchmarks/address_manager_store.py",
+        "line": 120
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benchmarks/block_ref.py",
+        "line": 86
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benchmarks/block_store.py",
+        "line": 197
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "benchmarks/blockchains.py",
+        "line": 12
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "benchmarks/blockchains.py",
+        "line": 13
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benchmarks/streamable.py",
+        "line": 20
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benchmarks/streamable.py",
+        "line": 20
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benchmarks/streamable.py",
+        "line": 23
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benchmarks/streamable.py",
+        "line": 28
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benchmarks/streamable.py",
+        "line": 34
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benchmarks/streamable.py",
+        "line": 44
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benchmarks/streamable.py",
+        "line": 134
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benchmarks/streamable.py",
+        "line": 134
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benchmarks/streamable.py",
+        "line": 163
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benchmarks/streamable.py",
+        "line": 163
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "build_scripts/check_dependency_artifacts.py",
+        "line": 16
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "build_scripts/check_dependency_artifacts.py",
+        "line": 40
+      },
+      {
+        "pattern": "rpc_no_cert_or_auth",
+        "file": "chia/_tests/conftest.py",
+        "line": 1154
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "chia/_tests/conftest.py",
+        "line": 97
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "chia/_tests/conftest.py",
+        "line": 98
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "chia/_tests/conftest.py",
+        "line": 286
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "chia/_tests/conftest.py",
+        "line": 292
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "chia/_tests/conftest.py",
+        "line": 293
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "chia/_tests/conftest.py",
+        "line": 295
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "chia/_tests/conftest.py",
+        "line": 295
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "chia/_tests/conftest.py",
+        "line": 297
+      },
+      {
+        "pattern": "rpc_no_cert_or_auth",
+        "file": "chia/_tests/connection_utils.py",
+        "line": 18
+      },
+      {
+        "pattern": "rpc_no_cert_or_auth",
+        "file": "chia/_tests/connection_utils.py",
+        "line": 19
+      },
+      {
+        "pattern": "rpc_no_cert_or_auth",
+        "file": "chia/_tests/connection_utils.py",
+        "line": 99
+      },
+      {
+        "pattern": "rpc_no_cert_or_auth",
+        "file": "chia/_tests/connection_utils.py",
+        "line": 99
+      },
+      {
+        "pattern": "rpc_no_cert_or_auth",
+        "file": "chia/_tests/connection_utils.py",
+        "line": 104
+      },
+      {
+        "pattern": "rpc_no_cert_or_auth",
+        "file": "chia/_tests/core/test_daemon_rpc.py",
+        "line": 19
+      },
+      {
+        "pattern": "py_path_file",
+        "file": "chia/_tests/core/cmds/test_beta.py",
+        "line": 3
+      },
+      {
+        "pattern": "rpc_no_cert_or_auth",
+        "file": "chia/_tests/core/daemon/test_daemon.py",
+        "line": 446
+      },
+      {
+        "pattern": "rpc_no_cert_or_auth",
+        "file": "chia/_tests/core/daemon/test_daemon.py",
+        "line": 463
+      },
+      {
+        "pattern": "rpc_no_cert_or_auth",
+        "file": "chia/_tests/core/daemon/test_daemon.py",
+        "line": 504
+      },
+      {
+        "pattern": "rpc_no_cert_or_auth",
+        "file": "chia/_tests/core/daemon/test_daemon.py",
+        "line": 530
+      },
+      {
+        "pattern": "rpc_no_cert_or_auth",
+        "file": "chia/_tests/core/daemon/test_daemon_register.py",
+        "line": 24
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "chia/util/profiler.py",
+        "line": 7
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "chia/util/profiler.py",
+        "line": 168
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "chia/util/profiler.py",
+        "line": 175
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "chia/util/profiler.py",
+        "line": 177
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "chia/util/profiler.py",
+        "line": 180
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "tools/analyze_memory_profile.py",
+        "line": 4
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "tools/analyze_memory_profile.py",
+        "line": 84
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "tools/analyze_memory_profile.py",
+        "line": 122
+      }
+    ]
+  },
+  "chia-blockchain-gui": {
+    "files": 1848,
+    "size_bytes": 33551007,
+    "by_ext": {
+      ".ts": 805,
+      ".tsx": 515,
+      ".po": 186,
+      ".svg": 126,
+      ".js": 83,
+      ".json": 26,
+      "(none)": 24,
+      ".yml": 16,
+      ".png": 14,
+      ".md": 10,
+      ".ttf": 8,
+      ".cjs": 7
+    },
+    "lead_counts": {
+      "py_unsafe_deser": 17,
+      "path_handling": 975,
+      "py_path_file": 10,
+      "peer_parse_panic": 1740,
+      "wallet_key_handling": 445
+    },
+    "lead_samples": [
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "restoreMessages.js",
+        "line": 12
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "restoreMessages.js",
+        "line": 21
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/__init__.py",
+        "line": 3
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/__init__.py",
+        "line": 7
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/__init__.py",
+        "line": 9
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 36
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 74
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 74
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 77
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 102
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 133
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 149
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 195
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 236
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 10
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 89
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 91
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 92
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 11
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 14
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 267
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 271
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 272
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 272
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 274
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 275
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 276
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 276
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "packages/api-react/src/hooks/useService.ts",
+        "line": 52
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "packages/api-react/src/hooks/useService.ts",
+        "line": 71
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "packages/api-react/src/services/daemon.ts",
+        "line": 64
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "packages/api-react/src/services/wallet.ts",
+        "line": 457
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "packages/api-react/src/utils/reduxToolkitEndpointAbstractions.test.ts",
+        "line": 33
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "packages/api-react/src/utils/reduxToolkitEndpointAbstractions.test.ts",
+        "line": 34
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "packages/api-react/src/utils/reduxToolkitEndpointAbstractions.test.ts",
+        "line": 37
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "packages/api-react/src/utils/reduxToolkitEndpointAbstractions.test.ts",
+        "line": 49
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "packages/api-react/src/utils/reduxToolkitEndpointAbstractions.test.ts",
+        "line": 50
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "packages/api-react/src/utils/reduxToolkitEndpointAbstractions.test.ts",
+        "line": 58
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "packages/api-react/src/utils/reduxToolkitEndpointAbstractions.test.ts",
+        "line": 59
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "packages/api-react/src/utils/reduxToolkitEndpointAbstractions.test.ts",
+        "line": 66
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "packages/api-react/src/utils/reduxToolkitEndpointAbstractions.test.ts",
+        "line": 67
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "packages/api-react/src/utils/reduxToolkitEndpointAbstractions.test.ts",
+        "line": 68
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "packages/api/src/@types/KeyData.ts",
+        "line": 6
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "packages/api/src/@types/KeyringStatus.ts",
+        "line": 6
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "packages/api/src/@types/KeyringStatus.ts",
+        "line": 7
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "packages/api/src/services/Daemon.ts",
+        "line": 176
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "packages/api/src/services/Daemon.ts",
+        "line": 179
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "packages/api/src/services/Daemon.ts",
+        "line": 215
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "packages/api/src/services/Daemon.ts",
+        "line": 216
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "packages/api/src/services/Daemon.ts",
+        "line": 222
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "packages/api/src/services/Daemon.ts",
+        "line": 225
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "packages/api/src/services/Daemon.ts",
+        "line": 225
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "packages/gui/src/@types/WcError.ts",
+        "line": 84
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "packages/gui/src/electron/CacheManager.ts",
+        "line": 70
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "packages/gui/src/electron/utils/loadConfig.ts",
+        "line": 25
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "packages/gui/src/electron/utils/redirectPolicy.ts",
+        "line": 49
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "packages/gui/src/electron/utils/redirectPolicy.ts",
+        "line": 58
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "packages/gui/src/electron/utils/redirectPolicy.ts",
+        "line": 74
+      }
+    ]
+  },
+  "chia_rs": {
+    "files": 507,
+    "size_bytes": 38994723,
+    "by_ext": {
+      ".rs": 215,
+      ".bundle": 92,
+      ".txt": 71,
+      ".py": 42,
+      ".toml": 32,
+      ".yml": 12,
+      "(none)": 10,
+      ".md": 8,
+      ".ini": 2,
+      ".json": 2,
+      ".gnuplot": 2,
+      ".spend": 2
+    },
+    "lead_counts": {
+      "peer_parse_panic": 2558,
+      "path_handling": 198,
+      "clvm_deser_cost": 736,
+      "unsafe_rust": 82,
+      "wallet_key_handling": 1,
+      "py_unsafe_deser": 7
+    },
+    "lead_samples": [
+      {
+        "pattern": "peer_parse_panic",
+        "file": "bump-version.py",
+        "line": 19
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "bump-version.py",
+        "line": 20
+      },
+      {
+        "pattern": "path_handling",
+        "file": "bump-version.py",
+        "line": 38
+      },
+      {
+        "pattern": "path_handling",
+        "file": "bump-version.py",
+        "line": 49
+      },
+      {
+        "pattern": "path_handling",
+        "file": "bump-version.py",
+        "line": 64
+      },
+      {
+        "pattern": "path_handling",
+        "file": "bump-version.py",
+        "line": 73
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "crates/chia-bls/benches/parse.rs",
+        "line": 23
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "crates/chia-bls/benches/parse.rs",
+        "line": 29
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "crates/chia-bls/benches/parse.rs",
+        "line": 35
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "crates/chia-bls/benches/parse.rs",
+        "line": 41
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "crates/chia-bls/benches/parse.rs",
+        "line": 23
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "crates/chia-bls/benches/parse.rs",
+        "line": 29
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "crates/chia-bls/benches/parse.rs",
+        "line": 35
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "crates/chia-bls/benches/parse.rs",
+        "line": 41
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "crates/chia-bls/fuzz/fuzz_targets/derive.rs",
+        "line": 12
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "crates/chia-bls/fuzz/fuzz_targets/derive.rs",
+        "line": 16
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "crates/chia-bls/fuzz/fuzz_targets/derive.rs",
+        "line": 12
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "crates/chia-bls/fuzz/fuzz_targets/derive.rs",
+        "line": 12
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "crates/chia-bls/fuzz/fuzz_targets/derive.rs",
+        "line": 16
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "crates/chia-bls/fuzz/fuzz_targets/derive.rs",
+        "line": 16
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "crates/chia-bls/src/bls_cache.rs",
+        "line": 50
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "crates/chia-bls/src/bls_cache.rs",
+        "line": 57
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "crates/chia-bls/src/gtelement.rs",
+        "line": 28
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "crates/chia-bls/src/gtelement.rs",
+        "line": 101
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "crates/chia-bls/src/gtelement.rs",
+        "line": 157
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "crates/chia-bls/src/gtelement.rs",
+        "line": 29
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "crates/chia-bls/src/gtelement.rs",
+        "line": 38
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "crates/chia-bls/src/gtelement.rs",
+        "line": 53
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "crates/chia-bls/src/gtelement.rs",
+        "line": 66
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "crates/chia-bls/src/gtelement.rs",
+        "line": 75
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "crates/chia-bls/src/public_key.rs",
+        "line": 36
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "crates/chia-bls/src/public_key.rs",
+        "line": 94
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "crates/chia-bls/src/public_key.rs",
+        "line": 95
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "crates/chia-bls/src/public_key.rs",
+        "line": 57
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "crates/chia-bls/src/public_key.rs",
+        "line": 71
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "crates/chia-bls/src/public_key.rs",
+        "line": 79
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "crates/chia-bls/src/public_key.rs",
+        "line": 104
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "crates/chia-bls/src/public_key.rs",
+        "line": 118
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "crates/chia-bls/src/public_key.rs",
+        "line": 128
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "crates/chia-bls/src/public_key.rs",
+        "line": 132
+      },
+      {
+        "pattern": "wallet_key_handling",
+        "file": "crates/chia-bls/src/secret_key.rs",
+        "line": 352
+      },
+      {
+        "pattern": "path_handling",
+        "file": "crates/chia-consensus/benches/run-generator.rs",
+        "line": 29
+      },
+      {
+        "pattern": "path_handling",
+        "file": "crates/chia-consensus/benches/run-generator.rs",
+        "line": 29
+      },
+      {
+        "pattern": "path_handling",
+        "file": "crates/chia-consensus/benches/run-generator.rs",
+        "line": 37
+      },
+      {
+        "pattern": "path_handling",
+        "file": "crates/chia-consensus/benches/run-generator.rs",
+        "line": 37
+      },
+      {
+        "pattern": "path_handling",
+        "file": "crates/chia-consensus/benches/tree-hash.rs",
+        "line": 20
+      },
+      {
+        "pattern": "path_handling",
+        "file": "crates/chia-consensus/benches/tree-hash.rs",
+        "line": 20
+      },
+      {
+        "pattern": "path_handling",
+        "file": "crates/chia-consensus/src/additions_and_removals.rs",
+        "line": 179
+      },
+      {
+        "pattern": "path_handling",
+        "file": "crates/chia-consensus/src/additions_and_removals.rs",
+        "line": 179
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/run-programs.py",
+        "line": 3
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/run-programs.py",
+        "line": 28
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/run-programs.py",
+        "line": 34
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/run-programs.py",
+        "line": 52
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/run-programs.py",
+        "line": 53
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/run-programs.py",
+        "line": 53
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/test_block_record_fidelity.py",
+        "line": 133
+      }
+    ]
+  },
+  "chiapos": {
+    "files": 169,
+    "size_bytes": 3773068,
+    "by_ext": {
+      ".hpp": 42,
+      ".h": 21,
+      ".c": 21,
+      ".yml": 13,
+      "(none)": 12,
+      ".md": 8,
+      ".cpp": 7,
+      ".py": 6,
+      ".txt": 5,
+      ".png": 5,
+      ".toml": 4,
+      ".sh": 4
+    },
+    "lead_counts": {
+      "path_handling": 72,
+      "py_unsafe_deser": 17,
+      "cpp_memory": 333,
+      "clvm_deser_cost": 85,
+      "peer_parse_panic": 30,
+      "unsafe_rust": 1,
+      "py_path_file": 1
+    },
+    "lead_samples": [
+      {
+        "pattern": "path_handling",
+        "file": "setup.py",
+        "line": 76
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "setup.py",
+        "line": 5
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "setup.py",
+        "line": 20
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "setup.py",
+        "line": 61
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "setup.py",
+        "line": 64
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "hellman_example/aes.hpp",
+        "line": 186
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "hellman_example/aes.hpp",
+        "line": 190
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "hellman_example/aes.hpp",
+        "line": 197
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "hellman_example/aes.hpp",
+        "line": 202
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "hellman_example/aes.hpp",
+        "line": 223
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "hellman_example/aes.hpp",
+        "line": 224
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "hellman_example/aes.hpp",
+        "line": 227
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "hellman_example/aes.hpp",
+        "line": 234
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "hellman_example/aes.hpp",
+        "line": 235
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "hellman_example/aes.hpp",
+        "line": 241
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "hellman_example/aes.hpp",
+        "line": 246
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "hellman_example/aes.hpp",
+        "line": 253
+      },
+      {
+        "pattern": "path_handling",
+        "file": "hellman_example/cli.cpp",
+        "line": 18
+      },
+      {
+        "pattern": "path_handling",
+        "file": "hellman_example/cli.cpp",
+        "line": 19
+      },
+      {
+        "pattern": "path_handling",
+        "file": "hellman_example/encoding.hpp",
+        "line": 28
+      },
+      {
+        "pattern": "path_handling",
+        "file": "hellman_example/encoding.hpp",
+        "line": 29
+      },
+      {
+        "pattern": "path_handling",
+        "file": "hellman_example/plotter_disk.hpp",
+        "line": 245
+      },
+      {
+        "pattern": "path_handling",
+        "file": "hellman_example/plotter_disk.hpp",
+        "line": 899
+      },
+      {
+        "pattern": "path_handling",
+        "file": "hellman_example/plotter_disk.hpp",
+        "line": 1438
+      },
+      {
+        "pattern": "path_handling",
+        "file": "hellman_example/sort_on_disk.hpp",
+        "line": 137
+      },
+      {
+        "pattern": "path_handling",
+        "file": "hellman_example/sort_on_disk.hpp",
+        "line": 142
+      },
+      {
+        "pattern": "path_handling",
+        "file": "hellman_example/sort_on_disk.hpp",
+        "line": 147
+      },
+      {
+        "pattern": "path_handling",
+        "file": "lib/FiniteStateEntropy/lib/compiler.h",
+        "line": 6
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "python-bindings/chiapos.cpp",
+        "line": 80
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "python-bindings/chiapos.cpp",
+        "line": 80
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust-bindings/build.rs",
+        "line": 11
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust-bindings/build.rs",
+        "line": 17
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust-bindings/build.rs",
+        "line": 30
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust-bindings/build.rs",
+        "line": 46
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust-bindings/build.rs",
+        "line": 52
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust-bindings/build.rs",
+        "line": 54
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust-bindings/build.rs",
+        "line": 59
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust-bindings/build.rs",
+        "line": 61
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust-bindings/build.rs",
+        "line": 64
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust-bindings/fuzz/fuzz_targets/validate_proof.rs",
+        "line": 11
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust-bindings/fuzz/fuzz_targets/validate_proof.rs",
+        "line": 12
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "rust-bindings/src/lib.rs",
+        "line": 23
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "src/prover_disk.hpp",
+        "line": 438
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "src/prover_disk.hpp",
+        "line": 439
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "src/prover_disk.hpp",
+        "line": 444
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "src/prover_disk.hpp",
+        "line": 445
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "src/prover_disk.hpp",
+        "line": 446
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "src/prover_disk.hpp",
+        "line": 447
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "src/prover_disk.hpp",
+        "line": 448
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "src/prover_disk.hpp",
+        "line": 449
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "src/prover_disk.hpp",
+        "line": 451
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "src/serialize.hpp",
+        "line": 141
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "src/serialize.hpp",
+        "line": 142
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/plot-resources.py",
+        "line": 2
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/plot-resources.py",
+        "line": 126
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/plot-resources.py",
+        "line": 127
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/plot-resources.py",
+        "line": 127
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/plot-resources.py",
+        "line": 127
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/plot-resources.py",
+        "line": 133
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/plot-resources.py",
+        "line": 139
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/plot-resources.py",
+        "line": 167
+      },
+      {
+        "pattern": "py_path_file",
+        "file": "tools/generate_rust_proof_test.py",
+        "line": 29
+      }
+    ]
+  },
+  "chiavdf": {
+    "files": 281,
+    "size_bytes": 3040353,
+    "by_ext": {
+      ".cpp": 63,
+      ".h": 62,
+      ".hpp": 27,
+      ".sh": 24,
+      ".yml": 19,
+      ".py": 16,
+      ".rs": 13,
+      ".md": 12,
+      "(none)": 9,
+      ".ps1": 8,
+      ".txt": 6,
+      ".toml": 5
+    },
+    "lead_counts": {
+      "clvm_deser_cost": 36,
+      "peer_parse_panic": 34,
+      "path_handling": 53,
+      "py_unsafe_deser": 12,
+      "py_path_file": 11,
+      "unsafe_rust": 4,
+      "cpp_memory": 60
+    },
+    "lead_samples": [
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "comparenweso.py",
+        "line": 26
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "comparenweso.py",
+        "line": 28
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "comparenweso.py",
+        "line": 29
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "comparenweso.py",
+        "line": 83
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "comparenweso.py",
+        "line": 89
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "comparenweso.py",
+        "line": 113
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "comparenweso.py",
+        "line": 121
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "comparenweso.py",
+        "line": 123
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "comparenweso.py",
+        "line": 26
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "comparenweso.py",
+        "line": 28
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "comparenweso.py",
+        "line": 29
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "comparenweso.py",
+        "line": 89
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "comparenweso.py",
+        "line": 113
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "comparenweso.py",
+        "line": 121
+      },
+      {
+        "pattern": "path_handling",
+        "file": "setup.py",
+        "line": 68
+      },
+      {
+        "pattern": "path_handling",
+        "file": "setup.py",
+        "line": 68
+      },
+      {
+        "pattern": "path_handling",
+        "file": "setup.py",
+        "line": 153
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "setup.py",
+        "line": 4
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "setup.py",
+        "line": 85
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "setup.py",
+        "line": 85
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "setup.py",
+        "line": 105
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "setup.py",
+        "line": 144
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "setup.py",
+        "line": 145
+      },
+      {
+        "pattern": "py_path_file",
+        "file": "setup.py",
+        "line": 71
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/__init__.py",
+        "line": 3
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/__init__.py",
+        "line": 7
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/__init__.py",
+        "line": 9
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 36
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 74
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 74
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 77
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 102
+      },
+      {
+        "pattern": "path_handling",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 133
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 10
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 89
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 91
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 92
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 11
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 14
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 267
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 271
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 272
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 272
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 274
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 275
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 276
+      },
+      {
+        "pattern": "py_path_file",
+        "file": ".github/scripts/dcr_fetch.py",
+        "line": 276
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "chiavdf/__init__.py",
+        "line": 2
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "chiavdf/__init__.py",
+        "line": 14
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust_bindings/build.rs",
+        "line": 13
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust_bindings/build.rs",
+        "line": 22
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust_bindings/build.rs",
+        "line": 60
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust_bindings/build.rs",
+        "line": 94
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust_bindings/build.rs",
+        "line": 99
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "rust_bindings/build.rs",
+        "line": 128
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "rust_bindings/src/lib.rs",
+        "line": 51
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "rust_bindings/src/lib.rs",
+        "line": 90
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "rust_bindings/src/lib.rs",
+        "line": 135
+      },
+      {
+        "pattern": "unsafe_rust",
+        "file": "rust_bindings/src/lib.rs",
+        "line": 149
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "rust_bindings/tests/regressions/proof_deserialization_regression_test.rs",
+        "line": 2
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "rust_bindings/tests/regressions/proof_deserialization_regression_test.rs",
+        "line": 94
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/alloc.hpp",
+        "line": 10
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/alloc.hpp",
+        "line": 46
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/generic.h",
+        "line": 221
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/generic.h",
+        "line": 222
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/generic.h",
+        "line": 223
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/generic.h",
+        "line": 224
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/pair_kernels.cpp",
+        "line": 44
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/pair_kernels.cpp",
+        "line": 57
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/pair_kernels.cpp",
+        "line": 178
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/sha256_hw.h",
+        "line": 160
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/sha256_hw.h",
+        "line": 161
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/sha256_hw.h",
+        "line": 162
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/test_prove_num_iterations.py",
+        "line": 1
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/test_prove_num_iterations.py",
+        "line": 37
+      }
+    ]
+  },
+  "clvm_rs": {
+    "files": 323,
+    "size_bytes": 9797869,
+    "by_ext": {
+      ".rs": 102,
+      ".hex": 52,
+      ".txt": 35,
+      ".envhex": 33,
+      ".py": 29,
+      ".clvm": 18,
+      ".yml": 12,
+      ".toml": 9,
+      ".md": 8,
+      ".generator": 6,
+      ".json": 5,
+      ".svg": 5
+    },
+    "lead_counts": {
+      "clvm_deser_cost": 484,
+      "peer_parse_panic": 1357,
+      "py_unsafe_deser": 15,
+      "cpp_memory": 20,
+      "path_handling": 72
+    },
+    "lead_samples": [
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benches/deserialize.rs",
+        "line": 3
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benches/deserialize.rs",
+        "line": 3
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benches/deserialize.rs",
+        "line": 3
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benches/deserialize.rs",
+        "line": 4
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benches/deserialize.rs",
+        "line": 4
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benches/deserialize.rs",
+        "line": 12
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benches/deserialize.rs",
+        "line": 16
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benches/deserialize.rs",
+        "line": 20
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benches/deserialize.rs",
+        "line": 26
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benches/deserialize.rs",
+        "line": 28
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benches/deserialize.rs",
+        "line": 28
+      },
+      {
+        "pattern": "clvm_deser_cost",
+        "file": "benches/deserialize.rs",
+        "line": 33
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benches/deserialize.rs",
+        "line": 3
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benches/deserialize.rs",
+        "line": 3
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benches/deserialize.rs",
+        "line": 3
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benches/deserialize.rs",
+        "line": 4
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benches/deserialize.rs",
+        "line": 4
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benches/deserialize.rs",
+        "line": 16
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benches/deserialize.rs",
+        "line": 16
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benches/deserialize.rs",
+        "line": 17
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benches/deserialize.rs",
+        "line": 26
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benches/deserialize.rs",
+        "line": 28
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benches/deserialize.rs",
+        "line": 28
+      },
+      {
+        "pattern": "peer_parse_panic",
+        "file": "benches/deserialize.rs",
+        "line": 28
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "clvm-fuzzing/benchmark-clvm-fuzzer.py",
+        "line": 14
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "clvm-fuzzing/benchmark-clvm-fuzzer.py",
+        "line": 154
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "clvm-fuzzing/benchmark-clvm-fuzzer.py",
+        "line": 165
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "fuzz/fuzz_targets/operators.rs",
+        "line": 114
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "src/diagnostics.rs",
+        "line": 60
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/more_ops.rs",
+        "line": 362
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/more_ops.rs",
+        "line": 750
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/more_ops.rs",
+        "line": 803
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/more_ops.rs",
+        "line": 865
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/more_ops.rs",
+        "line": 951
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/more_ops.rs",
+        "line": 1039
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/more_ops.rs",
+        "line": 1077
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/more_ops.rs",
+        "line": 1112
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/more_ops.rs",
+        "line": 1314
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/more_ops.rs",
+        "line": 1389
+      },
+      {
+        "pattern": "cpp_memory",
+        "file": "src/more_ops.rs",
+        "line": 1458
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "src/run_program.rs",
+        "line": 207
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "src/run_program.rs",
+        "line": 315
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "src/run_program.rs",
+        "line": 677
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "src/test_ops.rs",
+        "line": 575
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "src/test_ops.rs",
+        "line": 641
+      },
+      {
+        "pattern": "path_handling",
+        "file": "src/treehash.rs",
+        "line": 16
+      },
+      {
+        "pattern": "path_handling",
+        "file": "src/serde/intern.rs",
+        "line": 49
+      },
+      {
+        "pattern": "path_handling",
+        "file": "src/serde/object_cache.rs",
+        "line": 38
+      },
+      {
+        "pattern": "path_handling",
+        "file": "src/serde/tree_cache.rs",
+        "line": 216
+      },
+      {
+        "pattern": "path_handling",
+        "file": "src/serde/tree_cache.rs",
+        "line": 223
+      },
+      {
+        "pattern": "path_handling",
+        "file": "src/serde/tree_cache.rs",
+        "line": 534
+      },
+      {
+        "pattern": "path_handling",
+        "file": "src/serde_2026/mod.rs",
+        "line": 20
+      },
+      {
+        "pattern": "path_handling",
+        "file": "src/serde_2026/mod.rs",
+        "line": 45
+      },
+      {
+        "pattern": "path_handling",
+        "file": "src/serde_2026/strategy.rs",
+        "line": 30
+      },
+      {
+        "pattern": "path_handling",
+        "file": "tests/generate-programs.py",
+        "line": 41
+      },
+      {
+        "pattern": "path_handling",
+        "file": "tests/generate-programs.py",
+        "line": 53
+      },
+      {
+        "pattern": "path_handling",
+        "file": "tests/generate-programs.py",
+        "line": 57
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/run-programs.py",
+        "line": 3
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/run-programs.py",
+        "line": 66
+      },
+      {
+        "pattern": "py_unsafe_deser",
+        "file": "tests/run-programs.py",
+        "line": 75
+      }
+    ]
+  }
+}

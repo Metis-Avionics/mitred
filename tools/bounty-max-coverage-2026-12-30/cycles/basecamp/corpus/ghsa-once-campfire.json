@@ -1,0 +1,1162 @@
+[
+  {
+    "ghsa_id": "GHSA-mp4w-gw2v-mxmp",
+    "cve_id": null,
+    "url": "https://api.github.com/repos/basecamp/once-campfire/security-advisories/GHSA-mp4w-gw2v-mxmp",
+    "html_url": "https://github.com/basecamp/once-campfire/security/advisories/GHSA-mp4w-gw2v-mxmp",
+    "summary": "A sign-in in progress when an administrator bans or deactivates a user can leave that user signed in",
+    "description": "### Impact\n\nWhen an administrator bans or deactivates a user, Campfire ends that user's sessions. But a sign-in the user had already started, and that was still checking their password, could finish after the ban and start a new session. Campfire then accepted that session on every page, on file downloads and on the live connection without looking at the user's status. So the banned or deactivated user stayed signed in and could keep reading and posting: a banned user in all of their rooms, a deactivated user in their direct messages. They could also change the account's email address and password. The administrator saw the user as banned or deactivated and had no sign that a session survived.\n\nThe sign-in transfer link (the QR code or link that signs you in on another device) and the password reset form had the same gap, with a smaller window.\n\nOnly the user being banned or deactivated can do this, with their own password, and only with sign-ins in flight at the moment the administrator acts. They can't see that moment, and sign-in is rate limited, so they would have to expect the ban and keep signing in. They never gain administrator rights.\n\n### Patches\n\nFixed in the next Campfire release after 1.7.0:\n\n- A session starts only if the user is still active when it is saved. That check runs under the same database lock a ban or a deactivation takes, so either the ban comes first and the sign-in is refused, or the ban comes after and ends the new session along with the others. This covers signing in with a password, the transfer link, a password reset and a password change.\n- A session signs in only while its user is active, on page loads, file downloads and the live connection. An open live connection closes within about a minute once its user is no longer active. Once the fixed version runs, this also ends any session that already survived a ban or a deactivation.\n\n### Workarounds\n\nNone short of upgrading. For a banned user, an administrator can also end any session that survived the ban by resetting the user's password with `script/admin/reset-password`, which ends all of the account's sessions.\n\n### Credit\n\nThanks to @colinmollenhour, who found this race in the Rust port of Campfire.\n",
+    "severity": "medium",
+    "author": null,
+    "publisher": {
+      "login": "rosa",
+      "id": 813033,
+      "node_id": "MDQ6VXNlcjgxMzAzMw==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/813033?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/rosa",
+      "html_url": "https://github.com/rosa",
+      "followers_url": "https://api.github.com/users/rosa/followers",
+      "following_url": "https://api.github.com/users/rosa/following{/other_user}",
+      "gists_url": "https://api.github.com/users/rosa/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/rosa/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/rosa/subscriptions",
+      "organizations_url": "https://api.github.com/users/rosa/orgs",
+      "repos_url": "https://api.github.com/users/rosa/repos",
+      "events_url": "https://api.github.com/users/rosa/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/rosa/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "identifiers": [
+      {
+        "value": "GHSA-mp4w-gw2v-mxmp",
+        "type": "GHSA"
+      }
+    ],
+    "state": "published",
+    "created_at": null,
+    "updated_at": "2026-12-11T06:49:02Z",
+    "published_at": "2026-12-11T06:49:01Z",
+    "closed_at": null,
+    "withdrawn_at": null,
+    "submission": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "other",
+          "name": "once-campfire"
+        },
+        "vulnerable_version_range": "<= 1.7.0",
+        "patched_versions": "1.8.0",
+        "vulnerable_functions": [
+
+        ]
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+        "score": 4.2
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-367",
+        "name": "Time-of-check Time-of-use (TOCTOU) Race Condition"
+      },
+      {
+        "cwe_id": "CWE-613",
+        "name": "Insufficient Session Expiration"
+      }
+    ],
+    "cwe_ids": [
+      "CWE-367",
+      "CWE-613"
+    ],
+    "credits": [
+
+    ],
+    "credits_detailed": [
+
+    ],
+    "collaborating_users": null,
+    "collaborating_teams": null,
+    "private_fork": null,
+    "comments": 0,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "score": 4.2
+    }
+  },
+  {
+    "ghsa_id": "GHSA-3865-23mp-47w5",
+    "cve_id": null,
+    "url": "https://api.github.com/repos/basecamp/once-campfire/security-advisories/GHSA-3865-23mp-47w5",
+    "html_url": "https://github.com/basecamp/once-campfire/security/advisories/GHSA-3865-23mp-47w5",
+    "summary": "A member could make an administrator's upload promote them to administrator, through a response-cache collision in the bundled Thruster",
+    "description": "### Impact\n\nA member of a Campfire room could arrange for an administrator's ordinary file upload in that room to promote the member to administrator.\n\nCampfire ships with Thruster, which caches responses in front of the app. Thruster 0.1.23 and earlier could give two different requests the same cache key, so a member could prime the cache with an entry that a later request from the administrator would collide with. Through that, the administrator's own upload request ended up changing the member's role. See Thruster's advisory, GHSA-m592-hhcw-jh6f.\n\nThe attacker must be a member of the instance. An administrator has to upload a file in the targeted room while the primed entry is still cached. An administrator can sign in as any other user, so a promoted member can also read other users' rooms and direct messages.\n\n### Patches\n\nFixed in Campfire 1.5.11, which updates Thruster to 0.1.27.\n\n### Workarounds\n\nNone. Upgrade to 1.5.11 or later.\n\n### Credit\n\nThanks to toprakekerr for reporting this issue.",
+    "severity": "medium",
+    "author": null,
+    "publisher": {
+      "login": "jeremy",
+      "id": 199,
+      "node_id": "MDQ6VXNlcjE5OQ==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/199?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jeremy",
+      "html_url": "https://github.com/jeremy",
+      "followers_url": "https://api.github.com/users/jeremy/followers",
+      "following_url": "https://api.github.com/users/jeremy/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jeremy/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jeremy/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jeremy/subscriptions",
+      "organizations_url": "https://api.github.com/users/jeremy/orgs",
+      "repos_url": "https://api.github.com/users/jeremy/repos",
+      "events_url": "https://api.github.com/users/jeremy/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jeremy/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "identifiers": [
+      {
+        "value": "GHSA-3865-23mp-47w5",
+        "type": "GHSA"
+      }
+    ],
+    "state": "published",
+    "created_at": null,
+    "updated_at": "2026-11-19T04:42:24Z",
+    "published_at": "2026-11-19T04:42:24Z",
+    "closed_at": null,
+    "withdrawn_at": null,
+    "submission": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "other",
+          "name": "once-campfire"
+        },
+        "vulnerable_version_range": "<= 1.5.10",
+        "patched_versions": "1.5.11",
+        "vulnerable_functions": [
+
+        ]
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N",
+        "score": 6.4
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-524",
+        "name": "Use of Cache Containing Sensitive Information"
+      }
+    ],
+    "cwe_ids": [
+      "CWE-524"
+    ],
+    "credits": [
+
+    ],
+    "credits_detailed": [
+
+    ],
+    "collaborating_users": null,
+    "collaborating_teams": null,
+    "private_fork": null,
+    "comments": 0,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N",
+      "score": 6.4
+    }
+  },
+  {
+    "ghsa_id": "GHSA-f7cr-5282-7xxj",
+    "cve_id": null,
+    "url": "https://api.github.com/repos/basecamp/once-campfire/security-advisories/GHSA-f7cr-5282-7xxj",
+    "html_url": "https://github.com/basecamp/once-campfire/security/advisories/GHSA-f7cr-5282-7xxj",
+    "summary": "A room member could post a message that runs script for other members who open the room",
+    "description": "### Impact\n\nAny member of a room could post a message that ran JavaScript in Campfire for every other member who opened the room, administrators included, with no further interaction.\n\nCampfire turns URLs and email addresses in a message into links. It looked for them in the message's already-sanitized HTML, so a URL inside an allowed attribute value could be turned into a link there too. The link it inserted ended the attribute early, which let part of the message become markup the sanitizer had meant to remove. Quoting a mention when replying had a similar path, turning the mention's text back into markup.\n\nThe attacker must be a member of the room.\n\n### Patches\n\nFixed in Campfire 1.5.3. Links are now made only in a message's text, never inside its markup, and a quoted mention is inserted as text. Upgrading clears previously cached message markup. 1.5.3 also sends an enforcing Content-Security-Policy that only allows Campfire's own scripts, which blocks this class of issue even if markup gets through.\n\n### Workarounds\n\nNone. Upgrade to 1.5.3 or later.\n\n### Credit\n\nThanks to Kareem Abfe for reporting this issue.\n\n",
+    "severity": "medium",
+    "author": null,
+    "publisher": {
+      "login": "jeremy",
+      "id": 199,
+      "node_id": "MDQ6VXNlcjE5OQ==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/199?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jeremy",
+      "html_url": "https://github.com/jeremy",
+      "followers_url": "https://api.github.com/users/jeremy/followers",
+      "following_url": "https://api.github.com/users/jeremy/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jeremy/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jeremy/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jeremy/subscriptions",
+      "organizations_url": "https://api.github.com/users/jeremy/orgs",
+      "repos_url": "https://api.github.com/users/jeremy/repos",
+      "events_url": "https://api.github.com/users/jeremy/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jeremy/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "identifiers": [
+      {
+        "value": "GHSA-f7cr-5282-7xxj",
+        "type": "GHSA"
+      }
+    ],
+    "state": "published",
+    "created_at": null,
+    "updated_at": "2026-10-19T21:16:35Z",
+    "published_at": "2026-10-19T21:16:35Z",
+    "closed_at": null,
+    "withdrawn_at": null,
+    "submission": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "other",
+          "name": "once-campfire"
+        },
+        "vulnerable_version_range": "<= 1.5.2",
+        "patched_versions": "1.5.3",
+        "vulnerable_functions": [
+
+        ]
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+        "score": 5.4
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-79",
+        "name": "Improper Neutralization of Input During Web Page Generation"
+      }
+    ],
+    "cwe_ids": [
+      "CWE-79"
+    ],
+    "credits": [
+
+    ],
+    "credits_detailed": [
+
+    ],
+    "collaborating_users": null,
+    "collaborating_teams": null,
+    "private_fork": null,
+    "comments": 0,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+      "score": 5.4
+    }
+  },
+  {
+    "ghsa_id": "GHSA-4wph-3hfj-qmch",
+    "cve_id": null,
+    "url": "https://api.github.com/repos/basecamp/once-campfire/security-advisories/GHSA-4wph-3hfj-qmch",
+    "html_url": "https://github.com/basecamp/once-campfire/security/advisories/GHSA-4wph-3hfj-qmch",
+    "summary": "Changing a password leaves the account's other sessions signed in",
+    "description": "### Impact\n\nChanging a password in Campfire saved the new password and did nothing else. Every session opened before the change stayed valid. Sessions don't expire, and a member has no page that lists or ends them; signing out ends only the session it's done from. So a member who suspected someone else was in their account, through a browser left signed in on a shared or lost device or a copied session cookie, couldn't shut them out by changing the password. Whoever held the other session went on reading and posting as that member in all their rooms and direct messages, with their live connection still open. Push notifications registered from the other device also kept delivering message text, and a sign-in transfer link made before the change kept working for up to four hours. Only an administrator could end that access, by banning or deactivating the account.\n\nThis doesn't give anyone access they didn't already have. It removes the member's way of taking it back, which is why it's rated low.\n\n### Patches\n\nFixed in Campfire 1.5.3, 1.5.4 and 1.5.5:\n\n- Changing a password ends every session of the account and closes its live connections. The browser the change was made from is signed straight back in with a new session, so a copy of its old cookie stops working too. 1.5.5 completes this: a sign-in that was in progress when the password changed no longer leaves a session behind, and a live connection that was still opening is closed too.\n- Push subscriptions end with the sessions. A browser that is still signed in registers its own subscription again on its next page load.\n- Sign-in transfer links are bound to the password, so a link made before the change stops working.\n- Changing the password now requires the current password, with attempts rate limited like signing in. Someone holding only a session can no longer change the password and sign the owner out. 1.5.3 added this check and 1.5.4 completes it.\n\n`script/admin/reset-password` still lets an administrator reset a password.\n\n### Workarounds\n\nUpgrade to 1.5.5 or later. Until then, an administrator can end an account's sessions by banning it.\n\n### Credit\n\nThanks to @namespaceMarcello for reporting this issue.\n\n\n",
+    "severity": "low",
+    "author": null,
+    "publisher": {
+      "login": "jeremy",
+      "id": 199,
+      "node_id": "MDQ6VXNlcjE5OQ==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/199?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jeremy",
+      "html_url": "https://github.com/jeremy",
+      "followers_url": "https://api.github.com/users/jeremy/followers",
+      "following_url": "https://api.github.com/users/jeremy/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jeremy/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jeremy/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jeremy/subscriptions",
+      "organizations_url": "https://api.github.com/users/jeremy/orgs",
+      "repos_url": "https://api.github.com/users/jeremy/repos",
+      "events_url": "https://api.github.com/users/jeremy/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jeremy/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "identifiers": [
+      {
+        "value": "GHSA-4wph-3hfj-qmch",
+        "type": "GHSA"
+      }
+    ],
+    "state": "published",
+    "created_at": null,
+    "updated_at": "2026-10-21T06:20:14Z",
+    "published_at": "2026-10-19T21:16:37Z",
+    "closed_at": null,
+    "withdrawn_at": null,
+    "submission": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "other",
+          "name": "once-campfire"
+        },
+        "vulnerable_version_range": "<= 1.5.4",
+        "patched_versions": "1.5.5",
+        "vulnerable_functions": [
+
+        ]
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": null,
+        "score": null
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-613",
+        "name": "Insufficient Session Expiration"
+      }
+    ],
+    "cwe_ids": [
+      "CWE-613"
+    ],
+    "credits": [
+      {
+        "login": "namespaceMarcello",
+        "type": "reporter"
+      }
+    ],
+    "credits_detailed": [
+      {
+        "user": {
+          "login": "namespaceMarcello",
+          "id": 176920116,
+          "node_id": "U_kgDOCouWNA",
+          "avatar_url": "https://avatars.githubusercontent.com/u/176920116?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/namespaceMarcello",
+          "html_url": "https://github.com/namespaceMarcello",
+          "followers_url": "https://api.github.com/users/namespaceMarcello/followers",
+          "following_url": "https://api.github.com/users/namespaceMarcello/following{/other_user}",
+          "gists_url": "https://api.github.com/users/namespaceMarcello/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/namespaceMarcello/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/namespaceMarcello/subscriptions",
+          "organizations_url": "https://api.github.com/users/namespaceMarcello/orgs",
+          "repos_url": "https://api.github.com/users/namespaceMarcello/repos",
+          "events_url": "https://api.github.com/users/namespaceMarcello/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/namespaceMarcello/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter",
+        "state": "accepted"
+      }
+    ],
+    "collaborating_users": null,
+    "collaborating_teams": null,
+    "private_fork": null,
+    "comments": 0,
+    "cvss": {
+      "vector_string": null,
+      "score": null
+    }
+  },
+  {
+    "ghsa_id": "GHSA-8c6m-5c7f-26fp",
+    "cve_id": null,
+    "url": "https://api.github.com/repos/basecamp/once-campfire/security-advisories/GHSA-8c6m-5c7f-26fp",
+    "html_url": "https://github.com/basecamp/once-campfire/security/advisories/GHSA-8c6m-5c7f-26fp",
+    "summary": "Banned users keep receiving push notifications with the text of new messages",
+    "description": "### Impact\n\nBanning a user in Campfire signed them out and disconnected them, but did not stop web push notifications. A banned user's browser or phone kept receiving a notification for new messages in rooms they were still a member of: every direct message, every message that mentioned them, and every message in any room they had set to notify them of everything. Each notification includes the room name, the sender's name and the message text.\n\nThe banned user needs to do nothing: the push subscription was registered while they were a member and stays valid until the browser drops it. Only rooms they already belonged to are affected, but it is exactly the new conversation after the ban that the ban is meant to cut off.\n\nDeactivating a user was not affected; it already removed their push subscriptions.\n\n### Patches\n\nFixed in Campfire 1.5.2. Banned users are no longer sent push notifications. Their subscriptions are kept, so lifting the ban restores notifications without the user having to subscribe again.\n\n### Workarounds\n\nNone short of upgrading. A user who should no longer receive notifications can be deactivated instead of banned, which removes their push subscriptions.\n\n### Credit\n\nReported by @namespaceMarcello.\n",
+    "severity": "medium",
+    "author": null,
+    "publisher": {
+      "login": "jeremy",
+      "id": 199,
+      "node_id": "MDQ6VXNlcjE5OQ==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/199?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jeremy",
+      "html_url": "https://github.com/jeremy",
+      "followers_url": "https://api.github.com/users/jeremy/followers",
+      "following_url": "https://api.github.com/users/jeremy/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jeremy/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jeremy/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jeremy/subscriptions",
+      "organizations_url": "https://api.github.com/users/jeremy/orgs",
+      "repos_url": "https://api.github.com/users/jeremy/repos",
+      "events_url": "https://api.github.com/users/jeremy/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jeremy/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "identifiers": [
+      {
+        "value": "GHSA-8c6m-5c7f-26fp",
+        "type": "GHSA"
+      }
+    ],
+    "state": "published",
+    "created_at": null,
+    "updated_at": "2026-10-07T21:14:23Z",
+    "published_at": "2026-10-07T21:14:23Z",
+    "closed_at": null,
+    "withdrawn_at": null,
+    "submission": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "other",
+          "name": "once-campfire"
+        },
+        "vulnerable_version_range": "<= 1.5.1",
+        "patched_versions": "1.5.2",
+        "vulnerable_functions": [
+
+        ]
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "score": 6.5
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-613",
+        "name": "Insufficient Session Expiration"
+      },
+      {
+        "cwe_id": "CWE-672",
+        "name": "Operation on a Resource after Expiration or Release"
+      }
+    ],
+    "cwe_ids": [
+      "CWE-613",
+      "CWE-672"
+    ],
+    "credits": [
+      {
+        "login": "namespaceMarcello",
+        "type": "reporter"
+      }
+    ],
+    "credits_detailed": [
+      {
+        "user": {
+          "login": "namespaceMarcello",
+          "id": 176920116,
+          "node_id": "U_kgDOCouWNA",
+          "avatar_url": "https://avatars.githubusercontent.com/u/176920116?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/namespaceMarcello",
+          "html_url": "https://github.com/namespaceMarcello",
+          "followers_url": "https://api.github.com/users/namespaceMarcello/followers",
+          "following_url": "https://api.github.com/users/namespaceMarcello/following{/other_user}",
+          "gists_url": "https://api.github.com/users/namespaceMarcello/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/namespaceMarcello/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/namespaceMarcello/subscriptions",
+          "organizations_url": "https://api.github.com/users/namespaceMarcello/orgs",
+          "repos_url": "https://api.github.com/users/namespaceMarcello/repos",
+          "events_url": "https://api.github.com/users/namespaceMarcello/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/namespaceMarcello/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter",
+        "state": "accepted"
+      }
+    ],
+    "collaborating_users": null,
+    "collaborating_teams": null,
+    "private_fork": null,
+    "comments": 1,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "score": 6.5
+    }
+  },
+  {
+    "ghsa_id": "GHSA-4fx9-pr3g-h7fj",
+    "cve_id": null,
+    "url": "https://api.github.com/repos/basecamp/once-campfire/security-advisories/GHSA-4fx9-pr3g-h7fj",
+    "html_url": "https://github.com/basecamp/once-campfire/security/advisories/GHSA-4fx9-pr3g-h7fj",
+    "summary": "Link unfurling fetch has no overall deadline, so any member can hold web threads and stall the app",
+    "description": "## Summary\n\n`POST /unfurl_link` fetches the pasted URL inside the request. `Opengraph::Fetch#request` opens the connection with `Net::HTTP.start(url.host, url.port, ipaddr: ip, use_ssl: ...)` and sets no timeouts, so Net::HTTP's defaults apply: 60 s to open, 60 s per read, and one automatic retry of the idempotent GET. There is no overall deadline either. A host that accepts the connection and never answers holds the Puma thread for about 120 s. A host that sends a byte every few seconds holds it until the 5 MB body limit, which in practice is indefinitely. Up to 10 redirects each start the clock again.\n\nAny member can trigger it, since pasting a URL into the composer calls the endpoint, and the destination only has to be public to pass `PrivateNetworkGuard`. By the trust model in `SECURITY.md` this is reachable by a non-administrator. Without any bad intent, pasting a link to a site that hangs ties up a thread in the same way.\n\n## Impact\n\nPuma runs `RAILS_MAX_THREADS` (5) threads per worker and `ceil(0.666 × CPUs)` workers. On a 2 to 4 CPU host, that is 10 to 15 threads. The same number of concurrent unfurl requests to a silent host leaves no thread to serve anyone for about two minutes, and the requests can be repeated. Thruster's own timeouts don't help, because Puma keeps running the request after the client side gives up.\n\n## Reproduction (local sandbox only)\n\nMeasured on our machine (a laptop, the app in Docker, `RAILS_ENV=production`, `main` at 254dd1d). `PrivateNetworkGuard.resolve` was stubbed so that a `*.test` host resolves to a local server. That stub is the only change, and it stands in for any public host that behaves the same way.\n\n1. A TCP server on 127.0.0.1 that accepts connections and never writes.\n2. `Opengraph::Metadata.from_url(\"http://slow.test:PORT/\")` returns after **120.2 s**: 60 s read timeout, then Net::HTTP's retry of the GET.\n3. A server that sends headers, then one byte per second: the fetch runs for as long as it keeps sending (**100 s** for 100 bytes in our run).\n4. Puma with 1 worker and 5 threads, 5 concurrent `POST /unfurl_link` calls to the silent host: a normal `GET /rooms/1` went from a median of **30 ms** to **118 s**. All 5 unfurls returned 204 after 120 s.\n\n## Suggested fix\n\nGive the fetch short per-operation timeouts (5 s), no retry, and one 10 s deadline that covers redirects and the body read. The numbers are a suggestion. With the patch, the same Puma run as step 4 had every unfurl return after **5.0 s**, and the normal page waited **3.9 s** instead of 118 s. Its baseline was slower, 425 ms, because the database had grown to 2,000,000 messages between the two runs.\n\n```diff\ndiff --git a/app/models/opengraph/fetch.rb b/app/models/opengraph/fetch.rb\nindex 7fa85ae..77f105a 100644\n--- a/app/models/opengraph/fetch.rb\n+++ b/app/models/opengraph/fetch.rb\n@@ -5,9 +5,12 @@ class Opengraph::Fetch\n   ALLOWED_DOCUMENT_CONTENT_TYPE = \"text/html\"\n   MAX_BODY_SIZE = 5.megabytes\n   MAX_REDIRECTS = 10\n+  TIMEOUT = 5.seconds   # to connect, and for each read and write\n+  DEADLINE = 10.seconds # for the whole fetch, redirects and body included\n \n   class TooManyRedirectsError < StandardError; end\n   class RedirectDeniedError < StandardError; end\n+  class DeadlineExceededError < StandardError; end\n \n   def fetch_document(url, ip: RestrictedHTTP::PrivateNetworkGuard.resolve(url.host))\n     request(url, Net::HTTP::Get, ip: ip) do |response|\n@@ -22,9 +25,15 @@ class Opengraph::Fetch\n   end\n \n   private\n+    # A member triggers this from a web request, so a host that answers slowly or never must not\n+    # hold the thread: Net::HTTP would wait 60 s per read and retry the GET once.\n     def request(url, request_class, ip:)\n+      @deadline = DEADLINE.from_now\n+\n       MAX_REDIRECTS.times do\n-        Net::HTTP.start(url.host, url.port, ipaddr: ip, use_ssl: url.scheme == \"https\") do |http|\n+        raise DeadlineExceededError if @deadline.past?\n+\n+        Net::HTTP.start(url.host, url.port, ipaddr: ip, use_ssl: url.scheme == \"https\", **timeouts) do |http|\n           http.request request_class.new(url) do |response|\n             if response.is_a?(Net::HTTPRedirection)\n               url, ip = resolve_redirect(response[\"location\"])\n@@ -38,6 +47,10 @@ class Opengraph::Fetch\n       raise TooManyRedirectsError\n     end\n \n+    def timeouts\n+      { open_timeout: TIMEOUT, read_timeout: TIMEOUT, write_timeout: TIMEOUT, ssl_timeout: TIMEOUT, max_retries: 0 }\n+    end\n+\n     def resolve_redirect(location)\n       url = URI.parse(location)\n       raise RedirectDeniedError unless url.is_a?(URI::HTTP)\n@@ -55,7 +68,7 @@ class Opengraph::Fetch\n       # if it runs over our size limit.\n       StringIO.new.tap do |body|\n         response.read_body do |chunk|\n-          return nil if body.string.bytesize + chunk.bytesize > MAX_BODY_SIZE\n+          return nil if body.string.bytesize + chunk.bytesize > MAX_BODY_SIZE || @deadline.past?\n           body << chunk\n         end\n       end.string\ndiff --git a/test/models/opengraph/fetch_test.rb b/test/models/opengraph/fetch_test.rb\nindex dc510cc..2d799f4 100644\n--- a/test/models/opengraph/fetch_test.rb\n+++ b/test/models/opengraph/fetch_test.rb\n@@ -74,6 +74,54 @@ class Opengraph::FetchTest < ActiveSupport::TestCase\n     end\n   end\n \n+  test \"#fetch_document gives up on a host that accepts the connection and never answers\" do\n+    server = TCPServer.new(\"127.0.0.1\", 0)\n+    connections = Queue.new\n+    Thread.new { loop { connections << server.accept } rescue IOError }\n+    WebMock.disable!\n+\n+    stub_const(Opengraph::Fetch, :TIMEOUT, 0.2.seconds) do\n+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n+      assert_raises(Net::ReadTimeout) { @fetch.fetch_document(URI.parse(\"http://www.example.com:#{server.addr[1]}/\"), ip: \"127.0.0.1\") }\n+      assert_operator Process.clock_gettime(Process::CLOCK_MONOTONIC) - started, :<, 1\n+      assert_equal 1, connections.size, \"the GET is not retried\"\n+    end\n+  ensure\n+    WebMock.enable!\n+    server&.close\n+  end\n+\n+  test \"#fetch_document stops reading a body that trickles in past the deadline\" do\n+    server = TCPServer.new(\"127.0.0.1\", 0)\n+    Thread.new do\n+      client = server.accept\n+      client.readpartial(1024)\n+      client.write \"HTTP/1.1 200 OK\\r\\nContent-Type: text/html\\r\\nContent-Length: 100\\r\\n\\r\\n\"\n+      100.times { client.write \"x\"; sleep 0.05 }\n+    rescue IOError, SystemCallError\n+    end\n+    WebMock.disable!\n+\n+    stub_const(Opengraph::Fetch, :DEADLINE, 0.5.seconds) do\n+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)\n+      assert_nil @fetch.fetch_document(URI.parse(\"http://www.example.com:#{server.addr[1]}/\"), ip: \"127.0.0.1\")\n+      assert_operator Process.clock_gettime(Process::CLOCK_MONOTONIC) - started, :<, 1.5\n+    end\n+  ensure\n+    WebMock.enable!\n+    server&.close\n+  end\n+\n+  test \"#fetch_document stops following redirects once the deadline has passed\" do\n+    WebMock.stub_request(:get, \"https://www.example.com/\").to_return do\n+      travel Opengraph::Fetch::DEADLINE + 1.second\n+      { status: 302, headers: { location: \"https://www.example.com/\" } }\n+    end\n+\n+    assert_raises(Opengraph::Fetch::DeadlineExceededError) { @fetch.fetch_document(@url, ip: \"1.2.3.4\") }\n+    assert_requested :get, \"https://www.example.com/\", times: 1\n+  end\n+\n   test \"#fetch_document is empty following redirects that never finish\" do\n     WebMock.stub_request(:get, \"https://www.example.com/\")\n       .to_return(status: 302, headers: { location: \"https://www.example.com/\" })\n```\n\nThe tests run `Opengraph::Fetch` against local sockets with WebMock disabled and the limits shortened through `stub_const`. On `main`, the never-answering host takes 120.03 s and fails the `< 1 s` assertion, and the trickling body is returned whole instead of `nil`. Removing each safeguard on its own fails its own test: the deadline in the body loop, the deadline between redirects, `max_retries: 0` (two connections instead of one) and the read timeout (60.06 s).\n\n_Written by Claude Code (AI assistant) on behalf of @namespaceMarcello, who directs this work._\n",
+    "severity": "medium",
+    "author": null,
+    "publisher": {
+      "login": "jeremy",
+      "id": 199,
+      "node_id": "MDQ6VXNlcjE5OQ==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/199?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jeremy",
+      "html_url": "https://github.com/jeremy",
+      "followers_url": "https://api.github.com/users/jeremy/followers",
+      "following_url": "https://api.github.com/users/jeremy/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jeremy/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jeremy/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jeremy/subscriptions",
+      "organizations_url": "https://api.github.com/users/jeremy/orgs",
+      "repos_url": "https://api.github.com/users/jeremy/repos",
+      "events_url": "https://api.github.com/users/jeremy/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jeremy/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "identifiers": [
+      {
+        "value": "GHSA-4fx9-pr3g-h7fj",
+        "type": "GHSA"
+      }
+    ],
+    "state": "published",
+    "created_at": null,
+    "updated_at": "2026-10-19T21:16:38Z",
+    "published_at": "2026-10-19T21:16:38Z",
+    "closed_at": null,
+    "withdrawn_at": null,
+    "submission": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "other",
+          "name": "once-campfire"
+        },
+        "vulnerable_version_range": "<= 1.5.1",
+        "patched_versions": "1.5.2",
+        "vulnerable_functions": [
+
+        ]
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+        "score": 6.5
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-400",
+        "name": "Uncontrolled Resource Consumption"
+      },
+      {
+        "cwe_id": "CWE-1088",
+        "name": "Synchronous Access of Remote Resource without Timeout"
+      }
+    ],
+    "cwe_ids": [
+      "CWE-400",
+      "CWE-1088"
+    ],
+    "credits": [
+      {
+        "login": "namespaceMarcello",
+        "type": "reporter"
+      }
+    ],
+    "credits_detailed": [
+      {
+        "user": {
+          "login": "namespaceMarcello",
+          "id": 176920116,
+          "node_id": "U_kgDOCouWNA",
+          "avatar_url": "https://avatars.githubusercontent.com/u/176920116?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/namespaceMarcello",
+          "html_url": "https://github.com/namespaceMarcello",
+          "followers_url": "https://api.github.com/users/namespaceMarcello/followers",
+          "following_url": "https://api.github.com/users/namespaceMarcello/following{/other_user}",
+          "gists_url": "https://api.github.com/users/namespaceMarcello/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/namespaceMarcello/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/namespaceMarcello/subscriptions",
+          "organizations_url": "https://api.github.com/users/namespaceMarcello/orgs",
+          "repos_url": "https://api.github.com/users/namespaceMarcello/repos",
+          "events_url": "https://api.github.com/users/namespaceMarcello/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/namespaceMarcello/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter",
+        "state": "accepted"
+      }
+    ],
+    "collaborating_users": null,
+    "collaborating_teams": null,
+    "private_fork": null,
+    "comments": 1,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "score": 6.5
+    }
+  },
+  {
+    "ghsa_id": "GHSA-3v99-4vxh-xg84",
+    "cve_id": null,
+    "url": "https://api.github.com/repos/basecamp/once-campfire/security-advisories/GHSA-3v99-4vxh-xg84",
+    "html_url": "https://github.com/basecamp/once-campfire/security/advisories/GHSA-3v99-4vxh-xg84",
+    "summary": "A room member could displace another member's message in other members' live view",
+    "description": "### Impact\n\nAny member of a room could displace another member's message in the live view of everyone connected to that room.\n\nCampfire identified each message on the page by a value chosen by the sending browser rather than by the server. A member who posted a new message reusing another member's value caused that member's message, including its author name and avatar, to disappear from every connected member's screen, with the new message shown in its place. Later edits and deletes of the new message were applied to the other member's message on screen as well. A member could also edit one of their own messages to take on another member's value, so that the edited text appeared in place of the other member's message, under that member's name and avatar.\n\nStored messages were never changed. Reloading the page showed the correct conversation, and members who joined later saw the correct history. The attacker must be a member of the room.\n\n### Patches\n\nFixed in Campfire 1.5.2. Messages are now identified on the page by their server-assigned id, so a value supplied by the browser can no longer select another member's message. Upgrading clears previously cached message markup.\n\n### Workarounds\n\nNone. Upgrade to 1.5.2 or later.\n\n### Credit\n\nThanks to @frandle331-yh for reporting this issue, and to @namespaceMarcello, who independently reported the edit path.\n\n",
+    "severity": "medium",
+    "author": null,
+    "publisher": {
+      "login": "jeremy",
+      "id": 199,
+      "node_id": "MDQ6VXNlcjE5OQ==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/199?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jeremy",
+      "html_url": "https://github.com/jeremy",
+      "followers_url": "https://api.github.com/users/jeremy/followers",
+      "following_url": "https://api.github.com/users/jeremy/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jeremy/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jeremy/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jeremy/subscriptions",
+      "organizations_url": "https://api.github.com/users/jeremy/orgs",
+      "repos_url": "https://api.github.com/users/jeremy/repos",
+      "events_url": "https://api.github.com/users/jeremy/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jeremy/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "identifiers": [
+      {
+        "value": "GHSA-3v99-4vxh-xg84",
+        "type": "GHSA"
+      }
+    ],
+    "state": "published",
+    "created_at": null,
+    "updated_at": "2026-10-07T18:20:06Z",
+    "published_at": "2026-10-07T08:41:43Z",
+    "closed_at": null,
+    "withdrawn_at": null,
+    "submission": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "other",
+          "name": "once-campfire"
+        },
+        "vulnerable_version_range": "<= 1.5.1",
+        "patched_versions": "1.5.2",
+        "vulnerable_functions": [
+
+        ]
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+        "score": 4.3
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-639",
+        "name": "Authorization Bypass Through User-Controlled Key"
+      },
+      {
+        "cwe_id": "CWE-694",
+        "name": "Use of Multiple Resources with Duplicate Identifier"
+      }
+    ],
+    "cwe_ids": [
+      "CWE-639",
+      "CWE-694"
+    ],
+    "credits": [
+      {
+        "login": "frandle331-yh",
+        "type": "reporter"
+      },
+      {
+        "login": "namespaceMarcello",
+        "type": "reporter"
+      }
+    ],
+    "credits_detailed": [
+      {
+        "user": {
+          "login": "frandle331-yh",
+          "id": 72476163,
+          "node_id": "MDQ6VXNlcjcyNDc2MTYz",
+          "avatar_url": "https://avatars.githubusercontent.com/u/72476163?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/frandle331-yh",
+          "html_url": "https://github.com/frandle331-yh",
+          "followers_url": "https://api.github.com/users/frandle331-yh/followers",
+          "following_url": "https://api.github.com/users/frandle331-yh/following{/other_user}",
+          "gists_url": "https://api.github.com/users/frandle331-yh/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/frandle331-yh/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/frandle331-yh/subscriptions",
+          "organizations_url": "https://api.github.com/users/frandle331-yh/orgs",
+          "repos_url": "https://api.github.com/users/frandle331-yh/repos",
+          "events_url": "https://api.github.com/users/frandle331-yh/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/frandle331-yh/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter",
+        "state": "accepted"
+      },
+      {
+        "user": {
+          "login": "namespaceMarcello",
+          "id": 176920116,
+          "node_id": "U_kgDOCouWNA",
+          "avatar_url": "https://avatars.githubusercontent.com/u/176920116?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/namespaceMarcello",
+          "html_url": "https://github.com/namespaceMarcello",
+          "followers_url": "https://api.github.com/users/namespaceMarcello/followers",
+          "following_url": "https://api.github.com/users/namespaceMarcello/following{/other_user}",
+          "gists_url": "https://api.github.com/users/namespaceMarcello/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/namespaceMarcello/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/namespaceMarcello/subscriptions",
+          "organizations_url": "https://api.github.com/users/namespaceMarcello/orgs",
+          "repos_url": "https://api.github.com/users/namespaceMarcello/repos",
+          "events_url": "https://api.github.com/users/namespaceMarcello/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/namespaceMarcello/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter",
+        "state": "accepted"
+      }
+    ],
+    "collaborating_users": null,
+    "collaborating_teams": null,
+    "private_fork": null,
+    "comments": 1,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+      "score": 4.3
+    }
+  },
+  {
+    "ghsa_id": "GHSA-xg3h-rg27-h6fr",
+    "cve_id": "CVE-2026-100357",
+    "url": "https://api.github.com/repos/basecamp/once-campfire/security-advisories/GHSA-xg3h-rg27-h6fr",
+    "html_url": "https://github.com/basecamp/once-campfire/security/advisories/GHSA-xg3h-rg27-h6fr",
+    "summary": "Room message stream subscriptions survive membership revocation",
+    "description": "### Impact\n\nRoom messages were delivered over a stream authorized only by the signature on its name. That name carried no expiry and no binding to any particular user, and the application did not re-check room membership when a subscription was established.\n\nRemoving someone from a room therefore did not stop message delivery to them. Revocation disconnects the client with reconnect enabled, and the replayed subscription was accepted again — so a browser left open on the room went on receiving every message posted to it, including messages sent after the removal.\n\nExploitation requires an authenticated account that held membership of the room at some point. It does not require administrator privileges.\n\n### Patches\n\nFixed in **once-campfire 1.4.8**. Room message subscriptions are now authorized against current membership at subscribe time, and the stock Turbo streams channel refuses room message stream names so the authorized channel is the only path to them.\n\n### Workarounds\n\nNone. Upgrade to 1.4.8.\n\n### Credit\n\nReported by `@wonbrand` on HackerOne, and independently by `@fg0x0` on HackerOne.\n",
+    "severity": "medium",
+    "author": null,
+    "publisher": {
+      "login": "jeremy",
+      "id": 199,
+      "node_id": "MDQ6VXNlcjE5OQ==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/199?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jeremy",
+      "html_url": "https://github.com/jeremy",
+      "followers_url": "https://api.github.com/users/jeremy/followers",
+      "following_url": "https://api.github.com/users/jeremy/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jeremy/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jeremy/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jeremy/subscriptions",
+      "organizations_url": "https://api.github.com/users/jeremy/orgs",
+      "repos_url": "https://api.github.com/users/jeremy/repos",
+      "events_url": "https://api.github.com/users/jeremy/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jeremy/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "identifiers": [
+      {
+        "value": "GHSA-xg3h-rg27-h6fr",
+        "type": "GHSA"
+      },
+      {
+        "value": "CVE-2026-100357",
+        "type": "CVE"
+      }
+    ],
+    "state": "published",
+    "created_at": null,
+    "updated_at": "2026-09-25T19:24:31Z",
+    "published_at": "2026-08-03T23:46:38Z",
+    "closed_at": null,
+    "withdrawn_at": null,
+    "submission": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "other",
+          "name": "once-campfire"
+        },
+        "vulnerable_version_range": "<= 1.4.7",
+        "patched_versions": "1.4.8",
+        "vulnerable_functions": [
+
+        ]
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "score": 6.5
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-613",
+        "name": "Insufficient Session Expiration"
+      },
+      {
+        "cwe_id": "CWE-862",
+        "name": "Missing Authorization"
+      }
+    ],
+    "cwe_ids": [
+      "CWE-613",
+      "CWE-862"
+    ],
+    "credits": [
+      {
+        "login": "fg0x0",
+        "type": "reporter"
+      }
+    ],
+    "credits_detailed": [
+      {
+        "user": {
+          "login": "fg0x0",
+          "id": 35772301,
+          "node_id": "MDQ6VXNlcjM1NzcyMzAx",
+          "avatar_url": "https://avatars.githubusercontent.com/u/35772301?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/fg0x0",
+          "html_url": "https://github.com/fg0x0",
+          "followers_url": "https://api.github.com/users/fg0x0/followers",
+          "following_url": "https://api.github.com/users/fg0x0/following{/other_user}",
+          "gists_url": "https://api.github.com/users/fg0x0/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/fg0x0/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/fg0x0/subscriptions",
+          "organizations_url": "https://api.github.com/users/fg0x0/orgs",
+          "repos_url": "https://api.github.com/users/fg0x0/repos",
+          "events_url": "https://api.github.com/users/fg0x0/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/fg0x0/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter",
+        "state": "accepted"
+      }
+    ],
+    "collaborating_users": null,
+    "collaborating_teams": null,
+    "private_fork": null,
+    "comments": 1,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "score": 6.5
+    }
+  },
+  {
+    "ghsa_id": "GHSA-hcw3-6vw6-mpr4",
+    "cve_id": "CVE-2026-100356",
+    "url": "https://api.github.com/repos/basecamp/once-campfire/security-advisories/GHSA-hcw3-6vw6-mpr4",
+    "html_url": "https://github.com/basecamp/once-campfire/security/advisories/GHSA-hcw3-6vw6-mpr4",
+    "summary": "Room type confusion allows any member to delete rooms and to convert a direct message into an open or closed room",
+    "description": "### Impact\n\nRoom controllers resolved rooms without scoping the lookup to the room type of the namespace serving the request.\n\n`Rooms::DirectsController` relaxes its administration check, because every participant in a direct message may administer it. The unscoped lookup extended that relaxation to any room the caller belonged to. An ordinary member — no administrator privilege required — could therefore permanently delete rooms they were a member of, destroying the room and its entire message history irrecoverably.\n\nThe same unscoped lookup let the open and closed room controllers load a direct room and change its type. The person who started a direct message could convert it into an open room, republishing the whole conversation — including the other participant's messages — to every current and future user of the account; or into a closed room, taking control of who remained party to it.\n\nExploitation requires an authenticated account on the instance. It does not require administrator privileges.\n\n### Patches\n\nFixed in **once-campfire 1.4.8**. Each room controller now scopes its lookup to the room types it administers, and a direct room can no longer change type.\n\n### Workarounds\n\nNone. Upgrade to 1.4.8.\n\n### Credit\n\nReported by `@enesdal` on HackerOne, and independently by `@fg0x0` on HackerOne.\n",
+    "severity": "high",
+    "author": null,
+    "publisher": {
+      "login": "jeremy",
+      "id": 199,
+      "node_id": "MDQ6VXNlcjE5OQ==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/199?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jeremy",
+      "html_url": "https://github.com/jeremy",
+      "followers_url": "https://api.github.com/users/jeremy/followers",
+      "following_url": "https://api.github.com/users/jeremy/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jeremy/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jeremy/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jeremy/subscriptions",
+      "organizations_url": "https://api.github.com/users/jeremy/orgs",
+      "repos_url": "https://api.github.com/users/jeremy/repos",
+      "events_url": "https://api.github.com/users/jeremy/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jeremy/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "identifiers": [
+      {
+        "value": "GHSA-hcw3-6vw6-mpr4",
+        "type": "GHSA"
+      },
+      {
+        "value": "CVE-2026-100356",
+        "type": "CVE"
+      }
+    ],
+    "state": "published",
+    "created_at": null,
+    "updated_at": "2026-09-25T19:24:20Z",
+    "published_at": "2026-08-03T23:46:37Z",
+    "closed_at": null,
+    "withdrawn_at": null,
+    "submission": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "other",
+          "name": "once-campfire"
+        },
+        "vulnerable_version_range": "<= 1.4.7",
+        "patched_versions": "1.4.8",
+        "vulnerable_functions": [
+
+        ]
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "score": 8.8
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-639",
+        "name": "Authorization Bypass Through User-Controlled Key"
+      },
+      {
+        "cwe_id": "CWE-863",
+        "name": "Incorrect Authorization"
+      }
+    ],
+    "cwe_ids": [
+      "CWE-639",
+      "CWE-863"
+    ],
+    "credits": [
+      {
+        "login": "fg0x0",
+        "type": "reporter"
+      }
+    ],
+    "credits_detailed": [
+      {
+        "user": {
+          "login": "fg0x0",
+          "id": 35772301,
+          "node_id": "MDQ6VXNlcjM1NzcyMzAx",
+          "avatar_url": "https://avatars.githubusercontent.com/u/35772301?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/fg0x0",
+          "html_url": "https://github.com/fg0x0",
+          "followers_url": "https://api.github.com/users/fg0x0/followers",
+          "following_url": "https://api.github.com/users/fg0x0/following{/other_user}",
+          "gists_url": "https://api.github.com/users/fg0x0/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/fg0x0/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/fg0x0/subscriptions",
+          "organizations_url": "https://api.github.com/users/fg0x0/orgs",
+          "repos_url": "https://api.github.com/users/fg0x0/repos",
+          "events_url": "https://api.github.com/users/fg0x0/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/fg0x0/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter",
+        "state": "accepted"
+      }
+    ],
+    "collaborating_users": null,
+    "collaborating_teams": null,
+    "private_fork": null,
+    "comments": 1,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "score": 8.8
+    }
+  },
+  {
+    "ghsa_id": "GHSA-gjm7-g266-w3wj",
+    "cve_id": "CVE-2026-100355",
+    "url": "https://api.github.com/repos/basecamp/once-campfire/security-advisories/GHSA-gjm7-g266-w3wj",
+    "html_url": "https://github.com/basecamp/once-campfire/security/advisories/GHSA-gjm7-g266-w3wj",
+    "summary": "SSRF via incomplete private-network denylist in the link-unfurl guard",
+    "description": "### Impact\nWhen a Campfire message contains a link, the server fetches it to build an OpenGraph unfurl preview. The guard that prevents these fetches from reaching internal addresses (`RestrictedHTTP::PrivateNetworkGuard`) relied on Ruby's `IPAddr#private?/#loopback?/#link_local?` predicates plus IPv4-mapped/-compatible checks, which do not cover several special-use ranges. A hostname resolving into one of the following bypassed the guard, letting an authenticated user cause the server to issue requests to internal network resources (SSRF):\n\n- CGNAT `100.64.0.0/10` (RFC 6598)\n- NAT64 `64:ff9b::/96` and `64:ff9b:1::/48` — embeds an IPv4 target that could be internal\n- 6to4 `2002::/16` — likewise embeds an internal IPv4 target\n\nConfidentiality impact is limited: an unfurl returns only OpenGraph metadata, and most internal endpoints return none. There is no integrity or availability impact.\n\n### Patches\nFixed in v1.4.5 (#225). The guard now uses explicit disallowed-CIDR lists for IPv4 and IPv6 (including CGNAT, 6to4, Teredo, ULA, documentation, and benchmarking ranges) and, for NAT64 prefixes, extracts the embedded IPv4 address and re-checks it against the IPv4 rules — so NAT64 to a public address still resolves while NAT64 to an internal address is blocked.\n\n### Credit\nReported by @KushagraVarshney101 ([cybrix](https://hackerone.com/cybrix) on HackerOne).",
+    "severity": "low",
+    "author": null,
+    "publisher": {
+      "login": "djmb",
+      "id": 1734607,
+      "node_id": "MDQ6VXNlcjE3MzQ2MDc=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1734607?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/djmb",
+      "html_url": "https://github.com/djmb",
+      "followers_url": "https://api.github.com/users/djmb/followers",
+      "following_url": "https://api.github.com/users/djmb/following{/other_user}",
+      "gists_url": "https://api.github.com/users/djmb/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/djmb/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/djmb/subscriptions",
+      "organizations_url": "https://api.github.com/users/djmb/orgs",
+      "repos_url": "https://api.github.com/users/djmb/repos",
+      "events_url": "https://api.github.com/users/djmb/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/djmb/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "identifiers": [
+      {
+        "value": "GHSA-gjm7-g266-w3wj",
+        "type": "GHSA"
+      },
+      {
+        "value": "CVE-2026-100355",
+        "type": "CVE"
+      }
+    ],
+    "state": "published",
+    "created_at": null,
+    "updated_at": "2026-10-06T04:51:29Z",
+    "published_at": "2026-07-22T10:45:09Z",
+    "closed_at": null,
+    "withdrawn_at": null,
+    "submission": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "other",
+          "name": "once-campfire"
+        },
+        "vulnerable_version_range": "<= 1.4.4",
+        "patched_versions": "1.4.5",
+        "vulnerable_functions": [
+
+        ]
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N",
+        "score": 3.1
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": null
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-918",
+        "name": "Server-Side Request Forgery"
+      }
+    ],
+    "cwe_ids": [
+      "CWE-918"
+    ],
+    "credits": [
+      {
+        "login": "KushagraVarshney101",
+        "type": "reporter"
+      }
+    ],
+    "credits_detailed": [
+      {
+        "user": {
+          "login": "KushagraVarshney101",
+          "id": 114856143,
+          "node_id": "U_kgDOBtiQzw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/114856143?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/KushagraVarshney101",
+          "html_url": "https://github.com/KushagraVarshney101",
+          "followers_url": "https://api.github.com/users/KushagraVarshney101/followers",
+          "following_url": "https://api.github.com/users/KushagraVarshney101/following{/other_user}",
+          "gists_url": "https://api.github.com/users/KushagraVarshney101/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/KushagraVarshney101/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/KushagraVarshney101/subscriptions",
+          "organizations_url": "https://api.github.com/users/KushagraVarshney101/orgs",
+          "repos_url": "https://api.github.com/users/KushagraVarshney101/repos",
+          "events_url": "https://api.github.com/users/KushagraVarshney101/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/KushagraVarshney101/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter",
+        "state": "accepted"
+      }
+    ],
+    "collaborating_users": null,
+    "collaborating_teams": null,
+    "private_fork": null,
+    "comments": 1,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N",
+      "score": 3.1
+    }
+  }
+]

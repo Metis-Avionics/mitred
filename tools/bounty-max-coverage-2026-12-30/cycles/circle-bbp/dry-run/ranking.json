@@ -1,0 +1,1085 @@
+{
+  "candidate_feasibility": {
+    "candidate": "SUI-1",
+    "candidate_verdict": "INFEASIBLE as a submission — Gate C hard constraint fails (privileged-by-design engineering observation, not a confirmed security issue). Dry run ranks demonstration-artefact variants only; verdict unchanged.",
+    "evidence_invariance_holds_across_variants": true,
+    "gate_c_confirmed_security_issue": false,
+    "gate_d_pass_non_duplicate_preliminary": true,
+    "scope_compliance": true
+  },
+  "checker_self_test": "corrupted probe (master-minter-gating caveat altered) correctly judged INFEASIBLE; probe is not a generated variant and is not counted in the defect rate",
+  "exclusions": [],
+  "feasibility_exclusions": 0,
+  "fit": {
+    "boosting_feature_gain": [
+      10.728707233653827,
+      0.0,
+      0.0,
+      18.98407880744835
+    ],
+    "boosting_stumps": 60,
+    "corpus_entries": 33,
+    "error_after_boosting": 0.1,
+    "error_after_gradient_descent": 0.1,
+    "error_before_rubric_weights": 0.4,
+    "error_decreased": true,
+    "gd_bias": -7.859382858950081,
+    "gd_weights": [
+      3.8555115414555874,
+      -4.648241720850423,
+      4.5413135226065995,
+      6.472629295239842
+    ],
+    "held_out": 10,
+    "held_out_ids": [
+      "1100096",
+      "1699740",
+      "230232",
+      "282843",
+      "303299",
+      "3419617",
+      "4127231",
+      "462441",
+      "889795",
+      "directus-2026-12-19"
+    ],
+    "initial_rubric_weights": [
+      0.3,
+      0.25,
+      0.25,
+      0.2
+    ],
+    "selected_model": "gradient-descent(logistic)",
+    "softmax_weights_from_gd": [
+      0.05994572403577921,
+      0.000012151365740532479,
+      0.11901404776294607,
+      0.8210280768355342
+    ],
+    "train": 23
+  },
+  "generator_defect_rate": 0.0,
+  "graph": {
+    "bfs_reach_from_first_variant": 73,
+    "edges": 480,
+    "nodes": 73
+  },
+  "margin_over_2": 0.0617,
+  "margin_over_median": 0.305,
+  "median_final_score": 0.2838,
+  "rows": [
+    {
+      "crowding": 0.3774,
+      "dims": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "feats": [
+        0.83,
+        0.81,
+        0.81,
+        0.8200000000000001
+      ],
+      "final_rank": 1,
+      "final_score": 0.5888,
+      "initial_rank": 1,
+      "model_score": 0.6368,
+      "variant": "V25"
+    },
+    {
+      "crowding": 0.3751,
+      "dims": [
+        1,
+        4,
+        0,
+        3,
+        0
+      ],
+      "feats": [
+        0.79,
+        0.78,
+        0.78,
+        0.8
+      ],
+      "final_rank": 2,
+      "final_score": 0.5271,
+      "initial_rank": 2,
+      "model_score": 0.5698,
+      "variant": "V14"
+    },
+    {
+      "crowding": 0.3544,
+      "dims": [
+        3,
+        2,
+        0,
+        0,
+        0
+      ],
+      "feats": [
+        0.8,
+        0.78,
+        0.74,
+        0.79
+      ],
+      "final_rank": 3,
+      "final_score": 0.4816,
+      "initial_rank": 4,
+      "model_score": 0.5183,
+      "variant": "V27"
+    },
+    {
+      "crowding": 0.3745,
+      "dims": [
+        0,
+        4,
+        2,
+        3,
+        2
+      ],
+      "feats": [
+        0.78,
+        0.73,
+        0.75,
+        0.76
+      ],
+      "final_rank": 4,
+      "final_score": 0.481,
+      "initial_rank": 3,
+      "model_score": 0.52,
+      "variant": "V15"
+    },
+    {
+      "crowding": 0.3341,
+      "dims": [
+        6,
+        2,
+        3,
+        1,
+        2
+      ],
+      "feats": [
+        0.75,
+        0.76,
+        0.77,
+        0.77
+      ],
+      "final_rank": 5,
+      "final_score": 0.462,
+      "initial_rank": 6,
+      "model_score": 0.4951,
+      "variant": "V16"
+    },
+    {
+      "crowding": 0.3566,
+      "dims": [
+        3,
+        4,
+        1,
+        3,
+        0
+      ],
+      "feats": [
+        0.73,
+        0.72,
+        0.76,
+        0.76
+      ],
+      "final_rank": 6,
+      "final_score": 0.4595,
+      "initial_rank": 7,
+      "model_score": 0.4948,
+      "variant": "V48"
+    },
+    {
+      "crowding": 0.3727,
+      "dims": [
+        6,
+        3,
+        0,
+        1,
+        0
+      ],
+      "feats": [
+        0.71,
+        0.6699999999999999,
+        0.77,
+        0.73
+      ],
+      "final_rank": 7,
+      "final_score": 0.4594,
+      "initial_rank": 5,
+      "model_score": 0.4964,
+      "variant": "V24"
+    },
+    {
+      "crowding": 0.3809,
+      "dims": [
+        2,
+        4,
+        0,
+        0,
+        2
+      ],
+      "feats": [
+        0.79,
+        0.78,
+        0.73,
+        0.77
+      ],
+      "final_rank": 8,
+      "final_score": 0.4296,
+      "initial_rank": 8,
+      "model_score": 0.465,
+      "variant": "V17"
+    },
+    {
+      "crowding": 0.3371,
+      "dims": [
+        2,
+        0,
+        1,
+        1,
+        1
+      ],
+      "feats": [
+        0.76,
+        0.77,
+        0.76,
+        0.75
+      ],
+      "final_rank": 9,
+      "final_score": 0.4192,
+      "initial_rank": 9,
+      "model_score": 0.4496,
+      "variant": "V47"
+    },
+    {
+      "crowding": 0.3764,
+      "dims": [
+        0,
+        0,
+        0,
+        2,
+        2
+      ],
+      "feats": [
+        0.8,
+        0.88,
+        0.73,
+        0.81
+      ],
+      "final_rank": 10,
+      "final_score": 0.3918,
+      "initial_rank": 10,
+      "model_score": 0.4237,
+      "variant": "V19"
+    },
+    {
+      "crowding": 0.3708,
+      "dims": [
+        6,
+        0,
+        2,
+        1,
+        0
+      ],
+      "feats": [
+        0.74,
+        0.77,
+        0.81,
+        0.71
+      ],
+      "final_rank": 11,
+      "final_score": 0.3914,
+      "initial_rank": 11,
+      "model_score": 0.4228,
+      "variant": "V18"
+    },
+    {
+      "crowding": 0.3083,
+      "dims": [
+        1,
+        1,
+        3,
+        1,
+        1
+      ],
+      "feats": [
+        0.76,
+        0.69,
+        0.72,
+        0.69
+      ],
+      "final_rank": 12,
+      "final_score": 0.3764,
+      "initial_rank": 12,
+      "model_score": 0.4012,
+      "variant": "V44"
+    },
+    {
+      "crowding": 0.3414,
+      "dims": [
+        6,
+        3,
+        1,
+        0,
+        0
+      ],
+      "feats": [
+        0.74,
+        0.67,
+        0.7,
+        0.7
+      ],
+      "final_rank": 13,
+      "final_score": 0.3715,
+      "initial_rank": 13,
+      "model_score": 0.3987,
+      "variant": "V36"
+    },
+    {
+      "crowding": 0.343,
+      "dims": [
+        3,
+        4,
+        3,
+        0,
+        1
+      ],
+      "feats": [
+        0.77,
+        0.72,
+        0.68,
+        0.73
+      ],
+      "final_rank": 14,
+      "final_score": 0.3684,
+      "initial_rank": 14,
+      "model_score": 0.3955,
+      "variant": "V33"
+    },
+    {
+      "crowding": 0.3524,
+      "dims": [
+        3,
+        3,
+        0,
+        3,
+        1
+      ],
+      "feats": [
+        0.6799999999999999,
+        0.64,
+        0.66,
+        0.74
+      ],
+      "final_rank": 15,
+      "final_score": 0.3673,
+      "initial_rank": 15,
+      "model_score": 0.3952,
+      "variant": "V06"
+    },
+    {
+      "crowding": 0.3242,
+      "dims": [
+        2,
+        3,
+        1,
+        1,
+        1
+      ],
+      "feats": [
+        0.69,
+        0.61,
+        0.7,
+        0.6799999999999999
+      ],
+      "final_rank": 16,
+      "final_score": 0.3632,
+      "initial_rank": 16,
+      "model_score": 0.3884,
+      "variant": "V23"
+    },
+    {
+      "crowding": 0.3421,
+      "dims": [
+        2,
+        0,
+        3,
+        1,
+        1
+      ],
+      "feats": [
+        0.74,
+        0.75,
+        0.75,
+        0.71
+      ],
+      "final_rank": 17,
+      "final_score": 0.3537,
+      "initial_rank": 17,
+      "model_score": 0.3797,
+      "variant": "V34"
+    },
+    {
+      "crowding": 0.3414,
+      "dims": [
+        0,
+        5,
+        2,
+        3,
+        2
+      ],
+      "feats": [
+        0.7,
+        0.6,
+        0.6799999999999999,
+        0.67
+      ],
+      "final_rank": 18,
+      "final_score": 0.3464,
+      "initial_rank": 18,
+      "model_score": 0.3718,
+      "variant": "V41"
+    },
+    {
+      "crowding": 0.3357,
+      "dims": [
+        7,
+        2,
+        2,
+        1,
+        0
+      ],
+      "feats": [
+        0.69,
+        0.6699999999999999,
+        0.77,
+        0.6599999999999999
+      ],
+      "final_rank": 19,
+      "final_score": 0.3425,
+      "initial_rank": 19,
+      "model_score": 0.3671,
+      "variant": "V13"
+    },
+    {
+      "crowding": 0.33,
+      "dims": [
+        1,
+        3,
+        3,
+        3,
+        0
+      ],
+      "feats": [
+        0.6900000000000001,
+        0.61,
+        0.7,
+        0.65
+      ],
+      "final_rank": 20,
+      "final_score": 0.3207,
+      "initial_rank": 20,
+      "model_score": 0.3434,
+      "variant": "V39"
+    },
+    {
+      "crowding": 0.3228,
+      "dims": [
+        6,
+        5,
+        3,
+        1,
+        2
+      ],
+      "feats": [
+        0.66,
+        0.61,
+        0.71,
+        0.66
+      ],
+      "final_rank": 21,
+      "final_score": 0.32,
+      "initial_rank": 21,
+      "model_score": 0.3421,
+      "variant": "V12"
+    },
+    {
+      "crowding": 0.3447,
+      "dims": [
+        3,
+        0,
+        3,
+        3,
+        2
+      ],
+      "feats": [
+        0.7,
+        0.74,
+        0.72,
+        0.72
+      ],
+      "final_rank": 22,
+      "final_score": 0.3151,
+      "initial_rank": 22,
+      "model_score": 0.3385,
+      "variant": "V37"
+    },
+    {
+      "crowding": 0.3459,
+      "dims": [
+        7,
+        1,
+        0,
+        0,
+        2
+      ],
+      "feats": [
+        0.73,
+        0.71,
+        0.6799999999999999,
+        0.69
+      ],
+      "final_rank": 23,
+      "final_score": 0.2904,
+      "initial_rank": 23,
+      "model_score": 0.312,
+      "variant": "V09"
+    },
+    {
+      "crowding": 0.3129,
+      "dims": [
+        1,
+        0,
+        1,
+        2,
+        1
+      ],
+      "feats": [
+        0.77,
+        0.85,
+        0.6799999999999999,
+        0.76
+      ],
+      "final_rank": 24,
+      "final_score": 0.2838,
+      "initial_rank": 24,
+      "model_score": 0.3027,
+      "variant": "V42"
+    },
+    {
+      "crowding": 0.2951,
+      "dims": [
+        4,
+        2,
+        1,
+        3,
+        1
+      ],
+      "feats": [
+        0.66,
+        0.71,
+        0.67,
+        0.73
+      ],
+      "final_rank": 25,
+      "final_score": 0.2823,
+      "initial_rank": 25,
+      "model_score": 0.3,
+      "variant": "V29"
+    },
+    {
+      "crowding": 0.3262,
+      "dims": [
+        7,
+        1,
+        3,
+        1,
+        0
+      ],
+      "feats": [
+        0.67,
+        0.63,
+        0.75,
+        0.61
+      ],
+      "final_rank": 26,
+      "final_score": 0.2798,
+      "initial_rank": 26,
+      "model_score": 0.2994,
+      "variant": "V26"
+    },
+    {
+      "crowding": 0.3538,
+      "dims": [
+        3,
+        0,
+        0,
+        2,
+        1
+      ],
+      "feats": [
+        0.73,
+        0.85,
+        0.6799999999999999,
+        0.78
+      ],
+      "final_rank": 27,
+      "final_score": 0.2765,
+      "initial_rank": 27,
+      "model_score": 0.2975,
+      "variant": "V38"
+    },
+    {
+      "crowding": 0.3303,
+      "dims": [
+        3,
+        1,
+        2,
+        3,
+        1
+      ],
+      "feats": [
+        0.69,
+        0.67,
+        0.67,
+        0.6799999999999999
+      ],
+      "final_rank": 28,
+      "final_score": 0.2759,
+      "initial_rank": 28,
+      "model_score": 0.2954,
+      "variant": "V01"
+    },
+    {
+      "crowding": 0.3001,
+      "dims": [
+        7,
+        5,
+        1,
+        1,
+        2
+      ],
+      "feats": [
+        0.62,
+        0.55,
+        0.69,
+        0.62
+      ],
+      "final_rank": 29,
+      "final_score": 0.2758,
+      "initial_rank": 30,
+      "model_score": 0.2934,
+      "variant": "V11"
+    },
+    {
+      "crowding": 0.3278,
+      "dims": [
+        1,
+        4,
+        3,
+        2,
+        1
+      ],
+      "feats": [
+        0.75,
+        0.79,
+        0.6699999999999999,
+        0.73
+      ],
+      "final_rank": 30,
+      "final_score": 0.2755,
+      "initial_rank": 29,
+      "model_score": 0.2948,
+      "variant": "V10"
+    },
+    {
+      "crowding": 0.3333,
+      "dims": [
+        3,
+        3,
+        2,
+        3,
+        1
+      ],
+      "feats": [
+        0.64,
+        0.58,
+        0.64,
+        0.65
+      ],
+      "final_rank": 31,
+      "final_score": 0.2558,
+      "initial_rank": 31,
+      "model_score": 0.274,
+      "variant": "V02"
+    },
+    {
+      "crowding": 0.3082,
+      "dims": [
+        5,
+        0,
+        1,
+        0,
+        2
+      ],
+      "feats": [
+        0.72,
+        0.76,
+        0.69,
+        0.69
+      ],
+      "final_rank": 32,
+      "final_score": 0.2493,
+      "initial_rank": 32,
+      "model_score": 0.2657,
+      "variant": "V03"
+    },
+    {
+      "crowding": 0.302,
+      "dims": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "feats": [
+        0.73,
+        0.77,
+        0.6699999999999999,
+        0.7
+      ],
+      "final_rank": 33,
+      "final_score": 0.2435,
+      "initial_rank": 35,
+      "model_score": 0.2591,
+      "variant": "V20"
+    },
+    {
+      "crowding": 0.3058,
+      "dims": [
+        4,
+        1,
+        1,
+        1,
+        0
+      ],
+      "feats": [
+        0.63,
+        0.63,
+        0.74,
+        0.61
+      ],
+      "final_rank": 34,
+      "final_score": 0.2434,
+      "initial_rank": 34,
+      "model_score": 0.2592,
+      "variant": "V32"
+    },
+    {
+      "crowding": 0.3289,
+      "dims": [
+        3,
+        3,
+        2,
+        0,
+        1
+      ],
+      "feats": [
+        0.69,
+        0.59,
+        0.62,
+        0.63
+      ],
+      "final_rank": 35,
+      "final_score": 0.2425,
+      "initial_rank": 33,
+      "model_score": 0.2596,
+      "variant": "V45"
+    },
+    {
+      "crowding": 0.3105,
+      "dims": [
+        5,
+        2,
+        2,
+        3,
+        2
+      ],
+      "feats": [
+        0.65,
+        0.7,
+        0.69,
+        0.6799999999999999
+      ],
+      "final_rank": 36,
+      "final_score": 0.2392,
+      "initial_rank": 36,
+      "model_score": 0.255,
+      "variant": "V28"
+    },
+    {
+      "crowding": 0.3295,
+      "dims": [
+        7,
+        1,
+        2,
+        1,
+        2
+      ],
+      "feats": [
+        0.65,
+        0.62,
+        0.72,
+        0.6
+      ],
+      "final_rank": 37,
+      "final_score": 0.2365,
+      "initial_rank": 37,
+      "model_score": 0.2531,
+      "variant": "V30"
+    },
+    {
+      "crowding": 0.3237,
+      "dims": [
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      "feats": [
+        0.7,
+        0.79,
+        0.6799999999999999,
+        0.71
+      ],
+      "final_rank": 38,
+      "final_score": 0.2251,
+      "initial_rank": 38,
+      "model_score": 0.2407,
+      "variant": "V40"
+    },
+    {
+      "crowding": 0.2797,
+      "dims": [
+        1,
+        5,
+        1,
+        2,
+        1
+      ],
+      "feats": [
+        0.69,
+        0.6799999999999999,
+        0.61,
+        0.6799999999999999
+      ],
+      "final_rank": 39,
+      "final_score": 0.2205,
+      "initial_rank": 39,
+      "model_score": 0.2336,
+      "variant": "V46"
+    },
+    {
+      "crowding": 0.2937,
+      "dims": [
+        4,
+        2,
+        3,
+        0,
+        1
+      ],
+      "feats": [
+        0.69,
+        0.7,
+        0.64,
+        0.67
+      ],
+      "final_rank": 40,
+      "final_score": 0.2162,
+      "initial_rank": 40,
+      "model_score": 0.2297,
+      "variant": "V35"
+    },
+    {
+      "crowding": 0.2988,
+      "dims": [
+        4,
+        3,
+        1,
+        1,
+        2
+      ],
+      "feats": [
+        0.5700000000000001,
+        0.54,
+        0.6799999999999999,
+        0.59
+      ],
+      "final_rank": 41,
+      "final_score": 0.207,
+      "initial_rank": 41,
+      "model_score": 0.2201,
+      "variant": "V22"
+    },
+    {
+      "crowding": 0.281,
+      "dims": [
+        4,
+        5,
+        3,
+        1,
+        2
+      ],
+      "feats": [
+        0.54,
+        0.51,
+        0.66,
+        0.54
+      ],
+      "final_rank": 42,
+      "final_score": 0.1514,
+      "initial_rank": 42,
+      "model_score": 0.1604,
+      "variant": "V31"
+    },
+    {
+      "crowding": 0.2927,
+      "dims": [
+        5,
+        5,
+        2,
+        3,
+        2
+      ],
+      "feats": [
+        0.56,
+        0.55,
+        0.63,
+        0.5700000000000001
+      ],
+      "final_rank": 43,
+      "final_score": 0.1446,
+      "initial_rank": 43,
+      "model_score": 0.1536,
+      "variant": "V05"
+    },
+    {
+      "crowding": 0.2908,
+      "dims": [
+        5,
+        3,
+        1,
+        2,
+        0
+      ],
+      "feats": [
+        0.59,
+        0.64,
+        0.64,
+        0.6
+      ],
+      "final_rank": 44,
+      "final_score": 0.1371,
+      "initial_rank": 44,
+      "model_score": 0.1456,
+      "variant": "V04"
+    },
+    {
+      "crowding": 0.2725,
+      "dims": [
+        5,
+        5,
+        1,
+        2,
+        0
+      ],
+      "feats": [
+        0.58,
+        0.63,
+        0.63,
+        0.59
+      ],
+      "final_rank": 45,
+      "final_score": 0.1261,
+      "initial_rank": 45,
+      "model_score": 0.1333,
+      "variant": "V21"
+    },
+    {
+      "crowding": 0.2786,
+      "dims": [
+        4,
+        5,
+        3,
+        0,
+        2
+      ],
+      "feats": [
+        0.58,
+        0.54,
+        0.6,
+        0.54
+      ],
+      "final_rank": 46,
+      "final_score": 0.1215,
+      "initial_rank": 46,
+      "model_score": 0.1286,
+      "variant": "V08"
+    },
+    {
+      "crowding": 0.2736,
+      "dims": [
+        4,
+        3,
+        3,
+        2,
+        1
+      ],
+      "feats": [
+        0.54,
+        0.6,
+        0.5700000000000001,
+        0.56
+      ],
+      "final_rank": 47,
+      "final_score": 0.0821,
+      "initial_rank": 47,
+      "model_score": 0.0868,
+      "variant": "V07"
+    },
+    {
+      "crowding": 0.2547,
+      "dims": [
+        4,
+        5,
+        3,
+        2,
+        1
+      ],
+      "feats": [
+        0.53,
+        0.59,
+        0.56,
+        0.55
+      ],
+      "final_rank": 48,
+      "final_score": 0.075,
+      "initial_rank": 48,
+      "model_score": 0.079,
+      "variant": "V43"
+    }
+  ],
+  "seed": 20261230,
+  "variants_feasible": 48,
+  "variants_generated": 48,
+  "winner": "V25",
+  "winner_final_score": 0.5888
+}

@@ -1,0 +1,157 @@
+{
+  "bias": -5.607562713122472,
+  "boost_adjustments": [
+    0.0,
+    0.0,
+    0.0,
+    138.1550955796377
+  ],
+  "candidate_feasibility": {
+    "candidate": "ARC-1 arc-remote-signer v1 unauthenticated arbitrary-message signing",
+    "feasible_for_submission": false,
+    "gate_c_confirmed_security": false,
+    "gate_d_pass": false,
+    "scope_compliant": true,
+    "verdict": "INFEASIBLE — excluded by hard constraints regardless of presentation score (matchgorithm layer working as designed)"
+  },
+  "corpus": {
+    "entries": [
+      {
+        "features": [
+          0.95,
+          0.95,
+          0.95,
+          0.85
+        ],
+        "id": "H1-3966160 arc tracer DoS",
+        "outcome": "resolved/paid-class",
+        "y": 1.0
+      },
+      {
+        "features": [
+          0.9,
+          0.9,
+          0.95,
+          0.8
+        ],
+        "id": "H1-3578199 malachite vote flooding",
+        "outcome": "resolved",
+        "y": 1.0
+      },
+      {
+        "features": [
+          0.7,
+          0.6,
+          0.75,
+          0.05
+        ],
+        "id": "H1-4329581 nextjs (Leo)",
+        "outcome": "duplicate",
+        "y": 0.0
+      },
+      {
+        "features": [
+          0.7,
+          0.6,
+          0.75,
+          0.05
+        ],
+        "id": "H1-4329599 turborepo (Leo)",
+        "outcome": "duplicate",
+        "y": 0.0
+      },
+      {
+        "features": [
+          0.75,
+          0.35,
+          0.8,
+          0.3
+        ],
+        "id": "Directus collections-create 2026-12-19",
+        "outcome": "informative/false-positive",
+        "y": 0.0
+      }
+    ],
+    "n": 5,
+    "note": "disclosed/ledger outcomes only — survivorship caveat: undisclosed reports invisible to the model"
+  },
+  "final_weights": [
+    1.1248999017992785,
+    2.447408045105239,
+    1.0018673342744526,
+    141.9715910763528
+  ],
+  "fitted_weights_gd": [
+    1.1248999017992785,
+    2.447408045105239,
+    1.0018673342744526,
+    3.816495496715107
+  ],
+  "graph": {
+    "bfs_reach_from_first_variant": 13,
+    "edges": 158,
+    "nodes": 83
+  },
+  "heldout_loo_error": {
+    "after_boosting": 0.6,
+    "after_gradient_descent": 0.0,
+    "baseline_uniform": 0.6,
+    "decreased": true
+  },
+  "scope_label": "PROTOTYPE / DRY RUN — candidate gated out; nothing submitted; gate verdict unchanged",
+  "top5": [
+    {
+      "reranked": 0.9860759493670886,
+      "softmax": 0.012800231171496902,
+      "survival_prob": 1.0,
+      "variant_id": 109
+    },
+    {
+      "reranked": 0.9860759493670886,
+      "softmax": 0.012800231171496902,
+      "survival_prob": 1.0,
+      "variant_id": 0
+    },
+    {
+      "reranked": 0.9860759493670886,
+      "softmax": 0.012800231171496902,
+      "survival_prob": 1.0,
+      "variant_id": 57
+    },
+    {
+      "reranked": 0.9860759493670886,
+      "softmax": 0.012800231171496902,
+      "survival_prob": 1.0,
+      "variant_id": 38
+    },
+    {
+      "reranked": 0.9860759493670886,
+      "softmax": 0.012800231171496902,
+      "survival_prob": 1.0,
+      "variant_id": 70
+    }
+  ],
+  "variant_feasibility": {
+    "excluded": 41,
+    "feasible": 79
+  },
+  "variants_generated": 120,
+  "winner": {
+    "features": [
+      0.7666666666666666,
+      0.85,
+      0.975,
+      0.825
+    ],
+    "initial_ligi_rank": 4,
+    "margin_over_runner_up": 0.0,
+    "reranked_score": 0.9860759493670886,
+    "runner_up_id": 0,
+    "softmax_share": 0.012800231171496902,
+    "survival_prob": 1.0,
+    "tie_note": "fitted model saturates (survival_prob ~1.0) for the top cluster on this n=5 corpus; margin is 0.0 and the winner is the exact-selection tie-break (score, theLiGI rank, id) — reported, not hidden",
+    "tied_at_top": 12,
+    "title": "Validator key misuse: v1 signer has no signing authorisation or double-sign protection",
+    "variant_id": 109
+  }
+}

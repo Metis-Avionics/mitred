@@ -1,0 +1,570 @@
+{
+ "RUSTSEC-2025-0056": [
+  "adler 1.0.2"
+ ],
+ "RUSTSEC-2026-0190": [
+  "anyhow 1.0.100",
+  "anyhow 1.0.102",
+  "anyhow 1.0.79",
+  "anyhow 1.0.89",
+  "anyhow 1.0.98"
+ ],
+ "RUSTSEC-2026-0440": [
+  "astral-tokio-tar 0.6.2"
+ ],
+ "RUSTSEC-2023-0089": [
+  "atomic-polyfill 1.0.3"
+ ],
+ "GHSA-g98v-hv3f-hcfr": [
+  "atty 0.2.14"
+ ],
+ "RUSTSEC-2021-0145": [
+  "atty 0.2.14"
+ ],
+ "RUSTSEC-2024-0375": [
+  "atty 0.2.14"
+ ],
+ "GHSA-65p9-r9h6-22vj": [
+  "aws-lc-sys 0.22.0"
+ ],
+ "GHSA-9f94-5g5w-gf6r": [
+  "aws-lc-sys 0.22.0"
+ ],
+ "RUSTSEC-2026-0045": [
+  "aws-lc-sys 0.22.0"
+ ],
+ "RUSTSEC-2026-0048": [
+  "aws-lc-sys 0.22.0"
+ ],
+ "GHSA-g59m-gf8j-gjf5": [
+  "aws-sdk-kms 1.45.0",
+  "aws-sdk-s3 1.52.0",
+  "aws-sdk-secretsmanager 1.48.0",
+  "aws-sdk-sns 1.45.0",
+  "aws-sdk-sqs 1.44.0",
+  "aws-sdk-sso 1.44.0",
+  "aws-sdk-ssooidc 1.45.0",
+  "aws-sdk-sts 1.44.0"
+ ],
+ "GHSA-8ffr-xgwf-xj56": [
+  "aws-smithy-json 0.60.7"
+ ],
+ "RUSTSEC-2026-0661": [
+  "aws-smithy-json 0.60.7"
+ ],
+ "RUSTSEC-2025-0141": [
+  "bincode 1.3.3"
+ ],
+ "RUSTSEC-2026-0247": [
+  "bitmaps 2.1.0"
+ ],
+ "GHSA-434x-w66g-qw3r": [
+  "bytes 1.10.1",
+  "bytes 1.7.2"
+ ],
+ "RUSTSEC-2026-0007": [
+  "bytes 1.10.1",
+  "bytes 1.7.2"
+ ],
+ "RUSTSEC-2026-0543": [
+  "chrono 0.4.38",
+  "chrono 0.4.42",
+  "chrono 0.4.45"
+ ],
+ "RUSTSEC-2026-0555": [
+  "chrono-tz 0.8.6"
+ ],
+ "RUSTSEC-2026-0559": [
+  "chrono-tz-build 0.2.1"
+ ],
+ "GHSA-pg9f-39pc-qf8g": [
+  "crossbeam-channel 0.5.13"
+ ],
+ "RUSTSEC-2025-0024": [
+  "crossbeam-channel 0.5.13"
+ ],
+ "RUSTSEC-2026-0204": [
+  "crossbeam-epoch 0.9.18"
+ ],
+ "RUSTSEC-2026-0387": [
+  "crypto-bigint 0.4.9",
+  "crypto-bigint 0.5.5",
+  "crypto-bigint 0.7.5"
+ ],
+ "RUSTSEC-2026-0385": [
+  "ctutils 0.4.2"
+ ],
+ "RUSTSEC-2026-0620": [
+  "curve25519-dalek 4.1.3"
+ ],
+ "RUSTSEC-2025-0058": [
+  "custom_derive 0.1.7"
+ ],
+ "RUSTSEC-2024-0388": [
+  "derivative 2.2.0"
+ ],
+ "RUSTSEC-2021-0153": [
+  "encoding 0.2.33"
+ ],
+ "RUSTSEC-2026-0221": [
+  "event-listener 5.3.1"
+ ],
+ "GHSA-wrw7-89jp-8q8g": [
+  "glib 0.19.9"
+ ],
+ "RUSTSEC-2024-0429": [
+  "glib 0.19.9"
+ ],
+ "RUSTSEC-2026-0258": [
+  "h2 0.3.26",
+  "h2 0.3.27",
+  "h2 0.4.12",
+  "h2 0.4.15",
+  "h2 0.4.6"
+ ],
+ "RUSTSEC-2026-0574": [
+  "heapless 0.7.17"
+ ],
+ "RUSTSEC-2026-0575": [
+  "heapless 0.7.17"
+ ],
+ "RUSTSEC-2026-0576": [
+  "heapless 0.7.17"
+ ],
+ "RUSTSEC-2026-0577": [
+  "heapless 0.7.17"
+ ],
+ "RUSTSEC-2026-0578": [
+  "heapless 0.7.17"
+ ],
+ "RUSTSEC-2026-0579": [
+  "heapless 0.7.17"
+ ],
+ "RUSTSEC-2026-0580": [
+  "heapless 0.7.17"
+ ],
+ "RUSTSEC-2026-0581": [
+  "heapless 0.7.17"
+ ],
+ "RUSTSEC-2026-0582": [
+  "heapless 0.7.17"
+ ],
+ "RUSTSEC-2026-0542": [
+  "humantime 2.3.0"
+ ],
+ "GHSA-h97m-ww89-6jmq": [
+  "idna 0.5.0"
+ ],
+ "RUSTSEC-2024-0421": [
+  "idna 0.5.0"
+ ],
+ "RUSTSEC-2023-0126": [
+  "im 15.1.0"
+ ],
+ "RUSTSEC-2026-0248": [
+  "im 15.1.0"
+ ],
+ "GHSA-qg8r-f7x3-25f7": [
+  "imageproc 0.23.0"
+ ],
+ "GHSA-w5p8-4jcx-2j6r": [
+  "imageproc 0.23.0"
+ ],
+ "RUSTSEC-2026-0116": [
+  "imageproc 0.23.0"
+ ],
+ "RUSTSEC-2026-0117": [
+  "imageproc 0.23.0"
+ ],
+ "RUSTSEC-2024-0384": [
+  "instant 0.1.13"
+ ],
+ "GHSA-3288-p39f-rqpv": [
+  "keccak 0.1.5"
+ ],
+ "RUSTSEC-2026-0012": [
+  "keccak 0.1.5"
+ ],
+ "RUSTSEC-2025-0161": [
+  "libsecp256k1 0.7.1"
+ ],
+ "RUSTSEC-2026-0459": [
+  "libsqlite3-sys 0.27.0",
+  "libsqlite3-sys 0.30.1"
+ ],
+ "GHSA-rhfx-m35p-ff5j": [
+  "lru 0.12.4",
+  "lru 0.12.5"
+ ],
+ "RUSTSEC-2026-0002": [
+  "lru 0.12.4",
+  "lru 0.12.5"
+ ],
+ "RUSTSEC-2026-0253": [
+  "lru 0.12.4",
+  "lru 0.12.5",
+  "lru 0.16.4"
+ ],
+ "RUSTSEC-2026-0186": [
+  "memmap2 0.9.5"
+ ],
+ "RUSTSEC-2025-0119": [
+  "number_prefix 0.4.0"
+ ],
+ "GHSA-4fcv-w3qc-ppgg": [
+  "openssl 0.10.66"
+ ],
+ "GHSA-8c75-8mhr-p7r9": [
+  "openssl 0.10.66"
+ ],
+ "GHSA-ghm9-cr32-g9qj": [
+  "openssl 0.10.66"
+ ],
+ "GHSA-hppc-g8h3-xhp3": [
+  "openssl 0.10.66"
+ ],
+ "GHSA-phqj-4mhp-q6mq": [
+  "openssl 0.10.66"
+ ],
+ "GHSA-pqf5-4pqq-29f5": [
+  "openssl 0.10.66"
+ ],
+ "GHSA-rpmj-rpgj-qmpm": [
+  "openssl 0.10.66"
+ ],
+ "GHSA-xmgf-hq76-4vx2": [
+  "openssl 0.10.66"
+ ],
+ "GHSA-xp3w-r5p5-63rr": [
+  "openssl 0.10.66"
+ ],
+ "GHSA-xv59-967r-8726": [
+  "openssl 0.10.66"
+ ],
+ "RUSTSEC-2025-0004": [
+  "openssl 0.10.66"
+ ],
+ "RUSTSEC-2025-0022": [
+  "openssl 0.10.66"
+ ],
+ "RUSTSEC-2026-0463": [
+  "openssl 0.10.66"
+ ],
+ "RUSTSEC-2026-0473": [
+  "openssl 0.10.66"
+ ],
+ "RUSTSEC-2026-0474": [
+  "openssl 0.10.66"
+ ],
+ "RUSTSEC-2026-0475": [
+  "openssl 0.10.66"
+ ],
+ "RUSTSEC-2026-0476": [
+  "openssl 0.10.66"
+ ],
+ "RUSTSEC-2026-0477": [
+  "openssl 0.10.66"
+ ],
+ "RUSTSEC-2026-0478": [
+  "openssl 0.10.66"
+ ],
+ "RUSTSEC-2026-0479": [
+  "openssl 0.10.66"
+ ],
+ "GHSA-w9wp-h8wv-79jx": [
+  "opentelemetry_sdk 0.24.1",
+  "opentelemetry_sdk 0.27.1"
+ ],
+ "GHSA-3g92-f9ch-qjcm": [
+  "p3-symmetric 0.4.3"
+ ],
+ "RUSTSEC-2024-0436": [
+  "paste 1.0.15"
+ ],
+ "RUSTSEC-2026-0441": [
+  "pin-utils 0.1.0"
+ ],
+ "RUSTSEC-2024-0370": [
+  "proc-macro-error 1.0.4"
+ ],
+ "RUSTSEC-2026-0173": [
+  "proc-macro-error2 2.0.1"
+ ],
+ "GHSA-36hh-v3qg-5jq4": [
+  "pyo3 0.19.2"
+ ],
+ "GHSA-chgr-c6px-7xpp": [
+  "pyo3 0.19.2"
+ ],
+ "GHSA-pph8-gcv7-4qj5": [
+  "pyo3 0.19.2"
+ ],
+ "RUSTSEC-2025-0020": [
+  "pyo3 0.19.2"
+ ],
+ "RUSTSEC-2026-0177": [
+  "pyo3 0.19.2"
+ ],
+ "RUSTSEC-2026-0194": [
+  "quick-xml 0.36.2",
+  "quick-xml 0.39.4"
+ ],
+ "RUSTSEC-2026-0195": [
+  "quick-xml 0.36.2",
+  "quick-xml 0.39.4"
+ ],
+ "GHSA-cq8v-f236-94qc": [
+  "rand 0.7.3",
+  "rand 0.8.5",
+  "rand 0.9.2"
+ ],
+ "RUSTSEC-2026-0097": [
+  "rand 0.7.3",
+  "rand 0.8.5",
+  "rand 0.9.2"
+ ],
+ "GHSA-4p46-pwfr-66x6": [
+  "ring 0.17.8"
+ ],
+ "RUSTSEC-2025-0009": [
+  "ring 0.17.8"
+ ],
+ "RUSTSEC-2026-0001": [
+  "rkyv 0.7.45"
+ ],
+ "RUSTSEC-2026-0235": [
+  "rkyv 0.7.45"
+ ],
+ "GHSA-c38w-74pg-36hr": [
+  "rsa 0.9.10",
+  "rsa 0.9.8"
+ ],
+ "RUSTSEC-2023-0071": [
+  "rsa 0.9.10",
+  "rsa 0.9.8"
+ ],
+ "GHSA-9c48-w39g-hm26": [
+  "rsa 0.9.8"
+ ],
+ "RUSTSEC-2026-0486": [
+  "rustix 1.0.5",
+  "rustix 1.1.4"
+ ],
+ "GHSA-c8m5-c952-6cm4": [
+  "rustls 0.21.12",
+  "rustls 0.23.13",
+  "rustls 0.23.41"
+ ],
+ "GHSA-h2v8-394m-p7vv": [
+  "rustls 0.21.12",
+  "rustls 0.23.13",
+  "rustls 0.23.41"
+ ],
+ "GHSA-w44r-93j7-qv28": [
+  "rustls 0.21.12",
+  "rustls 0.23.13",
+  "rustls 0.23.41"
+ ],
+ "RUSTSEC-2026-0346": [
+  "rustls 0.21.12",
+  "rustls 0.23.13",
+  "rustls 0.23.41"
+ ],
+ "RUSTSEC-2026-0349": [
+  "rustls 0.21.12",
+  "rustls 0.23.13",
+  "rustls 0.23.41"
+ ],
+ "GHSA-2mjx-qc3c-rqvc": [
+  "rustls 0.23.13",
+  "rustls 0.23.41"
+ ],
+ "GHSA-qg5g-gv98-5ffh": [
+  "rustls 0.23.13"
+ ],
+ "RUSTSEC-2024-0399": [
+  "rustls 0.23.13"
+ ],
+ "RUSTSEC-2026-0285": [
+  "rustls 0.23.13",
+  "rustls 0.23.41"
+ ],
+ "RUSTSEC-2026-0348": [
+  "rustls 0.23.13",
+  "rustls 0.23.41"
+ ],
+ "RUSTSEC-2025-0134": [
+  "rustls-pemfile 1.0.4",
+  "rustls-pemfile 2.2.0"
+ ],
+ "GHSA-82j2-j2ch-gfr8": [
+  "rustls-webpki 0.101.7",
+  "rustls-webpki 0.102.8"
+ ],
+ "GHSA-965h-392x-2mh5": [
+  "rustls-webpki 0.101.7",
+  "rustls-webpki 0.102.8"
+ ],
+ "GHSA-xgp8-3hg3-c2mh": [
+  "rustls-webpki 0.101.7",
+  "rustls-webpki 0.102.8"
+ ],
+ "RUSTSEC-2026-0098": [
+  "rustls-webpki 0.101.7",
+  "rustls-webpki 0.102.8"
+ ],
+ "RUSTSEC-2026-0099": [
+  "rustls-webpki 0.101.7",
+  "rustls-webpki 0.102.8"
+ ],
+ "RUSTSEC-2026-0104": [
+  "rustls-webpki 0.101.7",
+  "rustls-webpki 0.102.8"
+ ],
+ "RUSTSEC-2026-0382": [
+  "rustls-webpki 0.101.7",
+  "rustls-webpki 0.102.8",
+  "rustls-webpki 0.103.13"
+ ],
+ "GHSA-pwjx-qhcg-rvj4": [
+  "rustls-webpki 0.102.8"
+ ],
+ "RUSTSEC-2026-0049": [
+  "rustls-webpki 0.102.8"
+ ],
+ "RUSTSEC-2021-0140": [
+  "rusttype 0.9.3"
+ ],
+ "RUSTSEC-2026-0344": [
+  "ruzstd 0.8.3"
+ ],
+ "RUSTSEC-2021-0127": [
+  "serde_cbor 0.11.2"
+ ],
+ "RUSTSEC-2026-0650": [
+  "serde_json 1.0.128",
+  "serde_json 1.0.140",
+  "serde_json 1.0.145",
+  "serde_json 1.0.149",
+  "serde_json 1.0.150",
+  "serde_json 1.0.151"
+ ],
+ "RUSTSEC-2026-0659": [
+  "serde_json 1.0.128",
+  "serde_json 1.0.140",
+  "serde_json 1.0.145",
+  "serde_json 1.0.149",
+  "serde_json 1.0.150",
+  "serde_json 1.0.151"
+ ],
+ "RUSTSEC-2026-0649": [
+  "serde_json 1.0.140",
+  "serde_json 1.0.145",
+  "serde_json 1.0.149",
+  "serde_json 1.0.150",
+  "serde_json 1.0.151"
+ ],
+ "RUSTSEC-2026-0251": [
+  "sized-chunks 0.6.5"
+ ],
+ "RUSTSEC-2026-0255": [
+  "sized-chunks 0.6.5"
+ ],
+ "RUSTSEC-2021-0137": [
+  "sodiumoxide 0.2.7"
+ ],
+ "GHSA-xmrp-424f-vfpx": [
+  "sqlx 0.7.4"
+ ],
+ "RUSTSEC-2024-0363": [
+  "sqlx 0.7.4"
+ ],
+ "GHSA-3pv8-6f4r-ffg2": [
+  "tar 0.4.42"
+ ],
+ "GHSA-gchp-q4r4-x4ff": [
+  "tar 0.4.42"
+ ],
+ "GHSA-j4xf-2g29-59ph": [
+  "tar 0.4.42"
+ ],
+ "RUSTSEC-2026-0067": [
+  "tar 0.4.42"
+ ],
+ "RUSTSEC-2026-0068": [
+  "tar 0.4.42"
+ ],
+ "GHSA-r6v5-fh4h-64xc": [
+  "time 0.3.36"
+ ],
+ "RUSTSEC-2026-0009": [
+  "time 0.3.36"
+ ],
+ "GHSA-rr8g-9fpq-6wmg": [
+  "tokio 1.40.0"
+ ],
+ "RUSTSEC-2025-0023": [
+  "tokio 1.40.0"
+ ],
+ "RUSTSEC-2026-0386": [
+  "tokio 1.40.0",
+  "tokio 1.44.2",
+  "tokio 1.52.3"
+ ],
+ "GHSA-xwfj-jgwm-7wp5": [
+  "tracing-subscriber 0.3.18",
+  "tracing-subscriber 0.3.19"
+ ],
+ "RUSTSEC-2025-0055": [
+  "tracing-subscriber 0.3.18",
+  "tracing-subscriber 0.3.19"
+ ],
+ "RUSTSEC-2026-0192": [
+  "ttf-parser 0.15.2",
+  "ttf-parser 0.24.1"
+ ],
+ "RUSTSEC-2024-0449": [
+  "unsafe-libyaml 0.2.11"
+ ],
+ "RUSTSEC-2026-0592": [
+  "url 2.5.2",
+  "url 2.5.4",
+  "url 2.5.8"
+ ],
+ "RUSTSEC-2026-0257": [
+  "webbrowser 0.8.15"
+ ],
+ "RUSTSEC-2026-0383": [
+  "webpki-root-certs 1.0.8"
+ ],
+ "RUSTSEC-2026-0381": [
+  "webpki-roots 0.25.4"
+ ],
+ "RUSTSEC-2024-0320": [
+  "yaml-rust 0.4.5"
+ ],
+ "RUSTSEC-2026-0724": [
+  "zbus 3.15.2",
+  "zbus 4.4.0"
+ ],
+ "RUSTSEC-2026-0740": [
+  "zbus 3.15.2",
+  "zbus 4.4.0"
+ ],
+ "RUSTSEC-2026-0371": [
+  "zbus_names 2.6.1",
+  "zbus_names 3.0.0"
+ ],
+ "RUSTSEC-2026-0370": [
+  "zvariant 3.15.2",
+  "zvariant 4.2.0"
+ ],
+ "RUSTSEC-2026-0741": [
+  "zvariant 3.15.2",
+  "zvariant 4.2.0"
+ ],
+ "RUSTSEC-2026-0372": [
+  "zvariant_derive 3.15.2",
+  "zvariant_derive 4.2.0"
+ ]
+}

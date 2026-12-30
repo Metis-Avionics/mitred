@@ -1,0 +1,168 @@
+{
+  "bias": -4.508236508350772,
+  "boost_adjustments": [
+    0.0,
+    0.0,
+    0.0,
+    138.1550955796377
+  ],
+  "candidate_feasibility": {
+    "candidate": "TFH-1 orb-relay-messages legacy (v0/v1) app-data hash accepted without device public key binding",
+    "feasible_for_submission": false,
+    "gate_c_confirmed_security": false,
+    "gate_d_pass": true,
+    "scope_compliant": true,
+    "verdict": "INFEASIBLE — excluded by hard constraints regardless of presentation score (matchgorithm layer working as designed)"
+  },
+  "corpus": {
+    "entries": [
+      {
+        "features": [
+          0.9,
+          0.9,
+          0.95,
+          0.85
+        ],
+        "id": "H1-2110030 TFH race condition verification bypass",
+        "outcome": "resolved/paid",
+        "y": 1.0
+      },
+      {
+        "features": [
+          0.85,
+          0.75,
+          0.9,
+          0.8
+        ],
+        "id": "TFH disclosed IDOR GraphQL FetchMemberships",
+        "outcome": "resolved/paid",
+        "y": 1.0
+      },
+      {
+        "features": [
+          0.8,
+          0.55,
+          0.9,
+          0.75
+        ],
+        "id": "TFH disclosed underage-lock airplane-mode bypass",
+        "outcome": "resolved/paid",
+        "y": 1.0
+      },
+      {
+        "features": [
+          0.7,
+          0.6,
+          0.75,
+          0.05
+        ],
+        "id": "H1-4329581 nextjs (Leo)",
+        "outcome": "duplicate",
+        "y": 0.0
+      },
+      {
+        "features": [
+          0.7,
+          0.6,
+          0.75,
+          0.05
+        ],
+        "id": "H1-4329599 turborepo (Leo)",
+        "outcome": "duplicate",
+        "y": 0.0
+      },
+      {
+        "features": [
+          0.75,
+          0.35,
+          0.8,
+          0.3
+        ],
+        "id": "Directus collections-create 2026-12-19",
+        "outcome": "informative/false-positive",
+        "y": 0.0
+      }
+    ],
+    "n": 6,
+    "note": "disclosed/ledger outcomes only — survivorship caveat: undisclosed reports invisible to the model"
+  },
+  "final_weights": [
+    0.796786970407969,
+    1.5187409105016656,
+    0.9805813467729074,
+    142.6944345759899
+  ],
+  "fitted_weights_gd": [
+    0.796786970407969,
+    1.5187409105016656,
+    0.9805813467729074,
+    4.539338996352205
+  ],
+  "graph": {
+    "bfs_reach_from_first_variant": 31,
+    "edges": 240,
+    "nodes": 124
+  },
+  "heldout_loo_error": {
+    "after_boosting": 0.5,
+    "after_gradient_descent": 0.0,
+    "baseline_uniform": 0.5,
+    "decreased": true
+  },
+  "scope_label": "PROTOTYPE / DRY RUN — candidate gated out; nothing submitted; gate verdict unchanged",
+  "top5": [
+    {
+      "reranked": 0.9783333333333333,
+      "softmax": 0.008355224079101676,
+      "survival_prob": 1.0,
+      "variant_id": 7
+    },
+    {
+      "reranked": 0.9783333333333333,
+      "softmax": 0.008355224079101676,
+      "survival_prob": 1.0,
+      "variant_id": 58
+    },
+    {
+      "reranked": 0.9783333333333333,
+      "softmax": 0.008355224079101676,
+      "survival_prob": 1.0,
+      "variant_id": 18
+    },
+    {
+      "reranked": 0.9783333333333333,
+      "softmax": 0.008355224079101676,
+      "survival_prob": 1.0,
+      "variant_id": 72
+    },
+    {
+      "reranked": 0.9783333333333333,
+      "softmax": 0.008355224079101676,
+      "survival_prob": 1.0,
+      "variant_id": 4
+    }
+  ],
+  "variant_feasibility": {
+    "excluded": 0,
+    "feasible": 120
+  },
+  "variants_generated": 120,
+  "winner": {
+    "features": [
+      0.7666666666666666,
+      0.85,
+      0.975,
+      0.885
+    ],
+    "initial_ligi_rank": 2,
+    "margin_over_runner_up": 0.0,
+    "reranked_score": 0.9783333333333333,
+    "runner_up_id": 58,
+    "softmax_share": 0.008355224079101676,
+    "survival_prob": 1.0,
+    "tie_note": "fitted model saturates (survival_prob ~1.0) for the top cluster on this n=6 corpus; margin is 0.0 and the winner is the exact-selection tie-break (score, theLiGI rank, id) — reported, not hidden",
+    "tied_at_top": 27,
+    "title": "Pairing hash version confusion in orb-relay-messages",
+    "variant_id": 7
+  }
+}

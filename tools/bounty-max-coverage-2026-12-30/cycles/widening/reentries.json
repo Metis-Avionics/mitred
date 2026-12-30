@@ -1,0 +1,864 @@
+[
+ {
+  "handle": "files",
+  "name": "Files.com",
+  "url": "https://hackerone.com/files",
+  "offers_bounties": true,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 3,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 98,
+  "response_neutral_filled": false,
+  "surface_assets": 8,
+  "initial_score": 0.995,
+  "saturation": 0.0,
+  "validation_poor": false,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "Files.com SDKs (github.com/Files-com/files-sdk-{go,javascript,python,ruby,java,php,dotnet}) and Files.com MCP \u2014 asset 'Files.com SDKs and MCP' (OTHER, eligible_for_bounty=true); SDK repos verified public via Files.com docs/GitHub org (browser search 2026-12-30)",
+  "in_scope_count": 10,
+  "asset_types": [
+   "DOWNLOADABLE_EXECUTABLES",
+   "OTHER",
+   "URL"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Files.com SDKs and MCP",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "Full documentation for the Files.com SDK\u2019s can be found here: \nhttps://developers.files.com/#per-language-sdks\n\n\n"
+   }
+  ],
+  "miss_pattern": "Single OTHER asset naming SDKs+MCP; no SOURCE_CODE asset and no GitHub URL anywhere in the structured scope \u2014 the repo link exists only in Files.com's external developer docs.",
+  "caveats": "Scope evidence names the SDKs/MCP but not the repo URLs; repo URLs verified externally, flagged in the record.",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "stripe",
+  "name": "Stripe",
+  "url": "https://hackerone.com/stripe",
+  "offers_bounties": true,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 26,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 83,
+  "response_neutral_filled": false,
+  "surface_assets": 6,
+  "initial_score": 0.9575,
+  "saturation": 0.0,
+  "validation_poor": false,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "github.com/stripe/munkisrv; 'Stripe SDKs' incl. Stripe Agent Toolkit source github.com/stripe/ai; 'Stripe Retained Developer Tools' (link-cli, purl, mpp-rb, mpp-java, mpp-rs); 'Stripe-supported Connectors' (Adobe Commerce/Magento connector, stripe-commercetools-*-app, stripe-sfcc-b2c-connector); Metronome SDKs via WILDCARD asset instruction",
+  "in_scope_count": 58,
+  "asset_types": [
+   "APPLE_STORE_APP_ID",
+   "GOOGLE_PLAY_APP_ID",
+   "OTHER",
+   "URL",
+   "WILDCARD"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "WILDCARD",
+    "asset_identifier": "*.metronome.com",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "Stripe [acquired](https://stripe.com/newsroom/news/stripe-completes-metronome-acquisition) Metronome in January 2026.\n\nTo create an account for testing follow the steps below:\n* Visit metronome.com\n* Click \"Get started\" (not \"Talk to an expert\")\n* Choose 1-10 for \"How many employees are at your company?\"\n* Complete account sign-up using your @wearehackerone.com email\n\nScope for the bug bounty prog"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Munkisrv Open Source Project",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "https://github.com/stripe/munkisrv\n\nStripe's munkisrv open source project is in scope but severity is evaluated using Stripe specific threat models based on how it is used internally. Reports would have to demonstrate impact to Stripe's internal usage of munkisrv as a Munki repository server to be considered in scope. Examples would include a signed URL bypass, unauthorized access to CloudFront re"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Stripe Billing",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "Create and manage subscriptions, track usage, and issue invoices.\n\nSee Metronome for Stripe's usage-based billing solution. https://docs.stripe.com/billing/usage-based\n\nDocumentation:\n* https://stripe.com/docs/billing\n* https://docs.stripe.com/subscriptions\n* https://docs.stripe.com/invoicing\n\nSample Billing applications:\n* [stripe-samples/subscription-use-cases](https://github.com/stripe-samples/"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Stripe Checkout",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "Prebuilt, Stripe hosted checkout page\n\nURL: https://checkout.stripe.com/\nDocs: https://stripe.com/docs/payments/checkout\n\nSample Checkout applications:\n* [stripe-samples/checkout-subscription-and-add-on](https://github.com/stripe-samples/checkout-subscription-and-add-on): Uses Stripe Checkout to create a payment page that starts a subscription for a new customer.\n* [stripe-samples/checkout-one-tim"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Stripe Connect",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "Payments for platforms and marketplaces\n\nDocs: https://stripe.com/docs/connect\n\nSample Connect applications:\n* [stripe/stripe-demo-connect-kavholm-marketplace](https://github.com/stripe/stripe-demo-connect-kavholm-marketplace): Demo app for Global Marketplace using Stripe Connect\n* [stripe/stripe-connect-rocketrides](https://github.com/stripe/stripe-connect-rocketrides): Sample on-demand platform "
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Stripe Elements",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "Secure frontend UI component\n\nDocs: https://stripe.com/docs/stripe-js\n\nSample Stripe Elements application: [stripe/elements-examples](https://github.com/stripe/elements-examples): Stripe Elements examples"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Stripe Payments",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "Online payments\n\nDocs: https://stripe.com/docs/payments\n\nSample Payments application: [stripe-samples/accept-a-card-payment](https://github.com/stripe-samples/accept-a-card-payment): Learn how to accept a basic card payment on web, iOS, Android,\n\nStripe Payments also enables Agentic Commerce. Sell through agents, or embed commerce into your AI interface.\n\nDocumentation: https://docs.stripe.com/age"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Stripe SDKs",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "Libraries and tools for interacting with your Stripe integration. Includes the Stripe Agent Toolkit.\n\nStripe Agent Toolkit Documentation: https://docs.stripe.com/agents/quickstart\nStripe Agent Toolkit Sourcecode: https://github.com/stripe/ai\nSDK Documentation : https://stripe.com/docs/sdks\nTerminal SDKs Documentation: https://stripe.com/docs/terminal/payments/setup-integration\n\nBounty eligibility "
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Stripe Terminal",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "In-person and omnichannel payments\n\nDocs: https://stripe.com/docs/terminal\n\nSample Terminal application: [stripe/stripe-terminal-js-demo](https://github.com/stripe/stripe-terminal-js-demo): Demo app for the Stripe Terminal JS SDK"
+   },
+   {
+    "asset_type": "URL",
+    "asset_identifier": "js.stripe.com",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "https://stripe.com/docs/js\n\nSample Stripe.js application: https://github.com/stripe-samples/accept-a-card-payment"
+   },
+   {
+    "asset_type": "URL",
+    "asset_identifier": "mcp.stripe.com",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "https://docs.stripe.com/mcp\n\nStripe's MCP server implements Dynamic Client Registration by design. This enables any MCP-compatible client \u2014 Cursor, Claude, VS Code, Windsurf, and the broader ecosystem \u2014 to connect to Stripe's MCP server without requiring pre-registration. Requiring authentication at the registration endpoint would prevent interoperability with the open MCP ecosystem.\n\nThe security"
+   }
+  ],
+  "miss_pattern": "Code assets are typed OTHER; the filter required SOURCE_CODE type. Sample-app GitHub links in other assets' instructions are demos and were NOT counted \u2014 only the named maintained packages above.",
+  "caveats": "Munkisrv: severity judged on impact to Stripe's internal use only (asset instruction). SDKs: bounty eligibility restricted to supported main branches / latest published releases (asset instruction).",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "mongodb",
+  "name": "MongoDB",
+  "url": "https://hackerone.com/mongodb",
+  "offers_bounties": true,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 0,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 77,
+  "response_neutral_filled": false,
+  "surface_assets": 8,
+  "initial_score": 0.9425,
+  "saturation": 0.0,
+  "validation_poor": false,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "Open-source drivers (DOWNLOADABLE_EXECUTABLES 'Drivers': C, C++, Go, JVM, Node.js/TS, PHP, Python, Ruby, Rust, libmongocrypt); MongoDB Server [Core]; github.com/evergreen-ci/evergreen; github.com/mongodb-js/mongodb-mcp-server; 'MongoDB Owned GitHub Repositories' (github.com/mongodb org)",
+  "in_scope_count": 29,
+  "asset_types": [
+   "DOWNLOADABLE_EXECUTABLES",
+   "OTHER",
+   "URL",
+   "WILDCARD"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "DOWNLOADABLE_EXECUTABLES",
+    "asset_identifier": "Drivers",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "[Non-Core]\nThese are the following drivers that are in scope:\nAtlas SQL JDBC Driver\nAtlas SQL ODBC Driver\nC\nC++\nGo\nJVM (Java, Scala, Kotlin)\nLibmongocrypt\nNode.js/Typescript\nPHP\nPython\nRuby\nRust\nThe Swift Driver is not in scope and not eligible for bounty.\n"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Evergreen",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "[Non-Core]\nhttps://github.com/evergreen-ci/evergreen"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "MongoDB MCP Server",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "[Non-Core]\nhttps://github.com/mongodb-js/mongodb-mcp-server"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "MongoDB Owned GitHub Repositories",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "[Non-Core]\nOnly github.com/mongodb is considered to be eligible for bounty. Other MongoDB owned repositories are in scope, but not eligible for bounty.\nhttps://github.com/mongodb/kingfisher is out of scope and not eligible for bounty.\n"
+   }
+  ],
+  "miss_pattern": "All code assets are typed OTHER / DOWNLOADABLE_EXECUTABLES; GitHub URLs live in identifiers/instructions of those assets, not in SOURCE_CODE assets.",
+  "caveats": "'MongoDB Owned GitHub Repositories' asset: only github.com/mongodb org repos are bounty-eligible; other MongoDB-owned orgs in scope but not bounty-eligible. Drivers/Server are [Non-Core]/[Core] as quoted.",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "bitwarden",
+  "name": "Bitwarden",
+  "url": "https://hackerone.com/bitwarden",
+  "offers_bounties": false,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 11,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 98,
+  "response_neutral_filled": false,
+  "surface_assets": 12,
+  "initial_score": 0.895,
+  "saturation": 0.0,
+  "validation_poor": false,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "github.com/bitwarden/{clients,server,ios,android,directory-connector,key-connector,mcp-server,sdk-sm,sdk-go,self-host,helm-charts,splunk,sm-action,terraform-provider-bitwarden-secrets,sm-ansible,sm-kubernetes}",
+  "in_scope_count": 29,
+  "asset_types": [
+   "APPLE_STORE_APP_ID",
+   "GOOGLE_PLAY_APP_ID",
+   "OTHER",
+   "URL"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Bitwarden Browser Extension",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": "Official extension builds on all stores linked from https://bitwarden.com/download/#web-browser. The Safari extension ships with the Mac App Store desktop app. Links: https://chromewebstore.google.com/detail/nngceckbapebfimnlniiiahkandclblb https://addons.mozilla.org/en-US/firefox/addon/bitwarden-password-manager/ https://microsoftedge.microsoft.com/addons/detail/jbkfoedolllekgbhcbcoahefnbanhhlh h"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Bitwarden CLI",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": "Official Password Manager CLI builds from any listed distribution channel. Links: https://bitwarden.com/download/?app=cli https://www.npmjs.com/package/@bitwarden/cli https://snapcraft.io/bw https://community.chocolatey.org/packages/bitwarden-cli https://formulae.brew.sh/formula/bitwarden-cli Source: https://github.com/bitwarden/clients/tree/main/apps/cli"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Bitwarden Desktop",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": "Official desktop builds for Windows, macOS and Linux from any listed distribution channel. Includes the Safari extension bundled with the Mac App Store app. Links: https://bitwarden.com/download/?app=desktop https://www.microsoft.com/store/apps/9PJSDV0VPK04 https://apps.apple.com/us/app/bitwarden/id1352778147 https://flathub.org/apps/com.bitwarden.desktop https://snapcraft.io/bitwarden https://for"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Bitwarden Directory Connector",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": " Official Directory Connector desktop app and CLI. Links: https://github.com/bitwarden/directory-connector/releases Source: https://github.com/bitwarden/directory-connector"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Bitwarden Key Connector",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": "Official Key Connector container image. Links: https://github.com/orgs/bitwarden/packages/container/package/key-connector Source: https://github.com/bitwarden/key-connector"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Bitwarden MCP Server",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": "Official MCP server npm package. Links: https://www.npmjs.com/package/@bitwarden/mcp-server Source: https://github.com/bitwarden/mcp-server"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Bitwarden Secrets Manager - CLI (bws)",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": "Official bws binaries, crate and container image. Links: https://crates.io/crates/bws https://github.com/bitwarden/sdk-sm/releases https://github.com/orgs/bitwarden/packages/container/package/bws Source: https://github.com/bitwarden/sdk-sm/tree/main/crates/bws"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Bitwarden Secrets Manager - Integrations",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": "Official GitHub Action, Ansible collection, Terraform provider and Kubernetes operator. Links: https://github.com/marketplace/actions/bitwarden-secrets-manager-github-action https://galaxy.ansible.com/ui/repo/published/bitwarden/secrets/ https://registry.terraform.io/providers/bitwarden/bitwarden-secrets https://github.com/orgs/bitwarden/packages/container/package/sm-operator Source: https://githu"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Bitwarden Secrets Manager - SDKs",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": "Official Secrets Manager SDK packages (Node.js, Python, .NET, Go). Links: https://www.npmjs.com/package/@bitwarden/sdk-napi https://pypi.org/project/bitwarden-sdk/ https://www.nuget.org/packages/Bitwarden.Secrets.Sdk https://github.com/bitwarden/sdk-go Source: https://github.com/bitwarden/sdk-sm/tree/main/languages https://github.com/bitwarden/sdk-go"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Bitwarden Self-Host",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": "Official self-host deployment tooling: the installer script, setup and nginx images, the lite image packaging, and Helm charts. Server services inside the self-host images are covered by the Bitwarden Server asset. QA/dev images (web-*-cloud, web-usdev, seederapi, passwordless-test-api) are out of scope. Links: https://func.bitwarden.com/api/dl/?app=self-host&platform=linux https://charts.bitwarde"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Bitwarden Server",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": "Bitwarden server services, both as run in Bitwarden cloud (US and EU regions) and as shipped in the official self-host server images. Cloud hosts: https://api.bitwarden.com https://api.bitwarden.eu https://identity.bitwarden.com https://identity.bitwarden.eu https://notifications.bitwarden.com https://notifications.bitwarden.eu https://events.bitwarden.com https://events.bitwarden.eu https://icons"
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Bitwarden Splunk App",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": "Bitwarden Event Logs app for Splunk. Links: https://splunkbase.splunk.com/app/6592 Source: https://github.com/bitwarden/splunk"
+   },
+   {
+    "asset_type": "APPLE_STORE_APP_ID",
+    "asset_identifier": "com.8bit.bitwarden",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": "Official Bitwarden Password Manager iOS app. Links: https://apps.apple.com/app/bitwarden-password-manager/id1137397744 Source: https://github.com/bitwarden/ios"
+   },
+   {
+    "asset_type": "GOOGLE_PLAY_APP_ID",
+    "asset_identifier": "com.bitwarden.authenticator",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": "Official Bitwarden Authenticator Android app. Links: https://play.google.com/store/apps/details?id=com.bitwarden.authenticator Source: https://github.com/bitwarden/android\n\nOfficial Bitwarden Authenticator iOS app. Links: https://apps.apple.com/app/bitwarden-authenticator/id6497335175 Source: https://github.com/bitwarden/ios"
+   }
+  ],
+  "miss_pattern": "GitHub repo URLs appear only in asset instruction text ('Source: https://github.com/bitwarden/...') on OTHER / URL / app-store assets; no asset is typed SOURCE_CODE, so the type-keyed filter saw nothing.",
+  "caveats": "Programme-level offers_bounties=false in the directory snapshot (VDP terms) despite the full OSS estate being in scope; every asset is eligible_for_bounty=false.",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "semtech",
+  "name": "Semtech",
+  "url": "https://hackerone.com/semtech",
+  "offers_bounties": false,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 0,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 84,
+  "response_neutral_filled": false,
+  "surface_assets": 9,
+  "initial_score": 0.86,
+  "saturation": 0.0,
+  "validation_poor": true,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "github.com/Lora-net/{usp,usp_zephyr,sx1302_hal,sx1302_spi_usb_bridge,LoRa_Basics_ModemE,one_channel_hub,lora_gateway,packet_forwarder,gateway_2g4_hal}",
+  "in_scope_count": 42,
+  "asset_types": [
+   "DOWNLOADABLE_EXECUTABLES",
+   "HARDWARE",
+   "OTHER",
+   "URL",
+   "WILDCARD"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "DOWNLOADABLE_EXECUTABLES",
+    "asset_identifier": "Any LoRa Software product",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": "NOTE THESE ARE THE IN-SCOPE ASSETS FOR LORA SOFTWARE:\n\n\u2022\thttps://github.com/Lora-net/usp\n\u2022\thttps://github.com/Lora-net/usp_zephyr\n\u2022\thttps://github.com/Lora-net/sx1302_hal\n\u2022\thttps://github.com/Lora-net/sx1302_spi_usb_bridge\n\u2022\thttps://github.com/Lora-net/LoRa_Basics_ModemE\nOlder or secondary repositories related to gateway products which are still relevant for products available on the market:\n\u2022\thtt"
+   }
+  ],
+  "miss_pattern": "The nine repos are listed inside the instruction text of one DOWNLOADABLE_EXECUTABLES asset ('Any LoRa Software product'); no SOURCE_CODE asset exists.",
+  "caveats": "VDP (offers_bounties=false); repos are firmware/gateway code \u2014 cycles are local-code only, hardware findings out of scope of this lane.",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "paypal",
+  "name": "PayPal",
+  "url": "https://hackerone.com/paypal",
+  "offers_bounties": true,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 13,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 94,
+  "response_neutral_filled": false,
+  "surface_assets": 2,
+  "initial_score": 0.8517,
+  "saturation": 0.0,
+  "validation_poor": false,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "'Braintree SDK' and 'PayPal SDK' assets (OTHER, eligible_for_bounty=true). SDK code is public: github.com/braintree/* (braintree-web, braintree_java, braintree_ios, braintree_android, .NET/Python/Ruby/PHP libraries) and github.com/paypal/* (paypal-sdk-client et al.) \u2014 verified via browser search 2026-12-30",
+  "in_scope_count": 42,
+  "asset_types": [
+   "APPLE_STORE_APP_ID",
+   "GOOGLE_PLAY_APP_ID",
+   "OTHER",
+   "URL"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Braintree SDK",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": ""
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "PayPal SDK",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": ""
+   }
+  ],
+  "miss_pattern": "SDK assets are typed OTHER with empty instructions; the filter keyed on SOURCE_CODE type and on GitHub URLs, neither present.",
+  "caveats": "Asset instructions are empty \u2014 which exact SDK repos PayPal considers in scope is not enumerated in the structured scope; repo identification is external and flagged unverified.",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "elastic",
+  "name": "Elastic",
+  "url": "https://hackerone.com/elastic",
+  "offers_bounties": true,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 14,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 99,
+  "response_neutral_filled": false,
+  "surface_assets": 1,
+  "initial_score": 0.8308,
+  "saturation": 0.0,
+  "validation_poor": false,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "GitHub Actions workflows (.github/workflows) across the github.com/elastic org \u2014 asset 'Software Supply Chain' (OTHER, eligible_for_bounty=true)",
+  "in_scope_count": 34,
+  "asset_types": [
+   "OTHER",
+   "WILDCARD"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Software Supply Chain",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "Includes threats highlighted by SLSA https://slsa.dev/spec/v0.1/threats\n\n- Source\n- Build\n- Dependencies\n- Package\n\nSpecifically \n\n- Github Workflows in our repositories https://github.com/elastic - look under the .github/workflows directory\n- Dependency Confusion. When reporting dependency confusion attacks please include verifiable proof that the dependency has been downloaded by Elastic employe"
+   }
+  ],
+  "miss_pattern": "The code surface is named only in an OTHER asset's instruction text; no SOURCE_CODE asset.",
+  "caveats": "Narrow surface: supply-chain scope only (workflows, dependency confusion with proof requirements) \u2014 NOT Elastic product code generally.",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "3cx",
+  "name": "3CX",
+  "url": "https://hackerone.com/3cx",
+  "offers_bounties": true,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 0,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 85,
+  "response_neutral_filled": false,
+  "surface_assets": 1,
+  "initial_score": 0.7958,
+  "saturation": 0.0,
+  "validation_poor": false,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "3CX Live Chat WordPress plugin \u2014 asset (OTHER, eligible_for_bounty=true) links https://wordpress.org/plugins/wp-live-chat-support/ ; WordPress plugin code is public (wordpress.org plugin SVN/GitHub mirrors)",
+  "in_scope_count": 14,
+  "asset_types": [
+   "APPLE_STORE_APP_ID",
+   "DOWNLOADABLE_EXECUTABLES",
+   "GOOGLE_PLAY_APP_ID",
+   "OTHER",
+   "URL",
+   "WINDOWS_APP_STORE_APP_ID"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "3CX Live chat WordPress plugin",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "This is a plugin that integrates 3CX Livechat into a WordPress site. A 3CX installation is required (On Premise or in the Cloud).\n\nLink to the plugin: https://wordpress.org/plugins/wp-live-chat-support/\nLink to the documentation: https://www.3cx.com/docs/manual/live-chat/"
+   }
+  ],
+  "miss_pattern": "Public code is a WordPress.org plugin referenced by an OTHER asset; no SOURCE_CODE type, no GitHub URL.",
+  "caveats": "Plugin scope note in the asset: a 3CX installation is required to run it; code reading/local WP harness is still immediately possible.",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "pingidentity",
+  "name": "Ping Identity",
+  "url": "https://hackerone.com/pingidentity",
+  "offers_bounties": true,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 8,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 81,
+  "response_neutral_filled": false,
+  "surface_assets": 1,
+  "initial_score": 0.7858,
+  "saturation": 0.0,
+  "validation_poor": false,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "github.com/pingidentity/bug-bounty-server-profiles \u2014 asset 'Ping Identity Docker Images' (OTHER, eligible_for_bounty=true): 'Only assets available here are in scope: https://github.com/pingidentity/bug-bounty-server-profiles/'",
+  "in_scope_count": 11,
+  "asset_types": [
+   "OTHER",
+   "URL",
+   "WILDCARD"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Ping Identity Docker Images",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "Only assets available here are in scope: https://github.com/pingidentity/bug-bounty-server-profiles/"
+   }
+  ],
+  "miss_pattern": "GitHub URL appears only in an OTHER asset's instruction text.",
+  "caveats": "Thin surface: the repo holds Docker server-profile definitions for Ping products, not the products' own source; expect config/profile-class findings only.",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "notion",
+  "name": "Notion Labs, Inc.",
+  "url": "https://hackerone.com/notion",
+  "offers_bounties": true,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 0,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 80,
+  "response_neutral_filled": false,
+  "surface_assets": 1,
+  "initial_score": 0.7833,
+  "saturation": 0.0,
+  "validation_poor": false,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "'Github Repositories or other public artifacts owned by makenotion' (OTHER, eligible_for_bounty=true) \u2014 the public repos of the makenotion GitHub org (its official API client libraries live there)",
+  "in_scope_count": 13,
+  "asset_types": [
+   "AI_MODEL",
+   "DOWNLOADABLE_EXECUTABLES",
+   "GOOGLE_PLAY_APP_ID",
+   "OTHER",
+   "URL"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Github Repositories or other public artifacts owned by makenotion",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": ""
+   }
+  ],
+  "miss_pattern": "GitHub-org scope carried as a free-text OTHER asset name; no URL and no SOURCE_CODE type for the filter to key on.",
+  "caveats": "Which makenotion repos are public vs private is not enumerated in scope; public subset only is attackable.",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "epicgames",
+  "name": "Epic Games",
+  "url": "https://hackerone.com/epicgames",
+  "offers_bounties": true,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 0,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 80,
+  "response_neutral_filled": false,
+  "surface_assets": 1,
+  "initial_score": 0.7833,
+  "saturation": 0.0,
+  "validation_poor": false,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "EOS C# SDK \u2014 asset (DOWNLOADABLE_EXECUTABLES, eligible_for_bounty=true) linking the Epic dev-portal SDK download",
+  "in_scope_count": 84,
+  "asset_types": [
+   "APPLE_STORE_APP_ID",
+   "DOWNLOADABLE_EXECUTABLES",
+   "OTHER",
+   "OTHER_APK",
+   "URL",
+   "WILDCARD"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "DOWNLOADABLE_EXECUTABLES",
+    "asset_identifier": "EOS C# SDK",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "[C# SDK] (https://dev.epicgames.com/portal/api/v2/services/sdk/download/?sdkType=c_sharp)"
+   }
+  ],
+  "miss_pattern": "SDK carried as DOWNLOADABLE_EXECUTABLES in the bounty programme; the sibling epicgames-vdp programme (already a candidate) carries 'EOS SDK' as SOURCE_CODE \u2014 same surface, two programmes, two types.",
+  "caveats": "OVERLAP: surface duplicates the existing epicgames-vdp candidate's EOS SDK. Merge, do not double-queue; this handle is the bounty-paying one.",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "gocd",
+  "name": "GoCD",
+  "url": "https://hackerone.com/gocd",
+  "offers_bounties": false,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 14,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 100,
+  "response_neutral_filled": false,
+  "surface_assets": 1,
+  "initial_score": 0.7333,
+  "saturation": 0.0,
+  "validation_poor": false,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "GoCD server itself: the sole asset 'GoCD (https://www.gocd.org/download)' (DOWNLOADABLE_EXECUTABLES) is the Apache-2.0 open-source product; main repo github.com/gocd/gocd verified via browser search 2026-12-30",
+  "in_scope_count": 1,
+  "asset_types": [
+   "DOWNLOADABLE_EXECUTABLES"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "DOWNLOADABLE_EXECUTABLES",
+    "asset_identifier": "GoCD (https://www.gocd.org/download)",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": ""
+   }
+  ],
+  "miss_pattern": "OSS product carried as a downloadable-binary asset type; the filter treated DOWNLOADABLE_EXECUTABLES as binary-only.",
+  "caveats": "VDP (offers_bounties=false). Silver-corpus disclosed count 14 \u2014 real attention exists despite vulntel absence.",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "torproject",
+  "name": "Tor",
+  "url": "https://hackerone.com/torproject",
+  "offers_bounties": true,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 53,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 50,
+  "response_neutral_filled": false,
+  "surface_assets": 1,
+  "initial_score": 0.7083,
+  "saturation": 0.0,
+  "validation_poor": false,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "Tor Browser \u2014 asset 'Tor Browser' (OTHER, eligible_for_bounty=true); instruction gives the source: https://gitlab.torproject.org/tpo/applications/tor-browser",
+  "in_scope_count": 1,
+  "asset_types": [
+   "OTHER"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Tor Browser",
+    "eligible_for_bounty": true,
+    "instruction_excerpt": "https://gitlab.torproject.org/tpo/applications/tor-browser\n\nIt's a good start to look at the latest stable, alpha, and nightly builds. The former can be found at https://www.torproject.org/download/ and nightlies can be obtained via http://umj4zbqdfcyevlkgqgpq6foxk3z75zzxsbgt5jqmfxofrbrjh3crbnad.onion/nightly-builds/tor-browser-builds/."
+   }
+  ],
+  "miss_pattern": "Single OTHER asset; the GitLab source URL is in the instruction text only.",
+  "caveats": "Highest local-corpus attention of any re-entry (53 silver disclosed) \u2014 vulntel-basis competition 0 badly understates competition here; coordinator should rerank with the local count.",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "bose_vdp",
+  "name": "Bose (VDP)",
+  "url": "https://hackerone.com/bose_vdp",
+  "offers_bounties": false,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 0,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 85,
+  "response_neutral_filled": false,
+  "surface_assets": 1,
+  "initial_score": 0.6958,
+  "saturation": 0.0,
+  "validation_poor": true,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "Asset named 'Bose Source Code' (OTHER, eligible_for_bounty=false, no instruction text)",
+  "in_scope_count": 12,
+  "asset_types": [
+   "HARDWARE",
+   "OTHER",
+   "URL",
+   "WILDCARD"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Bose Source Code",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": ""
+   }
+  ],
+  "miss_pattern": "A source-code asset in substance, typed OTHER with a free-text name; the type-keyed filter missed it.",
+  "caveats": "WEAKEST re-entry: no instruction, no repo named \u2014 which Bose code is public/in scope is unverified. Coordinator should confirm scope with the programme before any cycle.",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "formassembly",
+  "name": "FormAssembly",
+  "url": "https://hackerone.com/formassembly",
+  "offers_bounties": false,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 6,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 80,
+  "response_neutral_filled": false,
+  "surface_assets": 1,
+  "initial_score": 0.6833,
+  "saturation": 0.0,
+  "validation_poor": false,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "FormAssembly WordPress plugin \u2014 the asset identifier itself is https://wordpress.org/plugins/formassembly-web-forms/ (OTHER); plugin code is public via the wordpress.org plugin repository",
+  "in_scope_count": 7,
+  "asset_types": [
+   "APPLE_STORE_APP_ID",
+   "OTHER",
+   "URL"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "https://wordpress.org/plugins/formassembly-web-forms/ ",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": "This is our plugin for Wordpress."
+   }
+  ],
+  "miss_pattern": "Asset typed OTHER; identifier is a wordpress.org URL, not a GitHub URL and not SOURCE_CODE type.",
+  "caveats": "Silver-corpus disclosed count 6 \u2014 some attention exists despite vulntel absence.",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "finnair_vdp",
+  "name": "Finnair Vulnerability Disclosure",
+  "url": "https://hackerone.com/finnair_vdp",
+  "offers_bounties": false,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 0,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 77,
+  "response_neutral_filled": false,
+  "surface_assets": 1,
+  "initial_score": 0.6758,
+  "saturation": 0.0,
+  "validation_poor": true,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "Asset named 'GitHub (FinnairOyj)' (OTHER, eligible_for_bounty=false) \u2014 the FinnairOyj GitHub org's public repos",
+  "in_scope_count": 41,
+  "asset_types": [
+   "API",
+   "APPLE_STORE_APP_ID",
+   "CIDR",
+   "GOOGLE_PLAY_APP_ID",
+   "OTHER",
+   "URL",
+   "WILDCARD"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "GitHub (FinnairOyj)",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": ""
+   }
+  ],
+  "miss_pattern": "GitHub-org scope carried as a free-text OTHER asset name; no URL for the filter to key on (compare Databricks, which passed only because its org appeared as a URL asset).",
+  "caveats": "VDP; which FinnairOyj repos are public is not enumerated in scope.",
+  "lane": "widening",
+  "suppression_allowed": false
+ },
+ {
+  "handle": "hyland_software",
+  "name": "Hyland Software",
+  "url": "https://hackerone.com/hyland_software",
+  "offers_bounties": false,
+  "disclosed_reports": 0,
+  "disclosed_known": false,
+  "disclosed_unverified": true,
+  "disclosed_reports_local_corpus": 0,
+  "disclosed_local_source": "hackerone-disclosed-corpus-2026-12-30 silver_normalised.jsonl count (different feed from vulntel; supplementary, not used in initial_score)",
+  "competition": 0.0,
+  "response_efficiency_pct": 57,
+  "response_neutral_filled": false,
+  "surface_assets": 2,
+  "initial_score": 0.6592,
+  "saturation": 0.0,
+  "validation_poor": true,
+  "last_scope_addition": null,
+  "source_code_assets": "",
+  "github_assets": "",
+  "widening_public_code_assets": "Assets 'Alfresco' and 'Nuxeo' (OTHER, eligible_for_bounty=false). Both are Hyland's open-source products: Alfresco source at github.com/Alfresco (LGPL, Community edition) and Nuxeo at github.com/nuxeo (Apache-2.0) \u2014 verified via browser search 2026-12-30 (Hyland's own FOSDEM/Hyland Community material)",
+  "in_scope_count": 14,
+  "asset_types": [
+   "OTHER",
+   "WILDCARD"
+  ],
+  "scope_evidence": [
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Alfresco ",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": ""
+   },
+   {
+    "asset_type": "OTHER",
+    "asset_identifier": "Nuxeo",
+    "eligible_for_bounty": false,
+    "instruction_excerpt": ""
+   }
+  ],
+  "miss_pattern": "OSS products named as plain OTHER product assets; no SOURCE_CODE type and no repo URL in scope.",
+  "caveats": "VDP. Scope does not distinguish Alfresco Community (open) from Enterprise (closed) components \u2014 public repos are the attackable subset.",
+  "lane": "widening",
+  "suppression_allowed": false
+ }
+]

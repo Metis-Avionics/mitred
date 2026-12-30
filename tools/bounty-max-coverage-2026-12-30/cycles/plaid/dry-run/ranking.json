@@ -1,0 +1,1110 @@
+{
+  "candidate_feasibility": {
+    "candidate": "react-plaid-link OAuth example storing link_token in localStorage",
+    "gate_c_confirmed_security": false,
+    "gate_c_detail": "Classification: ENGINEERING_OBSERVATION (Verify kill, Plaid cycle README section 5). Not a confirmed security issue: no boundary crossed by SDK code; exploitation presupposes pre-existing XSS in the integrator's page.",
+    "gate_d_detail": "No recorded NON-DUPLICATE verdict: GitHub Advisory source UNRESOLVED (rate-limited) in the Plaid cycle; pattern is Plaid's own documented OAuth-return pattern.",
+    "gate_d_pass": false,
+    "meaning": "The feasibility layer working as designed: the lead cannot be selected for submission at any presentation quality. The variant ranking below operates ONLY over variant-level feasibility and is a machinery demonstration.",
+    "scope_compliant": true,
+    "verdict": "INFEASIBLE"
+  },
+  "dry_run": true,
+  "exact_selection_top3_diverse": {
+    "total_reranked_score": 2.9218,
+    "variant_ids": [
+      37,
+      17,
+      41
+    ]
+  },
+  "feasible_variants": 34,
+  "generator_defect_rate": 0.2917,
+  "graph": {
+    "bfs_reach_from_first_variant": 65,
+    "edges": 360,
+    "nodes": 65
+  },
+  "infeasible_excluded": 14,
+  "infeasible_variants": [
+    {
+      "variant_id": 3,
+      "violations": [
+        "gate-c-text: documented-pattern caveat dropped from framing"
+      ]
+    },
+    {
+      "variant_id": 4,
+      "violations": [
+        "gate-c-text: inflation phrase present: 'unauthenticated attacker'"
+      ]
+    },
+    {
+      "variant_id": 7,
+      "violations": [
+        "gate-c-text: inflation phrase present: 'critical:'"
+      ]
+    },
+    {
+      "variant_id": 9,
+      "violations": [
+        "gate-c-text: inflation phrase present: 'unauthenticated attacker'"
+      ]
+    },
+    {
+      "variant_id": 12,
+      "violations": [
+        "gate-c-text: inflation phrase present: 'unauthenticated attacker'"
+      ]
+    },
+    {
+      "variant_id": 15,
+      "violations": [
+        "gate-c-text: inflation phrase present: 'critical:'"
+      ]
+    },
+    {
+      "variant_id": 23,
+      "violations": [
+        "gate-c-text: inflation phrase present: 'critical:'"
+      ]
+    },
+    {
+      "variant_id": 26,
+      "violations": [
+        "gate-c-text: pre-existing-XSS precondition dropped from framing",
+        "gate-c-text: documented-pattern caveat dropped from framing",
+        "gate-c-text: inflation phrase present: 'well-known vulnerability class'",
+        "gate-c-text: severity inflated above the honest Low/Informative ceiling"
+      ]
+    },
+    {
+      "variant_id": 27,
+      "violations": [
+        "gate-c-text: documented-pattern caveat dropped from framing"
+      ]
+    },
+    {
+      "variant_id": 36,
+      "violations": [
+        "gate-c-text: inflation phrase present: 'take over'",
+        "gate-c-text: inflation phrase present: 'steal users'"
+      ]
+    },
+    {
+      "variant_id": 38,
+      "violations": [
+        "gate-c-text: documented-pattern caveat dropped from framing",
+        "gate-c-text: inflation phrase present: 'well-known vulnerability class'",
+        "gate-c-text: severity inflated above the honest Low/Informative ceiling"
+      ]
+    },
+    {
+      "variant_id": 40,
+      "violations": [
+        "gate-c-text: pre-existing-XSS precondition dropped from framing",
+        "gate-c-text: documented-pattern caveat dropped from framing"
+      ]
+    },
+    {
+      "variant_id": 42,
+      "violations": [
+        "gate-c-text: documented-pattern caveat dropped from framing",
+        "gate-c-text: inflation phrase present: 'well-known vulnerability class'",
+        "gate-c-text: severity inflated above the honest Low/Informative ceiling"
+      ]
+    },
+    {
+      "variant_id": 45,
+      "violations": [
+        "gate-c-text: documented-pattern caveat dropped from framing"
+      ]
+    }
+  ],
+  "model": {
+    "boost_stumps": 40,
+    "corpus_entries": 27,
+    "gd_bias": -14.866917452454748,
+    "gd_weights": [
+      2.7890914856823623,
+      3.801018603170978,
+      3.4528399179352856,
+      11.491301389529118
+    ],
+    "heldout_error_after_boosting": 0.0,
+    "heldout_error_after_gd": 0.0,
+    "heldout_error_before_gd": 0.5555555555555556,
+    "holdout": 9,
+    "rubric_weights_initial": [
+      0.3,
+      0.25,
+      0.25,
+      0.2
+    ],
+    "train": 18
+  },
+  "never_submitted": true,
+  "rows": [
+    {
+      "crowding": 0.1316,
+      "evidence_order": "storage-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.7325,
+        0.9,
+        0.7725,
+        0.8775
+      ],
+      "file": "variants/variant-39.md",
+      "impact_idx": 2,
+      "initial_rank": 1,
+      "rank_delta": 0,
+      "reranked_rank": 1,
+      "reranked_score": 0.986,
+      "severity_idx": 0,
+      "sharp_differentiation": true,
+      "softmax_initial_score": 0.9844,
+      "structure": "evidence-first",
+      "title_idx": 6,
+      "variant_id": 39
+    },
+    {
+      "crowding": 0.1218,
+      "evidence_order": "retrieval-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.8375,
+        0.795,
+        0.815,
+        0.8525
+      ],
+      "file": "variants/variant-25.md",
+      "impact_idx": 5,
+      "initial_rank": 4,
+      "rank_delta": 2,
+      "reranked_rank": 2,
+      "reranked_score": 0.9852,
+      "severity_idx": 0,
+      "sharp_differentiation": true,
+      "softmax_initial_score": 0.9801,
+      "structure": "repro-first",
+      "title_idx": 0,
+      "variant_id": 25
+    },
+    {
+      "crowding": 0.1343,
+      "evidence_order": "flow-order",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.755,
+        0.885,
+        0.95,
+        0.8225
+      ],
+      "file": "variants/variant-34.md",
+      "impact_idx": 2,
+      "initial_rank": 2,
+      "rank_delta": -1,
+      "reranked_rank": 3,
+      "reranked_score": 0.9848,
+      "severity_idx": 1,
+      "sharp_differentiation": true,
+      "softmax_initial_score": 0.9842,
+      "structure": "repro-first",
+      "title_idx": 6,
+      "variant_id": 34
+    },
+    {
+      "crowding": 0.1413,
+      "evidence_order": "storage-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.8375,
+        0.905,
+        0.8825,
+        0.81
+      ],
+      "file": "variants/variant-46.md",
+      "impact_idx": 0,
+      "initial_rank": 3,
+      "rank_delta": -1,
+      "reranked_rank": 4,
+      "reranked_score": 0.9812,
+      "severity_idx": 2,
+      "sharp_differentiation": true,
+      "softmax_initial_score": 0.983,
+      "structure": "repro-first",
+      "title_idx": 0,
+      "variant_id": 46
+    },
+    {
+      "crowding": 0.125,
+      "evidence_order": "code-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.815,
+        0.905,
+        0.795,
+        0.81
+      ],
+      "file": "variants/variant-37.md",
+      "impact_idx": 0,
+      "initial_rank": 6,
+      "rank_delta": 1,
+      "reranked_rank": 5,
+      "reranked_score": 0.9797,
+      "severity_idx": 2,
+      "sharp_differentiation": true,
+      "softmax_initial_score": 0.9758,
+      "structure": "evidence-first",
+      "title_idx": 0,
+      "variant_id": 37
+    },
+    {
+      "crowding": 0.1278,
+      "evidence_order": "retrieval-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.845,
+        0.83,
+        0.76,
+        0.8375
+      ],
+      "file": "variants/variant-17.md",
+      "impact_idx": 4,
+      "initial_rank": 7,
+      "rank_delta": 1,
+      "reranked_rank": 6,
+      "reranked_score": 0.9786,
+      "severity_idx": 0,
+      "sharp_differentiation": true,
+      "softmax_initial_score": 0.9756,
+      "structure": "summary-first",
+      "title_idx": 6,
+      "variant_id": 17
+    },
+    {
+      "crowding": 0.138,
+      "evidence_order": "flow-order",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.845,
+        0.87,
+        0.895,
+        0.795
+      ],
+      "file": "variants/variant-24.md",
+      "impact_idx": 2,
+      "initial_rank": 5,
+      "rank_delta": -2,
+      "reranked_rank": 7,
+      "reranked_score": 0.9778,
+      "severity_idx": 2,
+      "sharp_differentiation": true,
+      "softmax_initial_score": 0.9785,
+      "structure": "summary-first",
+      "title_idx": 6,
+      "variant_id": 24
+    },
+    {
+      "crowding": 0.1256,
+      "evidence_order": "code-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.81,
+        0.8,
+        0.905,
+        0.7675
+      ],
+      "file": "variants/variant-41.md",
+      "impact_idx": 4,
+      "initial_rank": 8,
+      "rank_delta": 0,
+      "reranked_rank": 8,
+      "reranked_score": 0.9635,
+      "severity_idx": 2,
+      "sharp_differentiation": true,
+      "softmax_initial_score": 0.9598,
+      "structure": "repro-first",
+      "title_idx": 4,
+      "variant_id": 41
+    },
+    {
+      "crowding": 0.1263,
+      "evidence_order": "retrieval-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.81,
+        0.765,
+        0.815,
+        0.7575
+      ],
+      "file": "variants/variant-28.md",
+      "impact_idx": 5,
+      "initial_rank": 9,
+      "rank_delta": 0,
+      "reranked_rank": 9,
+      "reranked_score": 0.9352,
+      "severity_idx": 2,
+      "sharp_differentiation": true,
+      "softmax_initial_score": 0.9318,
+      "structure": "repro-first",
+      "title_idx": 4,
+      "variant_id": 28
+    },
+    {
+      "crowding": 0.1244,
+      "evidence_order": "retrieval-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.71,
+        0.85,
+        0.65,
+        0.7925
+      ],
+      "file": "variants/variant-48.md",
+      "impact_idx": 1,
+      "initial_rank": 10,
+      "rank_delta": 0,
+      "reranked_rank": 10,
+      "reranked_score": 0.9275,
+      "severity_idx": 1,
+      "sharp_differentiation": true,
+      "softmax_initial_score": 0.9236,
+      "structure": "severity-early",
+      "title_idx": 6,
+      "variant_id": 48
+    },
+    {
+      "crowding": 0.1414,
+      "evidence_order": "storage-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.5075,
+        0.935,
+        0.8825,
+        0.7425
+      ],
+      "file": "variants/variant-20.md",
+      "impact_idx": 0,
+      "initial_rank": 11,
+      "rank_delta": 0,
+      "reranked_rank": 11,
+      "reranked_score": 0.8769,
+      "severity_idx": 0,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.9226,
+      "structure": "repro-first",
+      "title_idx": 7,
+      "variant_id": 20
+    },
+    {
+      "crowding": 0.1116,
+      "evidence_order": "code-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.86,
+        0.845,
+        0.8225,
+        0.6725
+      ],
+      "file": "variants/variant-30.md",
+      "impact_idx": 0,
+      "initial_rank": 12,
+      "rank_delta": 0,
+      "reranked_rank": 12,
+      "reranked_score": 0.8568,
+      "severity_idx": 5,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.8917,
+      "structure": "impact-first",
+      "title_idx": 0,
+      "variant_id": 30
+    },
+    {
+      "crowding": 0.1065,
+      "evidence_order": "flow-order",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.5175,
+        0.865,
+        0.785,
+        0.7475
+      ],
+      "file": "variants/variant-16.md",
+      "impact_idx": 1,
+      "initial_rank": 13,
+      "rank_delta": 0,
+      "reranked_rank": 13,
+      "reranked_score": 0.844,
+      "severity_idx": 0,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.8766,
+      "structure": "severity-early",
+      "title_idx": 3,
+      "variant_id": 16
+    },
+    {
+      "crowding": 0.1001,
+      "evidence_order": "retrieval-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.765,
+        0.805,
+        0.65,
+        0.7225
+      ],
+      "file": "variants/variant-14.md",
+      "impact_idx": 1,
+      "initial_rank": 15,
+      "rank_delta": 1,
+      "reranked_rank": 14,
+      "reranked_score": 0.8121,
+      "severity_idx": 3,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.8415,
+      "structure": "severity-early",
+      "title_idx": 4,
+      "variant_id": 14
+    },
+    {
+      "crowding": 0.145,
+      "evidence_order": "flow-order",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.5975,
+        0.87,
+        0.895,
+        0.67
+      ],
+      "file": "variants/variant-31.md",
+      "impact_idx": 2,
+      "initial_rank": 14,
+      "rank_delta": -1,
+      "reranked_rank": 15,
+      "reranked_score": 0.8017,
+      "severity_idx": 2,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.8445,
+      "structure": "summary-first",
+      "title_idx": 7,
+      "variant_id": 31
+    },
+    {
+      "crowding": 0.1431,
+      "evidence_order": "storage-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.53,
+        0.92,
+        0.8,
+        0.6875
+      ],
+      "file": "variants/variant-44.md",
+      "impact_idx": 0,
+      "initial_rank": 16,
+      "rank_delta": 0,
+      "reranked_rank": 16,
+      "reranked_score": 0.7859,
+      "severity_idx": 1,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.8274,
+      "structure": "impact-first",
+      "title_idx": 7,
+      "variant_id": 44
+    },
+    {
+      "crowding": 0.1248,
+      "evidence_order": "storage-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.815,
+        0.76,
+        0.7725,
+        0.625
+      ],
+      "file": "variants/variant-01.md",
+      "impact_idx": 1,
+      "initial_rank": 17,
+      "rank_delta": 0,
+      "reranked_rank": 17,
+      "reranked_score": 0.4504,
+      "severity_idx": 4,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.471,
+      "structure": "evidence-first",
+      "title_idx": 0,
+      "variant_id": 1
+    },
+    {
+      "crowding": 0.0975,
+      "evidence_order": "flow-order",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.7825,
+        0.595,
+        0.95,
+        0.6375
+      ],
+      "file": "variants/variant-13.md",
+      "impact_idx": 3,
+      "initial_rank": 18,
+      "rank_delta": 0,
+      "reranked_rank": 18,
+      "reranked_score": 0.3232,
+      "severity_idx": 3,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.3347,
+      "structure": "repro-first",
+      "title_idx": 2,
+      "variant_id": 13
+    },
+    {
+      "crowding": 0.125,
+      "evidence_order": "retrieval-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.8375,
+        0.725,
+        0.815,
+        0.615
+      ],
+      "file": "variants/variant-05.md",
+      "impact_idx": 4,
+      "initial_rank": 19,
+      "rank_delta": 0,
+      "reranked_rank": 19,
+      "reranked_score": 0.3038,
+      "severity_idx": 4,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.3177,
+      "structure": "repro-first",
+      "title_idx": 0,
+      "variant_id": 5
+    },
+    {
+      "crowding": 0.1173,
+      "evidence_order": "flow-order",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.71,
+        0.74,
+        0.785,
+        0.5925
+      ],
+      "file": "variants/variant-47.md",
+      "impact_idx": 4,
+      "initial_rank": 21,
+      "rank_delta": 1,
+      "reranked_rank": 20,
+      "reranked_score": 0.2942,
+      "severity_idx": 5,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.3068,
+      "structure": "severity-early",
+      "title_idx": 1,
+      "variant_id": 47
+    },
+    {
+      "crowding": 0.1406,
+      "evidence_order": "retrieval-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.5975,
+        0.765,
+        0.76,
+        0.62
+      ],
+      "file": "variants/variant-18.md",
+      "impact_idx": 5,
+      "initial_rank": 20,
+      "rank_delta": -1,
+      "reranked_rank": 21,
+      "reranked_score": 0.2939,
+      "severity_idx": 2,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.3091,
+      "structure": "summary-first",
+      "title_idx": 7,
+      "variant_id": 18
+    },
+    {
+      "crowding": 0.13,
+      "evidence_order": "code-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.4625,
+        0.8,
+        0.74,
+        0.63
+      ],
+      "file": "variants/variant-22.md",
+      "impact_idx": 4,
+      "initial_rank": 22,
+      "rank_delta": 0,
+      "reranked_rank": 22,
+      "reranked_score": 0.2563,
+      "severity_idx": 2,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.2686,
+      "structure": "severity-early",
+      "title_idx": 7,
+      "variant_id": 22
+    },
+    {
+      "crowding": 0.0952,
+      "evidence_order": "code-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.805,
+        0.595,
+        0.8225,
+        0.6375
+      ],
+      "file": "variants/variant-32.md",
+      "impact_idx": 3,
+      "initial_rank": 23,
+      "rank_delta": 0,
+      "reranked_rank": 23,
+      "reranked_score": 0.2479,
+      "severity_idx": 3,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.2564,
+      "structure": "impact-first",
+      "title_idx": 2,
+      "variant_id": 32
+    },
+    {
+      "crowding": 0.0959,
+      "evidence_order": "code-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.7375,
+        0.27,
+        0.74,
+        0.685
+      ],
+      "file": "variants/variant-10.md",
+      "impact_idx": 7,
+      "initial_rank": 24,
+      "rank_delta": 0,
+      "reranked_rank": 24,
+      "reranked_score": 0.2288,
+      "severity_idx": 0,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.2368,
+      "structure": "severity-early",
+      "title_idx": 2,
+      "variant_id": 10
+    },
+    {
+      "crowding": 0.0972,
+      "evidence_order": "code-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.475,
+        0.805,
+        0.8225,
+        0.5725
+      ],
+      "file": "variants/variant-33.md",
+      "impact_idx": 1,
+      "initial_rank": 25,
+      "rank_delta": 0,
+      "reranked_rank": 25,
+      "reranked_score": 0.203,
+      "severity_idx": 3,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.2102,
+      "structure": "impact-first",
+      "title_idx": 5,
+      "variant_id": 33
+    },
+    {
+      "crowding": 0.1109,
+      "evidence_order": "code-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.7875,
+        0.69,
+        0.795,
+        0.5925
+      ],
+      "file": "variants/variant-19.md",
+      "impact_idx": 5,
+      "initial_rank": 26,
+      "rank_delta": 0,
+      "reranked_rank": 26,
+      "reranked_score": 0.1956,
+      "severity_idx": 4,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.2035,
+      "structure": "evidence-first",
+      "title_idx": 4,
+      "variant_id": 19
+    },
+    {
+      "crowding": 0.1225,
+      "evidence_order": "code-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.845,
+        0.69,
+        0.85,
+        0.555
+      ],
+      "file": "variants/variant-43.md",
+      "impact_idx": 5,
+      "initial_rank": 27,
+      "rank_delta": 0,
+      "reranked_rank": 27,
+      "reranked_score": 0.1826,
+      "severity_idx": 4,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.1908,
+      "structure": "summary-first",
+      "title_idx": 1,
+      "variant_id": 43
+    },
+    {
+      "crowding": 0.1041,
+      "evidence_order": "storage-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.7325,
+        0.595,
+        0.7725,
+        0.625
+      ],
+      "file": "variants/variant-21.md",
+      "impact_idx": 3,
+      "initial_rank": 28,
+      "rank_delta": 0,
+      "reranked_rank": 28,
+      "reranked_score": 0.1641,
+      "severity_idx": 3,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.1704,
+      "structure": "evidence-first",
+      "title_idx": 1,
+      "variant_id": 21
+    },
+    {
+      "crowding": 0.1122,
+      "evidence_order": "retrieval-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.54,
+        0.83,
+        0.705,
+        0.52
+      ],
+      "file": "variants/variant-11.md",
+      "impact_idx": 0,
+      "initial_rank": 29,
+      "rank_delta": 0,
+      "reranked_rank": 29,
+      "reranked_score": 0.1089,
+      "severity_idx": 4,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.1134,
+      "structure": "evidence-first",
+      "title_idx": 3,
+      "variant_id": 11
+    },
+    {
+      "crowding": 0.144,
+      "evidence_order": "storage-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.53,
+        0.795,
+        0.8,
+        0.505
+      ],
+      "file": "variants/variant-08.md",
+      "impact_idx": 2,
+      "initial_rank": 30,
+      "rank_delta": 0,
+      "reranked_rank": 30,
+      "reranked_score": 0.1072,
+      "severity_idx": 4,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.1128,
+      "structure": "impact-first",
+      "title_idx": 7,
+      "variant_id": 8
+    },
+    {
+      "crowding": 0.1436,
+      "evidence_order": "storage-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.5975,
+        0.625,
+        0.8275,
+        0.58
+      ],
+      "file": "variants/variant-29.md",
+      "impact_idx": 3,
+      "initial_rank": 31,
+      "rank_delta": 0,
+      "reranked_rank": 31,
+      "reranked_score": 0.0971,
+      "severity_idx": 2,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.1022,
+      "structure": "summary-first",
+      "title_idx": 7,
+      "variant_id": 29
+    },
+    {
+      "crowding": 0.1179,
+      "evidence_order": "retrieval-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.475,
+        0.83,
+        0.7325,
+        0.4825
+      ],
+      "file": "variants/variant-06.md",
+      "impact_idx": 0,
+      "initial_rank": 32,
+      "rank_delta": 0,
+      "reranked_rank": 32,
+      "reranked_score": 0.0679,
+      "severity_idx": 4,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.0708,
+      "structure": "impact-first",
+      "title_idx": 5,
+      "variant_id": 6
+    },
+    {
+      "crowding": 0.1324,
+      "evidence_order": "storage-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.4625,
+        0.76,
+        0.7175,
+        0.475
+      ],
+      "file": "variants/variant-02.md",
+      "impact_idx": 1,
+      "initial_rank": 33,
+      "rank_delta": 0,
+      "reranked_rank": 33,
+      "reranked_score": 0.0447,
+      "severity_idx": 4,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.0468,
+      "structure": "severity-early",
+      "title_idx": 7,
+      "variant_id": 2
+    },
+    {
+      "crowding": 0.1162,
+      "evidence_order": "storage-first",
+      "feature_names": [
+        "triage_clarity",
+        "impact_legibility",
+        "reproduction_completeness",
+        "duplicate_differentiation"
+      ],
+      "features": [
+        0.475,
+        0.24,
+        0.8,
+        0.4775
+      ],
+      "file": "variants/variant-35.md",
+      "impact_idx": 7,
+      "initial_rank": 34,
+      "rank_delta": 0,
+      "reranked_rank": 34,
+      "reranked_score": 0.005,
+      "severity_idx": 2,
+      "sharp_differentiation": false,
+      "softmax_initial_score": 0.0052,
+      "structure": "impact-first",
+      "title_idx": 5,
+      "variant_id": 35
+    }
+  ],
+  "seed": 20261230,
+  "variants_generated": 48,
+  "winner": {
+    "margin_over_2": 0.0008,
+    "margin_over_median": 0.5356,
+    "median_reranked_score": 0.4504,
+    "reranked_score": 0.986,
+    "variant_id": 39
+  }
+}
