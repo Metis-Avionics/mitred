@@ -1,0 +1,62 @@
+{
+  "bias": -4.3828738128344655,
+  "boosting_stumps": 30,
+  "candidate_feasibility": {
+    "feasible": 0,
+    "infeasible_excluded": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7"
+    ],
+    "note": "C6 dry-run candidate is INFEASIBLE for submission — layer working as designed; dry run only",
+    "total": 7
+  },
+  "cp_sat": "CP-SAT-shaped exact boolean constraint checking (hand-rolled, no solver library); exact exhaustive selection over feasible set",
+  "dataset": {
+    "held_out": 8,
+    "n": 24,
+    "sources": "published Backstage GHSA advisories (surviving) + win/loss ledger duplicates (Next.js/Turborepo) + Directus informative + this cycle's Gate-D/C kills (non-surviving); features analyst-scored",
+    "train": 16
+  },
+  "exact_selection_winner_base_score": {
+    "base_score": 0.8952,
+    "combo": "1-1-1-1",
+    "duplicate_sample": true,
+    "evidence_order": "advisory-difference first, code-path second",
+    "facts": "FACTS-FIXED: In plugins/proxy-backend/src/service/router.ts buildMiddleware(), the auth wrapper returns proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); the inner http-proxy-middleware filter also returns isMethodAllowed(req.method). Code-traced only at HEAD 8c1415048ea17ae1857183e995456842c43643b5; no execution; downstream fall-through impact unproven; Gate C verdict UNRESOLVED/not submittable.",
+    "features": {
+      "duplicate_differentiation": 0.95,
+      "impact_legibility": 0.9,
+      "reproduction_completeness": 0.85,
+      "triage_clarity": 0.85
+    },
+    "id": "V39",
+    "impact_phrasing": "Impact bounded: only disallowed methods take this branch; filter may drop them.",
+    "structure": "trace>summary>limits>control",
+    "title": "Disallowed-method requests bypass proxy auth wrapper in @backstage/plugin-proxy-backend"
+  },
+  "held_out_error": {
+    "after_boosting": 0.0,
+    "after_gradient_descent": 0.0,
+    "before_fitting": 0.5,
+    "decreased_boosting_vs_gd": false,
+    "decreased_gd": true
+  },
+  "scope": "prototype",
+  "softmax_weights": [
+    0.3174061797483204,
+    1.5237931904634927,
+    0.49346607043352925,
+    4.676544612518609
+  ],
+  "survivorship_caveat": "Model fit on disclosed outcomes only — survivorship-biased; hand-scored features; n=24 prototype. Error rates are held-out on this small set and do not validate the model for other programmes.",
+  "variant_feasibility": {
+    "feasible_evidence_invariant": 48,
+    "infeasible_excluded": 0,
+    "total": 48
+  }
+}

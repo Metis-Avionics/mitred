@@ -1,0 +1,2 @@
+# Finnair VDP — verification (2026-12-30)
+TRIAGE-ONLY, with concrete reason: the in-scope code asset names the FinnairOyj GitHub org, but the GitHub API lists ZERO public repositories for that org (checked via both org and user repo endpoints, 2026-12-30). No clone, no enumeration, no candidates. If Finnair later publishes repos under this org, the asset becomes cycleable. VDP-class: no paid validation possible.

@@ -1,0 +1,3 @@
+# Gate record CL-B1-3 — chainlink ssrf (19) + shell-exec (sampled) classes
+Verify: KILLED at Verify at sampled/class level — SSRF leads are .github agent-skill CI scripts + mocked tests (fixed api.github.com endpoint); shell-exec shipped hits are operator-run CRE dev-environment tooling (core/scripts/cre/environment/) running fixed commands / operator config. No attacker-controlled, boundary-crossing path traced in either class.
+Gate D: not reached. Gate C: classification for shell-exec class = ENGINEERING_OBSERVATION (operator tooling by design); SSRF class = no issue. suppression_allowed=false.

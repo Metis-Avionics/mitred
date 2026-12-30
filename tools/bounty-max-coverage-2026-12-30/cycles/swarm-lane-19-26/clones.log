@@ -1,0 +1,37 @@
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/chainlink/clones/chainlink.err: No such file or directory
+FAIL chainlink/chainlink
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/deriv/clones/deriv-api.err: No such file or directory
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/chainlink/clones/external-adapters-js.err: No such file or directory
+FAIL chainlink/external-adapters-js
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/doppler/clones/cli.err: No such file or directory
+FAIL deriv/deriv-api
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/basecamp/clones/once-campfire.err: No such file or directory
+FAIL doppler/cli
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/basecamp/clones/writebook.err: No such file or directory
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/basecamp/clones/trix.err: No such file or directory
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/pagerduty/clones/rundeck-cli.err: No such file or directory
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/wordpress/clones/wp-cli.err: No such file or directory
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/wordpress/clones/wordpress-core.err: No such file or directory
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/kubernetes/clones/git-sync.err: No such file or directory
+FAIL wordpress/wp-cli
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/kubernetes/clones/kubectl.err: No such file or directory
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/cloudflare/clones/vinext.err: No such file or directory
+FAIL basecamp/trix
+FAIL wordpress/wordpress-core
+FAIL basecamp/writebook
+FAIL basecamp/once-campfire
+FAIL kubernetes/git-sync
+FAIL cloudflare/vinext
+FAIL kubernetes/kubectl
+FAIL pagerduty/rundeck-cli
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/kubernetes/clones/kubernetes.err: No such file or directory
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/cloudflare/clones/workerd.err: No such file or directory
+FAIL kubernetes/kubernetes
+FAIL cloudflare/workerd
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/pagerduty/clones/rundeck.err: No such file or directory
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/deriv/clones/deriv-app.err: No such file or directory
+./clones.sh: line 3: /home/hatch/workspace/metis/finish/bounty-max-coverage-2026-12-30/cycles/wordpress/clones/gutenberg.err: No such file or directory
+FAIL wordpress/gutenberg
+FAIL pagerduty/rundeck
+FAIL deriv/deriv-app
+ALLDONE

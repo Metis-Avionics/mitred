@@ -1,0 +1,11 @@
+[package]
+name = "okg-variant-ranking"
+version = "0.1.0"
+edition = "2021"
+description = "SURVIVOR-run harness (2026-12-30 retry): Monte-Carlo report-variant generation + theLiGI ranking for OKG go-wallet-sdk candidate C1 after Gate D NON-DUPLICATE + executed reproduction. Draft stays local; Leo submits."
+[dependencies]
+theligi-graph = { path = "/home/hatch/workspace/metis/finish/theLiGI/crates/graph" }
+theligi-topic = { path = "/home/hatch/workspace/metis/finish/theLiGI/crates/topic" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt"] }

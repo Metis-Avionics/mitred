@@ -1,0 +1,14 @@
+OK doppler/cli 4af248f8626b13da8fef4e307c6e2377d124a287
+OK deriv/deriv-api fbf51f6ed7698e6c6164fb0eda4183bb27253546
+OK wordpress/wp-cli 9d1af0aad96a528f7d0718a8b230baed828740e8
+OK pagerduty/rundeck-cli 018d5c7f99d3b262e91585675790df323b323752
+OK basecamp/trix c99f8f3cca43b38afe64555ea5a1b45c83c2b8a4
+OK kubernetes/git-sync bbc067cb7d336733e6d124cbd746048026e3e607
+OK kubernetes/kubectl 30b3ecddc9bbf43edf608ffc9c247da875278712
+OK basecamp/writebook 183361f8f2692ed99fe73be302919d3f5faf830e
+OK chainlink/chainlink 4e8869e49af5d8b8b74c165d2d4c2bd4bef665b8
+OK cloudflare/vinext 23896c59d5c7f4edd1db5accd4c3f4cd385cb679
+OK wordpress/wordpress-core 606bd031ffe71b3363154235f2724a39bc4c73fd
+OK basecamp/once-campfire ddd7a003e0fab239bfc4202b4026c08163d5cbae
+FAIL chainlink/external-adapters-js
+FAIL wordpress/gutenberg

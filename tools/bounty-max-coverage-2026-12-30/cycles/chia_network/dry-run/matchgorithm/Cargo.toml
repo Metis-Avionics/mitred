@@ -1,0 +1,12 @@
+[package]
+name = "chia-report-matchgorithm-dryrun"
+version = "0.1.0"
+edition = "2021"
+description = "DRY RUN (prototype scope): Monte-Carlo HackerOne report variants for a GATED-OUT Chia candidate, adjudicated by Matchgorithm layering: CP-SAT-shaped hard feasibility, SoftMax scoring fitted by gradient descent + boosting, theLiGI rank() + graph-primitive rerank (harness substitute labelled). NOT part of theLiGI workspace; consumes theligi-graph/theligi-topic by path, unmodified."
+
+[dependencies]
+theligi-graph = { path = "/home/hatch/workspace/metis/finish/theLiGI/crates/graph" }
+theligi-topic = { path = "/home/hatch/workspace/metis/finish/theLiGI/crates/topic" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt"] }

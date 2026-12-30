@@ -1,0 +1,4 @@
+# G1 — Raw XML parser surface in config-api / plugin-infra (adjacent to CVE-2024-56324/-56322)
+Locations @ 6328e7a: config/config-api/src/main/java/com/thoughtworks/go/util/XmlUtils.java (XMLReaderFactory), XpathUtils.java (DocumentBuilderFactory); plugin-infra/go-plugin-infra/.../GoPluginDescriptorParser.java (JAXB Unmarshaller).
+Gate D: NO MATCH — the known XXE GHSAs name the pipeline-XML-snippet and config-repo surfaces fixed in 24.5.0; neither names XmlUtils/XpathUtils/GoPluginDescriptorParser. This is an adjacent-variant candidate, not a duplicate.
+Gate C: NOT CONFIRMED — the repo's norm is SafeXmlFactories hardening (with tests); an unhardened path was not demonstrated, and reproduction is execution_blocked this cycle. Per pipeline law a candidate is not a verified finding until cross-check says so. Outcome: gated out, open debt (re-check factory routing per call site + XXE harness in a cleared environment). suppression_allowed=false.

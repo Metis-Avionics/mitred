@@ -1,0 +1,2 @@
+{"variants":120,"feasible":80,"excluded":40,"evidence_invariance_violations":0,"loo_error_baseline":0.6,"loo_error_gd":0.2,"loo_error_boosting":0.2,"winner_id":1,"winner_margin":0.0000,"candidate_hard_feasibility":"INFEASIBLE (Gate C fail)","seed":20261230}
+evidence_block_hash=c7a2aa255bea2701

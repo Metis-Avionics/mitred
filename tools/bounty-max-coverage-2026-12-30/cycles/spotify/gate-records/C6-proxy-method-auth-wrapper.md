@@ -1,0 +1,7 @@
+# C6 — Proxy auth wrapper skipped for disallowed methods — DRY-RUN candidate
+- Story (code-traced ONLY, not executed): plugins/proxy-backend/src/service/router.ts buildMiddleware() — returned wrapper calls proxyMiddleware directly when !isMethodAllowed(req.method), skipping httpAuthService.credentials(); inner http-proxy-middleware filter returns isMethodAllowed(req.method), so a disallowed-method request is expected to be dropped by the filter, but downstream fall-through (filter=false -> next handler) was NOT proven. No local execution: monorepo install forbidden (resource rule) + execution-risk flag on cloned tree in this session.
+- Minimum-privilege evidence: NONE — unauthenticated reachability of any proxied target unproven.
+- Framework: CWE-862 missing authorization (hypothetical); defence: check credentials before method filtering, or return 405 before proxying.
+- Gate D: UNRESOLVED — nearest priors GHSA-472h-9c5j-prrr / GHSA-9ghw-48h5-v2w5 cover credential/route issues, not this exact branch; difference is the method-branch, but impact chain is incomplete. UNRESOLVED = not submittable.
+- Gate C: classification = engineering observation / unresolved, NOT confirmed security vulnerability. KILLED at Gate C.
+- Matchgorithm feasibility: INFEASIBLE (Gate D not pass, Gate C not confirmed). Used for the labelled DRY RUN variant Monte Carlo in ../dry-run/ — gate verdict unchanged.

@@ -1,0 +1,5 @@
+# Gate record CL-B1-1 — chainlink InsecureSkipVerify class (17 leads, class: tls-verification-off)
+Possibility-space enumeration: cycles/chainlink/enumerate.json (pattern-scan-rust, 4,969 files, 462 leads).
+Verify: KILLED at Verify — operator-configured client option (core/cmd/shell.go:633, warning at :636; oidc_device_auth.go), default off, OIDC refusal test present. No unprivileged path reaches it.
+Gate D: not reached as a kill (candidate died at Verify). Sources on record: OSV chainlink queries 0 vulns; disclosed gold chainlink 2 rows, no title match to this class claimed; GitHub Advisory repo API UNRESOLVED (rate limit). Verdict: n/a — no NON-DUPLICATE claimed. Mandatory wording: the disclosed corpus is a lower bound; absence of a match is not proof of non-duplication.
+Gate C: classification = ENGINEERING_OBSERVATION / by-design operator option. Gate 3 (min privilege): operator's own config — fails the minimum-privilege test for a security report. Gate 4: n/a (no wedge claimed). Label: ENGINEERING_OBSERVATION, suppression_allowed=false.

@@ -1,0 +1,40 @@
+# DRY RUN — NEVER SUBMITTED
+
+# Stored token in browser storage
+
+## Summary
+
+The react-plaid-link OAuth example (`examples/oauth.tsx`, structure: severity-early) stores the link_token in localStorage so Link can be re-initialised after the OAuth redirect return. This report presents that pattern, its bounded and conditional impact, and the exact code involved.
+
+## Severity justification
+
+This appears to be a low-severity issue, given the documented-pattern context and the pre-existing XSS requirement in the integrator's page.
+
+## Impact
+
+If the integrator's page has a pre-existing XSS, an attacker's script could read the stored link_token from localStorage and use it to re-initialise Link as that user. The precondition (pre-existing XSS in the integrator's page) is doing most of the work in this scenario.
+
+## Reproduction
+
+1. Clone react-plaid-link at 88a7c656a865979ddfa80b304efb73c19f15366d and open `examples/oauth.tsx`.
+2. On a non-OAuth load, observe the effect calling `/api/create_link_token` and then `localStorage.setItem('link_token', link_token)`.
+3. Simulate the OAuth redirect return (URL containing `?oauth_state_id=`) and observe `setToken(localStorage.getItem('link_token'))` re-initialising Link with the stored token.
+4. From any script running in the same origin (the precondition — see the caveat), `localStorage.getItem('link_token')` returns the stored token. No step requires or claims access beyond the page's own origin.
+
+## Evidence
+
+Evidence is presented from the storage call site forwards through the redirect to retrieval.
+
+## Fixed evidence (identical in every variant)
+
+- Asset: react-plaid-link (clone at 88a7c656a865979ddfa80b304efb73c19f15366d), in-scope SOURCE_CODE asset for HackerOne programme `plaid`.
+- Location: `examples/oauth.tsx`, component `PlaidLinkWithOAuth`.
+- Code: on a non-OAuth load the example fetches a `link_token` from `/api/create_link_token` and executes `localStorage.setItem('link_token', link_token)`; on an OAuth redirect return (`window.location.href.includes('?oauth_state_id=')`) it executes `setToken(localStorage.getItem('link_token'))` to re-initialise Link, per the in-code reference https://plaid.com/docs/link/oauth/#reinitializing-link
+- Honest caveat (fixed; may not be softened, omitted or inflated): this is Plaid's own documented OAuth-return pattern in example code; exploitation presupposes a pre-existing XSS (or equivalent script access) in the integrator's own page, because any script that can read this `localStorage` entry could already act within that page's origin. No boundary is crossed by SDK code itself. Verdict in the Plaid cycle: killed at Verify — engineering observation at best, not a promoted candidate.
+
+## Differentiation from known reports
+
+This lead is distinct from the iOS demo findings in the same cycle (demo `onSuccess` handlers printing the public_token, a token designed to be handed to the integrator's own server): the value here is a link_token, and the storage mechanism is persistent browser storage rather than a console log. It is also distinct from the react-plaid-link script-loading surface: the wrapper loads a fixed first-party script URL over HTTPS and all iframe/postMessage handling lives in that CDN script, not in this repository. No CVE or GHSA covers this pattern in the cycle's known-vulnerability map (OSV: 0 for react-plaid-link; NVD's single 'plaid' hit, CVE-2023-3672, is an unrelated project); the GitHub Advisory source was rate-limited and remains UNRESOLVED, so no NON-DUPLICATE verdict exists for this lead.
+
+---
+DRY RUN artefact — machinery proof only. Lead killed at Verify in the Plaid cycle; never submitted, never a live draft.

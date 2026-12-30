@@ -1,0 +1,8 @@
+# Gate record ANT-2 — Agent-SDK CLI argument injection, sibling options (claude-agent-sdk-python)
+
+- **Candidate**: options other than `resume` in claude-agent-sdk-python @ `6194733ee06e0a032d1c34afaafe0363d23aeb1e` might still reach the Claude Code CLI as separate argv entries, letting a value beginning with `--` inject a new flag (the CVE-2026-96620 pattern) — e.g. via `session_id`, `settings`, `model`, `extra_args`, `add_dirs`, `plugin` paths.
+- **Verification level: CODE-TRACED** (read of `_internal/transport/subprocess_cli.py`, 1,690 lines, + `_internal/session_resume.py`).
+- **Evidence**: the transport builds argv exclusively through `_flag_with_value` (single `--flag=value` argument; docstring: everything after the first `=` is the value, "even when it … begins with dashes") and `_flag_and_value` (collapses to the `=` form whenever the value starts with `-`); `resume` additionally UUID-validated in `session_resume.py` ("isn't a UUID to prevent traversal and match every other resume path"); spawn is `create_subprocess_exec`-style argv, no shell. The mitigation is transport-wide, not resume-only.
+- **Gate D**: the class is CVE-2026-96620 / GHSA-h4mw-j7qp-8mwm, fixed in claude-agent-sdk 0.2.121; HEAD is post-fix and the fix pattern covers the sibling options → any report here would be **DUPLICATE** of that advisory's class.
+- **Gate C**: CWE-88/CWE-78 class; no confirmed security issue at HEAD.
+- **Verdict: KILLED at Verify (code-traced).** TS agent SDK could not be checked for a sibling gap: its repo contains no SDK source (npm bundle + examples only) — recorded as a structural limit in the cycle README, not as a finding.

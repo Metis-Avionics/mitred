@@ -1,0 +1,9 @@
+[package]
+name = "asset-inventory"
+version = "0.1.0"
+edition = "2021"
+description = "Builds the per-asset inventory for the bounty max-coverage asset-level run from the pulled HackerOne dataset. Pipeline machinery per P3 (Rust only)."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

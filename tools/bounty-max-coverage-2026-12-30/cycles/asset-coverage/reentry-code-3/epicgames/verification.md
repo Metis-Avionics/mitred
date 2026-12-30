@@ -1,0 +1,2 @@
+# Epic Games — verification (2026-12-30)
+MERGED, not cycled in this lane. The EOS SDK surface is already queued under epicgames-vdp; running it here would double-queue the same asset. Verified state: the epicgames-vdp cycle folder is an empty scaffold (no known-vuln map, no enumeration, no gate records) — so the honest coverage claim is "queued, not yet cycled anywhere", with epicgames as the paying programme. All other epicgames assets (84 in-scope, mostly URLs/apps/wildcards) are triage-only for a code lane.

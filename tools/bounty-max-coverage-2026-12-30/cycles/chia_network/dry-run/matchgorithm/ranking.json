@@ -1,0 +1,110 @@
+{
+  "candidate_feasibility": {
+    "candidates_total": 6,
+    "dry_run_candidate": "L1-rpc-auth",
+    "dry_run_note": "L1 is INFEASIBLE for submission (Gate D duplicate + Gate C not-confirmed-security). Variant machinery below is a labelled DRY RUN; verdict unchanged.",
+    "feasible": [],
+    "infeasible_excluded": 6
+  },
+  "model": {
+    "boost_stumps": 50,
+    "corpus_entries": 16,
+    "error_decreased": true,
+    "features": [
+      "triage_clarity",
+      "impact_legibility",
+      "reproduction_completeness",
+      "dup_differentiation_sharpness"
+    ],
+    "gd_bias": -11.13435691319278,
+    "gd_weights": [
+      0.18185930184329974,
+      5.161794353236793,
+      3.935427928653408,
+      8.275439669506525
+    ],
+    "held_out": 5,
+    "held_out_error_after_boosting": 0.0,
+    "held_out_error_after_gradient_descent": 0.0,
+    "held_out_error_before_fitting": 0.4,
+    "train": 11
+  },
+  "scope": "PROTOTYPE / DRY RUN — candidate gated out; machinery demonstration only; survivorship caveat: chia_network disclosed reports = 0, fit corpus mixes 11 observed workspace outcomes + 5 programme-criteria archetypes; feature values are author rubric scores",
+  "variants": {
+    "feasible": 64,
+    "generated": 64,
+    "graph": {
+      "bfs_reach_from_a_variant": 64,
+      "edges": 240,
+      "nodes": 68
+    },
+    "infeasible_excluded": 0,
+    "top5": [
+      {
+        "feats": [
+          0.825,
+          0.85,
+          0.85,
+          0.8
+        ],
+        "id": 6,
+        "p_boost": 0.9726074726359947,
+        "reranked": 0.9726074726359947
+      },
+      {
+        "feats": [
+          0.8,
+          0.85,
+          0.85,
+          0.8400000000000001
+        ],
+        "id": 3,
+        "p_boost": 0.9712450809629227,
+        "reranked": 0.9712450809629227
+      },
+      {
+        "feats": [
+          0.8,
+          0.85,
+          0.85,
+          0.825
+        ],
+        "id": 10,
+        "p_boost": 0.9675679458838831,
+        "reranked": 0.9675679458838831
+      },
+      {
+        "feats": [
+          0.8,
+          0.85,
+          0.85,
+          0.825
+        ],
+        "id": 59,
+        "p_boost": 0.9675679458838831,
+        "reranked": 0.9675679458838831
+      },
+      {
+        "feats": [
+          0.915,
+          0.95,
+          0.95,
+          0.875
+        ],
+        "id": 24,
+        "p_boost": 0.9940385240496863,
+        "reranked": 0.8775448049066978
+      }
+    ],
+    "winner_features": [
+      0.825,
+      0.85,
+      0.85,
+      0.8
+    ],
+    "winner_id": 6,
+    "winner_margin_over_runner_up": 0.0013623916730719499,
+    "winner_p_boost": 0.9726074726359947,
+    "winner_rank_by_ligi_rank": 59
+  }
+}

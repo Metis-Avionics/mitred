@@ -1,0 +1,4 @@
+# GoCD — verification (2026-12-30)
+Clone: gocd/gocd @ 6328e7ab7d76b955285fcc4038ec34f65d7a4795, 7,442 files. Rust pattern scan: 86 file-hits across 5 classes; triage in enumerate.json.
+XXE steering (P1 map: CVE-2024-56324/-56322): the codebase carries a dedicated hardened factory, base/src/main/java/com/thoughtworks/go/util/SafeXmlFactories.java, with a dedicated test (SafeXmlFactoriesTest) — hardening is the established pattern. Remaining raw-parser leads: config/config-api XmlUtils.java (XMLReaderFactory) and XpathUtils.java (DocumentBuilderFactory), plugin-infra GoPluginDescriptorParser.java (JAXB Unmarshaller). Whether each routes through SafeXmlFactories could not be confirmed to survivor standard on code trace alone, and execution of a harness is blocked (execution-risk flag). See gate record G1.
+Survivors: 0. VDP programme (offers_bounties=false): no paid validation possible.

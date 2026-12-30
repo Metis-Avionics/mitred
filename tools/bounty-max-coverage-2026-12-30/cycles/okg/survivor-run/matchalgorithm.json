@@ -1,0 +1,60 @@
+{
+  "bias": -5.138107227438713,
+  "boosting_stumps": 30,
+  "candidate_feasibility": {
+    "feasible": 1,
+    "infeasible_excluded": [
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "note": "SURVIVOR run 2026-12-30: C1 is FEASIBLE (Gate D NON-DUPLICATE on retry evidence, Gate C CONFIRMED_SECURITY low, scope compliant); C2-C6 remain infeasible. Draft local only — Leo submits",
+    "total": 6
+  },
+  "cp_sat": "CP-SAT-shaped exact boolean constraint checking (hand-rolled, no solver library); exact exhaustive selection over feasible set",
+  "dataset": {
+    "held_out": 7,
+    "n": 23,
+    "sources": "disclosed wallet-SDK CVE genre (Milk Sad/Trust Wallet/btcd) + win/loss ledger duplicates (Next.js/Turborepo) + Directus informative + this cycle's verify/Gate-C kills (non-surviving); features analyst-scored; C1 entry removed 2026-12-30 (candidate under adjudication, not a settled outcome)",
+    "train": 16
+  },
+  "exact_selection_winner_base_score": {
+    "base_score": 0.9327,
+    "combo": "1-1-1-1",
+    "duplicate_sample": true,
+    "evidence_order": "advisory-difference first, code-path second",
+    "facts": "FACTS-FIXED: In coins/tron/tron.go (okx/go-wallet-sdk @ 89c5153f4669b0d81658b37bae902b62d495d574), VerifyMessage (line 493), VerifyMessageWithAddress (line 522) and VerifyMessageV1 (line 550) hex-decode the caller-supplied signature and index sigTemp[64] / slice sigTemp[32:64] with NO length check, so a signature shorter than 65 bytes panics (index out of range) instead of returning an error. Sibling verify paths DO check: coins/ethereum EcRecoverPubKey/EcRecoverPubKeyBytes return 'signature too short' for len<65, coins/solana VerifySignedMessage* check lengths, coins/bitcoin MPCSignedMessage checks len<compactSigSize. Reproduction EXECUTED 2026-12-30 (sandboxed go1.25.5, harness tron_verify_panic_test.go): all 9 short-signature cases (0, 1 and 62 decoded bytes x the three functions) panicked with runtime index/slice-bounds errors; the 65-byte control did not panic. Gate D NON-DUPLICATE (2026-12-30 retry: OSV 0 across 4 queries, deps.dev 0 advisoryKeys across 43 tron versions, GitHub code/issue search negative, local disclosed corpus 0 hits in 34,359 records, HackerOne disclosed search negative, NVD negative; repo-scoped GitHub Advisory REST endpoint still rate-limited and named as the one non-returning source). Gate C CONFIRMED_SECURITY: CWE-248/CWE-754 panic-on-untrusted-input, low-severity availability only, no key/funds impact.",
+    "features": {
+      "duplicate_differentiation": 0.95,
+      "impact_legibility": 0.9,
+      "reproduction_completeness": 1.0,
+      "triage_clarity": 0.85
+    },
+    "id": "V39",
+    "impact_phrasing": "Impact bounded: availability only — a malformed signature string crashes the calling process; severity low.",
+    "structure": "trace>summary>limits>control",
+    "title": "coins/tron: VerifyMessage / VerifyMessageWithAddress / VerifyMessageV1 index sigTemp[64] without length validation"
+  },
+  "held_out_error": {
+    "after_boosting": 0.0,
+    "after_gradient_descent": 0.0,
+    "before_fitting": 0.42857142857142855,
+    "decreased_boosting_vs_gd": false,
+    "decreased_gd": true
+  },
+  "scope": "prototype",
+  "softmax_weights": [
+    0.45464648837926314,
+    2.5661290270215527,
+    0.5706965227382038,
+    4.114416450579914
+  ],
+  "survivorship_caveat": "Model fit on disclosed outcomes only — survivorship-biased; hand-scored features; n=24 prototype. Error rates are held-out on this small set and do not validate the model for other programmes.",
+  "variant_feasibility": {
+    "feasible_evidence_invariant": 48,
+    "infeasible_excluded": 0,
+    "total": 48
+  }
+}

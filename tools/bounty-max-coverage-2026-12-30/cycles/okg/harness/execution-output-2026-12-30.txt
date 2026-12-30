@@ -1,0 +1,15 @@
+run-sandboxed: /home/hatch is not declared, so /usr/bin/env cannot see it in the sandbox; pass it with --input if the program reads it, or --output if it writes it
+=== RUN   TestTronVerifyShortSignature
+    tron_verify_panic_test.go:21: VerifyMessage(sig 0 bytes) panicked: runtime error: index out of range [64] with length 0
+    tron_verify_panic_test.go:29: VerifyMessageWithAddress(sig 0 bytes) panicked: runtime error: slice bounds out of range [:64] with capacity 0
+    tron_verify_panic_test.go:37: VerifyMessageV1(sig 0 bytes) panicked: runtime error: slice bounds out of range [:64] with capacity 0
+    tron_verify_panic_test.go:21: VerifyMessage(sig 1 bytes) panicked: runtime error: index out of range [64] with length 1
+    tron_verify_panic_test.go:29: VerifyMessageWithAddress(sig 1 bytes) panicked: runtime error: slice bounds out of range [:64] with capacity 1
+    tron_verify_panic_test.go:37: VerifyMessageV1(sig 1 bytes) panicked: runtime error: slice bounds out of range [:64] with capacity 1
+    tron_verify_panic_test.go:21: VerifyMessage(sig 62 bytes) panicked: runtime error: index out of range [64] with length 62
+    tron_verify_panic_test.go:29: VerifyMessageWithAddress(sig 62 bytes) panicked: runtime error: slice bounds out of range [:64] with capacity 62
+    tron_verify_panic_test.go:37: VerifyMessageV1(sig 62 bytes) panicked: runtime error: slice bounds out of range [:64] with capacity 62
+--- FAIL: TestTronVerifyShortSignature (0.02s)
+FAIL
+FAIL	github.com/okx/go-wallet-sdk/coins/tron	0.029s
+FAIL

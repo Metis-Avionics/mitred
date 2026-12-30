@@ -1,0 +1,42 @@
+{
+ "base": "/var/tmp/memtool-wqqtmdvy",
+ "results": [
+  {
+   "case": "control: create+view inside root",
+   "outcome": "RETURNED",
+   "leaked_outside_data": false,
+   "detail": "Here's the content of /memories/ok.txt with line numbers:\n     1\thello"
+  },
+  {
+   "case": "dotdot escape: view /memories/../../etc/hostname",
+   "outcome": "REFUSED",
+   "leaked_outside_data": false,
+   "detail": "ToolError: memory: path leads outside the root: \"../../etc/hostname\""
+  },
+  {
+   "case": "symlink escape: view /memories/linkdir/secret.txt",
+   "outcome": "REFUSED",
+   "leaked_outside_data": false,
+   "detail": "ToolError: memory: path leads outside the root: \"linkdir/secret.txt\""
+  },
+  {
+   "case": "sibling prefix: view /memories2/sib.txt (path_in_memories slices to '2/sib.txt')",
+   "outcome": "REFUSED",
+   "leaked_outside_data": false,
+   "detail": "ToolError: The path /memories2/sib.txt does not exist. Please provide a valid path."
+  },
+  {
+   "case": "create outside via dotdot",
+   "outcome": "REFUSED",
+   "leaked_outside_data": false,
+   "detail": "ToolError: memory: path leads outside the root: \"../evil.txt\""
+  },
+  {
+   "case": "rename out of root",
+   "outcome": "REFUSED",
+   "leaked_outside_data": false,
+   "detail": "ToolError: memory: path leads outside the root: \"../../tmp/evil2.txt\""
+  }
+ ]
+}
+evil_exists_outside: False False

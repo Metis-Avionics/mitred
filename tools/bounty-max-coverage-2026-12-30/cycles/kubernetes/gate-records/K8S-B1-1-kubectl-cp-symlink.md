@@ -1,0 +1,5 @@
+# Gate record K8S-B1-1 — kubectl cp tar/symlink class (archive-extraction 4 stored leads; raw class counts: kubectl symlink 48, archive 4)
+Possibility-space enumeration: cycles/kubernetes/enumerate.json (git-sync + kubectl clones).
+Verify: at cloned HEAD, pkg/cmd/cp/cp.go untarAll enforces prefix, destination containment (isRelative), and skips symlink entries outright — the class is remediated.
+Gate D: sources queried — OSV k8s.io/kubernetes pull (87 vulns) contains GHSA-34jx-wx69-9x8v (Symlink Attack in kubectl cp) and GHSA-6qfg-8799-r575 (kubectl cp Vulnerable to Symlink Attack); disclosed corpus gold kubernetes 77 rows; GitHub Advisory repo API UNRESOLVED (rate limit). Verdict: **DUPLICATE** (known advisory class; any residual report would duplicate the GHSA'd issue, and the behaviour is fixed at HEAD). Mandatory wording: the disclosed corpus is a lower bound; absence of a match is not proof of non-duplication — here the verdict rests on the positive GHSA match, not on absence.
+Gate C: classification = VERSION_SPECIFIC_BEHAVIOUR / already-fixed at HEAD. Gate 3/4: n/a. suppression_allowed=false.

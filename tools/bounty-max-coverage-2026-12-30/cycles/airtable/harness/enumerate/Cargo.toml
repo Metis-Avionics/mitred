@@ -1,0 +1,5 @@
+[package]
+name = "airtable-enumerate"
+version = "0.1.0"
+edition = "2021"
+description = "Rust pattern-lead enumerator for the Airtable bounty cycle (P3: pipeline machinery in Rust). Read-only text scan; leads are leads, never verdicts."

@@ -1,0 +1,11 @@
+[package]
+name = "spotify-variant-ranking"
+version = "0.1.0"
+edition = "2021"
+description = "DRY RUN harness: Monte-Carlo report-variant generation + theLiGI ranking for a gated-out Spotify/Backstage candidate. NOT a submission."
+[dependencies]
+theligi-graph = { path = "/home/hatch/workspace/metis/finish/theLiGI/crates/graph" }
+theligi-topic = { path = "/home/hatch/workspace/metis/finish/theLiGI/crates/topic" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt"] }

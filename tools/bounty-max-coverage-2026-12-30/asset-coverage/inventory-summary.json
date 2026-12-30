@@ -1,0 +1,41 @@
+{
+  "assets_by_class": {
+    "code_pipeline": 261,
+    "triage_only": 2090
+  },
+  "assets_by_prior_coverage": {
+    "fully_cycled": 303,
+    "not_started": 1433,
+    "partial_enumeration": 173,
+    "queued_reentry": 442
+  },
+  "assets_by_type": {
+    "AI_MODEL": 4,
+    "API": 13,
+    "APPLE_STORE_APP_ID": 41,
+    "CIDR": 2,
+    "DOWNLOADABLE_EXECUTABLES": 54,
+    "GOOGLE_PLAY_APP_ID": 35,
+    "HARDWARE": 7,
+    "OTHER": 919,
+    "OTHER_APK": 2,
+    "SMART_CONTRACT": 21,
+    "SOURCE_CODE": 261,
+    "URL": 746,
+    "WILDCARD": 244,
+    "WINDOWS_APP_STORE_APP_ID": 2
+  },
+  "assets_inventoried": 2351,
+  "generated": "2026-12-30",
+  "honesty_note": "Inventoried is NOT attacked. prior_coverage is programme-level state from cycles/CYCLES.md; asset-level cycle outcomes are reported per lane, never inferred from this inventory.",
+  "programmes_by_cohort_and_coverage": {
+    "candidate56:fully_cycled": 18,
+    "candidate56:not_started": 31,
+    "candidate56:partial_enumeration": 7,
+    "reentry17:queued_reentry": 17
+  },
+  "programmes_found_in_dataset": 73,
+  "programmes_missing_from_dataset": [],
+  "programmes_wanted": 73,
+  "source_dataset": "dataset/hackerone_data_raw.json (421 programmes, 42,163 in-scope assets directory-wide)"
+}

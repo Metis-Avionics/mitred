@@ -1,0 +1,12 @@
+[package]
+name = "tfh-report-matchgorithm"
+version = "0.1.0"
+edition = "2021"
+description = "DRY-RUN prototype: Monte-Carlo report-variant generation + hard-constraint (CP-SAT-shaped exact) feasibility + theLiGI rank/graph rerank + SoftMax scoring fitted by gradient descent + boosting on a small disclosed-corpus set. Harness only; submits nothing."
+
+[dependencies]
+theligi-graph = { path = "/home/hatch/workspace/metis/finish/theLiGI/crates/graph" }
+theligi-topic = { path = "/home/hatch/workspace/metis/finish/theLiGI/crates/topic" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt"] }
