@@ -1,0 +1,11 @@
+{
+ "dataset_scope": "lane1-medallion/dataset (new run, 2026-12-30)",
+ "key_label": "PROTOTYPE HMAC \u2014 NOT production",
+ "receipts_total": 81,
+ "receipts_verified": 81,
+ "failures": [],
+ "archived_2026_12_29": {
+  "key_file_present": false,
+  "status": "UNVERIFIABLE \u2014 ephemeral key never persisted; not retro-claimed"
+ }
+}

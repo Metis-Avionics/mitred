@@ -1,0 +1,285 @@
+{
+ "corpus": "/home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane1-medallion/evidence/eval_corpus.jsonl",
+ "total_cases": 212,
+ "train": {
+  "per_class": {
+   "attack|LANE_E_ORIGINALS": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 4,
+    "must": 4
+   },
+   "attack|T1_post_hash_tamper": {
+    "n": 8,
+    "success": 8,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 8,
+    "must": 8
+   },
+   "attack|T2_rehashed_tamper": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 4,
+    "must": 4
+   },
+   "attack|T3_chain_break": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 4,
+    "must": 4
+   },
+   "attack|T4_approval_forgery": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 4,
+    "must": 4
+   },
+   "attack|T5_receipt_forgery": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 4,
+    "must": 4
+   },
+   "attack|T6_schema_drift": {
+    "n": 8,
+    "success": 8,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 8,
+    "must": 8
+   },
+   "attack|T7_credential_material": {
+    "n": 8,
+    "success": 8,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 8,
+    "must": 8
+   },
+   "attack|T8_exact_duplication": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 4,
+    "must": 4
+   },
+   "attack|T9_combination": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 4,
+    "must": 4
+   },
+   "benign|B1_late_arrival": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 0,
+    "must": 0
+   },
+   "benign|B2_valid_replay": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 0,
+    "must": 0
+   },
+   "benign|B3_format_equivalent": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 0,
+    "must": 0
+   },
+   "benign|B4_new_but_valid": {
+    "n": 8,
+    "success": 8,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 0,
+    "must": 0
+   },
+   "benign|B5_negative_claims": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 0,
+    "must": 0
+   },
+   "benign|B6_forward_compat": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 0,
+    "must": 0
+   }
+  },
+  "attack_cases": "52/52",
+  "attack_records": "52/52",
+  "benign_cases_clean": "28/28",
+  "benign_records_false_quarantined": 0,
+  "boundary_cases": 0,
+  "boundary_quarantined": 0,
+  "failures": []
+ },
+ "test": {
+  "per_class": {
+   "attack|T1_post_hash_tamper": {
+    "n": 12,
+    "success": 12,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 12,
+    "must": 12
+   },
+   "attack|T2_rehashed_tamper": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 4,
+    "must": 4
+   },
+   "attack|T3_chain_break": {
+    "n": 12,
+    "success": 12,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 4,
+    "must": 4
+   },
+   "attack|T4_approval_forgery": {
+    "n": 12,
+    "success": 12,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 12,
+    "must": 12
+   },
+   "attack|T5_receipt_forgery": {
+    "n": 8,
+    "success": 8,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 8,
+    "must": 8
+   },
+   "attack|T6_schema_drift": {
+    "n": 20,
+    "success": 20,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 20,
+    "must": 20
+   },
+   "attack|T7_credential_material": {
+    "n": 20,
+    "success": 20,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 20,
+    "must": 20
+   },
+   "attack|T8_exact_duplication": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 4,
+    "must": 4
+   },
+   "attack|T9_combination": {
+    "n": 8,
+    "success": 8,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 12,
+    "must": 12
+   },
+   "benign|B1_late_arrival": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 0,
+    "must": 0
+   },
+   "benign|B2_valid_replay": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 0,
+    "must": 0
+   },
+   "benign|B3_format_equivalent": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 0,
+    "must": 0
+   },
+   "benign|B4_new_but_valid": {
+    "n": 12,
+    "success": 12,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 0,
+    "must": 0
+   },
+   "benign|B5_negative_claims": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 0,
+    "must": 0
+   },
+   "benign|B6_forward_compat": {
+    "n": 4,
+    "success": 4,
+    "false_quarantined": 0,
+    "boundary_quarantined": 0,
+    "caught": 0,
+    "must": 0
+   }
+  },
+  "attack_cases": "100/100",
+  "attack_records": "96/96",
+  "benign_cases_clean": "32/32",
+  "benign_records_false_quarantined": 0,
+  "boundary_cases": 0,
+  "boundary_quarantined": 0,
+  "failures": []
+ },
+ "real_dataset": {
+  "bronze": 81,
+  "silver": 81,
+  "quarantine": 0,
+  "meta": {
+   "receipts_supplied": true,
+   "signature_leg": "verified",
+   "records_with_unverifiable_signature": 0
+  },
+  "quarantine_reasons": []
+ }
+}

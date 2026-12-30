@@ -1,0 +1,55 @@
+{
+ "polars_version": "2.2.0",
+ "checks": {
+  "bronze_eq_silver_plus_quarantine": true,
+  "bronze_chain_intact": true,
+  "all_repos_all_stages": true,
+  "missing_stages": {
+   "Metis-Avionics": [],
+   "directus-rs": [],
+   "economic-prv": [],
+   "mitred": [],
+   "seven": [],
+   "theDAF": [],
+   "theLiGI": [],
+   "theMQL": [],
+   "theSix": []
+  },
+  "gold_eq_report_stage": true,
+  "gold_all_named": true,
+  "gold_subset_of_silver": true,
+  "gold_refused_count": 0,
+  "cycle_id_on_bronze": true,
+  "cycle_id_on_silver": true,
+  "cycle_id_on_gold": true,
+  "cycle_id_on_receipts": true,
+  "cycle_ids_distinct_per_repo": true,
+  "silver_typed_ci_evidence": true,
+  "silver_typed_full": true,
+  "gold_mode_matches_silver_parent": true,
+  "gold_ci_mode_distinct": true,
+  "gold_full_report_ready_has_substance": true,
+  "ledger_settled_only": true,
+  "ledger_suppression_false": true
+ },
+ "counts": {
+  "bronze": 81,
+  "silver": 81,
+  "quarantine": 0,
+  "gold": 9,
+  "ledger": 9
+ },
+ "per_repo_bronze": {
+  "Metis-Avionics": 9,
+  "directus-rs": 9,
+  "economic-prv": 9,
+  "mitred": 9,
+  "seven": 9,
+  "theDAF": 9,
+  "theLiGI": 9,
+  "theMQL": 9,
+  "theSix": 9
+ },
+ "stage_rows": 81,
+ "all_pass": true
+}

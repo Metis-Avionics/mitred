@@ -1,0 +1,270 @@
+{
+ "repo": "theDAF",
+ "repo_path": "/home/hatch/workspace/metis/theDAF",
+ "scope": "single-repo re-enumeration, local tree as of run time",
+ "before_original_logic": {
+  "file_count": 406,
+  "total_bytes": 112528192,
+  "inventory_hash": "08a3e0b65c8692f26b221bba41b66a7d1dfa55a3a3587ffe9c7ebedba1369840"
+ },
+ "after_patched_logic": {
+  "file_count": 361,
+  "total_bytes": 91871880,
+  "inventory_hash": "b3a6cb90689589aeab31afb80c92f064bf4ea89b5e66f99e5b3e56f88c4d64d1",
+  "artefact_file_count": 89,
+  "artefact_bytes": 21353623,
+  "vendored_data_bytes": 86617249,
+  "vendored_data_files": [
+   {
+    "path": "tools/mitred-threat-graph/data/enterprise-attack.json",
+    "bytes": 55277605
+   },
+   {
+    "path": "tools/mitred-threat-graph/data/cwec_v5.0.xml",
+    "bytes": 19105731
+   },
+   {
+    "path": "tools/mitred-threat-graph/data/d3fend.owl",
+    "bytes": 6728377
+   },
+   {
+    "path": "tools/mitred-threat-graph/data/stix-capec.json",
+    "bytes": 4480297
+   },
+   {
+    "path": "tools/mitred-threat-graph/graph/normalized/d3fend.json",
+    "bytes": 1025239
+   }
+  ]
+ },
+ "excluded_paths": [
+  {
+   "path": ".mypy_cache/.gitignore",
+   "bytes": 34,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.0.db",
+   "bytes": 577536,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.1.db",
+   "bytes": 712704,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.10.db",
+   "bytes": 507904,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.11.db",
+   "bytes": 417792,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.12.db",
+   "bytes": 311296,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.13.db",
+   "bytes": 819200,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.14.db",
+   "bytes": 626688,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.15.db",
+   "bytes": 430080,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.2.db",
+   "bytes": 778240,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.3.db",
+   "bytes": 323584,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.4.db",
+   "bytes": 532480,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.5.db",
+   "bytes": 323584,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.6.db",
+   "bytes": 634880,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.7.db",
+   "bytes": 212992,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.8.db",
+   "bytes": 450560,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/3.12/cache.9.db",
+   "bytes": 1232896,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".mypy_cache/CACHEDIR.TAG",
+   "bytes": 190,
+   "reason": "artefact_dir:.mypy_cache"
+  },
+  {
+   "path": ".pytest_cache/.gitignore",
+   "bytes": 37,
+   "reason": "artefact_dir:.pytest_cache"
+  },
+  {
+   "path": ".pytest_cache/CACHEDIR.TAG",
+   "bytes": 191,
+   "reason": "artefact_dir:.pytest_cache"
+  },
+  {
+   "path": ".pytest_cache/README.md",
+   "bytes": 302,
+   "reason": "artefact_dir:.pytest_cache"
+  },
+  {
+   "path": ".pytest_cache/v/cache/lastfailed",
+   "bytes": 2,
+   "reason": "artefact_dir:.pytest_cache"
+  },
+  {
+   "path": ".pytest_cache/v/cache/nodeids",
+   "bytes": 24329,
+   "reason": "artefact_dir:.pytest_cache"
+  },
+  {
+   "path": ".ruff_cache/.gitignore",
+   "bytes": 35,
+   "reason": "artefact_dir:.ruff_cache"
+  },
+  {
+   "path": ".ruff_cache/0.17.7/11961171274232452234",
+   "bytes": 172,
+   "reason": "artefact_dir:.ruff_cache"
+  },
+  {
+   "path": ".ruff_cache/0.17.7/3629240280672170319",
+   "bytes": 1188,
+   "reason": "artefact_dir:.ruff_cache"
+  },
+  {
+   "path": ".ruff_cache/0.17.7/4478069241858543730",
+   "bytes": 1396,
+   "reason": "artefact_dir:.ruff_cache"
+  },
+  {
+   "path": ".ruff_cache/CACHEDIR.TAG",
+   "bytes": 43,
+   "reason": "artefact_dir:.ruff_cache"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/000009.sst",
+   "bytes": 1246,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/000013.sst",
+   "bytes": 707670,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/000014.sst",
+   "bytes": 1021466,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/000017.log",
+   "bytes": 6138254,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/000021.log",
+   "bytes": 0,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/000024.sst",
+   "bytes": 729106,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/000025.sst",
+   "bytes": 707558,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/000026.sst",
+   "bytes": 998468,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/000027.sst",
+   "bytes": 1020813,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/CURRENT",
+   "bytes": 16,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/IDENTITY",
+   "bytes": 36,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/LOCK",
+   "bytes": 0,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/LOG",
+   "bytes": 137229,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/LOG.old.1796957273237624",
+   "bytes": 136702,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/MANIFEST-000018",
+   "bytes": 2903,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/OPTIONS-000007",
+   "bytes": 67255,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  },
+  {
+   "path": "tools/mitred-threat-graph/graph/threat-graph.oxigraph/OPTIONS-000020",
+   "bytes": 67255,
+   "reason": "artefact_dir:threat-graph.oxigraph"
+  }
+ ],
+ "excluded_files_check": 45,
+ "bytes_delta": 20656312,
+ "note": "excluded paths are exactly the artefact-class paths the old logic counted and the new logic does not; vendored_data files stay IN the inventory but their bytes are tagged as a separate class."
+}

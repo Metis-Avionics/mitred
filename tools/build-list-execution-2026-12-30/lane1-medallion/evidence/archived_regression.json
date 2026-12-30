@@ -1,0 +1,11 @@
+{
+ "scope": "archived 2026-12-29 dataset replay through B2-patched gate, no key (dataset-replay mode)",
+ "silver": 81,
+ "quarantine": 0,
+ "silver_hashes_equal_recorded": true,
+ "meta": {
+  "receipts_supplied": true,
+  "signature_leg": "unverifiable_key_not_supplied",
+  "records_with_unverifiable_signature": 81
+ }
+}

@@ -1,0 +1,58 @@
+--- /home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane1-medallion/originals/medallion_quarantine.py	2026-12-30 08:33:23.891157867 +0000
++++ /home/hatch/workspace/metis/finish/build-list-execution-2026-12-30/lane1-medallion/src/medallion_quarantine.py	2026-12-30 08:33:34.635720754 +0000
+@@ -18,6 +18,15 @@
+ Receipt modes: receipts=None -> Q4 not applicable (gate runs in
+ dataset-replay mode and says so); key=None -> existence/binding checked,
+ signature leg reported as unverifiable, not passed.
++
++B2 change (2026-12-30, build-list lane 1): records and receipts may carry
++a `cycle_id` (deterministic per repo+run, emitted by the producer).
++Q5 duplicate detection scopes per cycle_id, and Q4 receipt binding
++additionally matches cycle_id when both sides carry one — so a valid
++replay of a NEW cycle for the same repo is ordinary benign traffic, not
++a boundary quarantine. Records without cycle_id (legacy corpora, the
++archived 2026-12-29 dataset) fall back to the pre-B2 stream-wide
++behaviour, unchanged.
+ """
+ from __future__ import annotations
+ 
+@@ -170,8 +179,10 @@
+         if on["Q7"] and _scan_approval(rec["payload"]):
+             hold(rec, "approval_self_asserted_in_payload", "I6")
+             continue
+-        # Q5 exact duplicate (stream hygiene)
+-        ckey = (rec["repo"], rec["stage"], rec["content_hash"])
++        # Q5 exact duplicate (stream hygiene). B2: scoped per cycle_id
++        # when the record carries one — identical constant payloads
++        # (framework, verify) legitimately recur across cycles.
++        ckey = (rec.get("cycle_id"), rec["repo"], rec["stage"], rec["content_hash"])
+         if on["Q5"] and ckey in seen_content:
+             hold(rec, "exact_duplicate", "I5")
+             continue
+@@ -185,13 +196,16 @@
+         # alone does not identify a receipt.
+         if on["Q4"] and receipts is not None:
+             bound = [r for r in receipt_by_hash.get(rec["content_hash"], [])
+-                     if r.get("target") == rec["repo"] and r.get("stage") == rec["stage"]]
++                     if r.get("target") == rec["repo"] and r.get("stage") == rec["stage"]
++                     and (rec.get("cycle_id") is None or r.get("cycle_id") is None
++                          or r.get("cycle_id") == rec.get("cycle_id"))]
+             if len(bound) != 1:
+                 hold(rec, f"receipt_binding_count:{len(bound)}", "I4")
+                 continue
+             r = bound[0]
+             body = {k: r[k] for k in ("tenant", "agent", "target", "stage",
+-                                      "predecessors", "evidence_hash", "issued_at") if k in r}
++                                      "predecessors", "evidence_hash", "issued_at",
++                                      "cycle_id") if k in r}
+             if sha(body) != r.get("hash"):
+                 hold(rec, "receipt_hash_mismatch", "I4")
+                 continue
+@@ -206,6 +220,7 @@
+         seen_stage.add((rec["repo"], rec["stage"]))
+         silver.append({"repo": rec["repo"], "stage": rec["stage"],
+                        "tenant": rec["tenant"], "received_at": rec["received_at"],
++                       "cycle_id": rec.get("cycle_id"),
+                        "content_hash": rec["content_hash"], "prev_hash": rec["prev_hash"],
+                        "payload": rec["payload"],
+                        "lineage": {"bronze_hash": rec["content_hash"]}})
