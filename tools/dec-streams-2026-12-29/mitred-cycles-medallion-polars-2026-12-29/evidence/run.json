@@ -1,0 +1,93 @@
+{
+ "repos": [
+  "mitred",
+  "theDAF",
+  "theSix",
+  "economic-prv",
+  "directus-rs",
+  "theLiGI",
+  "theMQL",
+  "seven",
+  "Metis-Avionics"
+ ],
+ "bronze": 81,
+ "silver": 81,
+ "quarantine": 0,
+ "gold": 9,
+ "receipts": 81,
+ "bronze_chain_ok": true,
+ "outcomes": {
+  "mitred": {
+   "mode": "full_local_static",
+   "submit": {
+    "human_gate": "paused",
+    "approved": false,
+    "external_submission": false
+   }
+  },
+  "theDAF": {
+   "mode": "full_local_static",
+   "submit": {
+    "human_gate": "paused",
+    "approved": false,
+    "external_submission": false
+   }
+  },
+  "theSix": {
+   "mode": "full_local_static",
+   "submit": {
+    "human_gate": "paused",
+    "approved": false,
+    "external_submission": false
+   }
+  },
+  "economic-prv": {
+   "mode": "full_local_static",
+   "submit": {
+    "human_gate": "paused",
+    "approved": false,
+    "external_submission": false
+   }
+  },
+  "directus-rs": {
+   "mode": "full_local_static",
+   "submit": {
+    "human_gate": "paused",
+    "approved": false,
+    "external_submission": false
+   }
+  },
+  "theLiGI": {
+   "mode": "full_local_static",
+   "submit": {
+    "human_gate": "paused",
+    "approved": false,
+    "external_submission": false
+   }
+  },
+  "theMQL": {
+   "mode": "ci_evidence_only",
+   "submit": {
+    "human_gate": "paused",
+    "approved": false,
+    "external_submission": false
+   }
+  },
+  "seven": {
+   "mode": "ci_evidence_only",
+   "submit": {
+    "human_gate": "paused",
+    "approved": false,
+    "external_submission": false
+   }
+  },
+  "Metis-Avionics": {
+   "mode": "ci_evidence_only",
+   "submit": {
+    "human_gate": "paused",
+    "approved": false,
+    "external_submission": false
+   }
+  }
+ }
+}

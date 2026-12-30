@@ -1,0 +1,38 @@
+P0 consolidation audit — cheap git snapshot, 2026-12-29 (local only)
+Method: git log -1 / branch / status --porcelain / branch --contains on
+canonical trees and pack worktrees. No builds, no full gates, no cleaning,
+nothing pushed/merged/published.
+STOP NOTE: part-way through, an execution-risk security notice flagged
+cloned-tree content. No further git/build/test processing of repo trees
+was performed after that notice; remaining claims rest on plain-text
+pack evidence (see source-packs.md). One concurrent 2026-12-29 lane
+directory (dec-streams-directus-fixes-2026-12-29/, worktree only, no
+README yet) was NOT verified and is treated as in-flight, not evidence.
+
+CANONICAL (old) CLONES — all stale vs finishing lines, do not use as tips:
+  mitred        ~/workspace/metis/mitred            main @ d439eea (2026-12-11), 20 dirty lines (18M+2U at 2026-12-26 audit)
+  theSix        ~/workspace/metis/theSix            unhappy-path @ a6b30a0, dirty: README.md, theSix.toml (theSix.toml NOT in PR #16; archived in PR #17)
+  theDAF        ~/workspace/metis/theDAF            feat/daf-security-hardening @ b12a3b2 (2026-12-11), dirty: README.md
+  economic-prv  ~/workspace/metis/economic-prv      prv-pr9-inspection @ 3970707 (2026-12-01), clean — NOT the finishing line
+  directus-rs   ~/workspace/metis/finish/directus-rs finish/tempo-2026-12-18 @ 0ae9b29, clean — old line only
+  theLiGI       ~/workspace/metis/finish/theLiGI    main @ 921df35; branches include merge/final-2026-12-19 b86aeda, scaffold 9ef15b3
+
+FINISHING WORKTREES (verified this audit, pre-notice):
+  mitred        finish/full-scope-mitred-2026-12-25/wt   merge/full-scope-mitred-2026-12-25 @ fd0f762, dirty=2 untracked (skills/, tools/lint_skill_links.py — discard candidates, already on PR #4/#5)
+  directus-rs   finish/full-scope-directus-2026-12-25/wt merge/full-scope-2026-12-25 @ 45fb550, clean
+  directus-rs   finish/directus-12-8-parity-complete-2026-12-26/lanes/pg-gate-wt  merge/union-parity-2026-12-26 @ a4db087, clean
+  directus-rs   finish/directus-12-8-parity-complete-2026-12-26/lanes/advisory-hunt-wt  hunt/advisory-12-8-2026-12-26 @ 00580d6, clean
+  directus-rs   finish/nplus1-blockers-fix-2026-12-26/directus-wt  fix/nplus1-batch-2026-12-26 @ f9366ce, clean
+  theDAF        finish/thedaf-major-2026-12-25  decisions/thedaf-major-2026-12-25 @ e22f1f8, clean
+  economic-prv  finish/economic-prv-merge-final  merge/final-2026-12-19 @ 253eb3a, clean; side branch finish/lane6-prv-p7-2026-12-25 @ 9c87b53 in same repo object store
+  theLiGI       finish/theligi-merge-final  merge/final-2026-12-19 @ b86aeda, clean
+  theSix        finishing tip 18d4fb8 lives on branch decisions/thesix-rebase-2026-12-25 (present in theSix repo object store; checked-out worktree is the old clone above)
+
+ANCESTRY (git branch --contains scan across metis trees, this audit):
+  f9366ce (N+1) is contained ONLY in its own branch fix/nplus1-batch-2026-12-26
+    -> NOT an ancestor of a4db087, 3589841 or 45fb550. Rebase/cherry-pick owed.
+  All other ancestry claims are pack-reported, not re-verified after the stop:
+    - 3589841 claims ancestors a4db087 + 1e28531 + d609e91 + 6171f50 (oauth lane pack)
+    - fd0f762 ancestor-verified in its own pack (1d5bcfc, 0b043d0, 7f4c88a, c6a5af7, 6474f73, 078fad4, adde228)
+    - 00580d6 advisory lane is outside PR #9 tip and outside 3589841 (dec-worktree-audit + dec-remains packs)
+    - economic P7 9c87b53 NOT in 253eb3a (full-scope platform pack)

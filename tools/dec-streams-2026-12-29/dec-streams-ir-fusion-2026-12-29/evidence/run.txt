@@ -1,0 +1,26 @@
+=== tests ===
+PASS test_board_report_no_technique_names
+PASS test_caldera_candidate_never_finding_and_destructive_refused
+PASS test_caldera_no_scope_receipt_refused
+PASS test_counterfactual_labelled_and_prevents
+PASS test_direct_stage_call_refused
+PASS test_full_cycle_stages_in_order
+PASS test_human_gate_blocks_without_approval
+PASS test_missing_evidence_refused
+PASS test_no_scope_refused
+PASS test_quantify_interval_labelled_no_bare_point
+PASS test_receipt_chain_valid_and_tamper_detected
+PASS test_replay_deterministic
+PASS test_replay_reaches_orders_and_exposure_positive
+PASS test_swiss_alignment_full_and_latent
+PASS test_unmapped_event_refused
+15/15 prototype-package scope
+=== demo (summary) ===
+stages: ['declare', 'preserve', 'triage', 'replay', 'swiss', 'caldera', 'quantify', 'report']
+chain_valid: True
+replay: {'reached': ['egress', 'host:ws-114', 'proc:orders', 'svc:api', 'user:aoife'], 'exposure_eur': 13333.33, 'centroid_drift': 1.1576, 'nearest_cosine': 0.9003, 'state_hash': '64e7884ece5c6c119fd897e75b53dc9e767bca90c9babdb3caff13d47fafad9f'}
+swiss alignment: 1.0 leverage: [{'hole': 'h_eng', 'layer': 'engineering', 'latent': True, 'prevented': 5}, {'hole': 'h_id', 'layer': 'identity', 'latent': False, 'prevented': 4}, {'hole': 'h_net', 'layer': 'network', 'latent': False, 'prevented': 2}, {'hole': 'h_ai', 'layer': 'ai_guardrails', 'latent': False, 'prevented': 1}, {'hole': 'h_gov', 'layer': 'governance', 'latent': True, 'prevented': 0}, {'hole': 'h_det', 'layer': 'detection', 'latent': False, 'prevented': 0}]
+counterfactual: {'label': 'counterfactual_not_a_fact', 'contain_node': 'host:ws-114', 'at': 900.0, 'prevented': ['e3', 'e4', 'e5'], 'prevented_count': 3, 'total': 5, 'modelled_exposure_avoided_eur': 13333.33}
+caldera: {'candidates': [{'ability': 'a1', 'attack': 'T1083', 'status': 'candidate_never_finding', 'verdict': None}], 'refused': [{'ability': 'a2', 'reason': 'destructive_ability_refused'}], 'engine': 'caldera_mock_stub'}
+quantify: {'exposure_eur_interval': [8000.0, 13333.33, 21333.33], 'calibration': 'UNCALIBRATED_SYNTHETIC', 'point_estimate_alone': None}
+board: {"audience": "board", "incident": "INC-FIXTURE-1", "summary": "A business process was put at risk through a chain of control failures. Containment was approved by a named human decision-maker.", "processes_at_risk": ["proc:orders"], "exposure_interval_eur": [8000.0, 13333.33, 21333.33], "calibration": "UNCALIBRATED_SYNTHETIC", "layers_failed": 6, "layers_total": 6, "highest_leverage_action": "Close the earliest organisational control gap first; it prevents the most of this chain.", "counterfactual_note": "Earlier containment is a modelled scenario (counterfactual_not_a_fact), not a recorded fact.", "regulatory_clock": {"early_warning_h": 24, "notification_h": 72, "final_report_days": 30}, "decision": "Fund the highest-leverage fix and confirm containment in operational tooling."}
