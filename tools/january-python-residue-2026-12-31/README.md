@@ -124,4 +124,22 @@ repos' next pushes.
 
 ## Build / push status
 
-<!-- FILLED AT COMPLETION -->
+- Built with cargo/rustc 1.101.0, `RUSTC_WRAPPER=""` (the box was
+  shared with several other lanes' gates; the polars tree took several
+  attempts across two service restarts — cargo's cache made each
+  restart resumable). One offline-resolution note: the polars
+  `parquet` feature needs the `snap` crate, which was not in the local
+  registry cache; it was fetched from crates.io (network available),
+  after which the build is fully cached.
+- **Pushed** per the standing rule: snapshot commit
+  `90b071bfed0e98bb4ce32cf22894cfcb524725bcb2bf2fc04010bb0ad1e5e913`
+  on `Metis-Avionics/mitred` branch `snapshot/finishing-2026-12-25`
+  (PR #5's snapshot branch), 464 UTF-8 files under
+  `tools/january-python-residue-2026-12-31/`, verified by reading the
+  directory back at that ref. Staging tree:
+  `finish/january-python-residue-push-stage/`; sync record saved
+  alongside it. Excluded from the snapshot (connector is UTF-8-only):
+  the 4 binary `.parquet` copies inside the differential's copied
+  datasets — the recorded originals live in their own medallion packs,
+  and the read-back test that proves them is included. Build `target/`
+  directories are likewise not pushed.
