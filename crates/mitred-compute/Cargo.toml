@@ -1,0 +1,35 @@
+[package]
+name = "mitred-compute"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+description = "Deterministic compute backend seam for mitred: serial / Rayon ordered-parallel / optional wgpu detection with CPU fallback. Standalone core never requires a GPU."
+
+# Standalone crate (own [workspace]) so the slice builds/tests in
+# isolation and cannot perturb the mitred workspace build.
+[workspace]
+
+[features]
+default = ["rayon"]
+rayon = ["dep:rayon"]
+# Optional GPU lane. Off by default: standalone mitred must run with
+# no GPU, no driver, no container. Enabling this only adds adapter
+# detection + the fallback decision seam in this slice; this crate's
+# wgpu dispatch remains unproven. The CUDA kernels were proven
+# against the CPU oracle on real hardware on 2026-12-30 and that
+# record is carried, backend-labelled, in evidence/ (see
+# evidence/PROVENANCE.md); it does not promote the wgpu lane.
+gpu = ["dep:wgpu", "dep:pollster"]
+# Tokio boundary for the daemonless Apalis design: CPU/Rayon work
+# runs via spawn_blocking, never on async worker threads.
+tokio-boundary = ["dep:tokio"]
+
+[dependencies]
+rayon = { version = "=1.12.0", optional = true }
+wgpu = { version = "24", optional = true, default-features = false, features = ["wgsl"] }
+pollster = { version = "0.4", optional = true }
+tokio = { version = "=1.54.1", optional = true, features = ["rt", "macros"] }
+
+[lints.rust]
+unsafe_code = "forbid"
