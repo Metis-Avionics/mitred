@@ -1,0 +1,9 @@
+CUDA lane validation (sandbox, rustc/cargo 1.101.0, 2026-12-30)
+- cargo build --release: clean (evidence/cuda-build-final.log; first build failed on a missing PushKernelArg trait import, fixed — evidence/cuda-build-1.log is the successful rebuild)
+- cargo fmt --check: clean
+- cargo clippy --release --all-targets: clean, zero warnings (evidence/cuda-clippy-2.log; cuda-clippy-1.log records the doc_lazy_continuation fixes)
+- cargo test --release: 6/6 oracle tests passed, crate scope (evidence/cuda-test-1.log) — the wgpu lane's test suite verbatim (import path changed only); mc_mean 3.3808917687 and closure 2,888/4,096 confirmed by the sandbox run below
+- sandbox binary run: NO_GPU, exit 3 (evidence/cuda-sandbox-run/): no libcuda on this host; cudarc 0.19.10's dynamic loader PANICS on the missing library (panic text preserved in stderr.log) and cuda.rs's catch_unwind converts it to a named NO_GPU verdict — no CPU substitution. CPU oracle side completed: mc_mean=3.3808917687 over 1,048,576 paths; closure 2,888/4,096 in 4 passes — identical to the wgpu lane.
+- cudarc linking: default dynamic-loading mode (feature cuda-12080 selects the binding set); the crate builds with NO CUDA toolkit present — verified by this sandbox build — and dlopens libcuda/libnvrtc at runtime.
+- notebook: cuda-proof-colab.ipynb JSON validates (16 cells); 4 bash cells byte-identical to cuda-cells.sh (extraction diff); cuda-cells.sh passes bash -n; 4 python cells pass py_compile; credential-pattern scan: only keyless-statement mentions ("No tokens", "no token"), zero credentials.
+- The GPU leg itself is NOT claimed: no PROVEN/REFUTED verdict exists until the notebook runs on a CUDA device (Colab T4). The NVRTC compile path and kernel launches are exercised only there.

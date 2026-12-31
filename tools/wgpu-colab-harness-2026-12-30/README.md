@@ -90,6 +90,86 @@ Toolchain: Rust edition 2024, `#![deny(warnings)]`,
 `#![forbid(unsafe_code)]`, fat LTO (Leo's speed-first publishing
 ruling), deps `wgpu 24` + `pollster 0.4` only, `Cargo.lock` pinned.
 
+## The CUDA lane (`cuda-proof/`) — second lane, same question
+
+**Relationship between the lanes, stated plainly.** The wgpu lane
+is mitred's **portable production path** — it is the stack mitred
+itself would dispatch through — and its verdict is **still owed**:
+runs 1–2 (below) returned NO_GPU because Colab's image ships no
+NVIDIA Vulkan ICD, so wgpu never saw the T4. The CUDA lane exists
+to answer the **same underlying question** — do the GPU kernels
+agree with the CPU oracle? — through the stack Colab actually
+supports (its image is built for CUDA). A PROVEN from the CUDA lane
+proves **kernel correctness** on a real T4; it does **not** prove
+the wgpu dispatch path, and it does not close the wgpu lane's
+INCONCLUSIVE. Conversely the wgpu v3 notebook remains the route to
+the wgpu verdict on any host with a working Vulkan/GL path.
+
+**What it is.** Crate `cuda-proof` (edition 2024, `#![deny(warnings)]`,
+fat LTO) on **`cudarc =0.19.10`** (exact pin), using cudarc's NVRTC
+support to compile the CUDA C kernels at runtime — **no nvcc build
+dependency**. The two kernels are line-for-line twins of the WGSL
+shaders (`src/kernels/mc.cu`, `src/kernels/hypergraph.cu`), with
+**identical semantics**: MC path batching (antithetic, xorshift64 —
+native u64 in CUDA C instead of WGSL's two-lane emulation, same
+sequence — 8,192-path chunks, ordered reduction, 1,048,576 paths,
+f32 GPU vs the f64 CPU oracle) and hypergraph closure (4,096 nodes
+/ 1,024 hyperedges, exact match required). The CPU oracle and the
+test suite are **copied verbatim from `wgpu-proof`** (the oracle
+region of `src/lib.rs` is byte-identical; `tests/oracle.rs` differs
+only in the import path), so both lanes judge against the same
+target: mc_mean **3.3808917687**, closure **2,888/4,096**.
+
+**Verdict discipline is the wgpu lane's:** PROVEN / REFUTED /
+NO_GPU, exit codes **0 / 2 / 3**, MC tolerance **5e-3 relative**
+(same recorded label), closure exact. `verdict.json` matches the
+wgpu lane's shape, plus `"backend": "cuda"` and a `"device"` object
+(name, compute capability, driver-version integer — all from the
+CUDA driver itself). NO_GPU covers: no CUDA device, driver library
+missing, NVRTC failure — each with the reason named; no CPU result
+is ever substituted.
+
+**Linking, stated accurately:** cudarc's default
+`dynamic-loading` mode dlopens libcuda/libnvrtc at runtime (the
+`cuda-12080` feature selects the binding set), so the crate **builds
+with no CUDA toolkit present** — verified by the sandbox build
+below. One cudarc behaviour worth recording: its dynamic loader
+**panics** when libcuda is absent rather than returning an error,
+so `src/cuda.rs` runs the attempt inside `catch_unwind` and
+converts a caught panic into the named NO_GPU verdict (the panic
+text itself stays in the run's stderr log as evidence).
+
+**Unsafe:** the wgpu crate is `#![forbid(unsafe_code)]`; this crate
+cannot be, because cudarc's kernel launch is unsafe by design (the
+caller vouches for argument types/order). Unsafe is confined to
+`src/cuda.rs` — three `LaunchArgs::launch` calls and one
+`cuDriverGetVersion` call, each with a SAFETY comment; the kernels
+vouched for are compiled from sources that ship in the crate.
+
+**Verified in this sandbox (2026-12-30, rustc/cargo 1.101.0):**
+`cargo build --release` clean; `cargo fmt --check` clean;
+`cargo clippy --release --all-targets` clean, zero warnings;
+`cargo test --release` **6/6 oracle tests passed, crate scope**
+(the wgpu lane's suite verbatim). Sandbox binary run: **NO_GPU,
+exit 3** — no libcuda on this host; the loader panic was caught and
+named, and the CPU oracle completed with the wgpu lane's exact
+numbers (evidence: `evidence/cuda-build-final.log`,
+`evidence/cuda-clippy-2.log`, `evidence/cuda-test-1.log`,
+`evidence/cuda-sandbox-run/`, `evidence/validation-cuda.log`).
+**The GPU leg is NOT claimed** — the NVRTC compile path and the
+kernel launches are exercised only on a CUDA device; the Colab T4
+run of `cuda-proof-colab.ipynb` is the test.
+
+**Running it (Leo, ~2 minutes of attention):** open
+`cuda-proof-colab.ipynb` in Colab, set **T4 GPU**, optionally drag
+`cuda-proof.tar.gz` into the Files panel (else the anonymous-clone
+fallback fetches it from PR #5's branch), **Run all**. The notebook
+is keyless, same as the wgpu one. Its pre-flight cell prints the
+device + driver version from `nvidia-smi` and, if there is no CUDA
+device, packages a diagnostics-only `cuda-proof-results.tar.gz` and
+stops before any Rust build. Otherwise: rustup → crate → oracle
+tests → proof run → verdict → results tarball download.
+
 ## Run record
 
 **Run 1 — first real Colab run (2026-12-30, notebook v1): NO_GPU,
@@ -279,12 +359,17 @@ and the logs say which differential failed and by how much.
 
 ## Files
 
-- `wgpu-proof/` — the proof crate (src, shaders, tests, Cargo.lock)
-- `wgpu-proof.tar.gz` — crate source tarball for the upload path
-- `wgpu-proof-colab.ipynb` — the notebook (**v3**, 18 cells, Run-all)
-- `colab-cells.sh` — the notebook's bash cells, concatenated for audit
+- `wgpu-proof/` — the wgpu proof crate (src, shaders, tests, Cargo.lock)
+- `wgpu-proof.tar.gz` — wgpu crate source tarball for the upload path
+- `wgpu-proof-colab.ipynb` — the wgpu notebook (**v3**, 18 cells, Run-all)
+- `colab-cells.sh` — the wgpu notebook's bash cells, concatenated for audit
+- `cuda-proof/` — the CUDA proof crate (src, CUDA C kernels, tests, Cargo.lock)
+- `cuda-proof.tar.gz` — CUDA crate source tarball for the upload path
+- `cuda-proof-colab.ipynb` — the CUDA notebook (16 cells, Run-all)
+- `cuda-cells.sh` — the CUDA notebook's bash cells, concatenated for audit
 - `evidence/` — sandbox build/clippy/test logs + the NO_GPU sandbox run
   + the returned Colab run tarballs' contents (`colab-run-2/`)
+  + the CUDA lane's logs (`cuda-*`, `cuda-sandbox-run/`)
 
 ## Push record
 
@@ -304,6 +389,28 @@ judgment, per its own text.
 v2 evidence (`evidence/test-v2.log`, `evidence/sandbox-run-v2/`)
 pushed on the same branch/PR as a second lossy snapshot — see the
 newest entry in the sync record beside the staging dir.
+
+**v3 push (2026-12-30):** the v3 notebook, regenerated
+`colab-cells.sh`, this README, the v3 validation log
+(`evidence/validation-v3.log`), and the returned run-2 results
+(`evidence/colab-run-2/`) pushed on the same branch/PR as a third
+lossy snapshot, commit
+`2c9ae9e6f3f4f66c57b885071af69aee04e85f66c37ae9c00681a22233dec0b8`
+— PR #5 read back open/draft with matching head. The crate is
+unchanged in v3, so `wgpu-proof.tar.gz` needs no regeneration.
+
+**CUDA lane push (2026-12-30): ATTEMPTED, NOT LANDED.** The
+snapshot push of the CUDA lane (crate, notebook, `cuda-cells.sh`,
+this README, CUDA evidence) to PR #5's branch was attempted on
+2026-12-30 and its approval card **expired unanswered** — the push
+did not happen and nothing above should be read as pushed. The
+staged snapshot and paths file sit in
+`~/workspace/metis/push-staging-2026-12-30/` (`wgpu-colab-cuda.paths`)
+ready to re-run the moment Leo answers the card or asks for the
+retry. Until then the CUDA lane is **local only** — which also
+means the CUDA notebook's anonymous-clone fallback path cannot
+fetch it yet; the upload path (`cuda-proof.tar.gz`) is the working
+route.
 
 Scope label: everything above is **wgpu-proof crate scope, synthetic
 fixtures, UNCALIBRATED**. A PROVEN verdict proves these two shaders

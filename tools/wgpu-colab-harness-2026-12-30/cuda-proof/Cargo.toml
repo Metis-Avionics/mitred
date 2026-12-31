@@ -1,0 +1,17 @@
+[package]
+name = "cuda-proof"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "CUDA kernel-vs-CPU-oracle differential proof for mitred's GPU lanes (Monte Carlo path batching + hypergraph traversal closure) via cudarc/NVRTC. Keyless Colab harness; CUDA lane of the wgpu Colab harness pack."
+
+# Leo's publishing ruling (2026-12-26): fat LTO, optimise for speed.
+[profile.release]
+opt-level = 3
+lto = "fat"
+
+[dependencies]
+# Pinned exactly. dynamic-loading is cudarc's default linking mode:
+# libcuda/libnvrtc are dlopen'ed at runtime, so this crate builds and
+# runs (returning NO_GPU) on hosts with no CUDA toolkit at all.
+cudarc = { version = "=0.19.10", features = ["cuda-12080"] }

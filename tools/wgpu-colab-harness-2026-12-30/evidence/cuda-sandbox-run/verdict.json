@@ -1,0 +1,16 @@
+{
+  "verdict": "NO_GPU",
+  "backend": "cuda",
+  "adapters_enumerated": [],
+  "adapter_name": "",
+  "adapter_backend": "",
+  "adapter_device_type": "",
+  "device": null,
+  "no_gpu_reason": "CUDA attempt aborted by a panic inside cudarc — on a host without libcuda this is cudarc's dynamic loader reporting the missing library (it panics instead of returning an error); no GPU result was produced",
+  "cpu_mc_ms": 383.482,
+  "gpu_mc_ms": null,
+  "gpu_hyper_ms": null,
+  "mc": null,
+  "hypergraph": null,
+  "scope": "cuda-proof crate scope: two kernels, synthetic fixtures, UNCALIBRATED"
+}
