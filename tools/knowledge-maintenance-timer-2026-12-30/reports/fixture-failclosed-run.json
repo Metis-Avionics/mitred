@@ -1,0 +1,6 @@
+{
+  "error": "FAIL-CLOSED: malformed JSON at /tmp/kmtest/workspace/metis/finish/research-validate-extend-2026-12-30/win_loss_ledger_merged.jsonl line 54: trailing characters at line 1 column 1935",
+  "finished_utc": "2026-12-30T20:45:00Z",
+  "run_id": "20261230-204500",
+  "status": "FAILED"
+}

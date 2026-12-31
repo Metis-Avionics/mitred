@@ -1,0 +1,32 @@
+== systemctl --user list-timers ==
+NEXT                           LEFT LAST PASSED UNIT                        ACTIVATES
+Thu 2026-12-31 00:15:00 UTC 3h 5min -         - knowledge-maintenance.timer knowledge-maintenance.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+
+== timer status ==
+● knowledge-maintenance.timer - Run knowledge-maintenance every 6 hours (with boot catch-up)
+     Loaded: loaded (/root/.config/systemd/user/knowledge-maintenance.timer; enabled; preset: enabled)
+     Active: active (waiting) since Wed 2026-12-30 20:45:32 UTC; 23min ago
+    Trigger: Thu 2026-12-31 00:15:00 UTC; 3h 5min left
+   Triggers: ● knowledge-maintenance.service
+
+Dec 30 20:45:32 htch-runtime systemd[74934]: Started knowledge-maintenance.timer - Run knowledge-maintenance every 6 hours (with boot catch-up).
+
+== service last run (journal) ==
+Dec 30 20:45:50 htch-runtime systemd[74934]: Starting knowledge-maintenance.service - Metis estate knowledge maintenance (graph + win/loss ledger + SPARQL derived state)...
+Dec 30 21:06:48 htch-runtime knowledge-maintenance[75121]: knowledge-maintenance run 20261230-204550: changed=true triples=4255 entries=364 packs_changed=3
+Dec 30 21:06:48 htch-runtime systemd[74934]: Finished knowledge-maintenance.service - Metis estate knowledge maintenance (graph + win/loss ledger + SPARQL derived state).
+Dec 30 21:06:48 htch-runtime systemd[74934]: knowledge-maintenance.service: Consumed 41.759s CPU time.
+
+== linger ==
+State=lingering
+Linger=yes
+
+== unit files ==
+UNIT FILE                     STATE   PRESET
+knowledge-maintenance.service static  -
+knowledge-maintenance.timer   enabled enabled
+
+2 unit files listed.

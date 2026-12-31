@@ -1,0 +1,10 @@
+[Unit]
+Description=Run knowledge-maintenance every 6 hours (with boot catch-up)
+
+[Timer]
+OnCalendar=*-*-* 00,06,12,18:15:00
+Persistent=true
+Unit=knowledge-maintenance.service
+
+[Install]
+WantedBy=timers.target

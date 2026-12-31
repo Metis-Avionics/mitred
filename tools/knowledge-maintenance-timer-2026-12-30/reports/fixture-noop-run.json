@@ -1,0 +1,191 @@
+{
+  "aggregates": {
+    "certificates_by_status": {
+      "REFUSED": 11
+    },
+    "executor": "oxigraph-rust-store",
+    "ledger_entries_by_outcome": {
+      "apalis_backpressure_memory_pool_validated_inmemory_scope": 1,
+      "comparison_inconclusive_profiles_differ": 1,
+      "corpus_v8_recount_validated": 1,
+      "correction_recorded_verdict_superseded": 1,
+      "cycle_completed_zero_gold_duplicates_caught_aot": 2,
+      "downgraded_killed_for_chained_alignment": 1,
+      "extended": 1,
+      "floci_sqs_baseline_measured_native_binary_no_container": 1,
+      "gates_validated_on_negative_controls": 1,
+      "hardened_rebuild_extended": 1,
+      "head_to_head_framing_corrected_superseded_by_per_surface": 1,
+      "idempotency_ledger_extended": 1,
+      "inconclusive": 2,
+      "loss": 3,
+      "loss_duplicate_closed_no_bounty": 2,
+      "medallion_reconciliation_validated": 1,
+      "original_to_silver_downgraded": 1,
+      "policy_classifier_validated_113_clarified": 1,
+      "process_pool_security_properties_validated_bounded_loom": 1,
+      "provenance_blind_split_extended": 1,
+      "provenance_leakage_confirmed_learner_parked": 1,
+      "superseded_by_per_surface_pack": 1,
+      "systemic_lesson_gates_added": 1,
+      "validated": 1,
+      "validated_extended": 1,
+      "wgpu_inconclusive_no_gpu": 1,
+      "win": 22,
+      "x402_mock_validated_adversarial_refusals": 1
+    },
+    "ledger_entries_per_pack": {
+      "pack_bounty_retry_nextjs_turborepo_2026_12_30": 3,
+      "pack_research_validate_extend_2026_12_30": 54
+    },
+    "ledger_open_debt_settled_false": 3,
+    "ledger_settled_true": 36,
+    "nodes_by_type": {
+      "BronzeRecord": 81,
+      "Certificate": 11,
+      "GoldRecord": 9,
+      "LedgerEntry": 54,
+      "Pack": 6,
+      "Receipt": 81,
+      "Repo": 11,
+      "RuleEval": 209,
+      "SpecRule": 19,
+      "Stage": 9
+    },
+    "repos_with_gold": [
+      "repo_Metis_Avionics",
+      "repo_seven",
+      "repo_theMQL",
+      "repo_theLiGI",
+      "repo_directus_rs",
+      "repo_economic_prv",
+      "repo_theSix",
+      "repo_theDAF",
+      "repo_mitred"
+    ],
+    "rules_with_no_pass_anywhere": [
+      "rule_pot_6",
+      "rule_pe_5",
+      "rule_pe_4",
+      "rule_pe_2"
+    ],
+    "triple_count": 1740
+  },
+  "changed": false,
+  "executor": "oxigraph-rust-store (oxigraph 0.5.14); NOT theLiGI's SPARQL executor (stub)",
+  "finished_utc": "2026-12-30T20:44:56Z",
+  "graph_hash": "7e6e61932ec2db2675be4b6a5a0e468bef0771c4eddec9da902d2db14a5da647",
+  "ingested": {
+    "bronze_records": 81,
+    "cycle_receipts": 81,
+    "gold_records": 9,
+    "ledger_entries_unique": 54,
+    "packs_fingerprinted": 6,
+    "policy_reports": 11
+  },
+  "manifest_hash": "7aabb2d9af6d2b2e40986c637de2343fdcdf3aa067952d46ad9c7a4bd2201cc4",
+  "packs_changed_since_last_run": [],
+  "prev_receipt": "13f0ff03cf59dfd2f9961c0764d088d68dbb89e3e8381ccb166b401ed6c7cbd4",
+  "receipt": "a0e6552b9776d8f5144f78aba3ce44e08b92340b545de8b1f87a96e83c781677",
+  "run_id": "20261230-204456",
+  "sources": [
+    {
+      "bytes": 27348,
+      "path": "/tmp/kmtest/workspace/metis/finish/research-validate-extend-2026-12-30/win_loss_ledger_merged.jsonl",
+      "records": 54,
+      "sha256": "d4608dda3c00b30a9d0441c83737fd7b0f059343182462ef9cecfd64c0f4f2ce"
+    },
+    {
+      "bytes": 2528,
+      "path": "/tmp/kmtest/workspace/metis/finish/bounty-retry-nextjs-turborepo-2026-12-30/ledger-entries.jsonl",
+      "records": 3,
+      "sha256": "694685e3e4246edfb8616af5e85cd544d17506063cfa8a881267019b2b1717b7"
+    },
+    {
+      "bytes": 38154,
+      "path": "/tmp/kmtest/workspace/metis/finish/mitred-cycles-medallion-polars-2026-12-29/dataset/bronze.jsonl",
+      "records": 0,
+      "sha256": "2e83a264c0120ba134cdf573b228f1fb9780662a2efbd0405301111f01dfdda0"
+    },
+    {
+      "bytes": 38522,
+      "path": "/tmp/kmtest/workspace/metis/finish/mitred-cycles-medallion-polars-2026-12-29/dataset/receipts.jsonl",
+      "records": 0,
+      "sha256": "1620148091721a37a3a6d7a7abe1cbe25a3e388e4d08ea48f7f38cc20d16c740"
+    },
+    {
+      "bytes": 2500,
+      "path": "/tmp/kmtest/workspace/metis/finish/mitred-cycles-medallion-polars-2026-12-29/dataset/gold.jsonl",
+      "records": 0,
+      "sha256": "6e42fe3f19fc1939d6fa431e3ed98f0e4e4498cec63198e3eed10f1af7847c40"
+    },
+    {
+      "bytes": 3932,
+      "path": "/tmp/kmtest/workspace/metis/finish/policy-complexity-poweroften-release-2026-12-30/reports/Metis-Avionics.report.json",
+      "records": 1,
+      "sha256": "325be7027dae21c28125834b2b9dab7b8092dd2a21e26fb27682d81f539d49f5"
+    },
+    {
+      "bytes": 4147,
+      "path": "/tmp/kmtest/workspace/metis/finish/policy-complexity-poweroften-release-2026-12-30/reports/directus-rs.report.json",
+      "records": 1,
+      "sha256": "c8aea3feaedb6b9f771d084c1d262fad1440aa5ef695248f12829cd37b23303e"
+    },
+    {
+      "bytes": 3942,
+      "path": "/tmp/kmtest/workspace/metis/finish/policy-complexity-poweroften-release-2026-12-30/reports/economic-prv.report.json",
+      "records": 1,
+      "sha256": "159d1750e7f9f16ed14143769cc6c3e0deeb66ae2580f87dab41eeb0a3d27e94"
+    },
+    {
+      "bytes": 3915,
+      "path": "/tmp/kmtest/workspace/metis/finish/policy-complexity-poweroften-release-2026-12-30/reports/fixture-clean.report.json",
+      "records": 1,
+      "sha256": "90a60ebf048bef64a677ab459fbb1cf9ab13130559879fa8ee707e805f4c1a59"
+    },
+    {
+      "bytes": 3989,
+      "path": "/tmp/kmtest/workspace/metis/finish/policy-complexity-poweroften-release-2026-12-30/reports/fixture-dirty.report.json",
+      "records": 1,
+      "sha256": "6f2d650fa212710700fbbafec77d9135c18332bce0f31cc7844d2b9e6fd5b39c"
+    },
+    {
+      "bytes": 4443,
+      "path": "/tmp/kmtest/workspace/metis/finish/policy-complexity-poweroften-release-2026-12-30/reports/mitred.report.json",
+      "records": 1,
+      "sha256": "2035715c7c1410d8f4f1712441cd69eb3ca7a69bc7cb5f20bdc2d35a2bbc1edc"
+    },
+    {
+      "bytes": 3923,
+      "path": "/tmp/kmtest/workspace/metis/finish/policy-complexity-poweroften-release-2026-12-30/reports/seven.report.json",
+      "records": 1,
+      "sha256": "09b63808c9888424dcf892f69f92333e3d1656d663d3a0bdf3e148866f673a7e"
+    },
+    {
+      "bytes": 4021,
+      "path": "/tmp/kmtest/workspace/metis/finish/policy-complexity-poweroften-release-2026-12-30/reports/theDAF.report.json",
+      "records": 1,
+      "sha256": "084bef1eb88fd3a907a696af964f01fa491b44319f9873bba88d73e706a23527"
+    },
+    {
+      "bytes": 3961,
+      "path": "/tmp/kmtest/workspace/metis/finish/policy-complexity-poweroften-release-2026-12-30/reports/theLiGI.report.json",
+      "records": 1,
+      "sha256": "7de4e8629d64a4cbbf1e553e30c5f7cfb8d0a1af4da81fcd39ca70a0b6e2e032"
+    },
+    {
+      "bytes": 3924,
+      "path": "/tmp/kmtest/workspace/metis/finish/policy-complexity-poweroften-release-2026-12-30/reports/theMQL.report.json",
+      "records": 1,
+      "sha256": "563651ef02618ab8a96479b30ebd6ee3c3456bb47679e32353fefe22f1937c77"
+    },
+    {
+      "bytes": 3979,
+      "path": "/tmp/kmtest/workspace/metis/finish/policy-complexity-poweroften-release-2026-12-30/reports/theSix.report.json",
+      "records": 1,
+      "sha256": "0cac70091e0584a8142aac64d4574c198f512e5d0020bf586bfe391f1dc8a7cc"
+    }
+  ],
+  "started_utc": "2026-12-30T20:44:56Z",
+  "status": "OK"
+}

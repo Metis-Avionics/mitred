@@ -1,0 +1,17 @@
+[Unit]
+Description=Metis estate knowledge maintenance (graph + win/loss ledger + SPARQL derived state)
+Documentation=file:///home/hatch/workspace/metis/finish/knowledge-maintenance-timer-2026-12-30/README.md
+After=network.target
+
+[Service]
+Type=oneshot
+# The job locates the estate from $HOME; the user manager's own HOME is the
+# passwd home (/root), so pin the persisted workspace home explicitly.
+Environment=HOME=/home/hatch
+ExecStart=/home/hatch/workspace/metis/knowledge-maintenance/bin/knowledge-maintenance
+WorkingDirectory=/home/hatch/workspace/metis/knowledge-maintenance
+Nice=10
+# (No IOSchedulingClass=idle: the first systemd run under idle I/O took
+# 21 min wall vs ~12 min direct — idle class starves the metadata walk
+# on this busy shared filesystem.)
+# Local knowledge state only: the job never pushes, submits, or mutates repos.
