@@ -1,0 +1,1 @@
+aggregate_findings: /home/hatch/workspace/metis/finish/january-python-residue-2026-12-31/differential/rust/aggregate-bad/in/findings-zap2.json: unknown tool 'zap2' (allowed: nuclei, zap, sqlmap, native, aggregate)

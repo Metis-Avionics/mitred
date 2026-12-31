@@ -1,0 +1,1 @@
+normalize_findings: sqlmap active: 2 observations (high=2) -> /home/hatch/workspace/metis/finish/january-python-residue-2026-12-31/differential/python/normalize-sqlmap-failon/findings-sqlmap.json

@@ -1,0 +1,12 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-31T08:17:04Z",
+  "tool": "aggregate",
+  "scan_kind": "passive",
+  "target_ref": "http://127.0.0.1:8057",
+  "scan_meta": {
+    "contributing_files": "none",
+    "missing_tools": "nuclei, zap, sqlmap, native"
+  },
+  "observations": []
+}

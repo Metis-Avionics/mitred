@@ -1,0 +1,1 @@
+validate_findings: /home/hatch/workspace/metis/finish/mitred/.zap/baseline-full.json: OK (tool=zap, scan_kind=active, observations=0)

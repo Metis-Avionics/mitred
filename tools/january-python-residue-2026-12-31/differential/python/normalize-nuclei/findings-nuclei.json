@@ -1,0 +1,36 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-31T08:17:02Z",
+  "tool": "nuclei",
+  "scan_kind": "active",
+  "target_ref": "http://127.0.0.1:8057",
+  "scan_meta": {
+    "selftest": "true"
+  },
+  "observations": [
+    {
+      "id": "nuclei-cve-2021-3413",
+      "title": "Command injection via parameter parsing",
+      "tool_id": "CVE-2021-3413",
+      "severity": "high",
+      "confidence": "high",
+      "cwe_id": "CWE-78",
+      "capec_id": "CAPEC-248",
+      "attack_ids": [
+        "T1059"
+      ],
+      "template_id": "CVE-2021-3413",
+      "request_excerpt": "matched-at: http://127.0.0.1:8057/items/blog_posts curl: curl -X GET 'http://127.0.0.1:8057/items/blog_posts?probe=1'"
+    },
+    {
+      "id": "nuclei-exposed-env-file",
+      "title": "Exposed .env file",
+      "tool_id": "exposed-env-file",
+      "severity": "low",
+      "confidence": "high",
+      "attack_ids": [],
+      "template_id": "exposed-env-file",
+      "request_excerpt": "matched-at: http://127.0.0.1:8057/.env curl: curl 'http://127.0.0.1:8057/.env'"
+    }
+  ]
+}

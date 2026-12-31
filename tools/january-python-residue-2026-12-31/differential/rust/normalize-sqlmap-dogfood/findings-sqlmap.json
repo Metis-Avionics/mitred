@@ -1,0 +1,22 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-31T08:17:03Z",
+  "tool": "sqlmap",
+  "scan_kind": "active",
+  "target_ref": "http://127.0.0.1:8057",
+  "scan_meta": {
+    "selftest": "true"
+  },
+  "observations": [
+    {
+      "id": "sqlmap-boolean-blind-1",
+      "title": "AND boolean-based blind - WHERE or HAVING clause (SYNTHETIC dogfood fixture \u2014 not a real finding)",
+      "tool_id": "boolean-blind",
+      "severity": "high",
+      "confidence": "high",
+      "cwe_id": "CWE-89",
+      "attack_ids": [],
+      "request_excerpt": "target: http://127.0.0.1:8857/heat/scan-probe parameter: #1* payload: http://127.0.0.1:8857/heat/scan-probe' AND 1=1 AND 'x'='x"
+    }
+  ]
+}

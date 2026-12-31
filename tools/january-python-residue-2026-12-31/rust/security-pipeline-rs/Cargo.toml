@@ -1,0 +1,16 @@
+[package]
+name = "security-pipeline-rs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+pyjson = { path = "../pyjson" }
+regex = "=1.13.2"
+
+[[bin]]
+name = "security-pipeline-rs"
+path = "src/main.rs"
+
+[lib]
+name = "security_pipeline_rs"
+path = "src/lib.rs"

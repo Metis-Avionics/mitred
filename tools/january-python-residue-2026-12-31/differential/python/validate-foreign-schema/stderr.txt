@@ -1,0 +1,1 @@
+validate_findings: SCHEMA INVALID: /home/hatch/workspace/metis/finish/january-python-residue-2026-12-31/differential/foreign-schema.json: schema title must be 'mitred.findings/v1'

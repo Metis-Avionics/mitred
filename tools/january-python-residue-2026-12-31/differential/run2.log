@@ -1,0 +1,95 @@
+sed: can't read /home/hatch/workspace/metis/finish/january-python-residue-2026-12-31/differential/rust/polars-canonical/evidence/polars_validation.json: No such file or directory
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+sed: can't read /home/hatch/workspace/metis/finish/january-python-residue-2026-12-31/differential/rust/polars-lane1/evidence/polars_validation.json: No such file or directory
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+PASS validate-synthetic-baseline
+PASS validate-synthetic-invalid
+PASS validate-synthetic-native
+PASS validate-synthetic-nuclei
+PASS validate-synthetic-sqlmap
+PASS validate-synthetic-zap
+PASS validate-scanning-baseline
+PASS validate-scanning-invalid
+PASS validate-scanning-loop
+PASS validate-scanning-mitred-self
+PASS validate-scanning-mitred-serve-all
+PASS validate-scanning-mitred-serve-nuclei
+PASS validate-scanning-mitred-serve-sqlmap
+PASS validate-scanning-mitred-serve-zap
+PASS validate-scanning-native
+PASS validate-scanning-nuclei
+PASS validate-scanning-sqlmap
+PASS validate-scanning-zap
+PASS validate-crossrepo-directus-rs-engine
+PASS validate-crossrepo-directus-rs
+PASS validate-crossrepo-economic-prv
+PASS validate-crossrepo-mitred-serve
+PASS validate-crossrepo-theDAF
+PASS validate-crossrepo-theSix
+PASS validate-zap-baseline-full
+PASS validate-multi
+PASS validate-malformed
+PASS validate-missing-schema
+PASS validate-missing-file
+PASS validate-foreign-schema
+PASS normalize-nuclei
+PASS normalize-zap
+PASS normalize-sqlmap
+PASS normalize-zap-failon
+PASS normalize-sqlmap-failon
+PASS normalize-nuclei-failon-critical
+PASS normalize-nuclei-dogfood
+PASS normalize-zap-dogfood
+PASS normalize-sqlmap-dogfood
+PASS normalize-missing-input
+PASS normalize-bad-meta
+DIVERGED normalize-malformed-zap (uncaught-exception stderr text (traceback vs one-line); exit code compared)
+PASS aggregate-full
+PASS aggregate-empty
+PASS aggregate-summary
+PASS aggregate-bad
+PASS baseline-new-high
+PASS baseline-critical-threshold
+PASS baseline-self
+PASS baseline-real-baseline
+PASS baseline-default-threshold
+DIVERGED baseline-missing (uncaught-exception stderr text (traceback vs one-line); exit code compared)
+PASS sqlmap-manifest
+PASS sqlmap-manifest-slash
+PASS sqlmap-empty
+FAIL polars-canonical (vs recorded evidence)
+FAIL polars-lane1 (vs recorded evidence)
+PASS help-validate
+PASS help-normalize
+PASS help-aggregate
+PASS help-baseline
+PASS help-sqlmap
+TOTALS pass=58 fail=4 diverged=2
+FAILED: polars-canonical polars-stdout polars-lane1 polars-stdout
+DIVERGED: normalize-malformed-zap baseline-missing

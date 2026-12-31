@@ -1,0 +1,2 @@
+baseline_diff: 3 current observations vs 2 baseline-fingerprinted; threshold >= critical
+baseline_diff: PASS — no new high-risk observations vs baseline

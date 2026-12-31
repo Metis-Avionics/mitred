@@ -1,0 +1,3 @@
+validate_findings: /home/hatch/workspace/metis/finish/mitred/.scanning/fixtures/findings-synthetic-nuclei.json: OK (tool=nuclei, scan_kind=passive, observations=2)
+validate_findings: /home/hatch/workspace/metis/finish/mitred/.scanning/fixtures/findings-synthetic-invalid.json: FAILED
+validate_findings: /home/hatch/workspace/metis/finish/mitred/.scanning/fixtures/findings-synthetic-zap.json: OK (tool=zap, scan_kind=active, observations=3)

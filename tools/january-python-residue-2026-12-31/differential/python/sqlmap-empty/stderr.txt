@@ -1,0 +1,1 @@
+sqlmap_targets: manifest has no endpoints — was scan-target booted?

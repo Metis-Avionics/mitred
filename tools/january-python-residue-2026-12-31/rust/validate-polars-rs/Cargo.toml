@@ -1,0 +1,15 @@
+[package]
+name = "validate-polars-rs"
+version = "0.55.2"
+edition = "2024"
+
+[dependencies]
+pyjson = { path = "../pyjson" }
+polars = { version = "=0.55.2", features = ["parquet"] }
+
+[[bin]]
+name = "validate-polars-rs"
+path = "src/main.rs"
+
+[dev-dependencies]
+polars = { version = "=0.55.2", features = ["parquet"] }

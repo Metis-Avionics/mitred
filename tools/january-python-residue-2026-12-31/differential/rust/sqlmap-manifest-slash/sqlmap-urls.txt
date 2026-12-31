@@ -1,0 +1,3 @@
+http://127.0.0.1:8057/items?limit=10&sort=title
+http://127.0.0.1:8057/items/1
+http://127.0.0.1:8057/server/ping

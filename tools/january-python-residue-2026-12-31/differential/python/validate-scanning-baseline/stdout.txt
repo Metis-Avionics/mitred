@@ -1,0 +1,1 @@
+validate_findings: /home/hatch/workspace/metis/finish/mitred/fixtures/scanning/findings-baseline.json: OK (tool=zap, scan_kind=active, observations=2)

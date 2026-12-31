@@ -1,0 +1,21 @@
+usage: sqlmap_targets.py [-h] --manifest MANIFEST --base BASE --urls URLS
+                         --posts POSTS
+
+sqlmap_targets.py — derive the sqlmap target files from the scan-target
+endpoint manifest (target/scan-target.endpoints.json, produced by `cargo xtask
+scan-target` from the xtest fixture registry). usage: sqlmap_targets.py
+--manifest target/scan-target.endpoints.json --base http://127.0.0.1:8057
+--urls sqlmap-urls.txt --posts sqlmap-posts.tsv Emits: * ONE URL per GET
+endpoint into sqlmap-urls.txt (sqlmap `-m` multi-target file): endpoints that
+carry query params (filters, search, sort, aggregate, page/limit grammar) plus
+the path-only vectors (server slices). * ONE `<path>\t<url>\t<json-body>` line
+per POST endpoint into sqlmap-posts.tsv (sqlmap `-u URL --data BODY` runs, one
+per line) — POST bodies land on the throwaway seeded sqlite, by design and
+loudly.
+
+options:
+  -h, --help           show this help message and exit
+  --manifest MANIFEST
+  --base BASE
+  --urls URLS
+  --posts POSTS

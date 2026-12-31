@@ -1,0 +1,6 @@
+sqlmap_targets: 3 GET url(s), 2 POST target(s) from 6 fixture endpoint(s)
+sqlmap_targets: GET http://127.0.0.1:8057/items?limit=10&sort=title
+sqlmap_targets: GET http://127.0.0.1:8057/items/1
+sqlmap_targets: GET http://127.0.0.1:8057/server/ping
+sqlmap_targets: POST http://127.0.0.1:8057/items (items-create)
+sqlmap_targets: POST http://127.0.0.1:8057/items/2/delete (items-delete-probe)

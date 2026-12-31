@@ -1,0 +1,32 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-31T08:17:03Z",
+  "tool": "sqlmap",
+  "scan_kind": "active",
+  "target_ref": "http://127.0.0.1:8057",
+  "scan_meta": {
+    "selftest": "true"
+  },
+  "observations": [
+    {
+      "id": "sqlmap-boolean-blind-title",
+      "title": "AND boolean-based blind - WHERE or HAVING clause (synthetic fixture)",
+      "tool_id": "boolean-blind",
+      "severity": "high",
+      "confidence": "high",
+      "cwe_id": "CWE-89",
+      "attack_ids": [],
+      "request_excerpt": "target: http://127.0.0.1:8057/items/blog_posts?filter%5Btitle%5D%5B_eq%5D=parity%20alpha parameter: title payload: filter[title][_eq]=parity alpha' AND 1=1 AND 'x'='x"
+    },
+    {
+      "id": "sqlmap-time-blind-views",
+      "title": "SQLite > 2.0 AND time-based blind (heavy query) (synthetic fixture)",
+      "tool_id": "time-blind",
+      "severity": "high",
+      "confidence": "high",
+      "cwe_id": "CWE-89",
+      "attack_ids": [],
+      "request_excerpt": "target: http://127.0.0.1:8057/items/blog_posts?filter%5Btitle%5D%5B_eq%5D=parity%20alpha parameter: views payload: filter[views][_eq]=1' AND 3594=LIKE('ABCDEFG',UPPER(HEX(RANDOMBLOB(500000000/2)))) AND 'x'='x"
+    }
+  ]
+}

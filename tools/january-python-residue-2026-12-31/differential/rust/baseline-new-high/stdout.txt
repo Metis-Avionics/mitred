@@ -1,0 +1,1 @@
+baseline_diff: 3 current observations vs 2 baseline-fingerprinted; threshold >= high

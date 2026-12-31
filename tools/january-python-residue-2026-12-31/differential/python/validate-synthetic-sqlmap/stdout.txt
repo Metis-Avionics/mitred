@@ -1,0 +1,1 @@
+validate_findings: /home/hatch/workspace/metis/finish/mitred/.scanning/fixtures/findings-synthetic-sqlmap.json: OK (tool=sqlmap, scan_kind=active, observations=1)

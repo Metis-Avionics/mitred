@@ -1,0 +1,11 @@
+## Security scanning findings (mitred.findings/v1)
+
+| tool | scan_kind | observations | severity histogram |
+|------|-----------|--------------|-------------------|
+| nuclei | - | 0 | MISSING (job skipped or no artifact) |
+| zap | - | 0 | MISSING (job skipped or no artifact) |
+| sqlmap | - | 0 | MISSING (job skipped or no artifact) |
+| native | - | 0 | MISSING (job skipped or no artifact) |
+
+**No findings artifacts were ingested.** If scan jobs ran, this is a pipeline defect (findings-*.json upload failed); if jobs were skipped for the event, this is the documented loud-skip. Never a silent pass.
+

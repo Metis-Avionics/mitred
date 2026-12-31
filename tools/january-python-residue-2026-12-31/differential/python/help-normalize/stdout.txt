@@ -1,0 +1,28 @@
+usage: normalize_findings.py [-h] --tool {nuclei,zap,sqlmap} --input INPUT
+                             --output OUTPUT --scan-kind {passive,active}
+                             [--scan-meta SCAN_META] [--target TARGET]
+                             [--fail-on {high,critical}]
+
+normalize_findings.py — raw scanner output → mitred.findings/v1. usage:
+normalize_findings.py --tool nuclei|zap|sqlmap --input <raw> --output
+findings-<tool>.json --scan-kind passive|active [--scan-meta
+'{"key":"value",...}'] [--target http://127.0.0.1:8057] [--fail-
+on=high|critical] [--selftest] Normalization rules are the CONTRACT documented
+in .scanning/findings-schema.json (x-mitred-mapping): id derivation,
+severity/confidence mapping, CWE/CAPEC/ATT&CK extraction, request-excerpt
+truncation. Every emitted file must pass validate_findings.py afterwards (CI
+enforces this; `--selftest` proves the normalizers against committed raw
+fixtures without running any scanner). `--fail-on high` exits 2 when any
+normalized observation reaches that severity — the weekly strict gate (PR runs
+normalize without it: warnings-not-failures).
+
+options:
+  -h, --help            show this help message and exit
+  --tool {nuclei,zap,sqlmap}
+  --input INPUT
+  --output OUTPUT
+  --scan-kind {passive,active}
+  --scan-meta SCAN_META
+                        JSON object of scan provenance
+  --target TARGET
+  --fail-on {high,critical}

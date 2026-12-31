@@ -1,0 +1,20 @@
+usage: validate_findings.py [-h] --schema SCHEMA findings [findings ...]
+
+validate_findings.py — machine-checked schema conformance for findings files.
+usage: validate_findings.py --schema .scanning/findings-schema.json
+<findings.json> [...] Exits 0 when every findings file conforms to the schema,
+1 on any violation. Also refuses to read a schema file that is not itself a
+findings schema ($id/title must say mitred.findings, schema const must be
+pinned). The validator implements the SUBSET of JSON Schema (draft 2020-12)
+that .scanning/findings-schema.json uses: type, required, properties,
+additionalProperties (false / schema), enum, const, pattern, minLength,
+minItems, items, $defs/$ref, x-mitred-* documentation keys are ignored for
+validation but must parse. No external dependency — python3 stdlib only
+(docs/SECURITY_SCANNING.md contract).
+
+positional arguments:
+  findings         findings JSON file(s) to validate
+
+options:
+  -h, --help       show this help message and exit
+  --schema SCHEMA  path to findings-schema.json

@@ -1,0 +1,2 @@
+baseline_diff: STRICT GATE FAILED — 1 new high-risk observation(s) not in the committed baseline (triage them, then extend .zap/baseline-full.json by PR if they are accepted noise):
+  - [high] Anti-CSRF Tokens Check (tool_id=10202) :: http://127.0.0.1:8057/items/blog_posts POST body

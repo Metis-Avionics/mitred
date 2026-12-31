@@ -1,0 +1,13 @@
+  - $: unknown property 'extra_unknown_top_level' (additionalProperties=false)
+  - $.schema: must be 'mitred.findings/v1', got 'mitred.findings/v0'
+  - $.generated_at: 'not-a-timestamp' does not match pattern '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$'
+  - $.tool: 'excel' not in enum ['zap', 'nuclei', 'sqlmap', 'native', 'aggregate']
+  - $.scan_kind: 'both' not in enum ['passive', 'active']
+  - $.target_ref: 'ftp://127.0.0.1:22' does not match pattern '^https?://[0-9.]+:[0-9]+$'
+  - $.observations[0]: missing required property 'title'
+  - $.observations[0].id: 'BAD_ID!' does not match pattern '^[a-z0-9][a-z0-9-]*$'
+  - $.observations[0].cwe_id: 'CWE89' does not match pattern '^CWE-[0-9]+$'
+  - $.observations[0].capec_id: 'CAPEC-2480-1' does not match pattern '^CAPEC-[0-9]+$'
+  - $.observations[0].attack_ids[0]: 'attack-technique-thing' does not match pattern '^T[0-9]{4}(?:\\.[0-9]{3})?$'
+  - $.observations[0].severity: 'HIGH' not in enum ['critical', 'high', 'medium', 'low', 'info', 'unknown']
+  - $.observations[0].confidence: 'probably' not in enum ['high', 'medium', 'low', 'unknown', 'false-positive']

@@ -1,0 +1,1 @@
+validate_findings: /home/hatch/workspace/metis/finish/mitred/fixtures/scanning/findings-mitred-self.json: OK (tool=aggregate, scan_kind=passive, observations=0)

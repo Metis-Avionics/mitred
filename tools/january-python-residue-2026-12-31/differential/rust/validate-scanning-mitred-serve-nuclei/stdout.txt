@@ -1,0 +1,1 @@
+validate_findings: /home/hatch/workspace/metis/finish/mitred/fixtures/scanning/findings-mitred-serve-nuclei.json: OK (tool=nuclei, scan_kind=active, observations=2)

@@ -1,0 +1,1 @@
+validate_findings: /home/hatch/workspace/metis/finish/mitred/fixtures/scanning/cross-repo/findings-directus-rs-engine.json: OK (tool=aggregate, scan_kind=active, observations=2)

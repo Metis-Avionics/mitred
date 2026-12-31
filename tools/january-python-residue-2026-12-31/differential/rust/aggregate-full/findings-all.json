@@ -1,0 +1,109 @@
+{
+  "schema": "mitred.findings/v1",
+  "generated_at": "2026-12-31T08:17:04Z",
+  "tool": "aggregate",
+  "scan_kind": "active",
+  "target_ref": "http://127.0.0.1:8057",
+  "scan_meta": {
+    "contributing_files": "findings-native.json, findings-nuclei.json, findings-sqlmap.json, findings-zap.json",
+    "missing_tools": "none"
+  },
+  "observations": [
+    {
+      "id": "nuclei-cve-2021-3413",
+      "title": "Command injection via parameter parsing",
+      "tool_id": "CVE-2021-3413",
+      "severity": "high",
+      "confidence": "high",
+      "cwe_id": "CWE-78",
+      "capec_id": "CAPEC-248",
+      "attack_ids": [
+        "T1059"
+      ],
+      "template_id": "CVE-2021-3413",
+      "request_excerpt": "matched-at: http://127.0.0.1:8057/items/blog_posts curl: curl -X GET 'http://127.0.0.1:8057/items/blog_posts?probe=1'"
+    },
+    {
+      "id": "nuclei-exposed-env-file",
+      "title": "Exposed .env file",
+      "tool_id": "exposed-env-file",
+      "severity": "low",
+      "confidence": "high",
+      "attack_ids": [],
+      "template_id": "exposed-env-file",
+      "request_excerpt": "matched-at: http://127.0.0.1:8057/.env curl: curl 'http://127.0.0.1:8057/.env'"
+    },
+    {
+      "id": "zap-40018",
+      "title": "SQL Injection",
+      "tool_id": "40018",
+      "severity": "high",
+      "confidence": "medium",
+      "cwe_id": "CWE-89",
+      "attack_ids": [],
+      "request_excerpt": "http://127.0.0.1:8057/items/blog_posts GET title evidence: synthetic evidence string",
+      "remediation_ref": "<p>Synthetic fixture input for the normalizer selftest.</p>"
+    },
+    {
+      "id": "zap-10015",
+      "title": "Incomplete or no cache-set and no-cache pragma header in HTTP response",
+      "tool_id": "10015",
+      "severity": "low",
+      "confidence": "low",
+      "attack_ids": [],
+      "request_excerpt": "http://127.0.0.1:8057/server/ping GET Cache-Control",
+      "remediation_ref": "<p>Synthetic fixture input for the normalizer selftest.</p>"
+    },
+    {
+      "id": "zap-10202",
+      "title": "Anti-CSRF Tokens Check",
+      "tool_id": "10202",
+      "severity": "high",
+      "confidence": "low",
+      "cwe_id": "CWE-352",
+      "attack_ids": [],
+      "request_excerpt": "http://127.0.0.1:8057/items/blog_posts POST body"
+    },
+    {
+      "id": "sqlmap-boolean-blind-title",
+      "title": "AND boolean-based blind - WHERE or HAVING clause (synthetic fixture)",
+      "tool_id": "boolean-blind",
+      "severity": "high",
+      "confidence": "high",
+      "cwe_id": "CWE-89",
+      "attack_ids": [],
+      "request_excerpt": "target: http://127.0.0.1:8057/items/blog_posts?filter%5Btitle%5D%5B_eq%5D=parity%20alpha parameter: title payload: filter[title][_eq]=parity alpha' AND 1=1 AND 'x'='x"
+    },
+    {
+      "id": "sqlmap-time-blind-views",
+      "title": "SQLite > 2.0 AND time-based blind (heavy query) (synthetic fixture)",
+      "tool_id": "time-blind",
+      "severity": "high",
+      "confidence": "high",
+      "cwe_id": "CWE-89",
+      "attack_ids": [],
+      "request_excerpt": "target: http://127.0.0.1:8057/items/blog_posts?filter%5Btitle%5D%5B_eq%5D=parity%20alpha parameter: views payload: filter[views][_eq]=1' AND 3594=LIKE('ABCDEFG',UPPER(HEX(RANDOMBLOB(500000000/2)))) AND 'x'='x"
+    },
+    {
+      "id": "native-csp-missing",
+      "title": "Content Security Policy (CSP) Header Not Set",
+      "tool_id": "10038",
+      "severity": "medium",
+      "confidence": "high",
+      "cwe_id": "CWE-693",
+      "capec_id": "CAPEC-63",
+      "attack_ids": [
+        "T1059.007"
+      ]
+    },
+    {
+      "id": "native-nuclei-crlf-injection-generic",
+      "title": "CRLF - Injection Detection",
+      "tool_id": "crlf-injection-generic",
+      "severity": "low",
+      "confidence": "medium",
+      "template_id": "crlf-injection-generic",
+      "request_excerpt": "GET /%0D%0ASet-Cookie:crlfinjection=crlfinjection -> 200"
+    }
+  ]
+}

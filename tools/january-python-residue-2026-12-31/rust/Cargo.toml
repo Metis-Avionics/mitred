@@ -1,0 +1,3 @@
+[workspace]
+members = ["pyjson", "security-pipeline-rs", "validate-polars-rs"]
+resolver = "2"

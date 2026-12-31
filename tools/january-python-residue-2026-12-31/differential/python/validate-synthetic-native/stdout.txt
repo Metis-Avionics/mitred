@@ -1,0 +1,1 @@
+validate_findings: /home/hatch/workspace/metis/finish/mitred/.scanning/fixtures/findings-synthetic-native.json: OK (tool=native, scan_kind=passive, observations=2)

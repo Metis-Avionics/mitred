@@ -1,0 +1,1 @@
+validate_findings: SCHEMA INVALID: cannot read /home/hatch/workspace/metis/finish/january-python-residue-2026-12-31/differential/no-such-schema.json: [Errno 2] No such file or directory: '/home/hatch/workspace/metis/finish/january-python-residue-2026-12-31/differential/no-such-schema.json'

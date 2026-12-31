@@ -1,0 +1,21 @@
+usage: aggregate_findings.py [-h] --schema SCHEMA --findings-dir FINDINGS_DIR
+                             --output OUTPUT [--step-summary]
+
+aggregate_findings.py — merge per-tool findings artifacts into one
+mitred.findings/v1 document + emit the CI job summary table. usage:
+aggregate_findings.py --schema .scanning/findings-schema.json --findings-dir
+findings/ --output findings-all.json [--summary SUMMARY.md|--step-summary]
+Reads every findings-*.json in --findings-dir (each MUST itself conform to the
+schema — revalidated here, loud failure otherwise), concatenates observations
+in the deterministic tool order [nuclei, zap, sqlmap, native] per the schema's
+aggregate mapping, emits findings-all.json, and appends a markdown severity
+table. When NO artifact is present the output is still emitted (empty
+observations) and the summary says so LOUDLY — a missing scan is never a
+silent success.
+
+options:
+  -h, --help            show this help message and exit
+  --schema SCHEMA
+  --findings-dir FINDINGS_DIR
+  --output OUTPUT
+  --step-summary        append to $GITHUB_STEP_SUMMARY

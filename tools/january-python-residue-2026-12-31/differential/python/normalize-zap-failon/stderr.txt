@@ -1,0 +1,1 @@
+normalize_findings: STRICT GATE — observations at/above high against the strict weekly policy (see living.toml [scanning])
