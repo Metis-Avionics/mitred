@@ -50,30 +50,69 @@ fi
 mkdir -p "$out_dir"
 log="$log_file"
 echo "== sqlmap against $base_url — throwaway seeded sqlite, whole-run budget ${RUN_SQLMAP_BUDGET}s ==" >> "$log"
-rc=0
+
+# ── EXIT-CODE CLASSIFICATION (fix, 2026-12-31) ─────────────────────────────
+# sqlmap's exit code is NOT a findings verdict. Evidence: scheduled-full run
+# 52299632942 (2026-12-28) — the scan COMPLETED in ~14s of its 600s budget
+# and printed "all tested parameters do not appear to be injectable", the
+# desired clean result against our own code, yet sqlmap exited rc=1 for
+# that outcome and the old driver failed the job on rc alone. So classify
+# EACH invocation from its rc AND its own output:
+#   rc=0                                            → pass
+#   rc=1 AND the invocation's output carries the clean-scan outcome
+#        ("do not appear to be injectable") AND no injection indication
+#        ("injection point" / "is vulnerable") anywhere in that output
+#                                                     → pass (clean scan)
+#   anything else (rc=1 otherwise, rc>=2, budget kill rc=124, injection
+#        indicated)                                   → FAIL, output kept
+# rc=1 is never blanket-swallowed: an internal sqlmap error or a confirmed
+# injection still fails this driver loudly. (Confirmed injections are ALSO
+# adjudicated downstream by the normalize step's --fail-on high gate; this
+# classification only decides whether the scan itself ran clean.)
+fail_rc=0
+run_one() {
+    # run_one <label> <sqlmap args...> — streams the invocation's output to
+    # the log (and captures a per-invocation copy for classification).
+    local label="$1"; shift
+    local tmp_out rc_one
+    tmp_out="$(mktemp)"
+    sqlmap "$@" 2>&1 | tee -a "$log" | tee "$tmp_out" >/dev/null
+    rc_one="${PIPESTATUS[0]}"
+    if [ "$rc_one" -eq 0 ]; then
+        :
+    elif [ "$rc_one" -eq 1 ] \
+        && grep -q "do not appear to be injectable" "$tmp_out" \
+        && ! grep -Eq "injection point|is vulnerable" "$tmp_out"; then
+        echo "run_sqlmap.sh: $label — sqlmap rc=1 with the clean-scan outcome (\"do not appear to be injectable\"); recorded as a clean scan" | tee -a "$log"
+    else
+        echo "run_sqlmap.sh: $label — sqlmap FAILED (rc=$rc_one); output preserved in $log" | tee -a "$log" >&2
+        [ "$fail_rc" -eq 0 ] && fail_rc="$rc_one"
+    fi
+    rm -f "$tmp_out"
+}
 
 # One multi-target pass over every GET fixture endpoint (filters, search,
 # paths, server slices, sort/aggregate grammar).
-sqlmap \
+run_one "GET pass (-m $urls_file)" \
     --batch --level=2 --risk=2 --timeout=15 --threads=4 \
     --output-dir="$out_dir" -m "$urls_file" \
     --headers="Authorization: Bearer $token" \
-    --flush-session 2>&1 | tee -a "$log" || rc=$?
+    --flush-session
 
 # POST endpoints one at a time (create probes land on the throwaway DB).
 while IFS=$'\t' read -r ident url body; do
     [ -n "$ident" ] || continue
     echo "== sqlmap POST probe: $ident $url ==" | tee -a "$log"
-    sqlmap \
+    run_one "POST probe $ident" \
         --batch --level=2 --risk=2 --timeout=15 --threads=2 \
         --output-dir="$out_dir" -u "$url" --data="$body" \
         --headers="Authorization: Bearer $token" \
-        --flush-session 2>&1 | tee -a "$log" || rc=$?
+        --flush-session
 done < "$posts_tsv"
 
-if [ "$rc" -ne 0 ]; then
-    echo "run_sqlmap.sh: sqlmap exited nonzero (rc=$rc) — INVESTIGATE: budget kill or flagged findings; log: $log" >&2
-else
-    echo "run_sqlmap.sh: sqlmap pass complete (clean exit)" >> "$log"
+if [ "$fail_rc" -ne 0 ]; then
+    echo "run_sqlmap.sh: sqlmap run FAILED (rc=$fail_rc) — see the per-invocation classification above; full output preserved in $log" >&2
+    exit "$fail_rc"
 fi
-exit "$rc"
+echo "run_sqlmap.sh: sqlmap pass complete (every invocation clean: rc=0, or rc=1 with the clean-scan outcome)" >> "$log"
+exit 0
