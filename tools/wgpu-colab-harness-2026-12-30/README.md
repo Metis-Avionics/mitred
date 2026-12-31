@@ -418,3 +418,52 @@ match their CPU oracles on a T4 within the recorded tolerance /
 exactly — it does not by itself prove a production mitred GPU lane,
 which remains January wiring (mitred-compute `Proven` variant +
 dispatch) gated on this result.
+
+## Verdict closure in mitred-compute (2026-12-31)
+
+The January wiring named above is now done for the verdict half,
+under Leo's 2026-12-31 directive to finish the GPU builds on all
+ends, benchmarked:
+
+- `mitred-compute` had never landed in the canonical tree (it
+  existed only in the 2026-12-25 finishing worktrees — the
+  designed-not-built pattern again). It is now lifted into
+  `~/workspace/metis/mitred/crates/mitred-compute/`, standalone
+  `[workspace]` root and listed in the root `exclude`, mirroring
+  the mitred-agent lift; the canonical workspace build is
+  unperturbed (`cargo metadata` verified).
+- `GpuVerdict` now has a `Proven` variant — **backend-labelled**.
+  It carries a `ProvenEvidence` (backend, device, compute
+  capability, driver version, MC relative error, the record's own
+  tolerance, closure counts, and the SHA-256 of the verdict
+  record). The only constructor, `proven_from_record`, verifies
+  the record's hash first, then re-checks the record's pass
+  conditions (verdict field is PROVEN, recognised backend label,
+  rel_err inside the stated tolerance, closure an exact match).
+  The Display label reads `gpu-proven(backend=cuda, …; wgpu
+  verdict unaffected)` so no reader can mistake the CUDA proof
+  for a wgpu one.
+- The evidence record is imported into the crate at
+  `evidence/cuda-verdict-2026-12-30.json` (byte-identical to the
+  Colab run's `verdict.json`; SHA-256
+  `a195ed30f706316bf3d3ea69b643647ea067e26263bea3534323cf33a939d94f`;
+  source tarball SHA-256
+  `bdfc9b7adf6f10b60f6f46088220b7a21de1126e1702951b7786dde884071c49`)
+  with `evidence/PROVENANCE.md` (Colab T4, driver 580.82.07 /
+  CUDA 13.0, CC 7.5, 2026-12-30). The wgpu run-2 NO_GPU record is
+  imported beside it as the counter-record.
+- Tests, **crate scope (mitred-compute, default features):
+  9 passed / 0 failed** — including proven construction from the
+  real CUDA fixture, the wgpu NO_GPU record refused even with its
+  own correct hash, and two tamper legs (hash mismatch; a
+  self-consistent but over-tolerance record refused on re-check).
+  Clippy clean, rustfmt clean. (A full `cargo test` invocation's
+  doctest step failed on host disk-full, not on code; the lib
+  suite is the gate quoted here.)
+- **No wgpu verdict is claimed.** `detect_gpu` can still only
+  return `Closed` / `DetectedUnproven`; `resolve(PreferGpu)` is
+  unchanged and never dispatches on another backend's proof. GPU
+  *dispatch* wiring on the strength of the CUDA record remains a
+  separate, future step — what closed here is the verdict loop:
+  a PROVEN run existed, and the type system now has an honest,
+  backend-labelled place to put it.

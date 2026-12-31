@@ -1,0 +1,42 @@
+{
+  "verdict": "PROVEN",
+  "backend": "cuda",
+  "adapters_enumerated": [{"name": "Tesla T4", "backend": "Cuda", "device_type": "Gpu"}],
+  "adapter_name": "Tesla T4",
+  "adapter_backend": "Cuda",
+  "adapter_device_type": "Gpu",
+  "device": {
+    "name": "Tesla T4",
+    "compute_capability": "7.5",
+    "driver_version": 13000
+  },
+  "no_gpu_reason": null,
+  "cpu_mc_ms": 64.289,
+  "gpu_mc_ms": 6.455,
+  "gpu_hyper_ms": 0.299,
+  "mc": {
+    "kernel": "monte-carlo-antithetic-chunked",
+    "total_paths": 1048576,
+    "chunks": 128,
+    "chunk_paths": 8192,
+    "cpu_mean": 3.38089176865885754e0,
+    "gpu_mean": 3.38086295127868652e0,
+    "rel_err": 8.523603e-6,
+    "tolerance_rel": 5.000000e-3,
+    "determinism_class": "tolerance (f32 GPU vs f64 oracle)",
+    "pass": true
+  },
+  "hypergraph": {
+    "kernel": "hyperedge-reachability-closure",
+    "nodes": 4096,
+    "edges": 1024,
+    "reached_cpu": 2888,
+    "reached_gpu": 2888,
+    "exact_match": true,
+    "rounds_cpu": 4,
+    "rounds_gpu": 7,
+    "determinism_class": "bit-identical (integer kernel)",
+    "pass": true
+  },
+  "scope": "cuda-proof crate scope: two kernels, synthetic fixtures, UNCALIBRATED"
+}
