@@ -33,7 +33,7 @@ for req in "$urls_file" "$posts_tsv"; do
 done
 
 command -v sqlmap >/dev/null 2>&1 || {
-    echo "run_sqlmap.sh: SKIPPED — sqlmap not installed (loud skip, no fake success; install with: pip install sqlmap)" >&2
+    echo "run_sqlmap.sh: SKIPPED — sqlmap not installed (loud skip, no fake success; provision with: uv tool run --from sqlmap==1.10.12 sqlmap (uv from Astral; CI puts that behind a sqlmap shim on PATH))" >&2
     exit 2
 }
 command -v timeout >/dev/null 2>&1 || {
@@ -41,11 +41,7 @@ command -v timeout >/dev/null 2>&1 || {
     exit 2
 }
 
-# Single-budget re-exec: the `timeout` shell wrapper MUST wrap the whole driver,
-# not one probe at a time (which would let each probe run the full budget).
-# This also fixes an older subtlety where the GET pass's pipe to `tee` dropped
-# the rc classification: sqlmap runs inside `run_one` below, which captures
-# the rc from PIPESTATUS.
+# Single-budget re-exec: everything below runs under `timeout` exactly once.
 if [ "${_RUN_SQLMAP_BUDGETED:-}" != "1" ]; then
     exec timeout "$budget" env _RUN_SQLMAP_BUDGETED=1 RUN_SQLMAP_BUDGET="$budget" "$0" \
         "$base_url" "$urls_file" "$posts_tsv" "$token" "$out_dir" "$log_file"
@@ -55,31 +51,30 @@ mkdir -p "$out_dir"
 log="$log_file"
 echo "== sqlmap against $base_url — throwaway seeded sqlite, whole-run budget ${RUN_SQLMAP_BUDGET}s ==" >> "$log"
 
-# ── EXIT-CODE CLASSIFICATION ───────────────────────────────────────────────
-# sqlmap exits 1 on a CLEAN scan ("all tested parameters do not appear to be
-# injectable") even though nothing failed, so the driver must classify its rc
-# from the LOG, not the number alone:
+# ── EXIT-CODE CLASSIFICATION (fix, 2026-12-31) ─────────────────────────────
+# sqlmap's exit code is NOT a findings verdict. Evidence: scheduled-full
+# run 52299632942 (2026-12-28) — the scan COMPLETED in ~14s of its 600s
+# budget and printed "all tested parameters do not appear to be injectable",
+# the desired clean result against our own code, yet sqlmap exited rc=1 for
+# that outcome and the old driver failed the job on rc alone. So classify
+# EACH invocation from its rc AND its own output:
 #   rc=0                                            → pass
 #   rc=1 AND the invocation's output carries the clean-scan outcome
 #        ("do not appear to be injectable") AND no "injection point" /
-#        "is vulnerable" marker anywhere in the invocation's output
+#        ("is vulnerable") marker anywhere in the invocation's output
 #                                                   → pass (clean scan)
-#   rc=1 with any injection marker, rc=124 (timeout), or any other rc
-#                                                   → FAIL
-# A bare rc is not a verdict: the raw exit code alone must never decide
-# pass/fail. A bare "no evidence" line in an invocation's log is NOT
-# evidence: every invocation that produced no clean-scan line and no
-# injection marker is treated as a driver failure below (a crash, a
-# blocked target, or a probe that never ran).
-#
-# This is the false-failure that broke the workflow run 52299632942
-# (2026-12-28): sqlmap correctly reported the target clean, but the
-# driver's untreated rc=1 propagated through PIPESTATUS and failed the job.
+#   anything else (rc=1 otherwise, rc>=2, budget kill rc=124, injection
+#        indicated)                                 → FAIL, output kept
+# rc=1 is never blanket-swallowed: an invocation that prints nothing clean
+# and nothing vulnerable is still a failure (it crashed / was blocked / the
+# target never got tested), and a genuine injection is never a pass — it is
+# adjudicated downstream by the normalize step's --fail-on high gate; this
+# classification only decides whether the scan itself ran clean.)
 fail_rc=0
 run_one() {
+    # run_one <label> <sqlmap-args...> — runs sqlmap, logs everything to
+    # the log (and captures a per-invocation copy for classification).
     local label="$1"; shift
-    # Runs sqlmap's stdout AND stderr through the driver log, then decides
-    # pass/fail from the invocation's own output (captured via a temp file).
     local tmp_out rc_one
     tmp_out="$(mktemp)"
     sqlmap "$@" 2>&1 | tee -a "$log" | tee "$tmp_out" >/dev/null
@@ -91,11 +86,10 @@ run_one() {
         && ! grep -Eq "injection point|is vulnerable" "$tmp_out"; then
         echo "run_sqlmap.sh: $label — sqlmap rc=1 with the clean-scan outcome (\"do not appear to be injectable\"); recorded as a clean scan" | tee -a "$log"
     else
-        echo "run_sqlmap.sh: $label — FAILED (sqlmap rc=$rc_one) — see $log" | tee -a "$log" >&2
+        echo "run_sqlmap.sh: $label — sqlmap FAILED (rc=$rc_one); output preserved in $log" | tee -a "$log" >&2
         [ "$fail_rc" -eq 0 ] && fail_rc="$rc_one"
     fi
     rm -f "$tmp_out"
-    return 0
 }
 
 # One multi-target pass over every GET fixture endpoint (filters, search,
