@@ -58,20 +58,20 @@ echo "== sqlmap against $base_url — throwaway seeded sqlite, whole-run budget 
 # desired clean result against our own code, yet sqlmap exited rc=1 for
 # that outcome and the old driver failed the job on rc alone. So classify
 # EACH invocation from its rc AND its own output:
-#   rc=0                                            → pass
+#   rc=0                                              → pass
 #   rc=1 AND the invocation's output carries the clean-scan outcome
 #        ("do not appear to be injectable") AND no injection indication
 #        ("injection point" / "is vulnerable") anywhere in that output
-#                                                   → pass (clean scan)
+#                                                     → pass (clean scan)
 #   anything else (rc=1 otherwise, rc>=2, budget kill rc=124, injection
-#        indicated)                                 → FAIL, output kept
+#        indicated)                                   → FAIL, output kept
 # rc=1 is never blanket-swallowed: an internal sqlmap error or a confirmed
 # injection still fails this driver loudly. (Confirmed injections are ALSO
 # adjudicated downstream by the normalize step's --fail-on high gate; this
 # classification only decides whether the scan itself ran clean.)
 fail_rc=0
 run_one() {
-    # run_one <label> <sqlmap-args...> — runs sqlmap, logs everything to
+    # run_one <label> <sqlmap args...> — streams the invocation's output to
     # the log (and captures a per-invocation copy for classification).
     local label="$1"; shift
     local tmp_out rc_one
