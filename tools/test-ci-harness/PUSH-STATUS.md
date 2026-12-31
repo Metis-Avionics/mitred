@@ -1,5 +1,69 @@
 # CI harness — assembly and push status (2026-12-30)
 
+
+## Update — run 9 artefacts READ; re-adjudication complete (2026-12-30, later)
+
+- **All 11 artefacts fetched** via the signed-in browser route
+  (~1.34 GB) and the small evidence files extracted to
+  `results-run-52838047442/extracted/<leg>/` and read. Nothing from
+  the artefacts was executed.
+- **Re-adjudication outcome: KILLED 2 — S-C3 (munkisrv traversal
+  framing: `..`-segment rejection at main.go:122 + vendor traversal
+  tests passed in CI; OSV/intel-DB/corpus all empty for munkisrv)
+  and B-C6b (Icons residuals: all three B-E2 checks pass at HEAD —
+  dedicated SsrfProtection library incl. redirect coverage,
+  IP-literal rejection, favicon via the same validated path) ·
+  SURVIVORS 0 · STILL-PENDING 17**, each with its exact missing
+  leg named in `results-run-52838047442/ADJUDICATION.md` §1b
+  (F-E2, S-E3, M-E2/M-E3 tables, M-E4 analysis, B-C6c matrix
+  adjudication, DD-E1/DD-E2, working R-E1 fixtures, V-E1, node
+  build + N-E1/N-E2, A-E1, CC-E1, D-E1 — all Kali/toolchain-host
+  legs). Notable harness defects found by the read: node build
+  failed (make rc=2, fixtures skipped), ruby R-E1 fixtures broken
+  (0.00 s timings; yaml LoadError), bson-rust cargo test blocked by
+  a workspace error, bitwarden/node OSV queries errored
+  ("invalid ecosystem"), S-E2 probes and M-E2/M-E3 bespoke drivers
+  not run by their scripts.
+- **Ledger:** 19 entries appended to the pack
+  `ledger-entries.jsonl`, source_route
+  `ci-harness-run-52838047442-adjudication-evidence`. Nothing
+  submitted; no survivor draft exists.
+
+## Update — run 9 (52838047442): FIRST COMPLETED RUN; adjudication blocked only on artefact download (2026-12-30 night)
+
+- **Run 9 — 52838047442:** dispatched on `snapshot/finishing-2026-12-25`
+  @ `1e08114` (the delimiter-fix head). **Completed, conclusion
+  success** — 2026-12-30T20:54:33Z → 21:05:31Z. Prepare passed in
+  6s; all 12 factory legs completed `success` (example leg not
+  executed, by design); the two legs still running at first check
+  (node, ruby) both finished green — ruby 6m26s, node 10m34s
+  (node's harness step 9m27s: configure + make + N-E1 fixtures).
+  Root causes #1–#5 are all behind this run: the factory works.
+- **11 artefacts uploaded** (one per real leg; ~1.20 GB captured
+  sizes + node). Full inventory — names, IDs, sizes, sha256
+  digests, expiry 2027-01-29 — in
+  `results-run-52838047442/ARTEFACT-INVENTORY.md`. Node's artefact
+  ID/size/digest were not captured (unauthenticated API hit its
+  403 rate limit first); its upload step is recorded successful.
+- **Adjudication outcome: all candidates STILL-PENDING, none
+  killed, none survivors — because the artefact contents have not
+  been read.** The connector's MCP tool list has no Actions
+  artefact/log operation, and the unauthenticated artefact-archive
+  URL returns HTTP 403. A job's `success` conclusion is not
+  evidence: each script records its own failed steps inside its
+  artefact. The full adjudication record — per-candidate verdicts,
+  exactly which artefact files settle each, and the legs no CI run
+  can settle (F-E2 mock run, S-E2 probes, S-E3 mock run, B-E3 if
+  triggered, DD-E1/DD-E2, A-E1, CC-E1, D-E1 instance legs, V-E1
+  toolchain leg) — is in
+  `results-run-52838047442/ADJUDICATION.md`. Win/loss ledger
+  updated (20 entries, lane `ci-harness-run-52838047442-adjudication`).
+- **Next step (parent/Leo):** fetch the 11 artefacts via the
+  signed-in browser route before they expire on 2027-01-29,
+  extract into `results-run-52838047442/`, and re-adjudicate from
+  contents. Nothing was submitted.
+
+
 ## Update — run 6: prepare reaches the output write; fifth root cause is the multi-line `$GITHUB_OUTPUT` format (2026-12-30 evening)
 
 - **Run 6 — 52830730605:** with the `HARNESS_ROOT` path fix live,
