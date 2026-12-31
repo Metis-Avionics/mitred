@@ -53,21 +53,20 @@ echo "== sqlmap against $base_url — throwaway seeded sqlite, whole-run budget 
 
 # ── EXIT-CODE CLASSIFICATION (fix, 2026-12-31) ─────────────────────────────
 # sqlmap's exit code is NOT a findings verdict. Evidence: scheduled-full
-# run 52299632942 (2026-12-28) — the scan COMPLETED in ~14s of its 600s
-# budget and printed "all tested parameters do not appear to be injectable",
-# the desired clean result against our own code, yet sqlmap exited rc=1 for
+# 52299632942 (2026-12-28) — the scan COMPLETED in ~14s of its 600s budget
+# and printed "all tested parameters do not appear to be injectable", the
+# desired clean result against our own code, yet sqlmap exited rc=1 for
 # that outcome and the old driver failed the job on rc alone. So classify
 # EACH invocation from its rc AND its own output:
 #   rc=0                                            → pass
 #   rc=1 AND the invocation's output carries the clean-scan outcome
-#        ("do not appear to be injectable") AND no "injection point" /
-#        ("is vulnerable") marker anywhere in the invocation's output
+#        ("do not appear to be injectable") AND no injection indication
+#        ("injection point" / "is vulnerable") anywhere in that output
 #                                                   → pass (clean scan)
 #   anything else (rc=1 otherwise, rc>=2, budget kill rc=124, injection
 #        indicated)                                 → FAIL, output kept
-# rc=1 is never blanket-swallowed: an invocation that prints nothing clean
-# and nothing vulnerable is still a failure (it crashed / was blocked / the
-# target never got tested), and a genuine injection is never a pass — it is
+# rc=1 is never blanket-swallowed: an internal sqlmap error or a confirmed
+# injection still fails this driver loudly. (Confirmed injections are ALSO
 # adjudicated downstream by the normalize step's --fail-on high gate; this
 # classification only decides whether the scan itself ran clean.)
 fail_rc=0
