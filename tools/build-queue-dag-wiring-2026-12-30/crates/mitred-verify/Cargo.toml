@@ -1,0 +1,32 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# mitred-verify — the verification / cross-check layer (Workstream 4).
+#
+# STANDALONE NON-MEMBER CRATE, same pattern as mitred-serve: it deliberately
+# does NOT join the workspace ([workspace] table below is its own root), so
+# the root Cargo.toml/Cargo.lock stay untouched while other workstreams land.
+# Build/test through this manifest:
+#   cargo test --manifest-path crates/mitred-verify/Cargo.toml
+#
+# It generalises the directus-rs fork-replay pattern: a candidate finding is
+# a hypothesis, the Node fork is the oracle, the Rust port is the test case,
+# and the verdict is Verified / Refuted / Inconclusive with capture evidence.
+# Loopback fixtures only, never production. See docs/verification-layer.md.
+# ─────────────────────────────────────────────────────────────────────────────
+[package]
+name = "mitred-verify"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+repository = "https://github.com/RAliane-REBORN/mitred"
+description = "mitred verification/cross-check layer — candidate findings settled by oracle-vs-port differential checks (Verified/Refuted/Inconclusive, fail-closed)"
+
+# Own workspace root — see the header comment.
+
+[dependencies]
+# Exact pins, per the project rule. sha2 =0.10.9 is the cached pin the
+# finishing programme specified; serde/serde_json match the versions the
+# standalone mitred-serve seam already resolves.
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.157"
+sha2 = "=0.10.9"

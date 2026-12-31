@@ -1,0 +1,20 @@
+[package]
+name = "mitred-mc"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+description = "Monte Carlo coupling slice for BSM + Almgren-Chriss, applying the economic-prv PR #9/#5 convergence, antithetic, CVaR and falsification discipline: seeded splitmix64 antithetic pairs, Welford streaming, batch convergence diagnostics with an explicit Converged/Inconclusive verdict, fail-closed Cholesky correlated shocks, BSM delay-option value as a distribution under vol/hazard uncertainty, AC schedules evaluated under path uncertainty against preregistered baselines, CRN bump-and-revalue Greeks, and signed shock falsification. Plain data, no sibling-crate dependencies; seed, paths, diagnostics and calibration state on every output."
+
+# Standalone crate: deliberately NOT a member of the mitred workspace
+# (own [workspace] table) so it builds/tests in isolation and cannot
+# perturb the workspace build. Integration is a later, separate decision.
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Rayon: deterministic parallel batch execution (immutable batch
+# results, ordered reduction) — the PR #9 parallelism contract.
+# Cached in this sandbox (1.12.0); serial mode remains available
+# and must be bit-identical (tested).
+rayon = "1"

@@ -1,0 +1,170 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/mitred",
+    "crates/mitred-core",
+    "crates/mitred-events",
+    "crates/mitred-config",
+    "crates/mitred-scope",
+    "crates/mitred-enumerate",
+    "crates/mitred-osint",
+    "crates/mitred-ingest",
+    "crates/mitred-graph",
+    "crates/mitred-analysis",
+    "crates/mitred-scanners",
+    "crates/mitred-proof",
+    "crates/mitred-gates",
+    "crates/mitred-quantify",
+    "crates/mitred-economics",
+    "crates/mitred-teams",
+    "crates/mitred-report",
+    "crates/mitred-disclosure",
+    "crates/mitred-evidence",
+    "crates/mitred-dashboard",
+    "crates/mitred-blob",
+    "crates/mitred-validation",
+    # Lifted 2026-12-30 from the apalis-durable-postgres finishing worktree
+    # (see ~/workspace/metis/finish/build-queue-dag-wiring-2026-12-30/LIFT-LOG.md):
+    # mitred-jobs plus its path-dep closure (mitred-verify, mitred-native,
+    # mitred-mc). mitred-agent was also lifted into crates/ but is NOT a
+    # member: it keeps its own standalone [workspace] root because its
+    # daf-crypto =0.3.5 line (aws-lc-rs =1.20.0, thesix =0.6.2) cannot
+    # resolve alongside this workspace's pins (aws-lc-rs =1.19.0 via the
+    # local daf-crypto 0.3.2; thesix =0.5.0). See LIFT-LOG.md deviation 5.
+    "crates/mitred-verify",
+    "crates/mitred-native",
+    "crates/mitred-mc",
+    "crates/mitred-jobs",
+    # Unified DAG receipts v2 (January wiring spec step 0):
+    "crates/mitred-dag-receipts",
+]
+exclude = ["crates/mitred-agent"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+# License: MIT — chosen by Leo (2026-12-11). The GitHub repo
+# (https://github.com/RAliane-REBORN/mitred) carries the MIT
+# LICENSE, Copyright (c) 2026 Rayan Aliane; the local LICENSE file
+# matches it.
+license = "MIT"
+# Repository created by Leo 2026-12-11: https://github.com/RAliane-REBORN/mitred
+# (local history not yet pushed there — the remote has a divergent
+# initial commit; reconciliation is pending, see docs/prototype.md).
+repository = "https://github.com/RAliane-REBORN/mitred"
+
+[workspace.dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.9"
+sha2 = "0.11"
+hex = "0.4"
+base64 = "0.23"
+# object_store 0.14.2 (verified on crates.io 2026-12-11) — the
+# object-store abstraction behind mitred-blob. Pinned exactly: it is
+# a framework-level dependency with a large API surface.
+object_store = "=0.14.2"
+png = "0.18"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+futures = "0.3"
+chromiumoxide = "=0.9.1"
+# Parallelism (Rayon 1.12.0, crates.io verified 2026-12-11 — see
+# docs/parallelism.md): every parallel path in mitred is ordered
+# and deterministic; see mitred-core::parallel for the contract.
+rayon = "1.12"
+# Stub-fix worker (2026-12-11): the dependencies the real
+# implementations need, all versions verified present in the local
+# cargo cache (offline build) — syn 2.0.119 (the AST extractor's
+# exact pin), oxigraph 0.5.14 (theSix L5 backend's store),
+# ureq 3.6.0 (default features: rustls + gzip — HTTPS fetch),
+# quick-xml 0.42.0 (CWE/D3FEND XML), zip 2.4.2 (CWE zip).
+# oxigraph bump 0.5.11 -> 0.5.14 (screenshot worker, 2026-12-11):
+# 0.5.11's spareval 0.2.7 bounds its hash evaluator on md5 0.8's
+# Digest (digest 0.10) but resolves sha1/sha2 to 0.11.x, whose
+# types implement digest 0.11 only — `CoreWrapper<Sha1Core>:
+# sha2::Digest is not satisfied`, so mitred-enumerate cannot
+# compile at all. 0.5.14's spareval 0.2.10 uses md-5 0.11
+# (digest 0.11), matching sha1/sha2 0.11. Max version verified on
+# crates.io 2026-12-11 (0.5.14, updated 2026-12-09).
+syn = { version = "=2.0.119", features = ["full", "visit"] }
+proc-macro2 = { version = "1", features = ["span-locations"] }
+oxigraph = "=0.5.14"
+ureq = "=3.6.0"
+quick-xml = "=0.42.0"
+zip = "=2.4.2"
+thiserror = "2"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+# Dashboard (Dioxus 0.7.9 EXACTLY — Leo specified the stable line, not
+# the 0.8.0-alpha.4 max; async-graphql stable 7.x, NOT the 8.0.0-rc.5;
+# quinn 0.11.12 + h3 0.0.9/h3-quinn 0.0.12; axum 0.7.9 matching
+# daf-http — all versions verified on crates.io 2026-12-11, see
+# docs/dashboard.md). quinn's `rustls-aws-lc-rs` feature selects the
+# aws-lc-rs provider so the hybrid X25519MLKEM768 group is offered.
+dioxus = { version = "=0.7.9", features = ["web"] }
+# gloo-net is wasm-only (dashboard UI HTTP client); 0.8.0 verified
+# on crates.io 2026-12-11. Added so the workspace loads — the
+# dashboard crate inherits it and the manifest failed to parse
+# without it.
+gloo-net = "0.8"
+async-graphql = "=7.2.1"
+quinn = { version = "=0.11.12", features = ["rustls-aws-lc-rs"] }
+h3 = "=0.0.9"
+h3-quinn = "=0.0.12"
+axum = "=0.7.9"
+# No axum-server in this workspace: 0.7.1 does not compile with
+# hyper-util 0.1.22 (E0277/E0599, BodyData: Buf — reproduced in a
+# scratch harness with the exact locked versions). TLS is served
+# with tokio-rustls + hyper-util directly (mitred-dashboard).
+hyper-util = { version = "=0.1.22", features = ["server-auto", "tokio"] }
+tokio-rustls = "=0.26.6"
+rustls = { version = "=0.23.48", default-features = false, features = ["std", "tls12", "logging", "aws-lc-rs"] }
+rcgen = "=0.14.12"
+http = "1"
+bytes = "1"
+
+# --- Foundation: theDAF framework + theSix (crates.io, versions verified
+# 2026-12-10 — see docs/dependencies.md). Exact pins, per the project rule
+# for crypto/framework versions: the wrapper's semantics follow the pinned
+# upstream, not a range.
+thesix = "=0.5.0"
+daf-core = "=0.3.1"
+daf-application = "=0.3.1"
+
+# --- Internal crates.
+mitred-core = { path = "crates/mitred-core", version = "0.1.0" }
+mitred-events = { path = "crates/mitred-events", version = "0.1.0" }
+mitred-config = { path = "crates/mitred-config", version = "0.1.0" }
+mitred-scope = { path = "crates/mitred-scope", version = "0.1.0" }
+mitred-enumerate = { path = "crates/mitred-enumerate", version = "0.1.0" }
+mitred-osint = { path = "crates/mitred-osint", version = "0.1.0" }
+mitred-ingest = { path = "crates/mitred-ingest", version = "0.1.0" }
+mitred-graph = { path = "crates/mitred-graph", version = "0.1.0" }
+mitred-analysis = { path = "crates/mitred-analysis", version = "0.1.0" }
+mitred-scanners = { path = "crates/mitred-scanners", version = "0.1.0" }
+mitred-proof = { path = "crates/mitred-proof", version = "0.1.0" }
+mitred-gates = { path = "crates/mitred-gates", version = "0.1.0" }
+mitred-quantify = { path = "crates/mitred-quantify", version = "0.1.0" }
+mitred-economics = { path = "crates/mitred-economics", version = "0.1.0" }
+mitred-teams = { path = "crates/mitred-teams", version = "0.1.0" }
+mitred-report = { path = "crates/mitred-report", version = "0.1.0" }
+mitred-disclosure = { path = "crates/mitred-disclosure", version = "0.1.0" }
+mitred-evidence = { path = "crates/mitred-evidence", version = "0.1.0" }
+mitred-blob = { path = "crates/mitred-blob", version = "0.1.0" }
+mitred-dashboard = { path = "crates/mitred-dashboard", version = "0.1.0" }
+mitred-validation = { path = "crates/mitred-validation", version = "0.1.0" }
+mitred-verify = { path = "crates/mitred-verify", version = "0.1.0" }
+mitred-native = { path = "crates/mitred-native", version = "0.1.0" }
+mitred-mc = { path = "crates/mitred-mc", version = "0.1.0" }
+mitred-jobs = { path = "crates/mitred-jobs", version = "0.1.0" }
+mitred-dag-receipts = { path = "crates/mitred-dag-receipts", version = "0.2.0" }
+
+# Build profiles follow Leo's toolchain direction: thin LTO for builds.
+# A fat-LTO profile for publishing arrives with the first release — and
+# it must NOT be named `publish`: `publish` is a reserved Cargo profile
+# name (that mistake broke every cargo command in theSix once already).
+[profile.release]
+lto = "thin"
+codegen-units = 1
+debug = 0

@@ -1,0 +1,30 @@
+id: mitred-serve-contract
+
+info:
+  name: mitred-serve health contract
+  author: mitred
+  severity: info
+  description: |
+    The serve seam's documented /healthz shape ({"status":"ok","service":"mitred-serve",...}).
+    A match proves the scan reached a live mitred-serve boot; the probe is read-only.
+    Authored for this repo (crates/mitred-serve/docs in the source file) — not copied
+    from the projectdiscovery bundle.
+  reference:
+    - https://github.com/RAliane-REBORN/mitred
+  tags: mitred,contract,health
+  metadata:
+    max-request: 1
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/healthz"
+
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words:
+          - '"status":"ok"'
+          - '"service":"mitred-serve"'
+        condition: and
